@@ -319,7 +319,7 @@ def build_filter_bar_props(context, *, endpoint, target, form_id, surface,
     )
     fields, modes = _field_state(state, sections)
     relative_units = _options(
-        filter_data.get("relative_date_units") or DEFAULT_RELATIVE_UNITS,
+        filter_data.get("relative_date_units") or [(k, _(str(v))) for k, v in DEFAULT_RELATIVE_UNITS],
     )
     range_options = _range_options(filter_data, relative_units) if ranges else []
 

@@ -20,6 +20,7 @@ from django.middleware.csrf import get_token
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext
 from django.views.decorators.http import require_POST
 
 from app import cache_utils, helpers, history_cache
@@ -908,7 +909,7 @@ def build_filter_data_from_items(
         "show_authors": False,
         "show_providers": False,
         "relative_date_units": [
-            {"value": value, "label": label}
+            {"value": value, "label": gettext(str(label))}
             for value, label in smart_rules.RELATIVE_DATE_UNIT_CHOICES
         ],
     }

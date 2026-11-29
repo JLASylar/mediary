@@ -866,12 +866,19 @@ def _resolve_title_pair(item, preference):
         original_title = getattr(item, "original_title", None)
         localized_title = getattr(item, "localized_title", None)
 
-    return Item.resolve_title_variants(
+    pair = Item.resolve_title_variants(
         title=title,
         original_title=original_title,
         localized_title=localized_title,
         preference=preference,
     )
+    if preference != "original":
+        from app import zh_titles
+        get = item.get if isinstance(item, dict) else (lambda k: getattr(item, k, None))
+        zh = zh_titles.lookup(get("source"), get("media_type"), get("media_id"))
+        if zh and zh != pair[0]:
+            return zh, pair[0]
+    return pair
 
 
 @register.filter

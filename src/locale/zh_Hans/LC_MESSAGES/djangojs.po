@@ -1,0 +1,1202 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Floppy 26.11.26\n"
+"Language-Team: 简体中文\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "View activity for %(date)s"
+msgstr "查看 %(date)s 的动态"
+
+msgid "Media types"
+msgstr "作品类型"
+
+msgid "%(count)s selected"
+msgstr "已选择 %(count)s 项"
+
+msgid "Every group needs a name."
+msgstr "每个分组都需要名称。"
+
+msgid "Every field needs a label."
+msgstr "每个字段都需要标签。"
+
+msgid "\"%(label)s\" needs at least one media type."
+msgstr "“%(label)s”至少需要选择一种作品类型。"
+
+msgid "Could not save custom fields."
+msgstr "无法保存自定义字段。"
+
+msgid "Could not copy to clipboard. Please select the text and press Ctrl+C/Cmd+C to copy."
+msgstr "无法复制到剪贴板。请选中文本后按 Ctrl+C/Cmd+C 复制。"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "This week"
+msgstr "本周"
+
+msgid "Last 7 days"
+msgstr "最近 7 天"
+
+msgid "Month to date"
+msgstr "本月至今"
+
+msgid "Last 30 days"
+msgstr "最近 30 天"
+
+msgid "Last 90 days"
+msgstr "最近 90 天"
+
+msgid "Year to date"
+msgstr "今年至今"
+
+msgid "Last 6 months"
+msgstr "最近 6 个月"
+
+msgid "Last 12 months"
+msgstr "最近 12 个月"
+
+msgid "All time"
+msgstr "全部时间"
+
+msgid "Previous period"
+msgstr "上一周期"
+
+msgid "Last year"
+msgstr "去年"
+
+msgid "No comparison"
+msgstr "不对比"
+
+msgid "hrs"
+msgstr "小时"
+
+msgid "Per Year"
+msgstr "每年"
+
+msgid "Per Month"
+msgstr "每月"
+
+msgid "Per Day"
+msgstr "每天"
+
+msgid "min"
+msgstr "分钟"
+
+msgid "Average Playtime"
+msgstr "平均游玩时长"
+
+msgid "Average Length"
+msgstr "平均时长"
+
+msgid "Pages"
+msgstr "页数"
+
+msgid "titles"
+msgstr "部作品"
+
+msgid "films"
+msgstr "部电影"
+
+msgid "shows"
+msgstr "部剧集"
+
+msgid "games"
+msgstr "款游戏"
+
+msgid "books"
+msgstr "本书"
+
+msgid "albums"
+msgstr "张专辑"
+
+msgid "podcasts"
+msgstr "档播客"
+
+msgid "comics"
+msgstr "部美漫"
+
+msgid "manga"
+msgstr "部漫画"
+
+msgid "stories, ideas, and worlds"
+msgstr "故事、思想与世界"
+
+msgid "film and storytelling"
+msgstr "电影与叙事"
+
+msgid "episodes and seasons"
+msgstr "剧集与季"
+
+msgid "play and adventure"
+msgstr "游戏与冒险"
+
+msgid "reading and discovery"
+msgstr "阅读与发现"
+
+msgid "anime and storytelling"
+msgstr "动画与叙事"
+
+msgid "music and discovery"
+msgstr "音乐与发现"
+
+msgid "listening and learning"
+msgstr "聆听与学习"
+
+msgid "comics and art"
+msgstr "美漫与艺术"
+
+msgid "manga and art"
+msgstr "漫画与艺术"
+
+msgid "All media"
+msgstr "全部作品"
+
+msgid "Types"
+msgstr "类型"
+
+msgid "Custom range"
+msgstr "自定义范围"
+
+msgid "All activity"
+msgstr "全部动态"
+
+msgid "Failed to save compare mode"
+msgstr "保存对比模式失败"
+
+msgid "Failed to save media types"
+msgstr "保存作品类型失败"
+
+msgid "Suggested date"
+msgstr "建议日期"
+
+msgid "Choose the first and last item to log a bulk play range."
+msgstr "请选择第一项和最后一项，以批量记录播放范围。"
+
+msgid "episode"
+msgstr "集"
+
+msgid "episodes"
+msgstr "集"
+
+msgid "air date"
+msgstr "播出日期"
+
+msgid "Choose a valid ordered range to log plays."
+msgstr "请选择有效的有序范围来记录播放。"
+
+msgid "the target dates within the selected date range"
+msgstr "所选日期范围内的目标日期"
+
+msgid "an even distribution across the date range"
+msgstr "在日期范围内平均分配"
+
+msgid "This will replace plays for %(count)s ordered item using %(distribution)s."
+msgid_plural "This will replace plays for %(count)s ordered items using %(distribution)s."
+msgstr[0] "将按%(distribution)s，替换 %(count)s 个有序条目的播放记录。"
+
+msgid "This will add plays for %(count)s ordered item using %(distribution)s."
+msgid_plural "This will add plays for %(count)s ordered items using %(distribution)s."
+msgstr[0] "将按%(distribution)s，为 %(count)s 个有序条目添加播放记录。"
+
+msgid "%(count)s selected item has no target date."
+msgid_plural "%(count)s selected items have no target date."
+msgstr[0] "有 %(count)s 个所选条目没有目标日期。"
+
+msgid "Saving will fall back to even distribution."
+msgstr "保存时将改为平均分配。"
+
+msgid "This will delete %(count)s existing play in the selected range before adding the new ordered pass."
+msgid_plural "This will delete %(count)s existing plays in the selected range before adding the new ordered pass."
+msgstr[0] "将先删除所选范围内已有的 %(count)s 条播放记录，再添加新的有序记录。"
+
+msgid "No existing plays are currently logged in the selected range."
+msgstr "所选范围内目前没有已记录的播放。"
+
+msgid "This range already has %(count)s logged play. New plays will be appended in order."
+msgid_plural "This range already has %(count)s logged plays. New plays will be appended in order."
+msgstr[0] "此范围已有 %(count)s 条播放记录。新的播放将按顺序追加。"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Rated"
+msgstr "已评分"
+
+msgid "Not Rated"
+msgstr "未评分"
+
+msgid "Collected"
+msgstr "已收藏"
+
+msgid "Not Collected"
+msgstr "未收藏"
+
+msgid "Any"
+msgstr "任意"
+
+msgid "Not Caught Up"
+msgstr "未追平"
+
+msgid "Caught Up"
+msgstr "已追平"
+
+msgid "Released"
+msgstr "已发行"
+
+msgid "Not Released"
+msgstr "未发行"
+
+msgid "Item"
+msgstr "条目"
+
+msgid "Collection/Series"
+msgstr "合集/系列"
+
+msgid "Franchise"
+msgstr "系列"
+
+msgid "All Types"
+msgstr "全部类型"
+
+msgid "No Types"
+msgstr "无类型"
+
+msgid "1 Type"
+msgstr "1 种类型"
+
+msgid "%(count)s Types"
+msgstr "%(count)s 种类型"
+
+msgid "Pick a year…"
+msgstr "选择年份…"
+
+msgid "Implied: "
+msgstr "推断： "
+
+msgid "Unknown Year"
+msgstr "未知年份"
+
+msgid "Release"
+msgstr "发行"
+
+msgid "Added"
+msgstr "添加"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "Dismiss notification"
+msgstr "关闭通知"
+
+msgid "TV Show"
+msgstr "剧集"
+
+msgid "TV Shows"
+msgstr "剧集"
+
+msgid "TV Season"
+msgstr "剧集季"
+
+msgid "Movie"
+msgstr "电影"
+
+msgid "Movies"
+msgstr "电影"
+
+msgid "Anime"
+msgstr "动画"
+
+msgid "Music"
+msgstr "音乐"
+
+msgid "Podcast"
+msgstr "播客"
+
+msgid "Podcasts"
+msgstr "播客"
+
+msgid "Book"
+msgstr "书籍"
+
+msgid "Books"
+msgstr "书籍"
+
+msgid "Comic"
+msgstr "美漫"
+
+msgid "Comics"
+msgstr "美漫"
+
+msgid "Comic Issue"
+msgstr "美漫单期"
+
+msgid "Board Game"
+msgstr "桌游"
+
+msgid "Board Games"
+msgstr "桌游"
+
+msgid "Game"
+msgstr "游戏"
+
+msgid "Games"
+msgstr "游戏"
+
+msgid "Manga"
+msgstr "漫画"
+
+msgid "In progress"
+msgstr "进行中"
+
+msgid "Planning"
+msgstr "计划中"
+
+msgid "Paused"
+msgstr "已暂停"
+
+msgid "Dropped"
+msgstr "已弃"
+
+msgid "Repeating"
+msgstr "重看中"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Items"
+msgstr "条目"
+
+msgid "Plays"
+msgstr "播放次数"
+
+msgid "Episodes"
+msgstr "集数"
+
+msgid "Chapters"
+msgstr "章节"
+
+msgid "Hours"
+msgstr "小时"
+
+msgid "Minutes"
+msgstr "分钟"
+
+msgid "Movie Plays"
+msgstr "电影播放次数"
+
+msgid "Episode Plays"
+msgstr "单集播放次数"
+
+msgid "Anime Plays"
+msgstr "动画播放次数"
+
+msgid "Music Plays"
+msgstr "音乐播放次数"
+
+msgid "Podcast Plays"
+msgstr "播客播放次数"
+
+msgid "Pages Read"
+msgstr "已读页数"
+
+msgid "Chapters Read"
+msgstr "已读章节"
+
+msgid "Score: %(score)s"
+msgstr "评分：%(score)s"
+
+msgid "Score: %(lower)s–%(upper)s"
+msgstr "评分：%(lower)s–%(upper)s"
+
+msgid "Score"
+msgstr "评分"
+
+msgid "Number of Items"
+msgstr "条目数"
+
+msgid "Average Score: %(score)s / %(max)s (%(count)s item)"
+msgid_plural "Average Score: %(score)s / %(max)s (%(count)s items)"
+msgstr[0] "平均评分：%(score)s / %(max)s（%(count)s 项）"
+
+msgid "Avg/day: %(band)s"
+msgstr "日均：%(band)s"
+
+msgid "No activity data for this range."
+msgstr "此范围内没有动态数据。"
+
+msgid "%(day)s %(hour)s:00 — %(count)s session"
+msgid_plural "%(day)s %(hour)s:00 — %(count)s sessions"
+msgstr[0] "%(day)s %(hour)s:00 — %(count)s 次"
+
+msgid "Low"
+msgstr "低"
+
+msgid "High"
+msgstr "高"
+
+msgid "%(count)sh"
+msgstr "%(count)s小时"
+
+msgid "No data for this filter."
+msgstr "此筛选条件下没有数据。"
+
+msgid "%(hours)sh %(minutes)smin"
+msgstr "%(hours)s小时%(minutes)s分钟"
+
+msgid "%(count)smin"
+msgstr "%(count)s分钟"
+
+msgid "%(count)smo"
+msgstr "%(count)s个月"
+
+msgid "%(count)sd"
+msgstr "%(count)s天"
+
+msgid "Top Genres"
+msgstr "热门类型"
+
+msgid "Where your %(type)s hours go."
+msgstr "你的%(type)s时间都花在了哪里。"
+
+msgid "total"
+msgstr "总计"
+
+msgid "Hours by Media Type"
+msgstr "各作品类型时长"
+
+msgid "Where your hours go."
+msgstr "你的时间都花在了哪里。"
+
+msgid "No time data available for this filter."
+msgstr "此筛选条件下没有时长数据。"
+
+msgid "No time data available for this range."
+msgstr "此范围内没有时长数据。"
+
+msgid "total items"
+msgstr "条目总数"
+
+msgid "%(type)s status breakdown."
+msgstr "%(type)s状态分布。"
+
+msgid "What portion of your library is in each state."
+msgstr "你的媒体库中各状态所占的比例。"
+
+msgid "No status data available for this filter."
+msgstr "此筛选条件下没有状态数据。"
+
+msgid "No status data available for this range."
+msgstr "此范围内没有状态数据。"
+
+msgid "How your %(count)s rated item (%(type)s) is distributed."
+msgid_plural "How your %(count)s rated items (%(type)s) are distributed."
+msgstr[0] "你已评分的 %(count)s 个条目（%(type)s）的评分分布。"
+
+msgid "How your %(count)s rated item is distributed."
+msgid_plural "How your %(count)s rated items are distributed."
+msgstr[0] "你已评分的 %(count)s 个条目的评分分布。"
+
+msgid "No ratings yet for this filter."
+msgstr "此筛选条件下还没有评分。"
+
+msgid "Rating %(rating)s"
+msgstr "评分 %(rating)s"
+
+msgid "%(count)s item"
+msgid_plural "%(count)s items"
+msgstr[0] "%(count)s 项"
+
+msgid "No ratings yet."
+msgstr "还没有评分。"
+
+msgid "%(type)s status counts."
+msgstr "%(type)s状态统计。"
+
+msgid "Breakdown by type across all status states."
+msgstr "按类型统计各状态的数量。"
+
+msgid "Total"
+msgstr "总计"
+
+msgid "of titles"
+msgstr "的作品"
+
+msgid "image"
+msgstr "图片"
+
+msgid " or "
+msgstr " 或 "
+
+msgid "%(percent)s of activity"
+msgstr "占动态的 %(percent)s"
+
+msgid "%s Selected"
+msgstr "已选择 %s 项"
+
+msgid "%s color"
+msgstr "%s颜色"
+
+msgid "%s library selected"
+msgid_plural "%s libraries selected"
+msgstr[0] "已选择 %s 个媒体库"
+
+msgid "%s selected"
+msgstr "已选择 %s 项"
+
+msgid "%s status"
+msgid_plural "%s Statuses"
+msgstr[0] "%s 个状态"
+
+msgid "%s tag"
+msgid_plural "%s Tags"
+msgstr[0] "%s 个标签"
+
+msgid "1-10 stars"
+msgstr "1–10 星"
+
+msgid "1-5 stars"
+msgstr "1–5 星"
+
+msgid "12-hour (h:mm AM/PM): 6:45 PM"
+msgstr "12 小时制（h:mm AM/PM）：6:45 PM"
+
+msgid "12-hour, leading zero (hh:mm AM/PM): 06:45 PM"
+msgstr "12 小时制，补零（hh:mm AM/PM）：06:45 PM"
+
+msgid "24-hour (HH:mm): 18:45"
+msgstr "24 小时制（HH:mm）：18:45"
+
+msgid "24-hour with seconds (HH:mm:ss): 18:45:00"
+msgstr "24 小时制，含秒（HH:mm:ss）：18:45:00"
+
+msgid "Accent"
+msgstr "强调色"
+
+msgid "Album"
+msgstr "专辑"
+
+msgid "Album, artist, and track"
+msgstr "专辑、艺人和曲目"
+
+msgid "All Libraries"
+msgstr "全部媒体库"
+
+msgid "All Sources"
+msgstr "全部来源"
+
+msgid "All changes saved"
+msgstr "所有更改已保存"
+
+msgid "All libraries"
+msgstr "全部媒体库"
+
+msgid "Anime & Manga"
+msgstr "动画和漫画"
+
+msgid "Artist"
+msgstr "艺人"
+
+msgid "Artists and albums left with no tracks are removed from your library too."
+msgstr "没有剩余曲目的艺人和专辑也会从你的媒体库中移除。"
+
+msgid "AsyncAPI"
+msgstr "AsyncAPI"
+
+msgid "Asynchronous Channels (AsyncAPI 3.0.0)"
+msgstr "异步通道（AsyncAPI 3.0.0）"
+
+msgid "Audiobooks"
+msgstr "有声书"
+
+msgid "Authors"
+msgstr "作者"
+
+msgid "Auto (if available)"
+msgstr "自动（如可用）"
+
+msgid "Auto-detect"
+msgstr "自动检测"
+
+msgid "Backdrop blur"
+msgstr "背景模糊"
+
+msgid "Backups"
+msgstr "备份"
+
+msgid "Barcode scanner utilities not loaded. Please refresh the page."
+msgstr "条码扫描组件未加载，请刷新页面。"
+
+msgid "Biography and facts"
+msgstr "简介与资料"
+
+msgid "Books & Comics"
+msgstr "书籍和美漫"
+
+msgid "Both"
+msgstr "两者都显示"
+
+msgid "Cancel this import?"
+msgstr "要取消这次导入吗？"
+
+msgid "Cards"
+msgstr "卡片"
+
+msgid "Cast"
+msgstr "演员"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Checking"
+msgstr "检查中"
+
+msgid "Choose List"
+msgstr "选择列表"
+
+msgid "Choose a media type..."
+msgstr "选择作品类型…"
+
+msgid "Clear all cached external images? They will be downloaded again if caching remains enabled."
+msgstr "要清除所有缓存的外部图片吗？如果缓存仍处于启用状态，它们会被重新下载。"
+
+msgid "Collapse section"
+msgstr "收起此栏目"
+
+msgid "Collection"
+msgstr "收藏"
+
+msgid "Colorful"
+msgstr "彩色"
+
+msgid "Comfortable (2 columns)"
+msgstr "宽松（2 列）"
+
+msgid "Comic issues"
+msgstr "美漫单期"
+
+msgid "Comic volumes"
+msgstr "美漫合集"
+
+msgid "Compact (3 columns)"
+msgstr "紧凑（3 列）"
+
+msgid "Connect"
+msgstr "连接"
+
+msgid "Connect "
+msgstr "连接 "
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Connected! Reloading…"
+msgstr "已连接！正在重新加载…"
+
+msgid "Connecting…"
+msgstr "连接中…"
+
+msgid "Connection failed"
+msgstr "连接失败"
+
+msgid "Content"
+msgstr "内容"
+
+msgid "Copied to clipboard!"
+msgstr "已复制到剪贴板！"
+
+msgid "Copied!"
+msgstr "已复制！"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Copy code"
+msgstr "复制代码"
+
+msgid "Copy to clipboard"
+msgstr "复制到剪贴板"
+
+msgid "Corner radius"
+msgstr "圆角大小"
+
+msgid "Could not load Plex libraries."
+msgstr "无法加载 Plex 媒体库。"
+
+msgid "Could not read barcode from image. Please try again or enter ISBN manually."
+msgstr "无法从图片中识别条码。请重试或手动输入 ISBN。"
+
+msgid "Could not verify Plex connection."
+msgstr "无法验证 Plex 连接。"
+
+msgid "Crew"
+msgstr "制作人员"
+
+msgid "Custom palette"
+msgstr "自定义配色"
+
+msgid "D Mon YYYY: 12 Aug 2025"
+msgstr "D Mon YYYY：12 Aug 2025"
+
+msgid "D/M/YYYY: 12/08/2025"
+msgstr "D/M/YYYY：12/08/2025"
+
+msgid "DD.MM.YYYY: 12.08.2025"
+msgstr "DD.MM.YYYY：12.08.2025"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Disabled - Do not allow Seerr to add media"
+msgstr "已停用 - 不允许 Seerr 添加作品"
+
+msgid "Disabled - hide recommendations"
+msgstr "已停用 - 隐藏推荐"
+
+msgid "Disabled - show completed items"
+msgstr "已停用 - 显示已完成的条目"
+
+msgid "Disabled. Click to add rule."
+msgstr "已停用。点击添加规则。"
+
+msgid "Discography"
+msgstr "作品集"
+
+msgid "Disconnected"
+msgstr "已断开连接"
+
+msgid "Domain Context (JSON-LD 1.1)"
+msgstr "领域上下文（JSON-LD 1.1）"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Enable Sync"
+msgstr "启用同步"
+
+msgid "Enabled - Allow Seerr to automatically add media"
+msgstr "已启用 - 允许 Seerr 自动添加作品"
+
+msgid "Enabled - hide completed items"
+msgstr "已启用 - 隐藏已完成的条目"
+
+msgid "Enabled - show recommendations"
+msgstr "已启用 - 显示推荐"
+
+msgid "Enabled. Click to add additional rule."
+msgstr "已启用。点击添加更多规则。"
+
+msgid "Error loading schema: "
+msgstr "加载 Schema 出错： "
+
+msgid "Error scanning barcode: "
+msgstr "扫描条码出错： "
+
+msgid "Every 2 Days"
+msgstr "每 2 天"
+
+msgid "Every Day"
+msgstr "每天"
+
+msgid "Expand section"
+msgstr "展开此栏目"
+
+msgid "Export Once"
+msgstr "仅导出一次"
+
+msgid "Filmography"
+msgstr "参演作品"
+
+msgid "Films, books and manga"
+msgstr "电影、书籍和漫画"
+
+msgid "Full Diagnostic API Schema (Live OpenAPI)"
+msgstr "完整诊断 API Schema（实时 OpenAPI）"
+
+msgid "Genres"
+msgstr "类型"
+
+msgid "Glass cinema"
+msgstr "玻璃影院"
+
+msgid "Gruvbox"
+msgstr "Gruvbox"
+
+msgid "Hide all"
+msgstr "全部隐藏"
+
+msgid "Hide details"
+msgstr "隐藏详情"
+
+msgid "Hide traceback"
+msgstr "隐藏错误堆栈"
+
+msgid "ISO 8601: 2025-08-12"
+msgstr "ISO 8601：2025-08-12"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Information column"
+msgstr "信息栏"
+
+msgid "Installation dismissed. You can still add Floppy using the steps below."
+msgstr "已取消安装。你仍可以按照下面的步骤添加 Floppy。"
+
+msgid "Installing Floppy. Look for it alongside your other apps."
+msgstr "正在安装 Floppy，可在你的其他应用旁边找到它。"
+
+msgid "Issues"
+msgstr "单期"
+
+msgid "Library"
+msgstr "媒体库"
+
+msgid "Library Row"
+msgstr "媒体库行"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "List / Smart List"
+msgstr "列表 / 智能列表"
+
+msgid "Live"
+msgstr "实时"
+
+msgid "Loading page"
+msgstr "页面加载中"
+
+msgid "Loading. Please wait…"
+msgstr "加载中，请稍候…"
+
+msgid "Login failed."
+msgstr "登录失败。"
+
+msgid "Login timed out. Please try again."
+msgstr "登录超时，请重试。"
+
+msgid "M/D/YYYY: 08/12/2025"
+msgstr "M/D/YYYY：08/12/2025"
+
+msgid "Main content"
+msgstr "主要内容"
+
+msgid "Manual list"
+msgstr "手动列表"
+
+msgid "Monochrome"
+msgstr "单色"
+
+msgid "Month D, YYYY: Aug 12, 2025"
+msgstr "Month D, YYYY：Aug 12, 2025"
+
+msgid "Movies & TV"
+msgstr "电影和剧集"
+
+msgid "Music albums"
+msgstr "音乐专辑"
+
+msgid "Music artists"
+msgstr "音乐艺人"
+
+msgid "Muted text"
+msgstr "次要文字"
+
+msgid "Next Episode button only"
+msgstr "仅显示“下一集”按钮"
+
+msgid "No Libraries"
+msgstr "无媒体库"
+
+msgid "No libraries available"
+msgstr "没有可用的媒体库"
+
+msgid "No libraries selected"
+msgstr "未选择媒体库"
+
+msgid "No list selected yet"
+msgstr "尚未选择列表"
+
+msgid "No media"
+msgstr "无作品"
+
+msgid "None"
+msgstr "无"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Not tagged"
+msgstr "无标签"
+
+msgid "Not tagged "
+msgstr "无标签 "
+
+msgid "Notes"
+msgstr "备注"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "Overview and facts"
+msgstr "概览与资料"
+
+msgid "Page"
+msgstr "页面"
+
+msgid "Pages/Issues/Chapters"
+msgstr "页数/期数/章节"
+
+msgid "Panels"
+msgstr "面板"
+
+msgid "People"
+msgstr "人物"
+
+msgid "Percentage"
+msgstr "百分比"
+
+msgid "Permanently delete all %s items imported from this source?"
+msgstr "要永久删除从此来源导入的全部 %s 个条目吗？"
+
+msgid "Pin to promote out of More"
+msgstr "固定后从“更多”中移出"
+
+msgid "Play times"
+msgstr "播放时间"
+
+msgid "Please try again."
+msgstr "请重试。"
+
+msgid "Plex inspired"
+msgstr "Plex 风格"
+
+msgid "Profile"
+msgstr "个人资料"
+
+msgid "Projector"
+msgstr "放映机"
+
+msgid "Quick Season Update buttons only"
+msgstr "仅显示“快速更新整季”按钮"
+
+msgid "Range"
+msgstr "范围"
+
+msgid "Recently Played"
+msgstr "最近播放"
+
+msgid "Recently Played - Not Rated"
+msgstr "最近播放 - 未评分"
+
+msgid "Recommendations"
+msgstr "推荐"
+
+msgid "Redirecting…"
+msgstr "正在跳转…"
+
+msgid "Related artists"
+msgstr "相关艺人"
+
+msgid "Related titles"
+msgstr "相关作品"
+
+msgid "Remove the items this import created? This cannot be undone."
+msgstr "要移除这次导入创建的条目吗？此操作无法撤销。"
+
+msgid "Repeats: update one entry; spreads time across range"
+msgstr "按重复：只更新一条记录，时长分摊到整个时间范围"
+
+msgid "Save your preferences to keep your changes."
+msgstr "保存偏好设置以保留你的更改。"
+
+msgid "Schedule Sync"
+msgstr "定时同步"
+
+msgid "Schema copied to clipboard"
+msgstr "Schema 已复制到剪贴板"
+
+msgid "Search %(media)s in your library or online..."
+msgstr "在媒体库或网上搜索%(media)s…"
+
+msgid "Search %(media)s..."
+msgstr "搜索%(media)s…"
+
+msgid "Search %s..."
+msgstr "搜索%s…"
+
+msgid "Search your whole library..."
+msgstr "搜索整个媒体库…"
+
+msgid "Seasons"
+msgstr "季"
+
+msgid "Select Export File"
+msgstr "选择导出文件"
+
+msgid "Select File"
+msgstr "选择文件"
+
+msgid "Series and seasons"
+msgstr "剧集与季"
+
+msgid "Sessions: new entry per play; exact history"
+msgstr "按场次：每次游玩新建一条记录，历史精确"
+
+msgid "Set content type for %s"
+msgstr "为 %s 设置内容类型"
+
+msgid "Show Localized Titles"
+msgstr "显示本地化标题"
+
+msgid "Show Original Titles"
+msgstr "显示原始标题"
+
+msgid "Show all"
+msgstr "全部显示"
+
+msgid "Show details"
+msgstr "显示详情"
+
+msgid "Show traceback"
+msgstr "显示错误堆栈"
+
+msgid "Showing "
+msgstr "显示 "
+
+msgid "Smart list"
+msgstr "智能列表"
+
+msgid "Sort"
+msgstr "排序"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Studios"
+msgstr "制作公司"
+
+msgid "Surface opacity"
+msgstr "表面不透明度"
+
+msgid "Sync Now"
+msgstr "立即同步"
+
+msgid "Sync played games and hours played from your Xbox account now."
+msgstr "立即从你的 Xbox 账号同步玩过的游戏和游玩时长。"
+
+msgid "Sync played games and hours played from your Xbox account on a schedule."
+msgstr "按计划从你的 Xbox 账号同步玩过的游戏和游玩时长。"
+
+msgid "System default"
+msgstr "跟随系统"
+
+msgid "System default: 6:45 PM / 18:45"
+msgstr "跟随系统：6:45 PM / 18:45"
+
+msgid "System default: Aug 12, 2025 / 12 Aug 2025"
+msgstr "跟随系统：Aug 12, 2025 / 12 Aug 2025"
+
+msgid "Tags"
+msgstr "标签"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Text on accent"
+msgstr "强调色上的文字"
+
+msgid "The bulk action failed."
+msgstr "批量操作失败。"
+
+msgid "This cannot be undone."
+msgstr "此操作无法撤销。"
+
+msgid "Time"
+msgstr "时间"
+
+msgid "Titles"
+msgstr "标题"
+
+msgid "Track"
+msgstr "曲目"
+
+msgid "Tracks"
+msgstr "曲目"
+
+msgid "Unknown library"
+msgstr "未知媒体库"
+
+msgid "Unpin"
+msgstr "取消固定"
+
+msgid "Unsaved changes"
+msgstr "有未保存的更改"
+
+msgid "Up Next"
+msgstr "接下来"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Uploading…"
+msgstr "上传中…"
+
+msgid "Use an auth key instead"
+msgstr "改用认证密钥"
+
+msgid "Use email and password instead"
+msgstr "改用邮箱和密码"
+
+msgid "Verified API Schema (OpenAPI 3.0.3)"
+msgstr "已验证的 API Schema（OpenAPI 3.0.3）"
+
+msgid "Video store"
+msgstr "录像带店"
+
+msgid "Weekly"
+msgstr "每周"
+
+msgid "Works"
+msgstr "作品"
+
+msgid "YYYY/MM/DD: 2025/08/12"
+msgstr "YYYY/MM/DD：2025/08/12"
+
+msgid "Your browser could not open the install prompt. Use the steps below instead."
+msgstr "你的浏览器无法打开安装提示，请改用下面的步骤。"
+
+msgid "Your history"
+msgstr "你的历史记录"
+
+msgid "Your preferences are up to date."
+msgstr "你的偏好设置已是最新。"
+
+msgid "bold text"
+msgstr "粗体文字"
+
+msgid "code"
+msgstr "代码"
+
+msgid "italic text"
+msgstr "斜体文字"
+
+msgid "label color"
+msgstr "标签颜色"

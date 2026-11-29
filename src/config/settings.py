@@ -867,6 +867,8 @@ LANGUAGES = [
     ("fr", "Français"),
     ("ru", "Русский"),
     ("it", "Italiano"),
+    ("zh-hans", "简体中文"),
+    ("zh-hant", "繁體中文"),
 ]
 
 LOCALE_PATHS = [BASE_DIR / "locale"]

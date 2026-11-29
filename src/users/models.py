@@ -265,6 +265,8 @@ class UiLanguageChoices(models.TextChoices):
     ES = "es", "Español"
     FR = "fr", "Français"
     IT = "it", "Italiano"
+    ZH_HANS = "zh-hans", "简体中文"
+    ZH_HANT = "zh-hant", "繁體中文"
 
 
 class LogoStyleChoices(models.TextChoices):

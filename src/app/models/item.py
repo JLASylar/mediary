@@ -836,12 +836,18 @@ class Item(CalendarTriggerMixin, models.Model):
 
     def resolve_title_preference(self, preference):
         """Resolve display and alternative titles for a preference value."""
-        return self.resolve_title_variants(
+        pair = self.resolve_title_variants(
             title=self.title,
             original_title=self.original_title,
             localized_title=self.localized_title,
             preference=preference,
         )
+        if preference != "original":
+            from app import zh_titles
+            zh = zh_titles.lookup(self.source, self.media_type, self.media_id)
+            if zh and zh != pair[0]:
+                return zh, pair[0]
+        return pair
 
     def get_display_title(self, user=None):
         """Return the preferred title to render for this item."""

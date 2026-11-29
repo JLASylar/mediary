@@ -299,7 +299,7 @@ def fetch_hltb_search(title: str) -> dict[str, Any]:
 def _fetch_hltb_search_auth() -> dict[str, str]:
     response = provider_services.resilient_request(
         "GET",
-        f"{HLTB_BASE_URL}/api/bleed/init",
+        f"{HLTB_BASE_URL}/api/search/site/init",
         params={"t": int(timezone.now().timestamp() * 1000)},
         headers=HLTB_BROWSER_HEADERS,
         timeout=settings.REQUEST_TIMEOUT,
@@ -313,7 +313,7 @@ def _fetch_hltb_search_auth() -> dict[str, str]:
     token = str(auth_payload.get("token") or "").strip()
     hp_key = str(auth_payload.get("hpKey") or "").strip()
     hp_val = str(auth_payload.get("hpVal") or "").strip()
-    if not token or not hp_key or not hp_val:
+    if not token:
         msg = "HLTB search auth response missing token or honeypot values"
         raise ValueError(msg)
     return {
@@ -327,14 +327,12 @@ def _post_hltb_search(title: str, auth: dict[str, str]):
     payload = _build_hltb_search_payload(title, auth)
     return provider_services.resilient_request(
         "POST",
-        f"{HLTB_BASE_URL}/api/bleed",
+        f"{HLTB_BASE_URL}/api/search/site",
         json=payload,
         headers={
             **HLTB_SEARCH_HEADERS,
             "Content-Type": "application/json",
             "x-auth-token": auth["token"],
-            "x-hp-key": auth["hpKey"],
-            "x-hp-val": auth["hpVal"],
         },
         timeout=settings.REQUEST_TIMEOUT,
     )
@@ -369,7 +367,6 @@ def _build_hltb_search_payload(title: str, auth: dict[str, str]) -> dict[str, An
             "randomizer": 0,
         },
         "useCache": True,
-        auth["hpKey"]: auth["hpVal"],
     }
 
 
