@@ -234,7 +234,7 @@ msgstr "秒"
 
 #, python-brace-format
 msgid "Floppy was updated to {tag}."
-msgstr "Floppy 已更新到 {tag}。"
+msgstr "Mediary 已更新到 {tag}。"
 
 msgid "See what's new"
 msgstr "查看更新内容"
@@ -581,7 +581,7 @@ msgid "Using a Reverse Proxy?"
 msgstr "使用了反向代理？"
 
 msgid "If you're accessing Floppy through a reverse proxy, you need to set the URLS environment variable to your application URL. For example, https://floppy.mydomain.com."
-msgstr "如果你通过反向代理访问 Floppy，需要把 URLS 环境变量设为你的应用地址，例如 https://floppy.mydomain.com。"
+msgstr "如果你通过反向代理访问 Mediary，需要把 URLS 环境变量设为你的应用地址，例如 https://floppy.mydomain.com。"
 
 msgid "Days"
 msgstr "天"
@@ -1665,7 +1665,7 @@ msgstr "已将 %(value_1)s 从媒体库移除"
 
 #, python-format
 msgid "Floppy cannot read the date \"%(value_1)s\". Enter the date as YYYY-MM-DD. To record this listen at the current time, keep the date empty."
-msgstr "Floppy 无法识别日期“%(value_1)s”。请按 YYYY-MM-DD 格式输入日期。如需以当前时间记录这次收听，请将日期留空。"
+msgstr "Mediary 无法识别日期“%(value_1)s”。请按 YYYY-MM-DD 格式输入日期。如需以当前时间记录这次收听，请将日期留空。"
 
 #, python-format
 msgid "Added listen for %(value_1)s"
@@ -1777,11 +1777,11 @@ msgstr[0] "已将 %(title)s 的 %(count)s 集标记为已观看"
 
 #, python-format
 msgid "Floppy cannot read the date \"%(value_1)s\". Enter the date as YYYY-MM-DD. To record this play at the current time, keep the date empty."
-msgstr "Floppy 无法识别日期“%(value_1)s”。请按 YYYY-MM-DD 格式输入日期。如需以当前时间记录这次记录，请将日期留空。"
+msgstr "Mediary 无法识别日期“%(value_1)s”。请按 YYYY-MM-DD 格式输入日期。如需以当前时间记录这次记录，请将日期留空。"
 
 #, python-format
 msgid "Floppy recorded a play for %(value_1)s less than five minutes ago. Floppy did not add a second play."
-msgstr "Floppy 在不到五分钟前已为 %(value_1)s 记录过一次，因此没有重复添加。"
+msgstr "Mediary 在不到五分钟前已为 %(value_1)s 记录过一次，因此没有重复添加。"
 
 #, python-format
 msgid "Added play for %(value_1)s"
@@ -1789,7 +1789,7 @@ msgstr "已为 %(value_1)s 添加记录"
 
 #, python-format
 msgid "%(left)s remaining (%(time)s)"
-msgstr "剩余 %(left)s（%(time)s）"
+msgstr "还剩 %(left)s 集（%(time)s）"
 
 #, python-format
 msgid "Rewatching · %(watched)s of %(total)s episodes · %(percent)s%%"
@@ -3015,7 +3015,7 @@ msgid "Open %(url)s"
 msgstr "打开 %(url)s"
 
 msgid "Waiting for you to authorize Floppy…"
-msgstr "正在等待你授权 Floppy…"
+msgstr "正在等待你授权 Mediary…"
 
 msgid "The Trakt authorization code expired. Start again."
 msgstr "Trakt 授权码已过期，请重新开始。"
@@ -3189,7 +3189,7 @@ msgstr "已移除对“%(value_1)s”的推荐。"
 
 #, python-format
 msgid "%(value1)s - Floppy"
-msgstr "%(value1)s - Floppy"
+msgstr "%(value1)s - Mediary"
 
 msgid "Bad Request"
 msgstr "请求错误"
@@ -3222,7 +3222,7 @@ msgid "match the domain you're using."
 msgstr "与你正在使用的域名一致。"
 
 msgid "If you're accessing Floppy through a reverse proxy, you need to set the"
-msgstr "如果你通过反向代理访问 Floppy，需要将"
+msgstr "如果你通过反向代理访问 Mediary，需要将"
 
 msgid "environment variable to your application URL."
 msgstr "环境变量设置为你的应用 URL。"
@@ -3252,7 +3252,7 @@ msgid "Login"
 msgstr "登录"
 
 msgid "Welcome to Floppy: set up your account to get started"
-msgstr "欢迎使用 Floppy：设置你的账号以开始使用"
+msgstr "欢迎使用 Mediary：设置你的账号以开始使用"
 
 msgid "Sign in to your account"
 msgstr "登录你的账号"
@@ -3285,7 +3285,7 @@ msgid "Register"
 msgstr "注册"
 
 msgid "Welcome to Floppy: create your first account"
-msgstr "欢迎使用 Floppy：创建你的第一个账号"
+msgstr "欢迎使用 Mediary：创建你的第一个账号"
 
 msgid "Create Account"
 msgstr "创建账号"
@@ -3303,7 +3303,7 @@ msgid "Sign in"
 msgstr "登录"
 
 msgid "Collection - Floppy"
-msgstr "收藏 - Floppy"
+msgstr "收藏 - Mediary"
 
 msgid "All Types"
 msgstr "全部类型"
@@ -5050,7 +5050,7 @@ msgid "YouTube video player"
 msgstr "YouTube 视频播放器"
 
 msgid "Create - Floppy"
-msgstr "创建 - Floppy"
+msgstr "创建 - Mediary"
 
 msgid "Create Custom Entry"
 msgstr "创建自定义条目"
@@ -5086,13 +5086,13 @@ msgid "RSS Feed URL"
 msgstr "RSS 订阅源 URL"
 
 msgid "Optional. Floppy imports the show's episodes from this feed."
-msgstr "可选。Floppy 会从此订阅源导入该节目的单集。"
+msgstr "可选。Mediary 会从此订阅源导入该节目的单集。"
 
 msgid "Create Entry"
 msgstr "创建条目"
 
 msgid "Discover - Floppy"
-msgstr "发现 - Floppy"
+msgstr "发现 - Mediary"
 
 msgid "[UNDER CONSTRUCTION] Recommendations powered by global trends and your local activity."
 msgstr "【建设中】根据全球趋势和你的本地动态生成推荐。"
@@ -5127,7 +5127,7 @@ msgid "Open IMDb episode page"
 msgstr "打开 IMDb 单集页面"
 
 msgid "History - Floppy"
-msgstr "历史记录 - Floppy"
+msgstr "历史记录 - Mediary"
 
 #, python-format
 msgid "Go to %(value_1)s"
@@ -5149,7 +5149,7 @@ msgid "No implied genres found"
 msgstr "未找到推断类型"
 
 msgid "Home - Floppy"
-msgstr "首页 - Floppy"
+msgstr "首页 - Mediary"
 
 #, python-format
 msgid "S%(value_1)s"
@@ -5222,13 +5222,13 @@ msgid "Edit %(value_1)s"
 msgstr "编辑%(value_1)s"
 
 msgid "Progress - Floppy"
-msgstr "进度 - Floppy"
+msgstr "进度 - Mediary"
 
 msgid "Search - Floppy"
-msgstr "搜索 - Floppy"
+msgstr "搜索 - Mediary"
 
 msgid "Statistics - Floppy"
-msgstr "统计 - Floppy"
+msgstr "统计 - Mediary"
 
 msgid "Building your statistics for the first time..."
 msgstr "正在首次生成你的统计…"
@@ -5466,19 +5466,19 @@ msgid "available."
 msgstr "可显示。"
 
 msgid "Tags - Floppy"
-msgstr "标签 - Floppy"
+msgstr "标签 - Mediary"
 
 msgid "Dismiss message"
 msgstr "关闭消息"
 
 msgid "Floppy is a self-hosted media tracker for books, games, movies, music, podcasts, tv shows, and more."
-msgstr "Floppy 是一个自托管的作品追踪工具，可记录书籍、游戏、电影、音乐、播客、剧集等。"
+msgstr "Mediary 是一个自托管的作品追踪工具，可记录书籍、游戏、电影、音乐、播客、剧集等。"
 
 msgid "This fork is maintained by"
 msgstr "本分支维护者："
 
 msgid "Calendar - Floppy"
-msgstr "日历 - Floppy"
+msgstr "日历 - Mediary"
 
 #, python-format
 msgid "Upcoming episodes and releases for everything you're tracking, unless it's paused or dropped. What you've already watched, read or played is in <a href=\"%(history_url)s\" class=\"underline hover:text-[var(--color-link)]\">History</a>."
@@ -5613,7 +5613,7 @@ msgstr "打开 %(verification_url)s"
 
 #, python-format
 msgid "Add Item - %(value_1)s - Floppy"
-msgstr "添加条目 - %(value_1)s - Floppy"
+msgstr "添加条目 - %(value_1)s - Mediary"
 
 #, python-format
 msgid "Back to %(value_1)s"
@@ -5954,7 +5954,7 @@ msgid "Delete tier"
 msgstr "删除等级"
 
 msgid "Lists - Floppy"
-msgstr "列表 - Floppy"
+msgstr "列表 - Mediary"
 
 msgid "Organize and share your media lists"
 msgstr "整理并分享你的作品列表"
@@ -6011,7 +6011,7 @@ msgid "Note:"
 msgstr "注意："
 
 msgid "This instance is not served over HTTPS, and Trakt only accepts HTTPS redirects, so Floppy will show you a code to enter at trakt.tv/activate instead."
-msgstr "本实例未通过 HTTPS 提供服务，而 Trakt 只接受 HTTPS 重定向，因此 Floppy 会显示一个代码，请到 trakt.tv/activate 输入。"
+msgstr "本实例未通过 HTTPS 提供服务，而 Trakt 只接受 HTTPS 重定向，因此 Mediary 会显示一个代码，请到 trakt.tv/activate 输入。"
 
 msgid "Each URI should be on a new line in Trakt's settings. No query strings, just the full URI path."
 msgstr "在 Trakt 设置中每个 URI 单独占一行。不要带查询字符串，只填完整的 URI 路径。"
@@ -6050,7 +6050,7 @@ msgid "Save Credentials"
 msgstr "保存凭据"
 
 msgid "Trakt credentials are saved. Authorize Floppy to import your lists."
-msgstr "Trakt 凭据已保存。授权 Floppy 导入你的列表。"
+msgstr "Trakt 凭据已保存。授权 Mediary 导入你的列表。"
 
 msgid "Login with Trakt"
 msgstr "使用 Trakt 登录"
@@ -6079,7 +6079,7 @@ msgid "Disconnect"
 msgstr "断开连接"
 
 msgid "Import your MDBList lists as Floppy lists and keep them in sync. Get your API key from"
-msgstr "将你的 MDBList 列表导入为 Floppy 列表并保持同步。API 密钥可在此获取："
+msgstr "将你的 MDBList 列表导入为 Mediary 列表并保持同步。API 密钥可在此获取："
 
 msgid "MDBList preferences"
 msgstr "MDBList 偏好设置"
@@ -6113,7 +6113,7 @@ msgstr "从 CSV 文件添加单个列表，兼容列表“导出为 CSV”选项
 
 #, python-format
 msgid "Activity - %(value_1)s - Floppy"
-msgstr "动态 - %(value_1)s - Floppy"
+msgstr "动态 - %(value_1)s - Mediary"
 
 #, python-format
 msgid "View recent activity for \"%(value_1)s\""
@@ -6183,7 +6183,7 @@ msgstr "此列表为空"
 
 #, python-format
 msgid "Recommendations - %(value_1)s - Floppy"
-msgstr "推荐 - %(value_1)s - Floppy"
+msgstr "推荐 - %(value_1)s - Mediary"
 
 msgid "Recommendations"
 msgstr "推荐"
@@ -6209,7 +6209,7 @@ msgstr "有人为此列表推荐条目后，会显示在这里。"
 
 #, python-format
 msgid "Recommend Item - %(value_1)s - Floppy"
-msgstr "推荐条目 - %(value_1)s - Floppy"
+msgstr "推荐条目 - %(value_1)s - Mediary"
 
 msgid "Recommend an Item"
 msgstr "推荐条目"
@@ -6278,7 +6278,7 @@ msgstr "完成账号设置"
 
 #, python-format
 msgid "You signed in with %(value1)s. Choose a username to finish creating your Floppy account."
-msgstr "你已通过 %(value1)s 登录。选择一个用户名，完成 Floppy 账号的创建。"
+msgstr "你已通过 %(value1)s 登录。选择一个用户名，完成 Mediary 账号的创建。"
 
 msgid "Connected"
 msgstr "已连接"
@@ -6325,13 +6325,13 @@ msgid "Connect %(name)s"
 msgstr "连接 %(name)s"
 
 msgid "About - Floppy"
-msgstr "关于 - Floppy"
+msgstr "关于 - Mediary"
 
 msgid "About Floppy"
-msgstr "关于 Floppy"
+msgstr "关于 Mediary"
 
 msgid "Floppy is an open-source, self-hosted media tracker and personal diary. Track, rate, and organize movies, shows, video games, books, music, podcasts, anime, comics, and more in one unified library."
-msgstr "Floppy 是一款开源、自托管的作品追踪工具和个人日记。在一个统一的媒体库中追踪、评分和整理电影、剧集、电子游戏、书籍、音乐、播客、动画、美漫等。"
+msgstr "Mediary 是一款开源、自托管的作品追踪工具和个人日记。在一个统一的媒体库中追踪、评分和整理电影、剧集、电子游戏、书籍、音乐、播客、动画、美漫等。"
 
 msgid "Floppy is free and supported by"
 msgstr "Floppy 免费使用，支持它的是"
@@ -6346,10 +6346,10 @@ msgid "What's new"
 msgstr "新功能"
 
 msgid "Install Floppy"
-msgstr "安装 Floppy"
+msgstr "安装 Mediary"
 
 msgid "Floppy is an installable PWA. Add it to your Home Screen to launch it like an app directly from your browser."
-msgstr "Floppy 是可安装的 PWA。把它添加到主屏幕，就能像 App 一样直接从浏览器启动。"
+msgstr "Mediary 是可安装的 PWA。把它添加到主屏幕，就能像 App 一样直接从浏览器启动。"
 
 msgid "iOS and iPadOS"
 msgstr "iOS 和 iPadOS"
@@ -6382,7 +6382,7 @@ msgid "Confirm with Install, following your browser's wording."
 msgstr "按浏览器的提示点“安装”确认。"
 
 msgid "No install control anywhere? Serve the instance over HTTPS and open it in a full browser rather than an in-app one. Tracking still needs a connection to your Floppy server."
-msgstr "到处都找不到安装选项？请通过 HTTPS 提供此实例，并在完整的浏览器（而非 App 内置浏览器）中打开。记录数据仍需连接到你的 Floppy 服务器。"
+msgstr "到处都找不到安装选项？请通过 HTTPS 提供此实例，并在完整的浏览器（而非 App 内置浏览器）中打开。记录数据仍需连接到你的 Mediary 服务器。"
 
 msgid "Installation guide"
 msgstr "安装指南"
@@ -6490,7 +6490,7 @@ msgid "Domain Context (JSON-LD)"
 msgstr "领域上下文 (JSON-LD)"
 
 msgid "Semantic RDF / schema.org vocabulary mapping for Floppy entities"
-msgstr "Floppy 实体的语义 RDF / schema.org 词汇映射"
+msgstr "Mediary 实体的语义 RDF / schema.org 词汇映射"
 
 msgid "JSON-LD 1.1"
 msgstr "JSON-LD 1.1"
@@ -6583,7 +6583,7 @@ msgid "License / Terms"
 msgstr "许可 / 条款"
 
 msgid "Floppy Application"
-msgstr "Floppy 应用"
+msgstr "Mediary 应用"
 
 msgid "GNU Affero General Public License v3.0 (AGPL-3.0)"
 msgstr "GNU Affero 通用公共许可证 v3.0 (AGPL-3.0)"
@@ -6604,7 +6604,7 @@ msgid "Static cache"
 msgstr "静态缓存"
 
 msgid "Service workers and the static cache belong to the browser app. They keep static assets available when the network is slow; tracking data still needs your Floppy server."
-msgstr "Service Worker 和静态缓存属于浏览器端应用。网络较慢时，它们能让静态资源保持可用；但记录数据仍需连接你的 Floppy 服务器。"
+msgstr "Service Worker 和静态缓存属于浏览器端应用。网络较慢时，它们能让静态资源保持可用；但记录数据仍需连接你的 Mediary 服务器。"
 
 msgid "Service worker status is available when JavaScript is enabled."
 msgstr "启用 JavaScript 后可查看 Service Worker 状态。"
@@ -6638,19 +6638,19 @@ msgid "Download File"
 msgstr "下载文件"
 
 msgid "Access & Tokens - Floppy"
-msgstr "访问与令牌 - Floppy"
+msgstr "访问与令牌 - Mediary"
 
 msgid "Access & Tokens"
 msgstr "访问与令牌"
 
 msgid "Manage credentials and applications allowed to access your Floppy account."
-msgstr "管理可访问你 Floppy 账号的凭据和应用。"
+msgstr "管理可访问你 Mediary 账号的凭据和应用。"
 
 msgid "Authorized applications"
 msgstr "已授权的应用"
 
 msgid "Account - Floppy"
-msgstr "账号 - Floppy"
+msgstr "账号 - Mediary"
 
 msgid "Profile Information"
 msgstr "个人资料信息"
@@ -6662,19 +6662,19 @@ msgid "Account Type"
 msgstr "账号类型"
 
 msgid "You are a <strong>Superuser</strong>. You have full administrative access to this Floppy instance."
-msgstr "你是<strong>超级用户</strong>，拥有此 Floppy 实例的全部管理权限。"
+msgstr "你是<strong>超级用户</strong>，拥有此 Mediary 实例的全部管理权限。"
 
 msgid "You are a regular user. Superuser access grants full administrative control over this Floppy instance."
-msgstr "你是普通用户。超级用户拥有此 Floppy 实例的全部管理权限。"
+msgstr "你是普通用户。超级用户拥有此 Mediary 实例的全部管理权限。"
 
 msgid "Upgrading to Superuser"
 msgstr "升级为超级用户"
 
 msgid "Floppy never grants superuser access automatically. If you have access to the host or container running this instance, you can promote this account by running:"
-msgstr "Floppy 不会自动授予超级用户权限。如果你能访问运行此实例的主机或容器，可以运行以下命令提升此账号："
+msgstr "Mediary 不会自动授予超级用户权限。如果你能访问运行此实例的主机或容器，可以运行以下命令提升此账号："
 
 msgid "This must be run from a terminal with access to the Floppy container. It cannot be done from this UI."
-msgstr "必须在能访问 Floppy 容器的终端中运行，无法在此界面中完成。"
+msgstr "必须在能访问 Mediary 容器的终端中运行，无法在此界面中完成。"
 
 msgid "Change Password"
 msgstr "修改密码"
@@ -6695,7 +6695,7 @@ msgid "Account Recovery & Authenticator"
 msgstr "账号恢复与身份验证器"
 
 msgid "Floppy cannot send password reset emails or text messages. Authenticator codes, recovery codes, or an admin password reset in the container terminal are the only recovery options."
-msgstr "Floppy 无法发送密码重置邮件或短信。唯一的恢复方式是身份验证器验证码、恢复码，或由管理员在容器终端中重置密码。"
+msgstr "Mediary 无法发送密码重置邮件或短信。唯一的恢复方式是身份验证器验证码、恢复码，或由管理员在容器终端中重置密码。"
 
 msgid "Authenticator setup QR code"
 msgstr "身份验证器设置二维码"
@@ -6765,7 +6765,7 @@ msgid "Delete My Account"
 msgstr "删除我的账号"
 
 msgid "Advanced - Floppy"
-msgstr "高级 - Floppy"
+msgstr "高级 - Mediary"
 
 msgid "Advanced"
 msgstr "高级"
@@ -6797,7 +6797,7 @@ msgid "External Image Caching"
 msgstr "外部图片缓存"
 
 msgid "Proxy artwork from approved metadata providers through Floppy so browsers and API clients do not need direct access to those providers. Cached images use disk space and are removed automatically after 30 days without access."
-msgstr "通过 Floppy 代理来自认可元数据源的封面图片，这样浏览器和 API 客户端无需直接访问这些数据源。缓存的图片会占用磁盘空间，30 天未被访问后会自动删除。"
+msgstr "通过 Mediary 代理来自认可元数据源的封面图片，这样浏览器和 API 客户端无需直接访问这些数据源。缓存的图片会占用磁盘空间，30 天未被访问后会自动删除。"
 
 msgid "Cached images"
 msgstr "已缓存图片"
@@ -6824,7 +6824,7 @@ msgid "Cache Management"
 msgstr "缓存管理"
 
 msgid "Floppy caches computed pages (History, Statistics, Discover) and provider search results so they load fast. If one looks stale or wrong, clearing it forces a rebuild from your actual data. Nothing about your library, watch history, ratings, or lists is touched by any of these."
-msgstr "Floppy 会缓存计算生成的页面（历史记录、统计、发现）和数据源搜索结果，以加快加载速度。如果某项看起来过时或有误，清除它会强制根据你的实际数据重建。以下任何操作都不会改动你的媒体库、观看历史、评分或列表。"
+msgstr "Mediary 会缓存计算生成的页面（历史记录、统计、发现）和数据源搜索结果，以加快加载速度。如果某项看起来过时或有误，清除它会强制根据你的实际数据重建。以下任何操作都不会改动你的媒体库、观看历史、评分或列表。"
 
 msgid "Search Cache"
 msgstr "搜索缓存"
@@ -6863,7 +6863,7 @@ msgid "every user"
 msgstr "所有用户"
 
 msgid "on this Floppy instance, not just you."
-msgstr "（整个 Floppy 实例，而不只是你）。"
+msgstr "（整个 Mediary 实例，而不只是你）。"
 
 msgid "No data is lost. This only affects search/lookup results, not your library."
 msgstr "不会丢失任何数据，只影响搜索/查询结果，不影响你的媒体库。"
@@ -7163,7 +7163,7 @@ msgid "Edit connection"
 msgstr "编辑连接"
 
 msgid "Enter this code on the service to approve Floppy."
-msgstr "在该服务上输入此代码以授权 Floppy。"
+msgstr "在该服务上输入此代码以授权 Mediary。"
 
 msgid "Reconnect"
 msgstr "重新连接"
@@ -7172,7 +7172,7 @@ msgid "Connect"
 msgstr "连接"
 
 msgid "Import a CSV or XML export from <a href=\"https://clz.com/\" target=\"_blank\" rel=\"noopener\">CLZ (formerly Collectorz.com)</a>. Columns Floppy has no built-in home for become custom collection fields."
-msgstr "导入来自 <a href=\"https://clz.com/\" target=\"_blank\" rel=\"noopener\">CLZ（原 Collectorz.com）</a> 的 CSV 或 XML 导出文件。Floppy 没有对应内置字段的列会成为自定义收藏字段。"
+msgstr "导入来自 <a href=\"https://clz.com/\" target=\"_blank\" rel=\"noopener\">CLZ（原 Collectorz.com）</a> 的 CSV 或 XML 导出文件。Mediary 没有对应内置字段的列会成为自定义收藏字段。"
 
 msgid "Import as"
 msgstr "导入为"
@@ -7207,7 +7207,7 @@ msgid "to your docker-compose volumes to find these files."
 msgstr "添加到 docker-compose 的 volumes 中，才能找到这些文件。"
 
 msgid "For disaster recovery, Floppy separately writes a verified database snapshot to:"
-msgstr "为了灾难恢复，Floppy 还会单独把经过校验的数据库快照写入："
+msgstr "为了灾难恢复，Mediary 还会单独把经过校验的数据库快照写入："
 
 #, python-format
 msgid "%(count)s snapshot there now. This is the file to restore from if the database itself is damaged."
@@ -7221,7 +7221,7 @@ msgid "to turn it back on."
 msgstr "即可重新启用。"
 
 msgid "PostgreSQL database backups are not managed by Floppy. Configure and test pg_dump/pg_restore separately."
-msgstr "Floppy 不负责管理 PostgreSQL 数据库备份。请另行配置并测试 pg_dump/pg_restore。"
+msgstr "Mediary 不负责管理 PostgreSQL 数据库备份。请另行配置并测试 pg_dump/pg_restore。"
 
 msgid "Export Frequency"
 msgstr "导出频率"
@@ -7591,13 +7591,13 @@ msgid "This instance has no superuser yet"
 msgstr "此实例还没有超级用户"
 
 msgid "Floppy does not make anyone a superuser during setup, so a fresh install has none. Run this"
-msgstr "Floppy 在安装时不会把任何人设为超级用户，所以全新安装没有超级用户。请运行"
+msgstr "Mediary 在安装时不会把任何人设为超级用户，所以全新安装没有超级用户。请运行"
 
 msgid "on the host running the container"
 msgstr "（在运行容器的主机上）"
 
 msgid "where Floppy is installed"
-msgstr "（在安装 Floppy 的位置）"
+msgstr "（在安装 Mediary 的位置）"
 
 msgid "Then sign out and back in. Shell access already lets you do anything to this instance, so this grants nothing you could not do there already. Add"
 msgstr "然后退出登录再重新登录。拥有 Shell 权限本来就能对此实例做任何事，所以这不会额外授予你任何权限。可加上"
@@ -7673,7 +7673,7 @@ msgid "Send to Services"
 msgstr "发送到其他服务"
 
 msgid "Send what you track in Floppy to other services."
-msgstr "把你在 Floppy 中记录的内容发送到其他服务。"
+msgstr "把你在 Mediary 中记录的内容发送到其他服务。"
 
 msgid "Libraries"
 msgstr "媒体库"
@@ -8221,7 +8221,7 @@ msgid "Connect Last.fm"
 msgstr "连接 Last.fm"
 
 msgid "Import your Koito listening history automatically every 15 minutes. Floppy only reads from Koito and never sends listens back."
-msgstr "每 15 分钟自动导入你的 Koito 收听历史。Floppy 只从 Koito 读取，绝不会把收听记录回传。"
+msgstr "每 15 分钟自动导入你的 Koito 收听历史。Mediary 只从 Koito 读取，绝不会把收听记录回传。"
 
 msgid "Server:"
 msgstr "服务器："
@@ -8230,7 +8230,7 @@ msgid "Import error:"
 msgstr "导入错误："
 
 msgid "Connect a self-hosted Koito server to import your full listening history and sync new listens every 15 minutes. Generate an API key in Koito under Settings → API Keys. Floppy only reads from Koito and never sends listens back."
-msgstr "连接自托管的 Koito 服务器，导入你的完整收听历史，并每 15 分钟同步新的收听记录。在 Koito 的“设置 → API 密钥”中生成 API 密钥。Floppy 只从 Koito 读取，绝不会把收听记录回传。"
+msgstr "连接自托管的 Koito 服务器，导入你的完整收听历史，并每 15 分钟同步新的收听记录。在 Koito 的“设置 → API 密钥”中生成 API 密钥。Mediary 只从 Koito 读取，绝不会把收听记录回传。"
 
 msgid "Koito Server URL"
 msgstr "Koito 服务器 URL"
@@ -8287,10 +8287,10 @@ msgid "Behind reverse proxies, also set"
 msgstr "如果位于反向代理之后，还需设置"
 
 msgid "so Floppy builds the correct callback URL."
-msgstr "，以便 Floppy 生成正确的回调 URL。"
+msgstr "，以便 Mediary 生成正确的回调 URL。"
 
 msgid "This instance is not served over HTTPS, and Trakt only accepts HTTPS redirects, so Floppy will show you a code to enter at"
-msgstr "此实例未通过 HTTPS 提供服务，而 Trakt 只接受 HTTPS 重定向，所以 Floppy 会显示一个代码，请到以下地址输入："
+msgstr "此实例未通过 HTTPS 提供服务，而 Trakt 只接受 HTTPS 重定向，所以 Mediary 会显示一个代码，请到以下地址输入："
 
 msgid "instead. Set"
 msgstr "。如果你更想使用一键浏览器授权流程，请设置"
@@ -8428,13 +8428,13 @@ msgid "View CSV format documentation"
 msgstr "查看 CSV 格式文档"
 
 msgid "Import a Floppy backup (media + lists)"
-msgstr "导入 Floppy 备份（作品 + 列表）"
+msgstr "导入 Mediary 备份（作品 + 列表）"
 
 msgid "Select CSV File"
 msgstr "选择 CSV 文件"
 
 msgid "Import a CSV or XML export from <a href=\"https://clz.com/\" target=\"_blank\" rel=\"noopener\" class=\"text-[var(--color-link)] underline\">CLZ (formerly Collectorz.com)</a>. Columns Floppy has no built-in home for become custom collection fields."
-msgstr "导入 <a href=\"https://clz.com/\" target=\"_blank\" rel=\"noopener\" class=\"text-[var(--color-link)] underline\">CLZ（原 Collectorz.com）</a> 导出的 CSV 或 XML 文件。Floppy 没有对应内置字段的列会成为自定义收藏字段。"
+msgstr "导入 <a href=\"https://clz.com/\" target=\"_blank\" rel=\"noopener\" class=\"text-[var(--color-link)] underline\">CLZ（原 Collectorz.com）</a> 导出的 CSV 或 XML 文件。Mediary 没有对应内置字段的列会成为自定义收藏字段。"
 
 msgid "Detect from the export's columns"
 msgstr "根据导出文件的列自动检测"
@@ -8489,7 +8489,7 @@ msgid "Schedule Sync"
 msgstr "定时同步"
 
 msgid "Xbox has no public API, so Floppy connects through OpenXBL. Sign in at"
-msgstr "Xbox 没有公开 API，因此 Floppy 通过 OpenXBL 连接。请在"
+msgstr "Xbox 没有公开 API，因此 Mediary 通过 OpenXBL 连接。请在"
 
 msgid "with your Microsoft account and paste the API key it gives you."
 msgstr "用你的 Microsoft 账号登录，并粘贴它提供的 API 密钥。"
@@ -8511,7 +8511,7 @@ msgid "Online ID: %(value1)s"
 msgstr "Online ID：%(value1)s"
 
 msgid "PSN has no public API, so Floppy signs in with your NPSSO token. Log in at"
-msgstr "PSN 没有公开 API，因此 Floppy 使用你的 NPSSO 令牌登录。请先登录"
+msgstr "PSN 没有公开 API，因此 Mediary 使用你的 NPSSO 令牌登录。请先登录"
 
 msgid ", then open"
 msgstr "，然后打开"
@@ -8764,7 +8764,7 @@ msgid "Correct the environment value before evaluating fallbacks."
 msgstr "请先修正环境变量的值，再评估备用值。"
 
 msgid "Stored under the Floppy data directory."
-msgstr "保存在 Floppy 数据目录中。"
+msgstr "保存在 Mediary 数据目录中。"
 
 #, python-format
 msgid "No saved override. The default is %(default_port)s."
@@ -8774,7 +8774,7 @@ msgid "Environment override is active"
 msgstr "环境变量覆盖已生效"
 
 msgid "controls this instance. This form cannot replace it. Change or remove the environment variable, then restart Floppy."
-msgstr "正在控制此实例，此表单无法替代它。请修改或移除该环境变量，然后重启 Floppy。"
+msgstr "正在控制此实例，此表单无法替代它。请修改或移除该环境变量，然后重启 Mediary。"
 
 msgid "Environment server port is invalid"
 msgstr "环境变量中的服务器端口无效"
@@ -8786,10 +8786,10 @@ msgid "Correct"
 msgstr "请修正"
 
 msgid "before you restart Floppy."
-msgstr "，然后再重启 Floppy。"
+msgstr "，然后再重启 Mediary。"
 
 msgid "Reset the saved value below, or correct the file before you restart Floppy."
-msgstr "请在下方重置已保存的值，或在重启 Floppy 前修正该文件。"
+msgstr "请在下方重置已保存的值，或在重启 Mediary 前修正该文件。"
 
 msgid "Server port configuration needs administrator attention"
 msgstr "服务器端口配置需要管理员处理"
@@ -8801,7 +8801,7 @@ msgid "Internal listener"
 msgstr "内部监听端口"
 
 msgid "Use an integer from 1 through 65535. Saving changes the next listener value. It does not restart Floppy."
-msgstr "请输入 1 到 65535 之间的整数。保存只会更改下次使用的监听端口，不会重启 Floppy。"
+msgstr "请输入 1 到 65535 之间的整数。保存只会更改下次使用的监听端口，不会重启 Mediary。"
 
 msgid "Port"
 msgstr "端口"
@@ -8826,13 +8826,13 @@ msgid "Deployment notes"
 msgstr "部署说明"
 
 msgid "For a normal host-port change, keep Floppy on 8000 and map another host port, for example"
-msgstr "普通的主机端口更改，请让 Floppy 保持在 8000，并映射另一个主机端口，例如"
+msgstr "普通的主机端口更改，请让 Mediary 保持在 8000，并映射另一个主机端口，例如"
 
 msgid "If the internal listener must move, use the same target in the container mapping, for example"
 msgstr "如果必须更改内部监听端口，请在容器端口映射中使用相同的目标端口，例如"
 
 msgid "If Floppy shares another container's network namespace, publish the selected port on the container that owns that namespace."
-msgstr "如果 Floppy 共享另一个容器的网络命名空间，请在拥有该命名空间的容器上发布所选端口。"
+msgstr "如果 Mediary 共享另一个容器的网络命名空间，请在拥有该命名空间的容器上发布所选端口。"
 
 msgid "The private application hop remains internal and is not changed by this setting."
 msgstr "应用内部的私有转发保持在内部，不受此设置影响。"
@@ -8851,7 +8851,7 @@ msgstr "%(value1)s（属于"
 #, python-format
 msgid "can be published. Stremio identifies titles by IMDb ID, and the other %(count)s has none yet. Floppy resolves these in the background, but a title with no IMDb ID at its provider stays unpublishable."
 msgid_plural "can be published. Stremio identifies titles by IMDb ID, and the other %(count)s have none yet. Floppy resolves these in the background, but a title with no IMDb ID at its provider stays unpublishable."
-msgstr[0] "）可以发布。Stremio 通过 IMDb ID 识别作品，其余 %(count)s 个作品暂时还没有。Floppy 会在后台补全，但如果数据源中本身没有 IMDb ID，该作品将无法发布。"
+msgstr[0] "）可以发布。Stremio 通过 IMDb ID 识别作品，其余 %(count)s 个作品暂时还没有。Mediary 会在后台补全，但如果数据源中本身没有 IMDb ID，该作品将无法发布。"
 
 msgid "can be published."
 msgstr "）可以发布。"
@@ -8878,10 +8878,10 @@ msgid "socks5://user:pass@host:port"
 msgstr "socks5://user:pass@host:port"
 
 msgid "Send your movie, show and episode ratings to your TMDb account. Season ratings stay in Floppy."
-msgstr "把你对电影、剧集和单集的评分发送到你的 TMDb 账号。季评分只保留在 Floppy 中。"
+msgstr "把你对电影、剧集和单集的评分发送到你的 TMDb 账号。季评分只保留在 Mediary 中。"
 
 msgid "Scores are rounded to the nearest half-point (minimum 0.5). Your Floppy score is unchanged. Clearing a rating removes it from TMDb. TMDb may remove rated titles from its watchlist, depending on your TMDb account settings."
-msgstr "评分会四舍五入到最接近的 0.5 分（最低 0.5）。你在 Floppy 中的评分不变。清除评分会同时从 TMDb 移除。根据你的 TMDb 账号设置，TMDb 可能会把已评分的作品从其想看清单中移除。"
+msgstr "评分会四舍五入到最接近的 0.5 分（最低 0.5）。你在 Mediary 中的评分不变。清除评分会同时从 TMDb 移除。根据你的 TMDb 账号设置，TMDb 可能会把已评分的作品从其想看清单中移除。"
 
 msgid "Connected as"
 msgstr "已连接账号："
@@ -8890,10 +8890,10 @@ msgid "TMDb rejected your credentials. Reconnect your account."
 msgstr "TMDb 拒绝了你的凭据。请重新连接你的账号。"
 
 msgid "Automatically send my rating edits from Floppy"
-msgstr "自动发送我在 Floppy 中的评分修改"
+msgstr "自动发送我在 Mediary 中的评分修改"
 
 msgid "Floppy replaces existing TMDb ratings. Imported ratings are only sent when you export them."
-msgstr "Floppy 会替换 TMDb 上已有的评分。导入的评分只在你导出时才会发送。"
+msgstr "Mediary 会替换 TMDb 上已有的评分。导入的评分只在你导出时才会发送。"
 
 msgid "Export uses your latest rating edit for each item, including clears. It can replace or remove existing TMDb ratings."
 msgstr "导出会使用每个条目最近一次的评分修改（包括清除评分），可能会替换或移除 TMDb 上已有的评分。"
@@ -8935,10 +8935,10 @@ msgid "See the releases on GitHub"
 msgstr "在 GitHub 上查看所有版本"
 
 msgid "Data Management - Floppy"
-msgstr "数据管理 - Floppy"
+msgstr "数据管理 - Mediary"
 
 msgid "Restore a Floppy backup"
-msgstr "恢复 Floppy 备份"
+msgstr "恢复 Mediary 备份"
 
 msgid "RSS feeds"
 msgstr "RSS 订阅源"
@@ -8947,10 +8947,10 @@ msgid "Download an import template"
 msgstr "下载导入模板"
 
 msgid "Export - Floppy"
-msgstr "导出 - Floppy"
+msgstr "导出 - Mediary"
 
 msgid "Home Screen - Floppy"
-msgstr "首页布局 - Floppy"
+msgstr "首页布局 - Mediary"
 
 msgid "These groups are the rows on the home screen. Drag to reorder, click to edit."
 msgstr "这些分组就是首页上的各行。拖动可调整顺序，点击可编辑。"
@@ -9043,13 +9043,13 @@ msgid "Save Home Screen"
 msgstr "保存首页布局"
 
 msgid "Import - Floppy"
-msgstr "导入 - Floppy"
+msgstr "导入 - Mediary"
 
 msgid "Choose an import provider"
 msgstr "选择导入来源"
 
 msgid "Integrations - Floppy"
-msgstr "集成 - Floppy"
+msgstr "集成 - Mediary"
 
 msgid "You're setting this up as part of guided setup. Finish here, then continue the wizard."
 msgstr "你正在引导设置中进行这一步。在这里完成后，再继续设置向导。"
@@ -9091,16 +9091,16 @@ msgid "Navidrome"
 msgstr "Navidrome"
 
 msgid "Sync to Trackers - Floppy"
-msgstr "同步到追踪站点 - Floppy"
+msgstr "同步到追踪站点 - Mediary"
 
 msgid "Users - Floppy"
-msgstr "用户 - Floppy"
+msgstr "用户 - Mediary"
 
 msgid "User accounts"
 msgstr "用户账号"
 
 msgid "Manage the accounts on this Floppy instance."
-msgstr "管理此 Floppy 实例上的账号。"
+msgstr "管理此 Mediary 实例上的账号。"
 
 msgid "Joined"
 msgstr "注册时间"
@@ -9112,10 +9112,10 @@ msgid "No users have been created yet."
 msgstr "还没有创建任何用户。"
 
 msgid "Metadata - Floppy"
-msgstr "元数据 - Floppy"
+msgstr "元数据 - Mediary"
 
 msgid "Notifications - Floppy"
-msgstr "通知 - Floppy"
+msgstr "通知 - Mediary"
 
 msgid "Configure how you want to receive notifications about your media."
 msgstr "设置你希望如何接收作品相关的通知。"
@@ -9217,13 +9217,13 @@ msgid "Search for media to exclude..."
 msgstr "搜索要排除的作品…"
 
 msgid "Setup - Floppy"
-msgstr "设置向导 - Floppy"
+msgstr "设置向导 - Mediary"
 
 msgid "Save & finish later"
 msgstr "保存，稍后继续"
 
 msgid "Floppy"
-msgstr "Floppy"
+msgstr "Mediary"
 
 #, python-format
 msgid "You'll be sent to %(value1)s to sign in, then brought right back here."
@@ -9315,7 +9315,7 @@ msgid "What do you want to track?"
 msgstr "你想记录哪些内容？"
 
 msgid "Pick the kinds of media you want Floppy to track. This controls what shows up in your sidebar and search, and which services we'll offer to connect next."
-msgstr "选择你希望 Floppy 记录的作品类型。这会决定侧边栏和搜索中显示哪些内容，以及接下来我们推荐你连接哪些服务。"
+msgstr "选择你希望 Mediary 记录的作品类型。这会决定侧边栏和搜索中显示哪些内容，以及接下来我们推荐你连接哪些服务。"
 
 msgid "You can change this anytime from Settings, and nothing you skip here is lost."
 msgstr "之后随时可以在设置中更改，这里跳过的内容也不会丢失。"
@@ -9327,7 +9327,7 @@ msgid "Better artwork and data"
 msgstr "更好的图片与数据"
 
 msgid "Floppy works without any of these. Each one fills a gap, like logos and backdrops for games, or a higher request limit."
-msgstr "不配置这些，Floppy 也能正常使用。每一项都能补足某方面的不足，比如游戏的标志和背景图，或者更高的请求上限。"
+msgstr "不配置这些，Mediary 也能正常使用。每一项都能补足某方面的不足，比如游戏的标志和背景图，或者更高的请求上限。"
 
 msgid "Keys stay private to your account. You can add or change them anytime in Settings > Providers."
 msgstr "密钥仅对你的账号可见。之后随时可以在“设置 > 数据源”中添加或更改。"
@@ -9434,7 +9434,7 @@ msgid "No authenticator code and no recovery code? Ask an admin to run a passwor
 msgstr "既没有身份验证器验证码，也没有恢复码？请联系管理员在容器中运行重置密码命令。"
 
 msgid "Preferences - Floppy"
-msgstr "偏好设置 - Floppy"
+msgstr "偏好设置 - Mediary"
 
 msgid "Display & Layout"
 msgstr "显示与布局"
@@ -9458,7 +9458,7 @@ msgid "Logo"
 msgstr "标志"
 
 msgid "Floppy logo style."
-msgstr "Floppy 标志样式。"
+msgstr "Mediary 标志样式。"
 
 msgid "Colorful"
 msgstr "彩色"
@@ -9584,7 +9584,7 @@ msgid "Tracking & Interaction"
 msgstr "记录与交互"
 
 msgid "Control how Floppy tracks and interacts with your activity."
-msgstr "控制 Floppy 如何记录你的动态并与之交互。"
+msgstr "控制 Mediary 如何记录你的动态并与之交互。"
 
 msgid "Hide Completed"
 msgstr "隐藏已完成"
@@ -9668,13 +9668,13 @@ msgid "weeks"
 msgstr "周"
 
 msgid "Activity - Floppy"
-msgstr "动态 - Floppy"
+msgstr "动态 - Mediary"
 
 msgid "MyAnimeList sync and mapping activity"
 msgstr "MyAnimeList 同步与匹配动态"
 
 msgid "Providers - Floppy"
-msgstr "数据源 - Floppy"
+msgstr "数据源 - Mediary"
 
 msgid "Run guided setup"
 msgstr "运行设置向导"
@@ -9779,7 +9779,7 @@ msgid "Webhook template needs updating"
 msgstr "Webhook 模板需要更新"
 
 msgid "Floppy is receiving updates from an older Jellyfin webhook template. Re-copy the template below into the Webhook plugin so the watched checkmark you set in Jellyfin and the Jellyfin link on shows can sync."
-msgstr "Floppy 收到的更新来自旧版 Jellyfin Webhook 模板。请将下方模板重新复制到 Webhook 插件中，这样你在 Jellyfin 中手动设置的已观看标记以及剧集的 Jellyfin 链接才能同步。"
+msgstr "Mediary 收到的更新来自旧版 Jellyfin Webhook 模板。请将下方模板重新复制到 Webhook 插件中，这样你在 Jellyfin 中手动设置的已观看标记以及剧集的 Jellyfin 链接才能同步。"
 
 msgid "You will need to have TMDB and TVDB as metadata providers in Jellyfin."
 msgstr "你需要在 Jellyfin 中将 TMDB 和 TVDB 设为元数据来源。"
@@ -9899,7 +9899,7 @@ msgid "Process MarkUnplayed events"
 msgstr "处理 MarkUnplayed 事件"
 
 msgid "Remove watched progress when it is manually marked unplayed in Jellyfin. This event can delete media from Floppy."
-msgstr "在 Jellyfin 中手动标记为未播放时，移除观看进度。此事件可能会从 Floppy 中删除作品。"
+msgstr "在 Jellyfin 中手动标记为未播放时，移除观看进度。此事件可能会从 Mediary 中删除作品。"
 
 msgid "Jellyfin connection"
 msgstr "Jellyfin 连接"
@@ -9908,25 +9908,25 @@ msgid "Import from Jellyfin"
 msgstr "从 Jellyfin 导入"
 
 msgid "Floppy → Jellyfin"
-msgstr "Floppy → Jellyfin"
+msgstr "Mediary → Jellyfin"
 
 msgid "Push your Floppy watched status onto a Jellyfin server, e.g. after re-adding media or setting up a fresh Jellyfin instance."
-msgstr "将你在 Floppy 中的观看状态推送到 Jellyfin 服务器，例如在重新添加媒体或新装 Jellyfin 实例之后。"
+msgstr "将你在 Mediary 中的观看状态推送到 Jellyfin 服务器，例如在重新添加媒体或新装 Jellyfin 实例之后。"
 
 msgid "Jellyfin rejected the API key. Floppy re-checks it on every scheduled run; reconnect if the key was changed or revoked."
-msgstr "Jellyfin 拒绝了此 API 密钥。Floppy 会在每次计划运行时重新检查；如果密钥已更改或被吊销，请重新连接。"
+msgstr "Jellyfin 拒绝了此 API 密钥。Mediary 会在每次计划运行时重新检查；如果密钥已更改或被吊销，请重新连接。"
 
 msgid "Jellyfin → Floppy: auto-import history"
-msgstr "Jellyfin → Floppy：自动导入历史记录"
+msgstr "Jellyfin → Mediary：自动导入历史记录"
 
 msgid "No manual export needed. Floppy pulls your watch history straight from your Jellyfin server: full per-play history via the Playback Reporting plugin's API when it's reachable with an admin key, otherwise a one-event-per-item backfill from Jellyfin's current watched state."
-msgstr "无需手动导出。Floppy 会直接从你的 Jellyfin 服务器拉取观看历史：如果能用管理员密钥访问 Playback Reporting 插件的 API，就导入逐次播放的完整历史；否则根据 Jellyfin 当前的已观看状态回填，每个条目一条记录。"
+msgstr "无需手动导出。Mediary 会直接从你的 Jellyfin 服务器拉取观看历史：如果能用管理员密钥访问 Playback Reporting 插件的 API，就导入逐次播放的完整历史；否则根据 Jellyfin 当前的已观看状态回填，每个条目一条记录。"
 
 msgid "Using Playback Reporting's API (full per-play history)."
 msgstr "正在使用 Playback Reporting 的 API（逐次播放的完整历史）。"
 
 msgid "Playback Reporting's API isn't reachable with this key, so Floppy is using the current-watched-state backfill instead (one event per item)."
-msgstr "此密钥无法访问 Playback Reporting 的 API，因此 Floppy 改用当前已观看状态回填（每个条目一条记录）。"
+msgstr "此密钥无法访问 Playback Reporting 的 API，因此 Mediary 改用当前已观看状态回填（每个条目一条记录）。"
 
 msgid "Not yet run."
 msgstr "尚未运行。"
@@ -10052,7 +10052,7 @@ msgid "Skip all events after sending stop/end"
 msgstr "Skip all events after sending stop/end"
 
 msgid "option, turn it off. It can suppress the events Floppy needs to mark an episode watched."
-msgstr "选项，请将其关闭。它可能会屏蔽 Floppy 标记单集已观看所需的事件。"
+msgstr "选项，请将其关闭。它可能会屏蔽 Mediary 标记单集已观看所需的事件。"
 
 #, python-format
 msgid "An item is marked watched when playback reaches 80%% or Kodi reports"
@@ -10095,7 +10095,7 @@ msgid "in Access & Tokens, named after the device. The default permissions alrea
 msgstr "（在“访问与令牌”中），以设备名称命名。默认权限已涵盖 Nuvio 所需的一切。"
 
 msgid "Copy the token secret when it's shown. Floppy only displays it once."
-msgstr "令牌密钥显示时请立即复制。Floppy 只会显示一次。"
+msgstr "令牌密钥显示时请立即复制。Mediary 只会显示一次。"
 
 msgid "In a Nuvio TV build with the Floppy tracker, enter this Server URL and the token secret you copied:"
 msgstr "在带有 Floppy 追踪器的 Nuvio TV 版本中，填写此服务器 URL 和你复制的令牌密钥："
@@ -10134,7 +10134,7 @@ msgid "Connect Plex from its Connection tab to load your available libraries."
 msgstr "在 Plex 的“连接”标签页中连接 Plex，即可加载可用的媒体库。"
 
 msgid "The webhook records what you watch, but Plex sends nothing when you mark an item watched by hand. Enable this to check your Plex history every 15 minutes and add those marks. It uses the webhook libraries selected on this tab. Marking an item unwatched in Plex is not synced."
-msgstr "Webhook 会记录你观看的内容，但在 Plex 中手动标记已观看时，Plex 不会发送任何事件。启用此项后，Floppy 每 15 分钟检查一次你的 Plex 历史记录并补上这些标记，范围为此标签页中选中的 Webhook 媒体库。在 Plex 中标记为未观看不会同步。"
+msgstr "Webhook 会记录你观看的内容，但在 Plex 中手动标记已观看时，Plex 不会发送任何事件。启用此项后，Mediary 每 15 分钟检查一次你的 Plex 历史记录并补上这些标记，范围为此标签页中选中的 Webhook 媒体库。在 Plex 中标记为未观看不会同步。"
 
 msgid "Sync items marked watched"
 msgstr "同步手动标记为已观看的条目"
@@ -10149,10 +10149,10 @@ msgid "Share Plex Webhook"
 msgstr "共享 Plex Webhook"
 
 msgid "Share this server's webhook with another Floppy user without sharing your Plex token. The recipient must enable the share before events are recorded."
-msgstr "与另一位 Floppy 用户共享此服务器的 Webhook，无需共享你的 Plex 令牌。对方需启用共享后才会开始记录事件。"
+msgstr "与另一位 Mediary 用户共享此服务器的 Webhook，无需共享你的 Plex 令牌。对方需启用共享后才会开始记录事件。"
 
 msgid "Floppy user"
-msgstr "Floppy 用户"
+msgstr "Mediary 用户"
 
 msgid "Select a user"
 msgstr "选择用户"
@@ -10229,7 +10229,7 @@ msgid "Seerr Integration"
 msgstr "Seerr 集成"
 
 msgid "Use a Seerr webhook to automatically add requested/approved media into Floppy."
-msgstr "使用 Seerr Webhook，自动将已请求/已批准的作品添加到 Floppy。"
+msgstr "使用 Seerr Webhook，自动将已请求/已批准的作品添加到 Mediary。"
 
 msgid "Seerr Settings"
 msgstr "Seerr 设置"
@@ -10238,7 +10238,7 @@ msgid "Auto-add requested media"
 msgstr "自动添加请求的作品"
 
 msgid "Controls whether Seerr webhooks are allowed to add items to your Floppy list."
-msgstr "控制是否允许 Seerr Webhook 向你的 Floppy 列表添加条目。"
+msgstr "控制是否允许 Seerr Webhook 向你的 Mediary 列表添加条目。"
 
 msgid "Enabled - Allow Seerr to automatically add media"
 msgstr "已启用 - 允许 Seerr 自动添加作品"
@@ -10265,10 +10265,10 @@ msgid "john, someoneelse"
 msgstr "john, someoneelse"
 
 msgid "Default Floppy status for added items"
-msgstr "所添加条目的默认 Floppy 状态"
+msgstr "所添加条目的默认 Mediary 状态"
 
 msgid "Connect Seerr to request movies and shows from their Floppy page."
-msgstr "连接 Seerr 后，可在 Floppy 的作品页面直接请求电影和剧集。"
+msgstr "连接 Seerr 后，可在 Mediary 的作品页面直接请求电影和剧集。"
 
 msgid "Seerr URL"
 msgstr "Seerr URL"
@@ -10316,7 +10316,7 @@ msgid "Copy JSON template"
 msgstr "复制 JSON 模板"
 
 msgid "Important: Seerr's default payload will not work with Floppy. You must use the template above. If you see logs like"
-msgstr "重要：Seerr 的默认负载无法与 Floppy 配合使用，必须使用上面的模板。如果你在日志中看到类似"
+msgstr "重要：Seerr 的默认负载无法与 Mediary 配合使用，必须使用上面的模板。如果你在日志中看到类似"
 
 msgid ", Seerr is sending the literal template (it was pasted/escaped incorrectly)."
 msgstr "的内容，说明 Seerr 发送的是原样的模板文本（粘贴或转义有误）。"
@@ -10328,7 +10328,7 @@ msgid "Global Webhook (multi-user households)"
 msgstr "全局 Webhook（多用户家庭）"
 
 msgid "Seerr only supports one webhook per instance. If multiple Floppy users share the same Seerr/Overseerr instance, point Seerr at this single global URL instead of a per-user one. Floppy matches each incoming request's requester username against every user's"
-msgstr "每个 Seerr 实例只支持一个 Webhook。如果多位 Floppy 用户共用同一个 Seerr/Overseerr 实例，请将 Seerr 指向这个全局 URL，而不是某个用户专属的 URL。Floppy 会将每个传入请求的请求者用户名与每位用户的"
+msgstr "每个 Seerr 实例只支持一个 Webhook。如果多位 Mediary 用户共用同一个 Seerr/Overseerr 实例，请将 Seerr 指向这个全局 URL，而不是某个用户专属的 URL。Mediary 会将每个传入请求的请求者用户名与每位用户的"
 
 msgid "Allowed Seerr usernames"
 msgstr "允许的 Seerr 用户名"
@@ -10346,7 +10346,7 @@ msgid "Stremio Integration"
 msgstr "Stremio 集成"
 
 msgid "Install the Floppy Scrobbler addon in Stremio to mark movies and episodes as in progress the moment playback starts. Pair it with the Stremio import on the"
-msgstr "在 Stremio 中安装 Floppy Scrobbler 插件，播放一开始即可将电影和单集标记为进行中。可搭配以下位置的 Stremio 导入使用："
+msgstr "在 Stremio 中安装 Mediary Scrobbler 插件，播放一开始即可将电影和单集标记为进行中。可搭配以下位置的 Stremio 导入使用："
 
 msgid "Import tab"
 msgstr "导入标签页"
@@ -10382,7 +10382,7 @@ msgid "Install"
 msgstr "安装"
 
 msgid "Floppy must be reachable from your Stremio device over"
-msgstr "你的 Stremio 设备必须能通过以下协议访问 Floppy："
+msgstr "你的 Stremio 设备必须能通过以下协议访问 Mediary："
 
 msgid "(plain HTTP only works for localhost)."
 msgstr "（纯 HTTP 仅适用于 localhost）。"
@@ -10519,10 +10519,10 @@ msgid "Sync ratings/scores to MyAnimeList"
 msgstr "将评分同步到 MyAnimeList"
 
 msgid "Adopt MyAnimeList's progress when it's higher than Floppy's"
-msgstr "当 MyAnimeList 的进度高于 Floppy 时采用前者"
+msgstr "当 MyAnimeList 的进度高于 Mediary 时采用前者"
 
 msgid "Adopt a MyAnimeList rating when Floppy doesn't have one"
-msgstr "当 Floppy 没有评分时采用 MyAnimeList 的评分"
+msgstr "当 Mediary 没有评分时采用 MyAnimeList 的评分"
 
 msgid "Save Filters"
 msgstr "保存筛选"
@@ -10598,13 +10598,13 @@ msgid "Not currently on your MyAnimeList list"
 msgstr "当前不在你的 MyAnimeList 列表中"
 
 msgid "Pull from MyAnimeList into Floppy instead"
-msgstr "改为从 MyAnimeList 拉取到 Floppy"
+msgstr "改为从 MyAnimeList 拉取到 Mediary"
 
 msgid "Confirm Sync"
 msgstr "确认同步"
 
 msgid "RSS - Floppy"
-msgstr "RSS - Floppy"
+msgstr "RSS - Mediary"
 
 msgid "Turn a Discover row backed by external metadata (Trakt and other providers) into a feed you can subscribe to, or paste into Radarr's or Sonarr's"
 msgstr "将基于外部元数据（Trakt 等数据源）的“发现”行转为可订阅的订阅源，也可粘贴到 Radarr 或 Sonarr 的"
@@ -10649,7 +10649,7 @@ msgid "invalidates old feed links."
 msgstr "重新生成令牌后，旧的订阅链接将失效。"
 
 msgid "Sidebar - Floppy"
-msgstr "侧边栏 - Floppy"
+msgstr "侧边栏 - Mediary"
 
 msgid "Choose which media types appear and how they are ordered."
 msgstr "选择显示哪些作品类型及其排列顺序。"
@@ -10688,7 +10688,7 @@ msgid "Could not clear that cache."
 msgstr "无法清除该缓存。"
 
 msgid "This is the one shared cache here. Clearing it affects every user on this Floppy instance, not just you."
-msgstr "这是此处唯一的共享缓存。清除它会影响这个 Floppy 实例上的所有用户，而不只是你。"
+msgstr "这是此处唯一的共享缓存。清除它会影响这个 Mediary 实例上的所有用户，而不只是你。"
 
 msgid "No data is lost. The next search anyone makes will be a bit slower while it re-fetches from TMDB, TVDB, and the other providers."
 msgstr "不会丢失任何数据。之后任何人的下一次搜索会稍慢一些，因为需要重新从 TMDB、TVDB 和其他数据源获取。"
@@ -10723,20 +10723,20 @@ msgid "No saved override. The default is {port}."
 msgstr "没有已保存的覆盖值。默认值为 {port}。"
 
 msgid "• For a normal host-port change, keep Floppy on 8000 and map another host port, for example 9000:8000."
-msgstr "• 如果只是更改主机端口，请让 Floppy 保持在 8000，并映射另一个主机端口，例如 9000:8000。"
+msgstr "• 如果只是更改主机端口，请让 Mediary 保持在 8000，并映射另一个主机端口，例如 9000:8000。"
 
 msgid "• If the internal listener must move, use the same target in the container mapping, for example 9000:9000."
 msgstr "• 如果必须更改内部监听端口，容器映射中也要使用相同的目标端口，例如 9000:9000。"
 
 msgid "• If Floppy shares another container's network namespace, publish the selected port on the container that owns that namespace."
-msgstr "• 如果 Floppy 共用另一个容器的网络命名空间，请在拥有该命名空间的容器上发布所选端口。"
+msgstr "• 如果 Mediary 共用另一个容器的网络命名空间，请在拥有该命名空间的容器上发布所选端口。"
 
 msgid "• The private application hop remains internal and is not changed by this setting."
 msgstr "• 应用内部的私有转发保持不变，不受此设置影响。"
 
 #, python-brace-format
 msgid "Correct {name} before you restart Floppy."
-msgstr "请在重启 Floppy 之前修正 {name}。"
+msgstr "请在重启 Mediary 之前修正 {name}。"
 
 #, python-brace-format
 msgid "Priority: {name}, then the saved value, then {port}."
@@ -10775,10 +10775,10 @@ msgid "has the iOS and Android steps."
 msgstr "，其中有 iOS 和 Android 的步骤。"
 
 msgid "Installing Floppy. Look for it alongside your other apps."
-msgstr "正在安装 Floppy，可在你的其他应用旁边找到它。"
+msgstr "正在安装 Mediary，可在你的其他应用旁边找到它。"
 
 msgid "Installation dismissed. You can still add Floppy using the steps below."
-msgstr "已取消安装。你仍可以按照下面的步骤添加 Floppy。"
+msgstr "已取消安装。你仍可以按照下面的步骤添加 Mediary。"
 
 msgid "Your browser could not open the install prompt. Use the steps below instead."
 msgstr "你的浏览器无法打开安装提示，请改用下面的步骤。"
@@ -11046,7 +11046,7 @@ msgid "Custom image"
 msgstr "自定义图片"
 
 msgid "Floppy display"
-msgstr "Floppy 标题字体"
+msgstr "Mediary 标题字体"
 
 msgid "Clean sans"
 msgstr "简洁无衬线"
@@ -11193,17 +11193,17 @@ msgid "Push watched status now"
 msgstr "立即推送观看状态"
 
 msgid "Push your Floppy watched status onto this Jellyfin server now, e.g. after re-adding media or setting up a fresh Jellyfin instance."
-msgstr "立即将你在 Floppy 中的观看状态推送到此 Jellyfin 服务器，例如在重新添加媒体或搭建全新 Jellyfin 实例之后。"
+msgstr "立即将你在 Mediary 中的观看状态推送到此 Jellyfin 服务器，例如在重新添加媒体或搭建全新 Jellyfin 实例之后。"
 
 #, python-format
 msgid "Automatically import new Jellyfin history (every %(minutes)s minutes)"
 msgstr "自动导入新的 Jellyfin 历史记录（每 %(minutes)s 分钟）"
 
 msgid "Jellyfin → Floppy"
-msgstr "Jellyfin → Floppy"
+msgstr "Jellyfin → Mediary"
 
 msgid "No manual export needed. Floppy pulls your watch history straight from your Jellyfin server: full per-play history via the Playback Reporting plugin's API when it's reachable with an admin key, otherwise a one-event-per-item backfill of what Jellyfin currently marks as watched."
-msgstr "无需手动导出。Floppy 会直接从你的 Jellyfin 服务器拉取观看历史：如果能用管理员密钥访问 Playback Reporting 插件的 API，就导入每一次播放的完整历史；否则按 Jellyfin 当前标记为已看的内容，为每个条目补录一条记录。"
+msgstr "无需手动导出。Mediary 会直接从你的 Jellyfin 服务器拉取观看历史：如果能用管理员密钥访问 Playback Reporting 插件的 API，就导入每一次播放的完整历史；否则按 Jellyfin 当前标记为已看的内容，为每个条目补录一条记录。"
 
 msgid "Mark completed at (%)"
 msgstr "达到多少时标记为已完成（%）"
@@ -11262,7 +11262,7 @@ msgid "Unofficial plugin repository"
 msgstr "非官方插件仓库"
 
 msgid "Seerr only supports one webhook per instance. If multiple Floppy users share the same Seerr/Overseerr instance, point Seerr at this single global URL instead of a per-user one."
-msgstr "Seerr 每个实例只支持一个 Webhook。如果多个 Floppy 用户共用同一个 Seerr/Overseerr 实例，请让 Seerr 指向这个全局 URL，而不是某个用户专属的 URL。"
+msgstr "Seerr 每个实例只支持一个 Webhook。如果多个 Mediary 用户共用同一个 Seerr/Overseerr 实例，请让 Seerr 指向这个全局 URL，而不是某个用户专属的 URL。"
 
 msgid "Plex webhook"
 msgstr "Plex Webhook"
@@ -11274,7 +11274,7 @@ msgid "Webhook URL"
 msgstr "Webhook URL"
 
 msgid "Install the Floppy Scrobbler addon in Stremio to mark movies and episodes as in progress the moment playback starts."
-msgstr "在 Stremio 中安装 Floppy Scrobbler 插件，播放一开始就会把电影和剧集标记为进行中。"
+msgstr "在 Stremio 中安装 Mediary Scrobbler 插件，播放一开始就会把电影和剧集标记为进行中。"
 
 msgid "Playback Reporting TSV"
 msgstr "Playback Reporting TSV"
@@ -11455,7 +11455,7 @@ msgid "Run this on the host running the container:"
 msgstr "在运行容器的主机上执行："
 
 msgid "Run this where Floppy is installed:"
-msgstr "在安装 Floppy 的位置执行："
+msgstr "在安装 Mediary 的位置执行："
 
 msgid "Then sign out and back in. Add --list to see accounts first."
 msgstr "然后退出登录并重新登录。加上 --list 可先查看账号列表。"
@@ -11588,7 +11588,7 @@ msgid "CLZ (formerly Collectorz.com)"
 msgstr "CLZ（原 Collectorz.com）"
 
 msgid "Columns Floppy has no built-in home for become custom collection fields."
-msgstr "Floppy 没有内置对应位置的列会成为自定义收藏字段。"
+msgstr "Mediary 没有内置对应位置的列会成为自定义收藏字段。"
 
 msgid "Import the latest audiobook progress from your connected account."
 msgstr "从已连接的账号导入最新的有声书进度。"
@@ -11605,7 +11605,7 @@ msgstr "记录、状态和评分"
 
 #, python-format
 msgid "Your %(label)s account is linked. Choose what Floppy sends on the Sync tab."
-msgstr "你的 %(label)s 账号已关联。请在“同步”标签页中选择 Floppy 要发送的内容。"
+msgstr "你的 %(label)s 账号已关联。请在“同步”标签页中选择 Mediary 要发送的内容。"
 
 #, python-format
 msgid "%(label)s rejected your login. Reconnect to continue."
@@ -11916,7 +11916,7 @@ msgid "Accounts"
 msgstr "账号"
 
 msgid "Manage the accounts on this Floppy instance. Only superusers can see this page."
-msgstr "管理此 Floppy 实例上的账号。只有超级用户可以看到此页面。"
+msgstr "管理此 Mediary 实例上的账号。只有超级用户可以看到此页面。"
 
 msgid "Search users"
 msgstr "搜索用户"
@@ -12115,7 +12115,7 @@ msgid "Import a Playnite library CSV backup."
 msgstr "导入 Playnite 媒体库的 CSV 备份。"
 
 msgid "Import a backup from Floppy."
-msgstr "导入 Floppy 的备份。"
+msgstr "导入 Mediary 的备份。"
 
 msgid "Import a backup from Goodreads."
 msgstr "导入 Goodreads 的备份。"
@@ -13318,10 +13318,10 @@ msgid "Physical"
 msgstr "实体版"
 
 msgid "🎬 Floppy: Premieres This Week 🎬"
-msgstr "🎬 Floppy：本周首映 🎬"
+msgstr "🎬 Mediary：本周首映 🎬"
 
 msgid "🔔 Floppy: New Releases Available! 🔔"
-msgstr "🔔 Floppy：有新发行可看了！🔔"
+msgstr "🔔 Mediary：有新发行可看了！🔔"
 
 msgid "The provided Idempotency-Key has already been used with a different request payload."
 msgstr "提供的 Idempotency-Key 已被用于另一个请求内容不同的请求。"
@@ -13369,10 +13369,10 @@ msgid "'movie' or 'tv'"
 msgstr "'movie' 或 'tv'"
 
 msgid "Adopt MyAnimeList's progress locally when it's ahead of Floppy's own record"
-msgstr "当 MyAnimeList 的进度领先于 Floppy 自己的记录时，在本地采用它"
+msgstr "当 MyAnimeList 的进度领先于 Mediary 自己的记录时，在本地采用它"
 
 msgid "Adopt a MyAnimeList rating locally when Floppy doesn't have one recorded"
-msgstr "当 Floppy 没有记录评分时，在本地采用 MyAnimeList 的评分"
+msgstr "当 Mediary 没有记录评分时，在本地采用 MyAnimeList 的评分"
 
 msgid "As it happens"
 msgstr "实时"
@@ -13393,13 +13393,13 @@ msgid "Corrected"
 msgstr "已更正"
 
 msgid "Create Floppy book entries when KOReader documents match providers"
-msgstr "KOReader 文档匹配到数据源时创建 Floppy 书籍条目"
+msgstr "KOReader 文档匹配到数据源时创建 Mediary 书籍条目"
 
 msgid "Create Floppy items when ABS items cannot be matched"
-msgstr "ABS 条目无法匹配时创建 Floppy 条目"
+msgstr "ABS 条目无法匹配时创建 Mediary 条目"
 
 msgid "Create Floppy items when server items cannot be matched"
-msgstr "服务器条目无法匹配时创建 Floppy 条目"
+msgstr "服务器条目无法匹配时创建 Mediary 条目"
 
 msgid "Current Koito history import state"
 msgstr "当前 Koito 历史记录导入状态"
@@ -13498,10 +13498,10 @@ msgid "Encrypted username for HTTP Basic authentication"
 msgstr "用于 HTTP Basic 认证的加密用户名"
 
 msgid "Floppy to provider"
-msgstr "Floppy 到数据源"
+msgstr "Mediary 到数据源"
 
 msgid "Floppy-managed GPodder device identifier"
-msgstr "由 Floppy 管理的 GPodder 设备标识"
+msgstr "由 Mediary 管理的 GPodder 设备标识"
 
 msgid "Generic client"
 msgstr "通用客户端"
@@ -13651,13 +13651,13 @@ msgid "Prefix for this connection's Playback Reporting row identities. Empty for
 msgstr "此连接的 Playback Reporting 行标识前缀。第一个连接留空（其行早于作用域划分）；之后的连接需要设置，以免两台服务器上相同的 rowid 发生冲突。"
 
 msgid "Provider to Floppy"
-msgstr "数据源到 Floppy"
+msgstr "数据源到 Mediary"
 
 msgid "Push Floppy 'unwatched' status to Jellyfin"
-msgstr "将 Floppy 的“未看”状态推送到 Jellyfin"
+msgstr "将 Mediary 的“未看”状态推送到 Jellyfin"
 
 msgid "Push Floppy 'watched' status to Jellyfin"
-msgstr "将 Floppy 的“已看”状态推送到 Jellyfin"
+msgstr "将 Mediary 的“已看”状态推送到 Jellyfin"
 
 msgid "Push status/progress/score to MyAnimeList as each entry is edited"
 msgstr "每次编辑条目时将状态/进度/评分推送到 MyAnimeList"
@@ -13687,7 +13687,7 @@ msgid "Resolved automatically"
 msgstr "已自动解决"
 
 msgid "Skip progress fetches for books already marked completed in Floppy"
-msgstr "跳过 Floppy 中已标记为已完成的书籍的进度获取"
+msgstr "跳过 Mediary 中已标记为已完成的书籍的进度获取"
 
 msgid "Sonarr server URL"
 msgstr "Sonarr 服务器 URL"
@@ -13756,7 +13756,7 @@ msgid "SIMKL did not accept this Client ID."
 msgstr "SIMKL 不接受此 Client ID。"
 
 msgid "SIMKL only allowed reading, so Floppy cannot send plays."
-msgstr "SIMKL 只允许读取，因此 Floppy 无法发送观看记录。"
+msgstr "SIMKL 只允许读取，因此 Mediary 无法发送观看记录。"
 
 msgid "SIMKL rejected the login request."
 msgstr "SIMKL 拒绝了登录请求。"
@@ -13768,7 +13768,7 @@ msgid "The code expired. Start again."
 msgstr "验证码已过期，请重新开始。"
 
 msgid "Floppy Watchlist catalogs and playback scrobbling for Stremio."
-msgstr "为 Stremio 提供 Floppy 想看清单目录和播放记录同步。"
+msgstr "为 Stremio 提供 Mediary 想看清单目录和播放记录同步。"
 
 msgid "linked to existing media"
 msgstr "已关联到现有作品"
@@ -14014,7 +14014,7 @@ msgid "Encrypted outbound proxy URL for TMDB requests (e.g. socks5://user:pass@h
 msgstr "加密的 TMDB 请求出站代理 URL（例如 socks5://user:pass@host:port）"
 
 msgid "Encrypted shared secret for the playback webhook. When set, each request carries an X-Floppy-Signature header holding the HMAC-SHA256 of the exact body sent."
-msgstr "播放 Webhook 的加密共享密钥。设置后，每个请求都会带上 X-Floppy-Signature 请求头，内容为所发送原始正文的 HMAC-SHA256。"
+msgstr "播放 Webhook 的加密共享密钥。设置后，每个请求都会带上 X-Mediary-Signature 请求头，内容为所发送原始正文的 HMAC-SHA256。"
 
 msgid "English"
 msgstr "English"
@@ -14083,7 +14083,7 @@ msgid "Per-media-type subtitle fields shown under a card title"
 msgstr "按作品类型设置的卡片标题下方副标题字段"
 
 msgid "Preferred Floppy logo style"
-msgstr "偏好的 Floppy 标志样式"
+msgstr "偏好的 Mediary 标志样式"
 
 msgid "Preferred UI display language"
 msgstr "偏好的界面显示语言"
@@ -14119,7 +14119,7 @@ msgid "Seerr login (username or email) the requests are made as"
 msgstr "发起请求时使用的 Seerr 登录名（用户名或邮箱）"
 
 msgid "Seerr server URL, used to request movies and shows from Floppy"
-msgstr "Seerr 服务器 URL，用于从 Floppy 请求电影和剧集"
+msgstr "Seerr 服务器 URL，用于从 Mediary 请求电影和剧集"
 
 msgid "Seerr user id resolved from seerr_username when settings are saved"
 msgstr "保存设置时根据 seerr_username 解析出的 Seerr 用户 ID"
@@ -14260,7 +14260,7 @@ msgid "Could not create the account."
 msgstr "无法创建账号。"
 
 msgid "Floppy Test Notification"
-msgstr "Floppy 测试通知"
+msgstr "Mediary 测试通知"
 
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "尝试次数过多，请稍后再试。"
@@ -14643,7 +14643,7 @@ msgid "Connected %(when)s"
 msgstr "连接于 %(when)s"
 
 msgid "Copy it now. Floppy stores only a hash, so this is the only time it can be shown."
-msgstr "请立即复制。Floppy 只保存它的哈希值，所以这是唯一一次显示。"
+msgstr "请立即复制。Mediary 只保存它的哈希值，所以这是唯一一次显示。"
 
 msgid "Create an app token"
 msgstr "创建应用令牌"
@@ -14714,7 +14714,7 @@ msgid "No app tokens yet."
 msgstr "还没有应用令牌。"
 
 msgid "No applications currently have OAuth access to your Floppy account."
-msgstr "目前没有应用拥有你 Floppy 账号的 OAuth 访问权限。"
+msgstr "目前没有应用拥有你 Mediary 账号的 OAuth 访问权限。"
 
 msgid "Nuvio living room"
 msgstr "客厅 Nuvio"
@@ -14750,7 +14750,7 @@ msgid "Read your lists, their items and collaborators."
 msgstr "读取你的列表、其中的条目和协作者。"
 
 msgid "Review applications authorised through Floppy's OAuth device flow and revoke access when it is no longer needed."
-msgstr "查看通过 Floppy OAuth 设备流程授权的应用，不再需要时可撤销其访问权限。"
+msgstr "查看通过 Mediary OAuth 设备流程授权的应用，不再需要时可撤销其访问权限。"
 
 msgid "Revoke"
 msgstr "撤销"
@@ -17233,7 +17233,7 @@ msgid "That action needed a quick refresh - please try again."
 msgstr "此操作需要先刷新页面，请再试一次。"
 
 msgid "Floppy has already resumed; the startup check no longer needs a retry."
-msgstr "Floppy 已恢复运行，启动检查无需再重试。"
+msgstr "Mediary 已恢复运行，启动检查无需再重试。"
 
 msgid "Smart lists cannot be edited directly."
 msgstr "智能列表无法直接编辑。"
@@ -17617,7 +17617,7 @@ msgid "Approve the login on your Storyteller server to finish connecting."
 msgstr "请在你的 Storyteller 服务器上批准这次登录，以完成连接。"
 
 msgid "Approving signs the Floppy app into your account with full access."
-msgstr "批准后，Floppy App 将以完整权限登录你的账号。"
+msgstr "批准后，Mediary App 将以完整权限登录你的账号。"
 
 msgid "Arabic"
 msgstr "阿拉伯语"
@@ -17892,7 +17892,7 @@ msgid "Comic volumes"
 msgstr "美漫合集"
 
 msgid "Configure Floppy for Stremio"
-msgstr "为 Stremio 配置 Floppy"
+msgstr "为 Stremio 配置 Mediary"
 
 msgid "Congo"
 msgstr "刚果"
@@ -18459,13 +18459,13 @@ msgid "Finnish"
 msgstr "芬兰语"
 
 msgid "Floppy cannot check who made it. The name above is whatever the app chose for itself."
-msgstr "Floppy 无法核实它的开发者。上面的名称是该应用自己填写的。"
+msgstr "Mediary 无法核实它的开发者。上面的名称是该应用自己填写的。"
 
 msgid "Floppy says unwatched"
-msgstr "Floppy 显示未看"
+msgstr "Mediary 显示未看"
 
 msgid "Floppy says watched"
-msgstr "Floppy 显示已看"
+msgstr "Mediary 显示已看"
 
 msgid "France"
 msgstr "法国"
@@ -18726,7 +18726,7 @@ msgid "Import watch history from Google Takeout."
 msgstr "从 Google Takeout 导入观看历史。"
 
 msgid "Import watched state and track playback through the Floppy addon."
-msgstr "通过 Floppy 插件导入观看状态并追踪播放。"
+msgstr "通过 Mediary 插件导入观看状态并追踪播放。"
 
 msgid "Import your games and find artwork."
 msgstr "导入你的游戏并查找图片素材。"
@@ -18922,7 +18922,7 @@ msgid "Kazakhstan"
 msgstr "哈萨克斯坦"
 
 msgid "KefinTweaks stores watchlist membership as a rating of 1, which Floppy cannot tell apart from a real 1-star rating. Remove the"
-msgstr "KefinTweaks 用 1 分评分来表示条目在想看清单里，Floppy 无法把它和真正的 1 星评分区分开。请从上面的模板中移除"
+msgstr "KefinTweaks 用 1 分评分来表示条目在想看清单里，Mediary 无法把它和真正的 1 星评分区分开。请从上面的模板中移除"
 
 msgid "KefinTweaks watchlist users:"
 msgstr "KefinTweaks 想看清单用户："
@@ -19335,10 +19335,10 @@ msgid "Only New Items"
 msgstr "仅新条目"
 
 msgid "Only approve a code you requested from a device or application you recognise. Floppy never gives the application your password."
-msgstr "只批准你自己在熟悉的设备或应用上申请的代码。Floppy 绝不会把你的密码交给应用。"
+msgstr "只批准你自己在熟悉的设备或应用上申请的代码。Mediary 绝不会把你的密码交给应用。"
 
 msgid "Only approve if you started this sign-in from the Floppy app yourself."
-msgstr "只有这次登录是你自己在 Floppy App 中发起的，才应批准。"
+msgstr "只有这次登录是你自己在 Mediary App 中发起的，才应批准。"
 
 msgid "Optional tag name"
 msgstr "标签名称（可选）"
@@ -19522,7 +19522,7 @@ msgid "Recommended"
 msgstr "推荐"
 
 msgid "Register an application with the Twitch Developer Console. Set OAuth Redirect URL to https://localhost (Floppy only uses client credentials, so it is never called), Category to Application Integration, and Client Type to Confidential. Then click Manage and New Secret."
-msgstr "在 Twitch Developer Console 注册一个应用。OAuth Redirect URL 填 https://localhost（Floppy 只使用客户端凭据，这个地址不会被调用），Category 选 Application Integration，Client Type 选 Confidential。然后点击 Manage 和 New Secret。"
+msgstr "在 Twitch Developer Console 注册一个应用。OAuth Redirect URL 填 https://localhost（Mediary 只使用客户端凭据，这个地址不会被调用），Category 选 Application Integration，Client Type 选 Confidential。然后点击 Manage 和 New Secret。"
 
 msgid "Related artists"
 msgstr "相关艺人"
@@ -19896,7 +19896,7 @@ msgid "The WeTrakr export could not be prepared. Check available disk space and 
 msgstr "无法准备 WeTrakr 导出文件。请检查可用磁盘空间后重试。"
 
 msgid "The built-in key is shared by every Floppy install and can hit its limit during big imports. A free key of your own avoids that."
-msgstr "内置密钥由所有 Floppy 安装共用，大批量导入时可能触及上限。申请一个自己的免费密钥就能避免。"
+msgstr "内置密钥由所有 Mediary 安装共用，大批量导入时可能触及上限。申请一个自己的免费密钥就能避免。"
 
 msgid "The default cannot be changed. Imported titles keep their original source."
 msgstr "默认来源无法更改。已导入的作品保留原来的来源。"
@@ -20528,3 +20528,217 @@ msgstr[0] "%(count)s 部漫画"
 msgid "%(count)s title"
 msgid_plural "%(count)s titles"
 msgstr[0] "%(count)s 部作品"
+
+msgid "Rate this show"
+msgstr "给这部剧打分"
+
+msgid "Rate this movie"
+msgstr "给这部电影打分"
+
+msgid "Rate this title"
+msgstr "打个分"
+
+msgid "Awful"
+msgstr "糟透了"
+
+msgid "Weak"
+msgstr "不太行"
+
+msgid "Meh"
+msgstr "平平"
+
+msgid "Okay"
+msgstr "还行"
+
+msgid "Decent"
+msgstr "不错"
+
+msgid "Superb"
+msgstr "极佳"
+
+msgid "Masterpiece"
+msgstr "神作"
+
+#, python-format
+msgid "%(type)s release"
+msgstr "%(type)s发行"
+
+msgid "Sci-Fi & Fantasy"
+msgstr "科幻与奇幻"
+
+msgid "Science Fiction"
+msgstr "科幻"
+
+msgid "Action & Adventure"
+msgstr "动作冒险"
+
+msgid "Kids"
+msgstr "儿童"
+
+msgid "TV Movie"
+msgstr "电视电影"
+
+msgid "War & Politics"
+msgstr "战争与政治"
+
+msgid "News"
+msgstr "新闻"
+
+msgid "Soap"
+msgstr "肥皂剧"
+
+msgid "Talk"
+msgstr "脱口秀"
+
+msgid "Thriller"
+msgstr "惊悚"
+
+msgctxt "genre"
+msgid "History"
+msgstr "历史"
+
+msgctxt "genre"
+msgid "Music"
+msgstr "音乐"
+
+msgctxt "genre"
+msgid "Family"
+msgstr "家庭"
+
+msgctxt "genre"
+msgid "Action"
+msgstr "动作"
+
+msgctxt "genre"
+msgid "Reality"
+msgstr "真人秀"
+
+msgctxt "score word"
+msgid "Awful"
+msgstr "糟透了"
+
+msgctxt "score word"
+msgid "Bad"
+msgstr "很差"
+
+msgctxt "score word"
+msgid "Weak"
+msgstr "不太行"
+
+msgctxt "score word"
+msgid "Meh"
+msgstr "平平"
+
+msgctxt "score word"
+msgid "Okay"
+msgstr "还行"
+
+msgctxt "score word"
+msgid "Decent"
+msgstr "不错"
+
+msgctxt "score word"
+msgid "Good"
+msgstr "好"
+
+msgctxt "score word"
+msgid "Great"
+msgstr "很棒"
+
+msgctxt "score word"
+msgid "Superb"
+msgstr "极佳"
+
+msgctxt "score word"
+msgid "Masterpiece"
+msgstr "神作"
+
+msgid "Release year"
+msgstr "发行年份"
+
+msgid "Refresh Discover and the calendar, and hide Discover items."
+msgstr "刷新发现页和日历，并隐藏发现页中的条目。"
+
+msgid "Download exports."
+msgstr "下载导出文件。"
+
+msgid "Read import activity."
+msgstr "读取导入动态。"
+
+msgid "Start imports."
+msgstr "发起导入。"
+
+msgid "Read lists, list items, collaborators, and list activity."
+msgstr "读取列表、列表条目、协作者和列表动态。"
+
+msgid "Read provider preferences and item metadata."
+msgstr "读取数据源偏好和条目元数据。"
+
+msgid "Change item metadata, artwork, and provider preferences."
+msgstr "修改条目元数据、封面和数据源偏好。"
+
+msgid "Read artists, albums, and tracks."
+msgstr "读取艺人、专辑和曲目。"
+
+msgid "Change music library entries and plays."
+msgstr "修改音乐库条目和收听记录。"
+
+msgid "Read podcast shows and episodes."
+msgstr "读取播客节目和单集。"
+
+msgid "Change podcast subscriptions and play state."
+msgstr "修改播客订阅和收听状态。"
+
+msgid "Read resume positions and the now-playing state."
+msgstr "读取续播位置和当前播放状态。"
+
+msgid "Create, update, and clear resume positions."
+msgstr "创建、更新和清除续播位置。"
+
+msgid "Submit playback events."
+msgstr "提交播放事件。"
+
+msgid "Read statistics."
+msgstr "读取统计。"
+
+msgid "Trigger a statistics recomputation."
+msgstr "触发统计重新计算。"
+
+msgid "Read sync connections, change feeds, and conflicts."
+msgstr "读取同步连接、变更流和冲突。"
+
+msgid "Resolve sync conflicts."
+msgstr "解决同步冲突。"
+
+msgid "Read saved items, watched state, and consumption history."
+msgstr "读取已保存的条目、观看状态和记录历史。"
+
+msgid "Change saved items, watched state, tags, and history."
+msgstr "修改已保存的条目、观看状态、标签和历史记录。"
+
+msgid "Read Discover rows, the home surface, search, and the calendar."
+msgstr "读取发现页各行、首页、搜索和日历。"
+
+msgid "Change lists, list membership, ordering, and recommendations."
+msgstr "修改列表、列表成员、排序和推荐。"
+
+msgid "Read preferences, saved views, sidebar, and notification settings."
+msgstr "读取偏好、已保存的视图、侧边栏和通知设置。"
+
+msgid "Change preferences, saved views, sidebar, and notification settings."
+msgstr "修改偏好、已保存的视图、侧边栏和通知设置。"
+
+msgid "Rate this track"
+msgstr "给这首歌打分"
+
+msgid "Rate this artist"
+msgstr "给这位艺人打分"
+
+msgid "Rate this album"
+msgstr "给这张专辑打分"
+
+msgid "Rate this issue"
+msgstr "给这一期打分"
+
+msgid "Rate this episode"
+msgstr "给这一集打分"

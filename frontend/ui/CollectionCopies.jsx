@@ -163,23 +163,24 @@ export function separatorStyle(palette) {
   return { height: StyleSheet.hairlineWidth, backgroundColor: dark ? 'rgba(84, 84, 88, 0.65)' : 'rgba(60, 60, 67, 0.29)' };
 }
 
-function RowLabel({ icon, image, label, palette, tone, after }) {
+function RowLabel({ icon, image, label, palette, tone, after, fixed = false }) {
   const color = tone === 'accent' ? palette.accent : tone === 'danger' ? palette.danger : palette.text;
-  return <View style={styles.rowLabel}>
+  // Beside a value the label keeps its own line; the value is the part that wraps.
+  return <View style={[styles.rowLabel, fixed && styles.rowLabelFixed]}>
     {image ? <Image source={{ uri: image }} resizeMode="contain" accessibilityLabel="" style={styles.rowImage} />
       : icon ? <Icon spec={icon} color={tone === 'accent' ? palette.accent : tone === 'danger' ? palette.danger : palette.textMuted} size={20} /> : null}
-    <Text style={[styles.rowLabelText, { color }]}>{label}</Text>
+    <Text numberOfLines={fixed ? 1 : undefined} style={[styles.rowLabelText, fixed && styles.rowLabelTextFixed, { color }]}>{label}</Text>
     {after}
   </View>;
 }
 
 // Label on the left, any control or value on the right; a value + onPress makes the row a
 // button, and chevron marks a row that opens something. `multiline` lets long values wrap.
-export function CollectionRow({ icon, image, tone, after, label, value, onPress, chevron = false, multiline = false, palette: suppliedPalette, children, accessibilityLabel }) {
+export function CollectionRow({ icon, image, tone, after, label, value, onPress, chevron = false, multiline = false, fixedLabel = false, palette: suppliedPalette, children, accessibilityLabel }) {
   const palette = mergePalette(suppliedPalette);
   const content = <>
-    <RowLabel icon={icon} image={image} tone={tone} after={after} label={label} palette={palette} />
-    {value !== undefined ? <Text style={[styles.rowValue, { color: palette.textSecondary }]}>{value}</Text> : null}
+    <RowLabel icon={icon} image={image} tone={tone} after={after} label={label} palette={palette} fixed={value !== undefined || fixedLabel} />
+    {value !== undefined ? <Text style={[styles.rowValue, styles.rowValueBeside, { color: palette.textSecondary }]}>{value}</Text> : null}
     {children}
     {chevron ? <Icon spec={actionIcons.chevronRight} color={palette.textMuted} size={16} /> : null}
   </>;
@@ -696,6 +697,9 @@ const styles = StyleSheet.create({
   rowLabel: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
   rowLabelText: { ...cardTypography.title, flexShrink: 1 },
   rowValue: { fontSize: 16 },
+  rowLabelFixed: { flexShrink: 0 },
+  rowLabelTextFixed: { flexShrink: 0 },
+  rowValueBeside: { flexShrink: 1, minWidth: 0, textAlign: 'right', fontSize: 14, lineHeight: 20 },
   rowDivider: { height: 1, opacity: 0.4 },
   rowInput: { flex: 1, minWidth: 80, fontSize: 16, textAlign: 'right', paddingVertical: 0 },
   rowError: { fontSize: 12, lineHeight: 17, paddingBottom: 8 },

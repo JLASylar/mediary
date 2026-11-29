@@ -1637,6 +1637,13 @@ html.light .theme-toggle-icon-moon {
   display: none;
 }
 
+/* Parts only the Mediary theme draws (see frontend/ui/mediary-system.css). */
+.md-rate-num,
+.md-rate-word,
+.md-rate-meter {
+  display: none;
+}
+
 /* Phones: the chip row scrolls inside itself instead of widening the page. */
 .detail-score-card-row {
   overflow-x: auto;

@@ -621,7 +621,7 @@ def _release_props(request, release):
     if episode_label:
         subtitle = episode_label
     elif release_type_label:
-        subtitle = f"{release_type_label} {gettext('release')}"
+        subtitle = gettext("%(type)s release") % {"type": release_type_label}
     else:
         subtitle = ""
     if event_time:
@@ -637,7 +637,7 @@ def _release_props(request, release):
             f"{release.readable_content_number} {event_time or ''}".strip()
         )
     if release_type_label:
-        list_parts.append(f"{release_type_label} {gettext('release')}")
+        list_parts.append(gettext("%(type)s release") % {"type": release_type_label})
 
     image = release.calendar_backdrop or item.image
     return {

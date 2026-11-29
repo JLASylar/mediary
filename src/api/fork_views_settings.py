@@ -531,7 +531,7 @@ class UserIntegrationTokensView(drf_views.APIView):
                 "scope_choices": [
                     {
                         "value": scope,
-                        "description": description,
+                        "description": gettext(description),
                         "default": scope in DEFAULT_INTEGRATION_SCOPES,
                     }
                     for scope, description in sorted(

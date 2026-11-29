@@ -36,6 +36,15 @@ function readPalette(host) {
   ) || undefined;
   return {
     lit: '#facc15',
+    // Mediary draws the score as a level meter (RatingMeter in RatingChip.jsx).
+    meter: document.documentElement.classList.contains('mediary'),
+    meterLit: token('--md-amber', '#f2b33d'),
+    meterDim: 'rgba(245, 241, 232, 0.28)',
+    meterTrack: 'rgba(245, 241, 232, 0.16)',
+    meterWord: token('--color-link', '#f2c86b'),
+    meterBorder: 'rgba(245, 241, 232, 0.18)',
+    meterSurface: 'rgba(245, 241, 232, 0.04)',
+    displayFont: css.getPropertyValue('--font-display').trim() || 'sans-serif',
     unlit: '#4b5563',
     cardUnlit: token('--color-text-muted', '#a1a1aa'),
     muted: token('--color-text-muted', '#a1a1aa'),
@@ -84,6 +93,8 @@ function readLayout(host, props = {}) {
   if (props.ratingScale) return 'card';
   if (!detail) return 'pill';
   if (window.innerWidth < 768) return 'card';
+  // Mediary shows the cards for every title, with or without a gallery (mediary-detail-cards.css).
+  if (document.documentElement.classList.contains('mediary')) return 'card';
   const carousel = host.closest('.detail-carousel-grid')?.querySelector('#detail-carousel-wrap');
   return carousel && carousel.childElementCount > 0 ? 'card' : 'pill';
 }

@@ -1,0 +1,259 @@
+/* Mediary control system.
+ *
+ * One language for every control under the Mediary theme, whichever layer drew
+ * it (Django template + Tailwind utilities, the React web primitives in
+ * controls.css, or React Native Web islands):
+ *
+ *   action   pill. Primary = amber fill + dark ink; secondary = hairline on a
+ *            translucent surface; quiet = text only; danger = red hairline.
+ *   icon     circle, same heights as actions.
+ *   field    12 px radius, 40 px tall, dim surface, amber focus ring.
+ *   chip     pill, 28 px.
+ *   card     16 px radius, hairline border.
+ *   heights  32 / 40 / 48.
+ *   motion   180 ms colour, 420 ms movement, one ease; press = 0.97.
+ *
+ * Upstream's purple/emerald ramps are redefined rather than overridden one use
+ * at a time: Tailwind 4 reads them from custom properties, and the build maps
+ * the hex literals in React components onto the same properties.
+ */
+html.mediary {
+  --md-amber: #f2b33d;
+  --md-ink: #14110a;
+  --md-line: rgb(245 241 232 / 10%);
+  --md-line-2: rgb(245 241 232 / 18%);
+  --md-line-3: rgb(245 241 232 / 32%);
+  --md-fill: rgb(245 241 232 / 4%);
+  --md-fill-2: rgb(245 241 232 / 8%);
+  --md-ease: cubic-bezier(.22, .8, .2, 1);
+  --md-fast: 180ms;
+  --md-move: 420ms;
+  --md-h-sm: 32px;
+  --md-h: 40px;
+  --md-h-lg: 48px;
+  --md-r-field: 12px;
+  --md-r-card: 16px;
+
+  --color-accent-strong: #e0a02c;
+  --md-progress: #f2b33d;
+
+  /* amber takes the place of upstream's action colour */
+  --color-indigo-50: #fdf6e3; --color-indigo-100: #fbeac0; --color-indigo-200: #f8dc9a;
+  --color-indigo-300: #f5cf7a; --color-indigo-400: #f2c15a; --color-indigo-500: #f2b33d;
+  --color-indigo-600: #f2b33d; --color-indigo-700: #f6c25c; --color-indigo-800: #8f6419;
+  --color-indigo-900: #5e4212; --color-indigo-950: #33240a;
+  --color-violet-300: #f5cf7a; --color-violet-400: #f2c15a; --color-violet-500: #f2b33d; --color-violet-600: #e0a02c;
+  --color-purple-300: #f5cf7a; --color-purple-400: #f2c15a; --color-purple-500: #f2b33d; --color-purple-600: #e0a02c;
+  --color-blue-300: #f5cf7a; --color-blue-400: #f2c15a; --color-blue-500: #f2b33d; --color-blue-600: #e0a02c;
+
+  /* a quiet sage for "done", so it sits beside amber instead of fighting it */
+  --color-emerald-200: #cdebd8; --color-emerald-300: #aee0c0; --color-emerald-400: #8fd3a8;
+  --color-emerald-500: #74c493; --color-emerald-600: #57a878; --color-emerald-700: #3f855d;
+  --color-green-300: #aee0c0; --color-green-400: #8fd3a8; --color-green-500: #74c493; --color-green-600: #57a878;
+
+  --ui-control-focus: var(--md-amber);
+  --ui-action: var(--md-amber);
+  --ui-action-hover: #f6c25c;
+}
+
+/* ───────── focus: one ring everywhere ───────── */
+html.mediary :where(a, button, [role="button"], [tabindex], summary):focus-visible {
+  outline: 2px solid var(--md-amber); outline-offset: 2px;
+}
+html.mediary :where(input, select, textarea):focus-visible { outline: none; }
+
+/* ───────── actions ───────── */
+html.mediary .ui-button,
+html.mediary :is(button, a, label, input[type="submit"])[class*="px-"][class*="py-"]:is(.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-full):not([class*="aspect-"], .ui-menu-item, .justify-between, [aria-haspopup="listbox"], [role="combobox"], [role="tab"], [role="option"], [role="menuitem"]) {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: var(--md-h); padding: 0 1.125rem; border-radius: 999px;
+  font-size: .875rem; font-weight: 500; line-height: 1; letter-spacing: .01em; white-space: nowrap;
+  transition: background-color var(--md-fast) var(--md-ease), border-color var(--md-fast) var(--md-ease),
+    color var(--md-fast) var(--md-ease), transform var(--md-fast) var(--md-ease), box-shadow var(--md-fast) var(--md-ease);
+}
+html.mediary .ui-button { width: auto; min-width: 5.5rem; }
+html.mediary .ui-form > .ui-button, html.mediary .ui-button:not(.ui-button-auto):only-child { width: 100%; }
+html.mediary .ui-button.ui-button-small,
+html.mediary :is(button, a)[class*="px-"][class*="py-1"]:is(.rounded, .rounded-md, .rounded-lg, .rounded-full):is(.text-xs, .text-sm):not([class*="aspect-"], [class*="py-1."]) {
+  min-height: var(--md-h-sm); padding-inline: .875rem; font-size: .8125rem;
+}
+html.mediary :is(.ui-button, button, a, input[type="submit"]):active:not(:disabled) { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { html.mediary :is(.ui-button, button, a):active { transform: none; } }
+
+/* primary: anything upstream painted in its action colour */
+html.mediary .ui-button:not(.ui-button-secondary, .ui-button-danger, [class*="ui-button-tone-"]),
+html.mediary :is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-violet-600, .bg-blue-600, .bg-purple-600) {
+  background-color: var(--md-amber); border-color: transparent; color: var(--md-ink);
+}
+html.mediary a.ui-button:not(.ui-button-secondary, .ui-button-danger, [class*="ui-button-tone-"]) { color: var(--md-ink); }
+html.mediary .ui-button:not(.ui-button-secondary, .ui-button-danger, [class*="ui-button-tone-"]):hover:not(:disabled),
+html.mediary :is(.hover\:bg-indigo-700, .hover\:bg-indigo-600, .hover\:bg-indigo-500):hover:not(:disabled) {
+  background-color: #f6c25c; color: var(--md-ink);
+  box-shadow: 0 10px 28px -14px rgb(242 179 61 / 70%);
+}
+html.mediary :is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700) :is(svg, span, i) { color: inherit; }
+
+/* secondary */
+html.mediary .ui-button.ui-button-secondary,
+html.mediary :is(button, a, label)[class*="px-"][class*="py-"]:is(.rounded, .rounded-md, .rounded-lg, .rounded-xl):is([class*="bg-[var(--color-surface"], [class*="border-[var(--color-surface-border"]):not([class*="aspect-"], .ui-menu-item, .justify-between, [aria-haspopup="listbox"], [role="combobox"], [role="tab"], [role="option"], [role="menuitem"]) {
+  background-color: var(--md-fill); border: 1px solid var(--md-line-2); color: var(--color-text);
+}
+html.mediary .ui-button.ui-button-secondary:hover:not(:disabled),
+html.mediary :is(button, a, label)[class*="px-"][class*="py-"]:is(.rounded, .rounded-md, .rounded-lg, .rounded-xl):is([class*="bg-[var(--color-surface"], [class*="border-[var(--color-surface-border"]):not([class*="aspect-"], .ui-menu-item, .justify-between, [aria-haspopup="listbox"], [role="combobox"], [role="tab"], [role="option"], [role="menuitem"]):hover {
+  background-color: var(--md-fill-2); border-color: var(--md-line-3);
+}
+html.mediary .ui-button.ui-button-danger { background: transparent; border: 1px solid rgb(244 162 155 / 35%); color: var(--color-error-text); }
+html.mediary .ui-button.ui-button-danger:hover:not(:disabled) { background: rgb(244 162 155 / 10%); border-color: rgb(244 162 155 / 60%); }
+html.mediary .ui-button:disabled { opacity: .4; }
+
+/* icon-only actions are circles */
+html.mediary .ui-menu-has-icon .ui-button, html.mediary .ui-bulk-buttons .ui-button,
+html.mediary :is(button, a):is(.p-2, .p-1\.5, .p-2\.5):is(.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-full):not([class*="aspect-"], [class*="px-"]) {
+  width: var(--md-h); height: var(--md-h); min-width: 0; min-height: 0; padding: 0; border-radius: 999px;
+  display: inline-grid; place-items: center;
+  transition: background-color var(--md-fast) var(--md-ease), border-color var(--md-fast) var(--md-ease), color var(--md-fast) var(--md-ease), transform var(--md-fast) var(--md-ease);
+}
+html.mediary :is(button, a).p-1\.5:is(.rounded, .rounded-md, .rounded-lg, .rounded-full):not([class*="aspect-"], [class*="px-"]) { width: var(--md-h-sm); height: var(--md-h-sm); }
+
+/* React Native Web controls: small-radius pressables are actions too */
+html.mediary :is(button, a, [role="button"]):is(.r-1f0042m, .r-kdyh1x, .r-1px6drs, .r-1xfd6ze, .r-1dedoh8) { border-radius: 999px; transition: background-color var(--md-fast) var(--md-ease), border-color var(--md-fast) var(--md-ease), transform var(--md-fast) var(--md-ease); }
+/* Tailwind icon/outline actions with a fixed height */
+html.mediary :is(button, a).inline-flex.items-center.justify-center:is(.rounded-md, .rounded-lg, .rounded-xl):is(.h-8, .h-9, .h-10, .h-11, .h-12):not([class*="aspect-"]) { border-radius: 999px; border-color: var(--md-line-2); }
+html.mediary :is(button, a).inline-flex.items-center.justify-center:is(.rounded-md, .rounded-lg, .rounded-xl):is(.h-8, .h-9, .h-10, .h-11, .h-12):not([class*="aspect-"], [class*="bg-[var(--color-accent"]):hover { border-color: var(--md-line-3); background-color: var(--md-fill-2); }
+html.mediary :is(button, a).inline-flex.h-11.w-full.items-center.justify-center:is(.rounded-xl, .rounded-lg):not([class*="px-"]) { width: 44px; flex: 0 0 44px; }
+/* progress is "in progress": amber. Sage is kept for finished states. */
+html.mediary :is(span, div).h-full.rounded-full:is(.bg-emerald-500, .bg-green-500, .bg-indigo-500, .bg-emerald-400) { background-color: var(--md-amber); }
+
+/* ───────── fields ───────── */
+html.mediary button.justify-between[class*="px-"][class*="py-"]:is(.rounded, .rounded-md, .rounded-lg, .rounded-xl),
+html.mediary button[aria-haspopup="listbox"] {
+  min-height: var(--md-h); border-radius: var(--md-r-field); border: 1px solid var(--md-line-2); background-color: rgb(8 9 12 / 55%);
+  transition: border-color var(--md-fast) var(--md-ease), box-shadow var(--md-fast) var(--md-ease);
+}
+html.mediary button.justify-between[class*="px-"][class*="py-"]:is(.rounded, .rounded-md, .rounded-lg, .rounded-xl):hover { border-color: var(--md-line-3); }
+html.mediary :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="hidden"])):not(.mh-root *, .topnav *, [class*="ui-tooltip"], .select2-search__field),
+html.mediary .ui-select-trigger {
+  min-height: var(--md-h); border-radius: var(--md-r-field); border: 1px solid var(--md-line-2);
+  background-color: rgb(8 9 12 / 55%); color: var(--color-text);
+  transition: border-color var(--md-fast) var(--md-ease), background-color var(--md-fast) var(--md-ease), box-shadow var(--md-fast) var(--md-ease);
+}
+html.mediary :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="hidden"])):not(.mh-root *, .topnav *, .select2-search__field):hover,
+html.mediary .ui-select-trigger:hover { border-color: var(--md-line-3); }
+html.mediary :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="hidden"])):not(.mh-root *, .topnav *, .select2-search__field):focus,
+html.mediary .ui-select-trigger:focus-visible {
+  border-color: var(--md-amber); outline: none;
+  box-shadow: 0 0 0 3px rgb(242 179 61 / 18%);
+}
+html.mediary :is(input, textarea)::placeholder { color: rgb(163 157 144 / 70%); }
+html.mediary input[type="checkbox"], html.mediary input[type="radio"] { accent-color: var(--md-amber); }
+html.mediary .ui-select-options, html.mediary .ui-menu-list {
+  border-radius: 14px; border: 1px solid var(--md-line-2); background: #191a20;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 80%); padding: 6px;
+  animation: md-pop var(--md-fast) var(--md-ease);
+}
+html.mediary :is(.ui-select-options > button, .ui-menu-item) { border-radius: 9px; }
+html.mediary .ui-select-filter .ui-select-options > button[aria-selected="true"] { background: rgb(242 179 61 / 14%); color: var(--color-link); }
+@keyframes md-pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ───────── chips & tabs ───────── */
+html.mediary .ui-filter-chip { min-height: 28px; padding: 0 .875rem; display: inline-flex; align-items: center; border-color: var(--md-line-2); background: transparent; transition: background-color var(--md-fast) var(--md-ease), border-color var(--md-fast) var(--md-ease), color var(--md-fast) var(--md-ease); }
+html.mediary .ui-filter-chip:hover { border-color: var(--md-line-3); background: var(--md-fill); }
+html.mediary .ui-filter-chip[aria-pressed="true"], html.mediary .ui-filter-chip[aria-selected="true"], html.mediary .ui-filter-chip.is-active {
+  background: rgb(242 179 61 / 14%); border-color: rgb(242 179 61 / 45%); color: var(--color-link);
+}
+html.mediary .ui-tabs { border-bottom-color: var(--md-line); }
+html.mediary .ui-badge { letter-spacing: .02em; }
+
+/* ───────── cards & panels ───────── */
+html.mediary :is(.ui-catalog-card, .ui-dock-card, .ui-library-row, .ui-toggle-row, .ui-instance-row, .ui-dialog) { border-radius: var(--md-r-card); }
+html.mediary .ui-dialog { border: 1px solid var(--md-line-2); background: #17181d; box-shadow: 0 40px 120px -30px rgb(0 0 0 / 90%); }
+html.mediary .ui-dialog::backdrop { background: rgb(6 7 9 / 72%); backdrop-filter: blur(6px); }
+html.mediary .ui-progress { height: 4px; background: var(--md-fill-2); }
+html.mediary .ui-progress > div { background: var(--md-amber); transition: width var(--md-move) var(--md-ease); }
+
+/* ───────── numbers ───────── */
+html.mediary :is(.tabular-nums, time, [class*="stat"]) { font-variant-numeric: tabular-nums; }
+
+/* ───────── scroll reveal (class set by reveal.js; nothing hides without it) ───────── */
+html.mediary .md-reveal { opacity: 0; transform: translateY(18px); }
+html.mediary .md-reveal.is-in { opacity: 1; transform: none; transition: opacity 620ms var(--md-ease), transform 720ms var(--md-ease); transition-delay: var(--md-reveal-delay, 0ms); }
+@media (prefers-reduced-motion: reduce) { html.mediary .md-reveal { opacity: 1; transform: none; } }
+
+/* ───────── rating: a level meter instead of a row of stars ─────────
+ * Unrated: ten bars that rise from left to right. Hovering lights them in a
+ * short wave, a large numeral and a one-word verdict follow the pointer.
+ * Rated: the numeral, the verdict line and the same meter at rest.
+ */
+@media (min-width: 768px) {
+  html.mediary :is(.detail-carousel-grid, .detail-flat-top) .detail-personal-score-card {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: end;
+    column-gap: 16px; row-gap: 8px; height: auto; min-height: 84px; padding: 14px 18px 14px 16px;
+    border: 1px solid var(--md-line-2); border-radius: var(--md-r-card);
+    background: linear-gradient(180deg, rgb(245 241 232 / 5%), rgb(245 241 232 / 2%));
+    box-shadow: none; transition: border-color var(--md-fast) var(--md-ease), background-color var(--md-fast) var(--md-ease);
+  }
+  html.mediary :is(.detail-carousel-grid, .detail-flat-top) .detail-personal-score-card:hover { border-color: rgb(242 179 61 / 45%); }
+  html.mediary .detail-personal-score-card--wide .md-rate-num {
+    display: block; grid-row: 1 / 3; align-self: center; min-width: 1.5em; text-align: center;
+    font: 700 46px/1 var(--font-display); letter-spacing: -.01em; color: rgb(245 241 232 / 28%);
+    font-variant-numeric: tabular-nums; transition: color var(--md-fast) var(--md-ease);
+  }
+  html.mediary .detail-personal-score-card--wide:hover .md-rate-num { color: var(--md-amber); }
+  html.mediary .detail-personal-score-card--wide .detail-personal-score-card__prompt {
+    grid-column: 2; font-size: .75rem; font-weight: 500; letter-spacing: .12em; color: var(--color-text-muted);
+    transition: opacity var(--md-fast) var(--md-ease);
+  }
+  html.mediary .detail-personal-score-card--wide .md-rate-word {
+    display: block; grid-column: 2; grid-row: 1; justify-self: end; font-size: .8125rem; font-weight: 600; color: var(--color-link);
+  }
+  html.mediary .detail-personal-score-card__stars { grid-column: 2; display: flex; align-items: flex-end; gap: 4px; height: 30px; }
+  html.mediary .detail-personal-score-card__star {
+    position: relative; flex: 1; height: 100%; min-width: 10px; padding: 0; border-radius: 0; background: none; transform: none !important;
+  }
+  html.mediary .detail-personal-score-card__star svg { display: none; }
+  html.mediary .detail-personal-score-card__star::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-radius: 3px;
+    height: calc(34% + 66% * (var(--i) + 1) / var(--n));
+    background: rgb(245 241 232 / 16%); transform-origin: 50% 100%;
+    transition: background-color 160ms var(--md-ease), transform 260ms var(--md-ease);
+    transition-delay: calc(var(--i) * 14ms);
+  }
+  html.mediary .detail-personal-score-card__star--hover::before { background: var(--md-amber); transform: scaleY(1.08); }
+  html.mediary .detail-personal-score-card__star:active::before { transform: scaleY(.9); }
+
+  html.mediary .detail-personal-score-card__rated { grid-column: 1 / -1; grid-row: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; row-gap: 8px; align-items: end; }
+  html.mediary .detail-personal-score-card__icon { display: none; }
+  html.mediary .detail-personal-score-card__value { grid-row: 1 / 3; align-self: center; font: 700 46px/1 var(--font-display); color: var(--md-amber); font-variant-numeric: tabular-nums; }
+  html.mediary .detail-personal-score-card__rated .detail-personal-score-card__meta { grid-column: 2; grid-row: 1; font-size: .75rem; letter-spacing: .12em; color: var(--color-text-muted); }
+  html.mediary .md-rate-meter { grid-column: 2; grid-row: 2; display: flex; align-items: flex-end; gap: 4px; height: 22px; min-width: 150px; }
+  html.mediary .md-rate-meter i {
+    flex: 1; border-radius: 3px; background: var(--md-amber); height: calc(34% + 66% * (var(--i) + 1) / var(--n));
+    opacity: calc(.16 + .84 * clamp(0, var(--v) - var(--i), 1)); transform-origin: 50% 100%;
+    animation: md-meter 520ms var(--md-ease) backwards; animation-delay: calc(120ms + var(--i) * 28ms);
+  }
+}
+@keyframes md-meter { from { transform: scaleY(.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html.mediary .md-rate-meter i { animation: none; } html.mediary .detail-personal-score-card__star::before { transition: none; } }
+html.mediary .md-rate-pop { border-radius: var(--md-r-card); border-color: var(--md-line-2); background: #191a20; box-shadow: 0 30px 80px -24px rgb(0 0 0 / 85%); padding: 16px; animation: md-pop var(--md-fast) var(--md-ease); }
+
+/* ───────── statistics ───────── */
+/* The donut's total sits inside the ring: sized to the hole, split evenly when it has to wrap. */
+html.mediary #timeWorldsCenter, html.mediary #statusCompositionCenter { padding: 0 30px; }
+html.mediary #timeWorldsCenter > span:first-child { font-size: .8125rem !important; line-height: 1.25 !important; text-wrap: balance; word-break: keep-all; font-variant-numeric: tabular-nums; }
+
+/* ───────── detail: the three cards under the title share one surface ───────── */
+@media (min-width: 768px) {
+  html.mediary :is(.detail-carousel-grid, .detail-flat-top) .detail-personal-score-slot { width: calc(2 * var(--detail-card-width) + var(--detail-card-gap)) !important; flex: none; }
+  html.mediary :is(.detail-carousel-grid, .detail-flat-top) :is(.detail-progress-card, .detail-provider-score-card) {
+    border: 1px solid var(--md-line-2) !important; border-radius: var(--md-r-card) !important; box-shadow: none !important;
+    background: linear-gradient(180deg, rgb(245 241 232 / 5%), rgb(245 241 232 / 2%)) !important;
+    transition: border-color var(--md-fast) var(--md-ease), transform var(--md-move) var(--md-ease);
+  }
+  html.mediary :is(.detail-carousel-grid, .detail-flat-top) :is(.detail-progress-card, .detail-provider-score-card):hover { border-color: var(--md-line-3) !important; }
+}
+html.mediary .detail-progress-card__bar { height: 4px; border-radius: 999px; background: var(--md-fill-2); }
+html.mediary .detail-progress-card__bar > * { background: var(--md-amber) !important; border-radius: 999px; }
+html.mediary .detail-progress-card__value, html.mediary .detail-provider-score-card__value { font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
+/* detail: the main action is the tall pill on every title; its companions are 44 px circles */
+html.mediary :is(.detail-carousel-grid, .detail-flat-top) :is(button, a).rounded-xl.px-5.py-3 { min-height: var(--md-h-lg); padding-inline: 1.375rem; font-size: 1rem; }

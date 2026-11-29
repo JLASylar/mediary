@@ -12,6 +12,7 @@ from django.utils.translation import gettext as _
 
 from app import helpers
 from app.card_surfaces import card_context
+from app.detail_i18n import localize_duration
 from app.media_list_filters import next_episode_for_media
 from app.models import TV, BasicMedia, Item, MediaTypes, Status
 from app.templatetags.app_tags import media_url
@@ -155,7 +156,7 @@ def _hydrate(user, records):
 
 
 def _minutes_label(minutes):
-    return helpers.minutes_to_hm(minutes) if minutes else "0m"
+    return localize_duration(helpers.minutes_to_hm(minutes) if minutes else "0m")
 
 
 def build_progress_page(

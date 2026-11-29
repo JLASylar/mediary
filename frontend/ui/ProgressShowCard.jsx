@@ -6,6 +6,8 @@ import { COMPACT_CARD_WIDTH } from './mediaCardSizing';
 import { ProgressBar, progressFallbackPalette } from './ProgressBar';
 import { DisclosureChevron } from './ProgressBreakdown';
 import { translateLabels } from './labelText';
+import { tf } from './i18n';
+import { localizeDuration } from './durationText';
 
 const defaultLabels = {
   watched: 'watched',
@@ -51,7 +53,7 @@ export function ProgressShowCard({
   const wide = width >= WIDE;
   const episode = row.next_episode_card;
   const title = row.year ? `${row.title} (${row.year})` : row.title;
-  const left = row.left > 0 ? `${row.left} remaining (${row.time_left})` : text.caughtUp;
+  const left = row.left > 0 ? tf('%(left)s remaining (%(time)s)', { left: row.left, time: localizeDuration(row.time_left) }) : text.caughtUp;
   // The card's title and subtitle sit on a dark scrim over the artwork, so their text stays light in
   // every theme.
   const cardPalette = {

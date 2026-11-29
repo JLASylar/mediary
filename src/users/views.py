@@ -4439,7 +4439,7 @@ def integration_token_context(user):
         "integration_scope_choices": [
             {
                 "value": scope,
-                "description": description,
+                "description": gettext(description),
                 "default": scope in DEFAULT_INTEGRATION_SCOPES,
             }
             for scope, description in sorted(api_scopes.SCOPE_DESCRIPTIONS.items())

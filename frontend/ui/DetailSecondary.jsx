@@ -56,7 +56,7 @@ export function DetailMetadata({ facts = [], title = t('Details'), emptyLabel = 
       {rows.length ? rows.map(fact => fact.key === 'platforms' && (fact.values || []).length
         ? <PlatformsRow key={fact.key} names={fact.values.map(value => value.text)} collected={collectedPlatforms} counts={platformCounts} palette={palette} />
         : <CollectionRow key={fact.key} icon={factIcon(fact.key)} label={factLabel(fact.label)}
-        palette={palette} multiline>
+        palette={palette} multiline fixedLabel>
         <View style={styles.factValues}>
           {(fact.values || []).map((value, index) => <Value key={`${fact.key}-${index}`} value={value}
             palette={palette} onOpenLink={onOpenLink} onOpenPerson={onOpenPerson} />)}
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   factValues: { flexShrink: 1, alignItems: 'flex-end', gap: 2 },
   endText: { textAlign: 'right' },
   // Matches the grouped rows' trailing value size (CollectionRow).
-  factValue: { fontSize: 16, lineHeight: 22 },
+  factValue: { fontSize: 14, lineHeight: 20 },
   historyNotes: { paddingVertical: 12 },
   value: { fontSize: 14, lineHeight: 20 },
   providers: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 8 },

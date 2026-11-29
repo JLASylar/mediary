@@ -9,6 +9,7 @@ from celery import states
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.utils import timezone
+from django.utils.translation import gettext
 
 # A cron expression "minute hour ..." needs at least this many space-separated
 # fields before its hour part can be inspected for an "every X hours" pattern.
@@ -240,7 +241,7 @@ def get_next_run_info(periodic_task):
 
     return {
         "next_run": next_run,
-        "frequency": frequency,
+        "frequency": gettext(frequency) if frequency else frequency,
         "mode": mode,
     }
 
@@ -397,7 +398,7 @@ def get_export_next_run_info(periodic_task):
 
     return {
         "next_run": next_run,
-        "frequency": frequency,
+        "frequency": gettext(frequency) if frequency else frequency,
         "media_types": media_types,
         "include_lists": include_lists,
         "include_collection": include_collection,

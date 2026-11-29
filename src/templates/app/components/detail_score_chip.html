@@ -55,7 +55,12 @@
 
   <div class="detail-personal-score-card {% if current_instance.score is None %}detail-personal-score-card--wide{% endif %}">
     {% if current_instance.score is None %}
-      <span class="detail-personal-score-card__prompt">{% if derived_tv_score.score is not None %}{% translate "Derived" %} {{ derived_tv_score.score|floatformat:"-1" }} · {% include "app/components/derived_tv_rating_coverage.html" with derived_tv_score=derived_tv_score only %}{% else %}{% translate "Rate this" %} {% if media_type == "tv" or media_type == "season" %}{% translate "show" %}{% elif media_type == "movie" %}{% translate "movie" %}{% else %}{% translate "item" %}{% endif %}{% endif %}</span>
+      <span class="detail-personal-score-card__prompt">{% if derived_tv_score.score is not None %}{% translate "Derived" %} {{ derived_tv_score.score|floatformat:"-1" }} · {% include "app/components/derived_tv_rating_coverage.html" with derived_tv_score=derived_tv_score only %}{% else %}{% if media_type == "tv" or media_type == "season" %}{% translate "Rate this show" %}{% elif media_type == "movie" %}{% translate "Rate this movie" %}{% else %}{% translate "Rate this title" %}{% endif %}{% endif %}</span>
+      {# Mediary theme: the hovered score as a numeral and a word (hidden in other themes). #}
+      <span class="md-rate-num" aria-hidden="true" x-text="hoverRating !== null ? hoverRating : '–'">–</span>
+      <span class="md-rate-word" aria-hidden="true"
+            x-data="{ words: ['{% translate "Awful" context "score word" as w1 %}{{ w1|escapejs }}', '{% translate "Bad" context "score word" as w2 %}{{ w2|escapejs }}', '{% translate "Weak" context "score word" as w3 %}{{ w3|escapejs }}', '{% translate "Meh" context "score word" as w4 %}{{ w4|escapejs }}', '{% translate "Okay" context "score word" as w5 %}{{ w5|escapejs }}', '{% translate "Decent" context "score word" as w6 %}{{ w6|escapejs }}', '{% translate "Good" context "score word" as w7 %}{{ w7|escapejs }}', '{% translate "Great" context "score word" as w8 %}{{ w8|escapejs }}', '{% translate "Superb" context "score word" as w9 %}{{ w9|escapejs }}', '{% translate "Masterpiece" context "score word" as w10 %}{{ w10|escapejs }}'] }"
+            x-text="hoverRating !== null ? words[Math.round(hoverRating * 10 / ratingScaleMax) - 1] : ''"></span>
       <span class="detail-personal-score-card__stars">
         {% if media_type == 'podcast' %}{% url 'update_podcast_show_score' current_instance.id as direct_rating_url %}{% else %}{% url 'update_media_score' media_type current_instance.id as direct_rating_url %}{% endif %}
         {% with rating_range=user|rating_scale_max|get_range %}
@@ -69,6 +74,7 @@
                     hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
                     hx-vals='{"score": {{ rating_value }}, "toggle": true}'
                     hx-swap="none"
+                    style="--i: {{ forloop.counter0 }}; --n: {{ rating_range|length }}"
                     class="detail-personal-score-card__star"
                     :class="hoverRating !== null && {{ rating_value }} <= hoverRating ? 'detail-personal-score-card__star--hover' : ''">
               {% include "app/icons/star.svg" with classes="w-4 h-4" %}
@@ -83,6 +89,7 @@
               @click="showRatingPopup = !showRatingPopup">
         <span class="detail-personal-score-card__icon">{% include "app/icons/star.svg" with classes="w-5 h-5 text-yellow-400 fill-yellow-400" %}</span>
         <span class="detail-personal-score-card__value">{% if user|rating_scale_max == 5 %}{{ current_instance.score|score_display:user }}/5{% else %}{{ current_instance.score|score_display:user|floatformat:1 }}{% endif %}</span>
+        <span class="md-rate-meter" aria-hidden="true" style="--v: {% localize off %}{{ current_instance.score|score_display:user|default:0 }}{% endlocalize %}">{% with rating_range=user|rating_scale_max|get_range %}{% for rating_value in rating_range %}<i style="--i: {{ forloop.counter0 }}; --n: {{ rating_range|length }}"></i>{% endfor %}{% endwith %}</span>
         <span class="detail-personal-score-card__meta">
           {% if derived_tv_score.score is not None %}{% translate "Derived" %} {{ derived_tv_score.score|floatformat:"-1" }} · {% include "app/components/derived_tv_rating_coverage.html" with derived_tv_score=derived_tv_score only %}{% else %}{% translate "Your rating" %}{% endif %}
         </span>
@@ -94,7 +101,7 @@
   <div x-show="showRatingPopup"
        @click.outside="showRatingPopup = false; isHovering = false"
        :style="popupStyle()"
-       class="fixed z-[70] w-[250px] rounded-lg border border-gray-700 bg-[var(--color-surface)] p-3 shadow-lg"
+       class="md-rate-pop fixed z-[70] w-[250px] rounded-lg border border-gray-700 bg-[var(--color-surface)] p-3 shadow-lg"
        @mouseenter="isHovering = true"
        @mouseleave="isHovering = false; hoverRating = null">
     {% if media_type == 'podcast' %}{% url 'update_podcast_show_score' current_instance.id as rating_post_url %}{% else %}{% url 'update_media_score' media_type current_instance.id as rating_post_url %}{% endif %}

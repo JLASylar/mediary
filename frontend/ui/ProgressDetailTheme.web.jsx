@@ -33,7 +33,7 @@ function readPalette() {
     surfaceBorder: color('--color-surface-border', '#3f3f46'),
     surfaceMuted: color('--color-surface-muted', '#52525b'),
     surfaceHover: color('--color-surface-hover', '#3f3f46'),
-    fill: '#10b981',
+    fill: 'var(--md-progress, #10b981)',
     glow: '#a7f3d0',
     glowShadow: '#6ee7b7',
     watchedBorder: 'rgba(16, 185, 129, 0.4)',

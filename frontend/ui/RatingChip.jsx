@@ -52,7 +52,76 @@ const defaultLabels = {
   yourRating: 'Your rating',
   close: 'Close',
   prompt: 'Rate this item',
+  word1: 'Awful',
+  word2: 'Really bad',
+  word3: 'Weak',
+  word4: 'Meh',
+  word5: 'Just okay',
+  word6: 'Decent',
+  word7: 'Pretty good',
+  word8: 'Great',
+  word9: 'Superb',
+  word10: 'A masterpiece',
 };
+
+/**
+ * The score as a level meter: bars that rise from left to right, a large
+ * numeral and a one-word verdict that follow the pointer. A bar sets the score
+ * (the current one again clears it); the numeral opens the full picker, which
+ * also offers half steps. Drawn when the theme asks for it (`palette.meter`).
+ */
+function RatingMeter({ value, shownValue, scaleMax, text, colors, onSelect, onOpenPicker, caption }) {
+  const [hover, setHover] = useState(null);
+  const level = hover ?? value;
+  const has = level !== null && level !== undefined;
+  const word = has ? text[`word${Math.max(1, Math.min(10, Math.round(level * 10 / scaleMax)))}`] : null;
+  const numeral = hover !== null ? String(hover) : has ? (shownValue ?? String(value)) : '–';
+  return <View style={meter.root} onPointerLeave={() => setHover(null)}>
+    <Pressable accessibilityRole="button" accessibilityLabel={has ? `${text.yourScore}: ${numeral}` : text.addRating}
+      accessibilityHint={text.editRating} onPress={onOpenPicker}
+      style={({ focused }) => [meter.numeralBox, focused && colors.focusStyle]}>
+      <Text style={[meter.numeral, { color: has ? colors.meterLit : colors.meterDim, fontFamily: colors.displayFont }, !has && meter.numeralEmpty]}>{numeral}</Text>
+    </Pressable>
+    <View style={meter.body}>
+      <View style={meter.head}>
+        <Text numberOfLines={1} style={[meter.caption, { color: colors.muted }]}>{caption}</Text>
+        {word ? <Text numberOfLines={1} style={[meter.word, { color: colors.meterWord }]}>{word}</Text> : null}
+      </View>
+      <View role="group" accessibilityLabel={text.rate} style={meter.bars}>
+        {Array.from({ length: scaleMax }, (_, index) => {
+          const step = index + 1;
+          const fill = has ? Math.max(0, Math.min(1, level - index)) : 0;
+          return <Pressable key={step} accessibilityRole="button" accessibilityLabel={`${text.rate} ${step}/${scaleMax}`}
+            aria-pressed={value !== null && value !== undefined && Math.ceil(value) === step}
+            onHoverIn={() => setHover(step)} onPress={() => onSelect?.(value === step ? null : step)}
+            style={({ focused }) => [meter.barHit, focused && colors.focusStyle]}>
+            {({ pressed }) => <View style={[meter.bar, {
+              height: `${34 + 66 * step / scaleMax}%`,
+              backgroundColor: fill > 0 ? colors.meterLit : colors.meterTrack,
+              opacity: fill > 0 ? 0.45 + 0.55 * fill : 1,
+              transform: [{ scaleY: pressed ? 0.88 : hover !== null && step <= hover ? 1.08 : 1 }],
+              transitionDelay: `${index * 14}ms`,
+            }]} />}
+          </Pressable>;
+        })}
+      </View>
+    </View>
+  </View>;
+}
+
+const meter = StyleSheet.create({
+  root: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  numeralBox: { minWidth: 54, alignItems: 'center', justifyContent: 'center' },
+  numeral: { fontSize: 46, lineHeight: 48, fontWeight: '700', fontVariant: ['tabular-nums'], transitionProperty: 'color', transitionDuration: '180ms' },
+  numeralEmpty: { fontWeight: '300', fontSize: 34 },
+  body: { flex: 1, minWidth: 0, gap: 8 },
+  head: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 },
+  caption: { fontSize: 12, letterSpacing: 1.4, flexShrink: 1 },
+  word: { fontSize: 13, fontWeight: '600' },
+  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, height: 30 },
+  barHit: { flex: 1, height: '100%', justifyContent: 'flex-end' },
+  bar: { width: '100%', borderRadius: 3, transformOrigin: 'bottom', transitionProperty: 'background-color, transform, opacity', transitionDuration: '200ms', transitionTimingFunction: 'cubic-bezier(.22, .8, .2, 1)' },
+});
 
 /**
  * The personal score chip and its rating popup.
@@ -130,6 +199,25 @@ export function RatingChip({
           ? <Text style={[styles.compactValue, { color: colors.compactValue, fontSize: colors.compactFontSize }]}>{shown}</Text>
           : <View style={{ color: colors.textSecondary }}>{star(false, colors.compactIconSize)}</View>}
       </Pressable>
+      {popup}
+    </View>;
+  }
+
+  if (layout === 'card' && colors.meter && !scale) {
+    return <View style={styles.root}>
+      <View style={[styles.card, {
+        minHeight: colors.cardHeight || 93.75,
+        borderColor: colors.meterBorder,
+        backgroundColor: colors.meterSurface,
+        borderRadius: 16,
+        paddingVertical: 14,
+        paddingLeft: 16,
+        paddingRight: 18,
+      }]}>
+        <RatingMeter value={rated ? value : null} shownValue={cardShown} scaleMax={scaleMax} text={text} colors={colors}
+          onSelect={score => onSelect?.(score)} onOpenPicker={toggle}
+          caption={hasDerived ? `${text.derived} ${derived.score} · ${derived.coverage}` : rated ? text.yourRating : text.prompt} />
+      </View>
       {popup}
     </View>;
   }

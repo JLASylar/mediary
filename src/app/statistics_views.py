@@ -16,10 +16,10 @@ from django.utils import timezone, translation
 from django.utils.dateparse import parse_date
 from django.utils.timesince import timesince
 from django.utils.timezone import datetime
-from django.utils.translation import gettext, gettext_noop, ngettext
+from django.utils.translation import gettext, gettext_noop, ngettext, pgettext
 from django.views.decorators.http import require_GET, require_POST
 
-from app import config, statistics_cache, stats_cast_crew
+from app import config, statistics_cache, stats_cast_crew, theme_palette
 from app import statistics as stats
 from app.log_safety import exception_summary
 from app.models import MediaTypes, Status
@@ -1065,6 +1065,19 @@ def _statistics_overview_chart(key, title, chart, color):
     }
 
 
+def _genre_label(name):
+    """Return a provider genre name ("Science Fiction") in the active language.
+
+    Genres are stored as the provider's English names; only the label shown
+    is translated, links and keys keep the stored name.
+    """
+    if not name:
+        return ""
+    text = str(name)
+    in_context = pgettext("genre", text)
+    return in_context if in_context != text else gettext(text)
+
+
 def _statistics_overview_item(title, subtitle="", value="", image="", href="", key=""):
     return {
         "key": key or title,
@@ -1414,7 +1427,7 @@ def _statistics_reading_overview(media_type, consumption, context, user):
     for genre in consumption.get("top_genres") or []:
         count = genre.get("titles") or 0
         genre_items.append(_statistics_overview_item(
-            genre.get("name") or "",
+            _genre_label(genre.get("name")),
             subtitle=(
                 f"{genre.get('formatted_units') or ''} · "
                 f"{_statistics_plural(count, *genre_noun)}"
@@ -1777,7 +1790,7 @@ def _statistics_talent_react_props(context, user):
     genre_sort = context.get("genre_sort_by") or getattr(user, "genre_sort_by", "time")
     genres = [
         {
-            "name": genre.get("name") or "",
+            "name": _genre_label(genre.get("name")),
             "pct": genre.get("pct") or 0,
             "plays": genre.get("plays") or 0,
             "formattedDuration": _localized_duration(genre.get("formatted_duration")),
@@ -2112,7 +2125,7 @@ def statistics(request):
         )
         if request.GET.get("format") == "json":
             return JsonResponse({"model": context["statistics_react_props"]})
-        return render(request, "app/statistics.html", context)
+        return render(request, "app/statistics.html", theme_palette.retone(request.user, context))
     except OperationalError:
         logger.exception("Database error in statistics view")
         timeformat = "%Y-%m-%d"
@@ -2268,7 +2281,7 @@ def statistics(request):
         )
         if request.GET.get("format") == "json":
             return JsonResponse({"model": context["statistics_react_props"]})
-        return render(request, "app/statistics.html", context)
+        return render(request, "app/statistics.html", theme_palette.retone(request.user, context))
 
 
 TALENT_FRAGMENT_CACHE_TTL = 300
@@ -2538,7 +2551,7 @@ def statistics_talent_fragment(request):
     return render(
         request,
         "app/components/statistics/talent_section.html",
-        context,
+        theme_palette.retone(request.user, context),
     )
 
 

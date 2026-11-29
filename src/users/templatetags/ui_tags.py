@@ -224,23 +224,24 @@ def rating_chip(
             "title": str(_derived_value(derived_tv_score, "title") or ""),
         }
 
-    noun = {
-        "tv": _("show"),
-        "season": _("show"),
-        "movie": _("movie"),
-        "music": _("track"),
-        "track": _("track"),
-        "artist": _("artist"),
-        "album": _("album"),
-        "comic_issue": _("issue"),
-        "episode": _("episode"),
-    }.get(media_type, _("item"))
+    # Whole sentences, so each language words the request its own way.
+    prompt = {
+        "tv": _("Rate this show"),
+        "season": _("Rate this show"),
+        "movie": _("Rate this movie"),
+        "music": _("Rate this track"),
+        "track": _("Rate this track"),
+        "artist": _("Rate this artist"),
+        "album": _("Rate this album"),
+        "comic_issue": _("Rate this issue"),
+        "episode": _("Rate this episode"),
+    }.get(media_type, _("Rate this title"))
     labels = {
         "rate": str(_("Rate")),
         "derived": str(_("Derived")),
         "yourRating": str(_("Your rating")),
         "close": str(_("Close")),
-        "prompt": f"{_('Rate this')} {noun}",
+        "prompt": str(prompt),
     }
     if rate_title is not None:
         labels["rateTitle"] = str(rate_title)

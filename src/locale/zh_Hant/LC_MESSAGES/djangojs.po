@@ -857,10 +857,10 @@ msgid "Information column"
 msgstr "資訊欄"
 
 msgid "Installation dismissed. You can still add Floppy using the steps below."
-msgstr "已取消安裝。你仍可以按照下面的步驟添加 Floppy。"
+msgstr "已取消安裝。你仍可以按照下面的步驟添加 Mediary。"
 
 msgid "Installing Floppy. Look for it alongside your other apps."
-msgstr "正在安裝 Floppy，可在你的其他應用旁邊找到它。"
+msgstr "正在安裝 Mediary，可在你的其他應用旁邊找到它。"
 
 msgid "Issues"
 msgstr "單期"
@@ -1295,7 +1295,7 @@ msgid "Apply Tag"
 msgstr "應用標籤"
 
 msgid "Approving signs the Floppy app into your account with full access."
-msgstr "批准後，Floppy 應用將以完整權限登入你的帳戶。"
+msgstr "批准後，Mediary 應用將以完整權限登入你的帳戶。"
 
 msgid "Artwork gallery"
 msgstr "圖片集"
@@ -1616,7 +1616,7 @@ msgid "One date for every play"
 msgstr "所有記錄使用同一日期"
 
 msgid "Only approve if you started this sign-in from the Floppy app yourself."
-msgstr "僅當你本人在 Floppy 應用中發起此登入時才批准。"
+msgstr "僅當你本人在 Mediary 應用中發起此登入時才批准。"
 
 msgid "Open %(type)s filtered by %(tag)s"
 msgstr "打開按 %(tag)s 篩選的%(type)s"
@@ -2755,7 +2755,7 @@ msgid "Choose which statuses to include in this calendar URL."
 msgstr "選擇此日曆 URL 要包含的狀態。"
 
 msgid "Choose which digital and physical release dates to include in this calendar URL."
-msgstr "選擇此日曆 URL 要包含的數字版和實體版發行日期。"
+msgstr "選擇此日曆 URL 要包含的數位版和實體版發行日期。"
 
 msgid "Subscription link"
 msgstr "訂閱連結"
@@ -4116,7 +4116,7 @@ msgid "About"
 msgstr "關於"
 
 msgid "About Floppy"
-msgstr "關於 Floppy"
+msgstr "關於 Mediary"
 
 #, python-format
 msgid "Accepted file: %(types)s"
@@ -4204,7 +4204,7 @@ msgid "All roles"
 msgstr "全部角色"
 
 msgid "Allow local network access in your device settings to find Floppy servers."
-msgstr "請在設備設定中允許訪問本地網絡，以便查找 Floppy 伺服器。"
+msgstr "請在設備設定中允許訪問本地網絡，以便查找 Mediary 伺服器。"
 
 msgid "Already have an account?"
 msgstr "已有帳戶？"
@@ -4288,7 +4288,7 @@ msgid "Authorized applications"
 msgstr "已授權的應用"
 
 msgid "Authorized. Returning to Floppy…"
-msgstr "已授權，正在返回 Floppy…"
+msgstr "已授權，正在返回 Mediary…"
 
 msgid "Automated exports that run on a schedule. These will continue until disabled."
 msgstr "按計劃自動運行的匯出，在停用前會一直執行。"
@@ -4466,7 +4466,7 @@ msgid "Configure Connection"
 msgstr "配置連接"
 
 msgid "Configure how Floppy notifies you about your media."
-msgstr "設定 Floppy 如何向你發送作品相關的通知。"
+msgstr "設定 Mediary 如何向你發送作品相關的通知。"
 
 msgid "Configure how you want to receive notifications about your media."
 msgstr "設定你希望如何接收作品相關的通知。"
@@ -4512,7 +4512,7 @@ msgid "Connect in your browser"
 msgstr "在瀏覽器中連接"
 
 msgid "Connect to your Floppy server"
-msgstr "連接到你的 Floppy 伺服器"
+msgstr "連接到你的 Mediary 伺服器"
 
 msgid "Connect with Trakt"
 msgstr "使用 Trakt 連接"
@@ -4559,7 +4559,7 @@ msgid "Copy URL"
 msgstr "複製 URL"
 
 msgid "Copy it now. Floppy stores only a hash, so this is the only time it can be shown."
-msgstr "請立即複製。Floppy 只儲存它的哈希值，所以這是唯一一次顯示。"
+msgstr "請立即複製。Mediary 只儲存它的哈希值，所以這是唯一一次顯示。"
 
 msgid "Copy secret"
 msgstr "複製密鑰"
@@ -4574,7 +4574,7 @@ msgid "Correct the environment value before evaluating fallbacks."
 msgstr "請先修正環境變量的值，再評估備用值。"
 
 msgid "Correct {name} before you restart Floppy."
-msgstr "請在重啟 Floppy 之前修正 {name}。"
+msgstr "請在重啟 Mediary 之前修正 {name}。"
 
 msgid "Could not clear that cache."
 msgstr "無法清除該快取。"
@@ -4676,7 +4676,7 @@ msgid "Could not update the pinned provider. Try again."
 msgstr "無法更新置頂的數據源，請重試。"
 
 msgid "Couldn’t find an advertised Floppy server on this network. Enable the server’s discovery advertiser, or enter its address manually."
-msgstr "在此網絡中沒有發現 Floppy 伺服器。請開啟伺服器的發現廣播，或手動輸入地址。"
+msgstr "在此網絡中沒有發現 Mediary 伺服器。請開啟伺服器的發現廣播，或手動輸入地址。"
 
 msgid "Counts and undo options for supported imports."
 msgstr "支援的匯入會顯示計數和撤銷選項。"
@@ -4694,7 +4694,7 @@ msgid "Create an account for someone else on this instance."
 msgstr "為其他人在此實例上建立帳戶。"
 
 msgid "Create an account on this Floppy server. Your tracking data stays on the server."
-msgstr "在這臺 Floppy 伺服器上建立帳戶。你的記錄數據儲存在伺服器上。"
+msgstr "在這臺 Mediary 伺服器上建立帳戶。你的記錄數據儲存在伺服器上。"
 
 msgid "Create install"
 msgstr "建立安裝"
@@ -4727,7 +4727,7 @@ msgid "Creating token…"
 msgstr "正在建立令牌…"
 
 msgid "Credentials go straight to your Floppy server. This device keeps only the server session in secure storage."
-msgstr "憑據會直接發送到你的 Floppy 伺服器。此設備只在安全存儲中保留伺服器會話。"
+msgstr "憑據會直接發送到你的 Mediary 伺服器。此設備只在安全存儲中保留伺服器會話。"
 
 msgid "Credentials saved"
 msgstr "憑據已儲存"
@@ -4909,7 +4909,7 @@ msgid "Enter the code shown on your device, then review the permissions before a
 msgstr "輸入設備上顯示的代碼，確認權限後再允許訪問。"
 
 msgid "Enter this code on the service to approve Floppy."
-msgstr "在該服務上輸入此代碼以授權 Floppy。"
+msgstr "在該服務上輸入此代碼以授權 Mediary。"
 
 msgid "Enter this code on your server:"
 msgstr "在你的伺服器上輸入此代碼："
@@ -5009,13 +5009,13 @@ msgid "Filter by media type"
 msgstr "按作品類型篩選"
 
 msgid "Find Floppy servers on this network"
-msgstr "在此網絡中查找 Floppy 伺服器"
+msgstr "在此網絡中查找 Mediary 伺服器"
 
 msgid "Find services and their available settings."
 msgstr "查找服務及其可用設定。"
 
 msgid "Finish signing in in your browser, then return to Floppy."
-msgstr "請在瀏覽器中完成登入，然後回到 Floppy。"
+msgstr "請在瀏覽器中完成登入，然後回到 Mediary。"
 
 msgid "Finished"
 msgstr "已完成"
@@ -5030,40 +5030,40 @@ msgid "Fix whole season"
 msgstr "修復整季"
 
 msgid "Floppy caches computed pages (History, Statistics, Discover) and provider search results so they load fast. If one looks stale or wrong, clearing it forces a rebuild from your actual data. Nothing about your library, watch history, ratings, or lists is touched by any of these."
-msgstr "Floppy 會快取計算生成的頁面（歷史記錄、統計、發現）和數據源搜尋結果，以加快載入速度。如果某項看起來過時或有誤，清除它會強制根據你的實際數據重建。以下任何操作都不會改動你的媒體庫、觀看歷史、評分或清單。"
+msgstr "Mediary 會快取計算生成的頁面（歷史記錄、統計、發現）和數據源搜尋結果，以加快載入速度。如果某項看起來過時或有誤，清除它會強制根據你的實際數據重建。以下任何操作都不會改動你的媒體庫、觀看歷史、評分或清單。"
 
 msgid "Floppy cannot check who made it. The name above is whatever the app chose for itself."
-msgstr "Floppy 無法核實它的開發者。上面的名稱是該應用自己填寫的。"
+msgstr "Mediary 無法核實它的開發者。上面的名稱是該應用自己填寫的。"
 
 msgid "Floppy cannot send password reset emails or text messages. Authenticator codes, recovery codes, or an admin password reset in the container terminal are the only recovery options."
-msgstr "Floppy 無法發送密碼重置電郵或短信。唯一的恢復方式是身份驗證器驗證碼、恢復碼，或由管理員在容器終端中重置密碼。"
+msgstr "Mediary 無法發送密碼重置電郵或短信。唯一的恢復方式是身份驗證器驗證碼、恢復碼，或由管理員在容器終端中重置密碼。"
 
 msgid "Floppy is an installable PWA. Add it to your Home Screen to launch it like an app directly from your browser."
-msgstr "Floppy 是可安裝的 PWA。把它添加到主螢幕，就能像 App 一樣直接從瀏覽器啟動。"
+msgstr "Mediary 是可安裝的 PWA。把它添加到主螢幕，就能像 App 一樣直接從瀏覽器啟動。"
 
 msgid "Floppy is an open-source, self-hosted media tracker and personal diary. Track, rate, and organize movies, shows, video games, books, music, podcasts, anime, comics, and more in one unified library."
-msgstr "Floppy 是一款開源、自託管的作品追蹤工具和個人日記。在一個統一的媒體庫中追蹤、評分和整理電影、劇集、電子遊戲、書籍、音樂、播客、動畫、美漫等。"
+msgstr "Mediary 是一款開源、自託管的作品追蹤工具和個人日記。在一個統一的媒體庫中追蹤、評分和整理電影、劇集、電子遊戲、書籍、音樂、播客、動畫、美漫等。"
 
 msgid "Floppy is free and supported by"
 msgstr "Floppy 免費使用，支援它的是"
 
 msgid "Floppy is installed on this device. Open it from the Home Screen or the app switcher."
-msgstr "Floppy 已安裝在此設備上。可從主螢幕或應用切換器打開。"
+msgstr "Mediary 已安裝在此設備上。可從主螢幕或應用切換器打開。"
 
 msgid "Floppy never grants superuser access automatically. If you have access to the host or container running this instance, promote this account from a terminal:"
-msgstr "Floppy 不會自動授予超級用戶權限。如果你能訪問運行此實例的主機或容器，可以在終端中提升此帳戶："
+msgstr "Mediary 不會自動授予超級用戶權限。如果你能訪問運行此實例的主機或容器，可以在終端中提升此帳戶："
 
 msgid "Floppy says unwatched"
-msgstr "Floppy 顯示未看"
+msgstr "Mediary 顯示未看"
 
 msgid "Floppy says watched"
-msgstr "Floppy 顯示已看"
+msgstr "Mediary 顯示已看"
 
 msgid "Floppy servers found"
-msgstr "找到的 Floppy 伺服器"
+msgstr "找到的 Mediary 伺服器"
 
 msgid "Floppy was updated to {tag}."
-msgstr "Floppy 已更新到 {tag}。"
+msgstr "Mediary 已更新到 {tag}。"
 
 msgid "Fold duplicated Anime and TV tracking rows back together, or move tracked TV shows to your default TV provider. These run in the background."
 msgstr "把重複的動畫和劇集追蹤記錄合並回去，或把已追蹤的劇集遷移到你的預設劇集數據源。這些操作在後臺進行。"
@@ -5197,7 +5197,7 @@ msgid "Import the latest data from your connected account."
 msgstr "從已連接的帳戶匯入最新數據。"
 
 msgid "Import your MDBList lists as Floppy lists and keep them in sync. Get your API key from"
-msgstr "將你的 MDBList 清單匯入為 Floppy 清單並保持同步。API 密鑰可在此獲取："
+msgstr "將你的 MDBList 清單匯入為 Mediary 清單並保持同步。API 密鑰可在此獲取："
 
 msgid "Import your library using the selected preferences."
 msgstr "按所選的偏好設定匯入你的媒體庫。"
@@ -5221,7 +5221,7 @@ msgid "Include"
 msgstr "包含"
 
 msgid "Install Floppy"
-msgstr "安裝 Floppy"
+msgstr "安裝 Mediary"
 
 msgid "Install credential created:"
 msgstr "已建立安裝憑據："
@@ -5403,10 +5403,10 @@ msgid "Manage Account Connections"
 msgstr "管理帳戶關聯"
 
 msgid "Manage credentials and applications allowed to access your Floppy account."
-msgstr "管理可訪問你 Floppy 帳戶的憑據和應用。"
+msgstr "管理可訪問你 Mediary 帳戶的憑據和應用。"
 
 msgid "Manage the accounts on this Floppy instance."
-msgstr "管理此 Floppy 實例上的帳戶。"
+msgstr "管理此 Mediary 實例上的帳戶。"
 
 msgid "Manage your connected third-party accounts for easier sign-in."
 msgstr "管理已關聯的第三方帳戶，登入更方便。"
@@ -5591,7 +5591,7 @@ msgid "No imports in the last 7 days"
 msgstr "最近 7 天沒有匯入記錄"
 
 msgid "No install control anywhere? Serve the instance over HTTPS and open it in a full browser rather than an in-app one. Tracking still needs a connection to your Floppy server."
-msgstr "到處都找不到安裝選項？請透過 HTTPS 提供此實例，並在完整的瀏覽器（而非 App 內置瀏覽器）中打開。記錄數據仍需連接到你的 Floppy 伺服器。"
+msgstr "到處都找不到安裝選項？請透過 HTTPS 提供此實例，並在完整的瀏覽器（而非 App 內置瀏覽器）中打開。記錄數據仍需連接到你的 Mediary 伺服器。"
 
 msgid "No install credentials yet. The add-on URL uses your account token."
 msgstr "還沒有安裝憑據，插件 URL 使用的是你的帳戶令牌。"
@@ -5718,7 +5718,7 @@ msgid "Only affects your own account. Your watch history itself is not touched. 
 msgstr "隻影響你自己的帳戶。你的觀看歷史本身不會被改動，這裡只清除按天渲染的歷史快取。"
 
 msgid "Only approve a code you requested from a device or application you recognise. Floppy never gives the application your password."
-msgstr "只批准你自己在熟悉的設備或應用上申請的代碼。Floppy 絕不會把你的密碼交給應用。"
+msgstr "只批准你自己在熟悉的設備或應用上申請的代碼。Mediary 絕不會把你的密碼交給應用。"
 
 msgid "Only known provider image hosts are cached (including TMDB, TVDB, MyAnimeList, IGDB, Open Library, Hardcover, ComicVine, BoardGameGeek, MusicBrainz, Pocket Casts, iTunes, Kitsu, and AniList). Manual URLs, local services, placeholders, and unknown hosts stay unchanged."
 msgstr "只快取已知數據源的圖片主機（包括 TMDB、TVDB、MyAnimeList、IGDB、Open Library、Hardcover、ComicVine、BoardGameGeek、MusicBrainz、Pocket Casts、iTunes、Kitsu 和 AniList）。手動填寫的 URL、本地服務、佔位圖和未知主機保持不變。"
@@ -5883,7 +5883,7 @@ msgid "Provider search results (shared instance-wide)"
 msgstr "數據源搜尋結果（全實例共享）"
 
 msgid "Provider sign-in opens the secure browser session. Floppy never receives the provider password."
-msgstr "數據源登入會在安全的瀏覽器會話中進行。Floppy 不會接觸到你在該服務的密碼。"
+msgstr "數據源登入會在安全的瀏覽器會話中進行。Mediary 不會接觸到你在該服務的密碼。"
 
 msgid "Providers"
 msgstr "數據源"
@@ -5892,7 +5892,7 @@ msgid "Providers & Data"
 msgstr "數據源與數據"
 
 msgid "Proxy artwork from approved metadata providers through Floppy so browsers and API clients do not need direct access to those providers. Cached images use disk space and are removed automatically after 30 days without access."
-msgstr "透過 Floppy 代理來自認可元數據源的封面圖片，這樣瀏覽器和 API 客戶端無需直接訪問這些數據源。快取的圖片會佔用磁盤空間，30 天未被訪問後會自動刪除。"
+msgstr "透過 Mediary 代理來自認可元數據源的封面圖片，這樣瀏覽器和 API 客戶端無需直接訪問這些數據源。快取的圖片會佔用磁盤空間，30 天未被訪問後會自動刪除。"
 
 msgid "Public"
 msgstr "公開"
@@ -6054,7 +6054,7 @@ msgid "Reset saved value"
 msgstr "重置已儲存的值"
 
 msgid "Reset the saved value below, or correct the file before you restart Floppy."
-msgstr "請在下方重置已儲存的值，或在重啟 Floppy 前修正該檔案。"
+msgstr "請在下方重置已儲存的值，或在重啟 Mediary 前修正該檔案。"
 
 msgid "Reset type"
 msgstr "重置此類型"
@@ -6066,13 +6066,13 @@ msgid "Resource"
 msgstr "資源"
 
 msgid "Restore a Floppy backup"
-msgstr "恢復 Floppy 備份"
+msgstr "恢復 Mediary 備份"
 
 msgid "Restore backup"
 msgstr "恢復備份"
 
 msgid "Restore replaces tracked media, progress and history from a Floppy backup file."
-msgstr "恢復會用 Floppy 備份檔案中的內容替換已追蹤的作品、進度和歷史記錄。"
+msgstr "恢復會用 Mediary 備份檔案中的內容替換已追蹤的作品、進度和歷史記錄。"
 
 msgid "Restore this backup?"
 msgstr "恢復這個備份？"
@@ -6207,7 +6207,7 @@ msgid "Scope"
 msgstr "作用域"
 
 msgid "Scores are rounded to the nearest half-point (minimum 0.5). Your Floppy score is unchanged. Clearing a rating removes it from TMDb. TMDb may remove rated titles from its watchlist, depending on your TMDb account settings."
-msgstr "評分會四捨五入到最接近的 0.5 分（最低 0.5）。你在 Floppy 中的評分不變。清除評分會同時從 TMDb 移除。根據你的 TMDb 帳戶設定，TMDb 可能會把已評分的作品從其想看清單中移除。"
+msgstr "評分會四捨五入到最接近的 0.5 分（最低 0.5）。你在 Mediary 中的評分不變。清除評分會同時從 TMDb 移除。根據你的 TMDb 帳戶設定，TMDb 可能會把已評分的作品從其想看清單中移除。"
 
 msgid "Search"
 msgstr "搜尋"
@@ -6240,10 +6240,10 @@ msgid "Search your owned and collaborator lists. Smart lists are included here t
 msgstr "搜尋你擁有的和參與協作的清單，也包括智能清單。"
 
 msgid "Searching for Floppy servers…"
-msgstr "正在查找 Floppy 伺服器…"
+msgstr "正在查找 Mediary 伺服器…"
 
 msgid "Searching your local network for Floppy servers…"
-msgstr "正在本地網絡中查找 Floppy 伺服器…"
+msgstr "正在本地網絡中查找 Mediary 伺服器…"
 
 msgid "See the release page for what changed."
 msgstr "查看發佈頁面瞭解更新內容。"
@@ -6275,7 +6275,7 @@ msgid "Send the movies and episodes you watch, your statuses and your ratings to
 msgstr "把你看過的電影和劇集分集、你的狀態和評分發送到 WeTrakr。每條觀看記錄都會保留你的觀看日期。匯入的記錄不會自動發送。"
 
 msgid "Send your movie, show and episode ratings to your TMDb account. Season ratings stay in Floppy."
-msgstr "把你對電影、劇集和單集的評分發送到你的 TMDb 帳戶。季評分只保留在 Floppy 中。"
+msgstr "把你對電影、劇集和單集的評分發送到你的 TMDb 帳戶。季評分只保留在 Mediary 中。"
 
 msgid "Sending"
 msgstr "發送中"
@@ -6314,7 +6314,7 @@ msgid "Service worker"
 msgstr "Service Worker"
 
 msgid "Service workers and the static cache belong to the browser app. They keep static assets available when the network is slow; tracking data still needs your Floppy server."
-msgstr "Service Worker 和靜態快取屬於瀏覽器端應用。網絡較慢時，它們能讓靜態資源保持可用；但記錄數據仍需連接你的 Floppy 伺服器。"
+msgstr "Service Worker 和靜態快取屬於瀏覽器端應用。網絡較慢時，它們能讓靜態資源保持可用；但記錄數據仍需連接你的 Mediary 伺服器。"
 
 msgid "Set a new password"
 msgstr "設定新密碼"
@@ -6401,7 +6401,7 @@ msgid "Sign in"
 msgstr "登入"
 
 msgid "Sign in to this service from the app. You approve Floppy on the service, then return here."
-msgstr "在 App 中登入此服務。在該服務上批准 Floppy 後回到這裡。"
+msgstr "在 App 中登入此服務。在該服務上批准 Mediary 後回到這裡。"
 
 msgid "Sign in to your account"
 msgstr "登入你的帳戶"
@@ -6410,7 +6410,7 @@ msgid "Sign-ups are disabled."
 msgstr "註冊已關閉。"
 
 msgid "Signed in. Continue to Floppy."
-msgstr "已登入，繼續前往 Floppy。"
+msgstr "已登入，繼續前往 Mediary。"
 
 msgid "Signing in…"
 msgstr "正在登入…"
@@ -6486,7 +6486,7 @@ msgid "Stored"
 msgstr "已存儲"
 
 msgid "Stored under the Floppy data directory."
-msgstr "儲存在 Floppy 數據目錄中。"
+msgstr "儲存在 Mediary 數據目錄中。"
 
 msgid "Subject"
 msgstr "項目"
@@ -6606,13 +6606,13 @@ msgid "This import mode is not supported by this provider."
 msgstr "該數據源不支援此匯入方式。"
 
 msgid "This is the one shared cache here. Clearing it affects every user on this Floppy instance, not just you."
-msgstr "這是此處唯一的共享快取。清除它會影響這個 Floppy 實例上的所有用戶，而不只是你。"
+msgstr "這是此處唯一的共享快取。清除它會影響這個 Mediary 實例上的所有用戶，而不只是你。"
 
 msgid "This is you"
 msgstr "這是你"
 
 msgid "This must be run from a terminal with access to the Floppy container. It cannot be done from this UI."
-msgstr "必須在能訪問 Floppy 容器的終端中運行，無法在此界面中完成。"
+msgstr "必須在能訪問 Mediary 容器的終端中運行，無法在此界面中完成。"
 
 #, python-format
 msgid "This permanently deletes every %(label)s entry in your account."
@@ -6661,7 +6661,7 @@ msgid "Title overflow"
 msgstr "標題過長時"
 
 msgid "To reach Floppy away from your home network, configure a secure externally reachable address with a Cloudflare Tunnel, VPN, or another method, then enter that address here."
-msgstr "要在家庭網絡之外訪問 Floppy，請透過 Cloudflare Tunnel、VPN 或其他方式配置一個安全的外網地址，然後在這裡填寫。"
+msgstr "要在家庭網絡之外訪問 Mediary，請透過 Cloudflare Tunnel、VPN 或其他方式配置一個安全的外網地址，然後在這裡填寫。"
 
 msgid "Toggle media type headers"
 msgstr "切換作品類型標題"
@@ -6738,13 +6738,13 @@ msgid "Uploading"
 msgstr "正在上傳"
 
 msgid "Use a Seerr webhook to automatically add requested/approved media into Floppy."
-msgstr "使用 Seerr Webhook，自動將已請求/已批准的作品添加到 Floppy。"
+msgstr "使用 Seerr Webhook，自動將已請求/已批准的作品添加到 Mediary。"
 
 msgid "Use an integer from 1 through 65535."
 msgstr "請輸入 1 到 65535 之間的整數。"
 
 msgid "Use an integer from 1 through 65535. Saving changes the next listener value. It does not restart Floppy."
-msgstr "請輸入 1 到 65535 之間的整數。儲存只會更改下次使用的監聽端口，不會重啟 Floppy。"
+msgstr "請輸入 1 到 65535 之間的整數。儲存只會更改下次使用的監聽端口，不會重啟 Mediary。"
 
 msgid "Use authenticator code instead"
 msgstr "改用身份驗證器驗證碼"
@@ -6804,7 +6804,7 @@ msgid "Waiting for approval…"
 msgstr "等待批准…"
 
 msgid "Waiting for you to authorize Floppy…"
-msgstr "正在等待你授權 Floppy…"
+msgstr "正在等待你授權 Mediary…"
 
 msgid "Watched-state sync"
 msgstr "觀看狀態同步"
@@ -6834,10 +6834,10 @@ msgid "Webhook URL"
 msgstr "Webhook URL"
 
 msgid "Welcome to Floppy: create your first account"
-msgstr "歡迎使用 Floppy：建立你的第一個帳戶"
+msgstr "歡迎使用 Mediary：建立你的第一個帳戶"
 
 msgid "Welcome to Floppy: set up your account to get started"
-msgstr "歡迎使用 Floppy：設定你的帳戶以開始使用"
+msgstr "歡迎使用 Mediary：設定你的帳戶以開始使用"
 
 msgid "What's new"
 msgstr "新功能"
@@ -6852,10 +6852,10 @@ msgid "Wrap onto multiple lines"
 msgstr "換行顯示"
 
 msgid "You are a Superuser. You have full administrative access to this Floppy instance."
-msgstr "你是超級用戶，擁有此 Floppy 實例的全部管理權限。"
+msgstr "你是超級用戶，擁有此 Mediary 實例的全部管理權限。"
 
 msgid "You are a regular user. Superuser access grants full administrative control over this Floppy instance."
-msgstr "你是普通用戶。超級用戶擁有此 Floppy 實例的全部管理權限。"
+msgstr "你是普通用戶。超級用戶擁有此 Mediary 實例的全部管理權限。"
 
 msgid "You are the only superuser. Promote another account before deleting this one."
 msgstr "你是唯一的超級用戶。刪除此帳戶前，請先將另一個帳戶提升為超級用戶。"
@@ -6914,7 +6914,7 @@ msgid "Zero ratings"
 msgstr "零分評分"
 
 msgid "controls this instance. This form cannot replace it. Change or remove the environment variable, then restart Floppy."
-msgstr "正在控制此實例，此表單無法替代它。請修改或移除該環境變量，然後重啟 Floppy。"
+msgstr "正在控制此實例，此表單無法替代它。請修改或移除該環境變量，然後重啟 Mediary。"
 
 msgid "has the iOS and Android steps."
 msgstr "，其中有 iOS 和 Android 的步驟。"
@@ -6947,10 +6947,10 @@ msgid "{tag} release page on GitHub"
 msgstr "GitHub 上的 {tag} 發佈頁面"
 
 msgid "• For a normal host-port change, keep Floppy on 8000 and map another host port, for example 9000:8000."
-msgstr "• 如果只是更改主機端口，請讓 Floppy 保持在 8000，並映射另一個主機端口，例如 9000:8000。"
+msgstr "• 如果只是更改主機端口，請讓 Mediary 保持在 8000，並映射另一個主機端口，例如 9000:8000。"
 
 msgid "• If Floppy shares another container's network namespace, publish the selected port on the container that owns that namespace."
-msgstr "• 如果 Floppy 共用另一個容器的網絡命名空間，請在擁有該命名空間的容器上發佈所選端口。"
+msgstr "• 如果 Mediary 共用另一個容器的網絡命名空間，請在擁有該命名空間的容器上發佈所選端口。"
 
 msgid "• If the internal listener must move, use the same target in the container mapping, for example 9000:9000."
 msgstr "• 如果必須更改內部監聽端口，容器映射中也要使用相同的目標端口，例如 9000:9000。"
@@ -7222,3 +7222,121 @@ msgstr "暫無電影數據。"
 msgid "%(count)s day"
 msgid_plural "%(count)s days"
 msgstr[0] "%(count)s 天"
+
+#, python-format
+msgid "%(left)s remaining (%(time)s)"
+msgstr "還剩 %(left)s 集（%(time)s）"
+
+msgid "Digital"
+msgstr "數位版"
+
+msgid "Physical"
+msgstr "實體版"
+
+msgid "Every 2 days"
+msgstr "每 2 天"
+
+msgid "Release year"
+msgstr "發行年份"
+
+msgid "Refresh Discover and the calendar, and hide Discover items."
+msgstr "刷新發現頁和日曆，並隱藏發現頁中的條目。"
+
+msgid "Download exports."
+msgstr "下載匯出檔案。"
+
+msgid "Read import activity."
+msgstr "讀取匯入動態。"
+
+msgid "Start imports."
+msgstr "發起匯入。"
+
+msgid "Read lists, list items, collaborators, and list activity."
+msgstr "讀取清單、清單條目、協作者和清單動態。"
+
+msgid "Read provider preferences and item metadata."
+msgstr "讀取數據源偏好和條目元數據。"
+
+msgid "Change item metadata, artwork, and provider preferences."
+msgstr "修改條目元數據、封面和數據源偏好。"
+
+msgid "Read artists, albums, and tracks."
+msgstr "讀取藝人、專輯和曲目。"
+
+msgid "Change music library entries and plays."
+msgstr "修改音樂庫條目和收聽記錄。"
+
+msgid "Read podcast shows and episodes."
+msgstr "讀取播客節目和單集。"
+
+msgid "Change podcast subscriptions and play state."
+msgstr "修改播客訂閱和收聽狀態。"
+
+msgid "Read resume positions and the now-playing state."
+msgstr "讀取續播位置和當前播放狀態。"
+
+msgid "Create, update, and clear resume positions."
+msgstr "建立、更新和清除續播位置。"
+
+msgid "Submit playback events."
+msgstr "提交播放事件。"
+
+msgid "Read statistics."
+msgstr "讀取統計。"
+
+msgid "Trigger a statistics recomputation."
+msgstr "觸發統計重新計算。"
+
+msgid "Read sync connections, change feeds, and conflicts."
+msgstr "讀取同步連接、變更流和衝突。"
+
+msgid "Resolve sync conflicts."
+msgstr "解決同步衝突。"
+
+msgid "Read saved items, watched state, and consumption history."
+msgstr "讀取已儲存的條目、觀看狀態和記錄歷史。"
+
+msgid "Change saved items, watched state, tags, and history."
+msgstr "修改已儲存的條目、觀看狀態、標籤和歷史記錄。"
+
+msgid "Read Discover rows, the home surface, search, and the calendar."
+msgstr "讀取發現頁各行、首頁、搜尋和日曆。"
+
+msgid "Change lists, list membership, ordering, and recommendations."
+msgstr "修改清單、清單成員、排序和推薦。"
+
+msgid "Read preferences, saved views, sidebar, and notification settings."
+msgstr "讀取偏好、已儲存的視圖、側邊欄和通知設定。"
+
+msgid "Change preferences, saved views, sidebar, and notification settings."
+msgstr "修改偏好、已儲存的視圖、側邊欄和通知設定。"
+
+msgid "Awful"
+msgstr "糟透了"
+
+msgid "Really bad"
+msgstr "很差"
+
+msgid "Weak"
+msgstr "不太行"
+
+msgid "Meh"
+msgstr "平平"
+
+msgid "Just okay"
+msgstr "還行"
+
+msgid "Decent"
+msgstr "不錯"
+
+msgid "Pretty good"
+msgstr "挺好"
+
+msgid "Great"
+msgstr "很棒"
+
+msgid "Superb"
+msgstr "極佳"
+
+msgid "A masterpiece"
+msgstr "神作"

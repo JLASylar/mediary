@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 // The filter toolbar's options, in the shape the media list uses. A sort plus its
 // direction maps to the server's least/most orders ("asc" is least first).
 export const progressSorts = [
-  { value: 'time_left', label: 'Time left' },
+  { value: 'time_left', label: 'Time Left' },
   { value: 'episodes_left', label: 'Episodes left' },
 ];
 export const progressStatuses = [

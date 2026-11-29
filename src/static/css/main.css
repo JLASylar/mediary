@@ -1799,10 +1799,22 @@
       border-color: color-mix(in oklab, var(--color-emerald-400) 18%, transparent);
     }
   }
+  .border-emerald-400\/20 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 20%, transparent);
+    }
+  }
   .border-emerald-400\/28 {
     border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 28%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-emerald-400) 28%, transparent);
+    }
+  }
+  .border-emerald-400\/30 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 30%, transparent);
     }
   }
   .border-emerald-500\/30 {
@@ -7453,6 +7465,9 @@ html.light .theme-toggle-icon-moon {
   margin-bottom: 0;
 }
 .detail-progress-card-slot, .detail-personal-score-card, .detail-score-card-nav {
+  display: none;
+}
+.md-rate-num, .md-rate-word, .md-rate-meter {
   display: none;
 }
 .detail-score-card-row {

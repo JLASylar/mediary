@@ -13,6 +13,7 @@ from django.db.models import (
     When,
 )
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from app import config
 from app.models import TV, Anime, Item, MediaTypes, Season, Sources, Status
@@ -43,8 +44,8 @@ class ReleaseTypes(models.TextChoices):
     The main release is stored with a blank release type.
     """
 
-    DIGITAL = "digital", "Digital"
-    PHYSICAL = "physical", "Physical"
+    DIGITAL = "digital", _("Digital")
+    PHYSICAL = "physical", _("Physical")
 
 
 # Any release date before this year is a placeholder, not a real release.
