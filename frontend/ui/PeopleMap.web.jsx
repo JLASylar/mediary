@@ -62,28 +62,24 @@ class RadialMap {
   build(center) {
     const { S } = this;
     const R1 = S * 0.285; const R2 = S * (this.small ? 0.415 : 0.445);
-    const centreIsPerson = center.startsWith('p:');
-    // Ring one: a title's people who also appear elsewhere first; a person's titles.
-    let all1 = this.nb(center).filter(id => this.graph.people.has(id) || this.graph.titles.has(id));
-    if (!centreIsPerson) {
-      const shared = all1.filter(id => (this.graph.people.get(id)?.count || 0) >= 2);
-      all1 = shared.length >= 3 ? shared : all1;
-    }
-    all1.sort((a, b) => this.rank(b) - this.rank(a));
-    const r1 = all1.slice(0, this.small ? 10 : 14);
+    // The server picks both rings for a centre (a fixed number of people round a
+    // title, a bounded second ring); the map draws that selection as it is.
+    const view = this.graph.views?.get(center) || { ring: this.nb(center), links: [] };
+    const all1 = view.ring.filter(id => this.graph.people.has(id) || this.graph.titles.has(id));
+    const r1 = all1.slice(0, this.small ? 10 : 12);
     const in1 = new Set(r1);
     const nodes = new Map();
     nodes.set(center, { id: center, ring: 0, x: 0, y: 0 });
     r1.forEach((id, i) => { const a = -Math.PI / 2 + (i / r1.length) * Math.PI * 2; nodes.set(id, { id, ring: 1, a, x: Math.cos(a) * R1, y: Math.sin(a) * R1 }); });
-    const cap = Math.max(1, Math.min(4, Math.floor((this.small ? 22 : 34) / Math.max(1, r1.length))));
     const r2 = new Map(); const edges = r1.map(id => [center, id]);
-    for (const id of r1) {
-      let taken = 0;
-      const next = this.nb(id).filter(n2 => n2 !== center && !in1.has(n2) && (this.graph.titles.has(n2) || (this.graph.people.get(n2)?.count || 0) >= 2));
-      for (const n2 of next.sort((a, b) => this.rank(b) - this.rank(a))) {
-        if (!r2.has(n2)) { if (taken >= cap) continue; r2.set(n2, []); taken += 1; }
-        r2.get(n2).push(id); edges.push([id, n2]);
-      }
+    const limit = this.small ? 14 : 20;
+    for (const [a, b] of view.links) {
+      const inner = in1.has(a) ? a : in1.has(b) ? b : null;
+      const outer = inner === a ? b : a;
+      if (!inner || outer === center || in1.has(outer)) continue;
+      if (!this.graph.people.has(outer) && !this.graph.titles.has(outer)) continue;
+      if (!r2.has(outer)) { if (r2.size >= limit) continue; r2.set(outer, []); }
+      r2.get(outer).push(inner); edges.push([inner, outer]);
     }
     // Ring-two angle = circular mean of its parents, then relaxed so nothing overlaps.
     const list = [...r2.entries()].map(([id, ps]) => { let sx = 0; let sy = 0; for (const p of ps) { sx += Math.cos(nodes.get(p).a); sy += Math.sin(nodes.get(p).a); } return { id, a: Math.atan2(sy, sx), ps }; });
@@ -98,7 +94,7 @@ class RadialMap {
       }
     }
     for (const L of list) nodes.set(L.id, { id: L.id, ring: 2, a: L.a, x: Math.cos(L.a) * R2, y: Math.sin(L.a) * R2, ps: L.ps });
-    return { center, nodes, edges, more: all1.length - r1.length, R1, R2 };
+    return { center, nodes, edges, more: 0, R1, R2 };
   }
 
   size() {

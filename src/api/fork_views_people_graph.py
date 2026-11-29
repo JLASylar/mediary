@@ -27,9 +27,32 @@ CREDITED_TYPES = {
     "anime": "anime",
     "game": "game",
 }
-CENTRE_PEOPLE_LIMIT = 40
-PERSON_TITLES_LIMIT = 60
 LIBRARY_PEOPLE_LIMIT = 400
+
+# The detail-page map is a fixed-size picture: the same number of people round a
+# title whatever the size of its credits, and a bounded second ring. Only the
+# principal cast and the people who shaped the work are drawn; a film's two
+# hundred stunt, effects and sound credits made the map dense on one title and
+# empty on the next.
+RING_ONE = 12  # people round a title
+RING_ONE_BILLED = 6  # of those, the top-billed cast that always appear
+RING_ONE_CREW = 2  # and the lead director / creator / writer / composer
+CAST_POOL = 24  # billing depth searched for people shared with other titles
+TITLES_PER_PERSON = 3  # second ring: other tracked titles drawn per person
+RING_TWO = 20  # second ring, in total
+PERSON_TITLES = 16  # titles round a person
+PERSON_COWORKERS = 14  # second ring round a person
+KEY_JOBS = (
+    "Director", "Series Director", "Creator", "Writer", "Screenplay", "Story",
+    "Original Story", "Novel", "Comic Book", "Series Composition",
+    "Original Music Composer", "Music",
+)
+JOB_RANK = {job: index for index, job in enumerate(KEY_JOBS)}
+PRINCIPAL = (
+    Q(role_type="cast", sort_order__lt=CAST_POOL)
+    | Q(role_type="cast", sort_order__isnull=True)
+    | Q(role_type="crew", role__in=KEY_JOBS)
+)
 
 
 def item_key(media_type, source, media_id):
@@ -104,8 +127,8 @@ def item_has_shared_people(user, media_type, source, media_id):
         return False
     person_ids = list(
         ItemPersonCredit.objects.filter(
-            item__media_type=media_type, item__source=source, item__media_id=media_id,
-        ).values_list("person_id", flat=True).distinct()[:CENTRE_PEOPLE_LIMIT * 2]
+            PRINCIPAL, item__media_type=media_type, item__source=source, item__media_id=media_id,
+        ).values_list("person_id", flat=True).distinct()[:200]
     )
     if not person_ids:
         return False
@@ -194,52 +217,78 @@ class PeopleGraphView(drf_views.APIView):
             return Response({"detail": "Unknown item."}, status=404)
         tracked = _tracked_filter(request.user, CREDITED_TYPES)
         credits = list(
-            ItemPersonCredit.objects.filter(item=centre).select_related("person")
+            ItemPersonCredit.objects.filter(PRINCIPAL, item=centre).select_related("person")
             .order_by("sort_order", "person__name")
         )
         people_by_id = {}
         roles = defaultdict(list)
+        cast, crew = [], []
         for credit in credits:
-            people_by_id.setdefault(credit.person_id, credit.person)
+            if credit.person_id not in people_by_id:
+                people_by_id[credit.person_id] = credit.person
+                (cast if credit.role_type == "cast" else crew).append(credit.person_id)
             roles[credit.person_id].append((credit.role, credit.department))
-        counts = _counts(list(people_by_id), tracked)
-        ranked = sorted(people_by_id, key=lambda pid: -counts.get(pid, 0))[:CENTRE_PEOPLE_LIMIT]
-        links = []
-        titles = {}
+        # A series credits a director per episode: keep the lead of each job.
+        crew.sort(key=lambda pid: min(JOB_RANK.get(role, 99) for role, _ in roles[pid]))
+        cast = cast[:CAST_POOL]
+        crew = crew[:8]
+        counts = _counts(cast + crew, tracked)
+        # Always the top of the bill and the lead makers; the remaining places go
+        # first to whoever links this title to others in the library, then by billing.
+        ring = cast[:RING_ONE_BILLED] + crew[:RING_ONE_CREW]
+        rest = [pid for pid in cast[RING_ONE_BILLED:] + crew[RING_ONE_CREW:]]
+        order = {pid: index for index, pid in enumerate(rest)}
+        rest.sort(key=lambda pid: (-min(counts.get(pid, 0), 2), -counts.get(pid, 0), order[pid]))
+        ring += rest[:max(0, RING_ONE - len(ring))]
+
         centre_payload = _title_payload(centre, request.user)
-        titles[centre_payload["key"]] = centre_payload
-        people = []
-        for pid in ranked:
+        titles = {centre_payload["key"]: centre_payload}
+        people, links = [], []
+        person_keys = {}
+        for pid in ring:
             role, department = _main_role(roles[pid])
             payload = _person_payload(people_by_id[pid], counts.get(pid, 0), role, department)
+            person_keys[pid] = payload["key"]
             people.append(payload)
             links.append([payload["key"], centre_payload["key"]])
-        # Ring two: the other tracked titles of the people who are shared.
-        shared = [pid for pid in ranked if counts.get(pid, 0) >= 2]
-        others = (
+
+        # Ring two: other tracked titles of the people drawn. Titles that several
+        # of them share come first (those are the relationships), then recent ones.
+        shared = [pid for pid in ring if counts.get(pid, 0) >= 2]
+        pairs = set(
             ItemPersonCredit.objects.filter(person_id__in=shared)
             .filter(item__in=Item.objects.filter(tracked).exclude(pk=centre.pk).values("pk"))
-            .select_related("item", "person")
-            .order_by("-item__release_datetime")
+            .values_list("person_id", "item_id")
+        )
+        by_item = defaultdict(list)
+        for person_id, item_id in pairs:
+            by_item[item_id].append(person_id)
+        items = {item.pk: item for item in Item.objects.filter(pk__in=list(by_item))}
+        ranked = sorted(
+            by_item,
+            key=lambda pk: (
+                -len(by_item[pk]),
+                -(items[pk].release_datetime.timestamp() if items[pk].release_datetime else 0),
+                pk,
+            ),
         )
         per_person = Counter()
-        seen_links = set()
-        person_keys = {pid: f"p:{people_by_id[pid].source}:{people_by_id[pid].source_person_id}" for pid in shared}
-        for credit in others:
-            if per_person[credit.person_id] >= PERSON_TITLES_LIMIT:
+        for pk in ranked:
+            if len(titles) > RING_TWO:
+                break
+            open_people = [pid for pid in by_item[pk] if per_person[pid] < TITLES_PER_PERSON]
+            if not open_people:
                 continue
-            payload = titles.get("t:" + item_key(credit.item.media_type, credit.item.source, credit.item.media_id))
-            if payload is None:
-                payload = _title_payload(credit.item, request.user)
-                titles[payload["key"]] = payload
-            link = (person_keys[credit.person_id], payload["key"])
-            if link in seen_links:
+            payload = _title_payload(items[pk], request.user)
+            if payload["key"] in titles:
                 continue
-            seen_links.add(link)
-            per_person[credit.person_id] += 1
-            links.append(list(link))
+            titles[payload["key"]] = payload
+            for pid in by_item[pk]:
+                per_person[pid] += 1
+                links.append([person_keys[pid], payload["key"]])
         return Response({
             "center": centre_payload["key"],
+            "ring": [person["key"] for person in people],
             "titles": list(titles.values()),
             "people": people,
             "links": links,
@@ -262,41 +311,43 @@ class PeopleGraphView(drf_views.APIView):
         for credit in credits:
             items.setdefault(credit.item_id, credit.item)
             roles.append((credit.role, credit.department))
-        items = dict(list(items.items())[:PERSON_TITLES_LIMIT])
+        total = len(items)
+        items = dict(list(items.items())[:PERSON_TITLES])
         role, department = _main_role(roles)
-        centre = _person_payload(person, len(items), role, department)
+        centre = _person_payload(person, total, role, department)
         titles = {}
         links = []
         for item in items.values():
             payload = _title_payload(item, request.user)
             titles[item.pk] = payload
             links.append([centre["key"], payload["key"]])
-        # Ring two: other people on these titles who also appear elsewhere in the library.
+        # Ring two: the principal people of these titles who worked with this
+        # person most often (and appear on at least two tracked titles).
         co_credits = list(
-            ItemPersonCredit.objects.filter(item_id__in=list(items))
+            ItemPersonCredit.objects.filter(PRINCIPAL, item_id__in=list(items))
             .exclude(person=person)
-            .select_related("person")
+            .values_list("person_id", "item_id", "role", "department")
         )
-        co_people = {credit.person_id: credit.person for credit in co_credits}
-        counts = _counts(list(co_people), tracked)
+        together = defaultdict(set)
         co_roles = defaultdict(list)
-        for credit in co_credits:
-            co_roles[credit.person_id].append((credit.role, credit.department))
+        for person_pk, item_pk, co_role, co_department in co_credits:
+            together[person_pk].add(item_pk)
+            co_roles[person_pk].append((co_role, co_department))
+        counts = _counts(list(together), tracked)
+        chosen = sorted(
+            (pk for pk in together if counts.get(pk, 0) >= 2),
+            key=lambda pk: (-len(together[pk]), -counts.get(pk, 0), pk),
+        )[:PERSON_COWORKERS]
         people = [centre]
-        seen = set()
-        for credit in co_credits:
-            if counts.get(credit.person_id, 0) < 2:
-                continue
-            other = co_people[credit.person_id]
-            if credit.person_id not in seen:
-                seen.add(credit.person_id)
-                o_role, o_department = _main_role(co_roles[credit.person_id])
-                people.append(_person_payload(other, counts[credit.person_id], o_role, o_department))
-            link = [f"p:{other.source}:{other.source_person_id}", titles[credit.item_id]["key"]]
-            if link not in links:
-                links.append(link)
+        for other in Person.objects.filter(pk__in=chosen):
+            o_role, o_department = _main_role(co_roles[other.pk])
+            payload = _person_payload(other, counts[other.pk], o_role, o_department)
+            people.append(payload)
+            for item_pk in sorted(together[other.pk]):
+                links.append([payload["key"], titles[item_pk]["key"]])
         return Response({
             "center": centre["key"],
+            "ring": [title["key"] for title in titles.values()],
             "titles": list(titles.values()),
             "people": people,
             "links": links,

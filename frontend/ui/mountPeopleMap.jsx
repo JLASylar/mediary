@@ -24,7 +24,7 @@ function storage(value) {
 }
 
 function newGraph() {
-  return { titles: new Map(), people: new Map(), adj: new Map(), ready: new Set() };
+  return { titles: new Map(), people: new Map(), adj: new Map(), ready: new Set(), views: new Map() };
 }
 
 function link(graph, a, b) {
@@ -41,7 +41,9 @@ function merge(graph, body) {
     graph.people.set(p.key, { ...known, ...p, count: Math.max(p.count || 0, known?.count || 0) });
   }
   for (const [a, b] of body.links || []) link(graph, a, b);
-  if (body.center) graph.ready.add(body.center);
+  // Each centre keeps the rings the server chose for it, so a map looks the same
+  // however many other centres have been visited (and merged) before it.
+  if (body.center) { graph.ready.add(body.center); graph.views.set(body.center, { ring: body.ring || [], links: body.links || [] }); }
 }
 
 function Adapter({ host, props }) {
