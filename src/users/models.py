@@ -242,6 +242,7 @@ class ThemeChoices(models.TextChoices):
     """Choices for UI theme preference."""
 
     SYSTEM = "system", _("System default")
+    MEDIARY = "mediary", _("Mediary")
     LIGHT = "light", _("Light")
     DARK = "dark", _("Dark")
     CATPPUCCIN_MOCHA = "catppuccin_mocha", _("Catppuccin Mocha")
@@ -1208,7 +1209,7 @@ class User(AbstractUser):
 
     theme = models.CharField(
         max_length=20,
-        default=ThemeChoices.SYSTEM,
+        default=ThemeChoices.MEDIARY,
         choices=ThemeChoices.choices,
     )
 

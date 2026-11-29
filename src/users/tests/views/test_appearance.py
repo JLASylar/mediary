@@ -94,7 +94,7 @@ class AppearanceViewTests(TestCase):
 
         self.assertRedirects(response, reverse("appearance"))
         self.user.refresh_from_db()
-        self.assertEqual(self.user.theme, "system")
+        self.assertEqual(self.user.theme, "mediary")
 
     def test_appearance_rejects_unknown_sections_without_partial_save(self):
         response = self.client.post(
@@ -110,7 +110,7 @@ class AppearanceViewTests(TestCase):
 
         self.assertRedirects(response, reverse("appearance"))
         self.user.refresh_from_db()
-        self.assertEqual(self.user.theme, "system")
+        self.assertEqual(self.user.theme, "mediary")
         self.assertEqual(self.user.detail_page_layouts, {})
 
     def test_custom_theme_is_rendered_as_safe_css_variables(self):

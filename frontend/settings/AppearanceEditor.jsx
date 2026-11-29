@@ -55,6 +55,7 @@ const defaultLabels = {
 
 const presetSwatches = {
   system: '#d4d4d8',
+  mediary: '#f2b33d',
   light: '#f4f4f5',
   dark: '#3f3f46',
   catppuccin_mocha: '#cba6f7',

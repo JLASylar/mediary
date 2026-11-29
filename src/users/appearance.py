@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 
 THEME_PRESETS = {
     "system": {"label": "System default"},
+    "mediary": {"label": "Mediary"},
     "light": {"label": "Light"},
     "dark": {"label": "Dark"},
     "catppuccin_mocha": {"label": "Catppuccin Mocha"},

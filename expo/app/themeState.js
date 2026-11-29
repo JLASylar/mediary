@@ -1,6 +1,6 @@
 // Theme resolution shared by every platform. Pure JavaScript: no react-native
 // import, so it is unit tested. The six states of docs/architecture/theming.md
-// are `system`, `light`, `dark`, the ten presets and `custom`; only `system`
+// are `system`, `light`, `dark`, the eleven presets and `custom`; only `system`
 // follows the operating system, everything else is explicit.
 //
 // Token values for presets come from src/static/css/input.css (the html.<preset>
@@ -51,6 +51,7 @@ function preset(background, surface, surfaceStrong, surfaceMuted, border, text, 
 }
 
 export const PRESETS = {
+  mediary: preset('#0e0f13', '#17181d', '#22232a', '#24252c', '#1f2026', '#f5f1e8', '#ddd7cb', '#a39d90', '#f2b33d', '#14110a', '#f2c86b'),
   catppuccin_mocha: preset('#1e1e2e', '#313244', '#45475a', '#45475a', '#45475a', '#cdd6f4', '#bac2de', '#a6adc8', '#cba6f7', '#11111b', '#89b4fa'),
   dracula: preset('#282a36', '#343746', '#44475a', '#44475a', '#44475a', '#f8f8f2', '#e2e2dc', '#b7bdd5', '#bd93f9', '#21222c', '#8be9fd'),
   nord: preset('#2e3440', '#3b4252', '#434c5e', '#4c566a', '#3b4252', '#eceff4', '#d8dee9', '#b9c1d0', '#88c0d0', '#242933', '#81a1c1'),
@@ -65,6 +66,7 @@ export const PRESETS = {
 export const BASIC_THEMES = ['system', 'light', 'dark'];
 
 const PRESET_SURFACES = Object.fromEntries([
+  ['mediary', '#33343c', '#131418', '#111216', '#0b0c0f'],
   ['catppuccin_mocha', '#585b70', '#181825', '#181825', '#11111b'],
   ['dracula', '#6272a4', '#21222c', '#21222c', '#21222c'],
   ['nord', '#4c566a', '#2b303b', '#242933', '#242933'],

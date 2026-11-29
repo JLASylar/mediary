@@ -13,13 +13,16 @@ plus Projector and Video Store. `base.html` writes every explicit choice onto
 the root element:
 
 ```html
-<html class="{% if user.theme != 'system' %}{{ user.theme }}{% endif %}">
+<html class="{% if user.theme != 'system' %}{{ user.theme }}{% else %}mediary{% endif %}">
 ```
 
-`system` writes no class, which lets the operating system preference decide.
-
-Only `system` follows the operating system preference. Presets and the custom
-palette are explicit states. Any token change must be checked in every state.
+Mediary fork: the `mediary` preset (dark cinematic, amber accent, Noto Sans SC
+body + Oswald display, both self-hosted under `static/fonts/`) is the model
+default, and `system` (plus signed-out pages) renders it on the web instead of
+following the operating system. The `:root` / light media-query blocks below
+still exist for pages outside `base.html`. Expo has the preset but still maps
+`system` to the OS scheme. Presets and the custom palette are explicit states.
+Any token change must be checked in every state.
 
 ## Tokens
 

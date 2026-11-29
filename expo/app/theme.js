@@ -34,6 +34,7 @@ export const themeSwatches = Object.fromEntries([
   ['system', LIGHT.background, DARK.background, 0.5],
   ['light', LIGHT.background, '#4f46e5', 0.65],
   ['dark', DARK.background, DARK.accent, 0.65],
+  ['mediary', PRESETS.mediary.background, PRESETS.mediary.accent, 0.65],
   ['catppuccin_mocha', PRESETS.catppuccin_mocha.background, PRESETS.catppuccin_mocha.accent, 0.52, PRESETS.catppuccin_mocha.link, 0.76],
   ['dracula', PRESETS.dracula.background, PRESETS.dracula.accent, 0.52, '#ff79c6', 0.76],
   ['nord', PRESETS.nord.background, PRESETS.nord.accent, 0.52, PRESETS.nord.text, 0.76],

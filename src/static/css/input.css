@@ -1,5 +1,25 @@
 @import "tailwindcss" source("../../");
 @source not "../ui";
+@import "../fonts/noto-sans-sc/noto-sans-sc.css";
+
+/* Mediary display face: Oswald (OFL-1.1, src/static/fonts/oswald/OFL.txt), self-hosted. */
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("../fonts/oswald/oswald-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("../fonts/oswald/oswald-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @theme {
   --breakpoint-xs: 30rem;
@@ -201,7 +221,7 @@ html[data-safari-rail] .detail-mobile-hero__backdrop {
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not(.light):not(.dark):not(.catppuccin_mocha):not(.dracula):not(.nord):not(.gruvbox):not(.oled):not(.glass):not(.plex):not(.projector):not(.video_store):not(.custom) {
+  :root:not(.mediary):not(.light):not(.dark):not(.catppuccin_mocha):not(.dracula):not(.nord):not(.gruvbox):not(.oled):not(.glass):not(.plex):not(.projector):not(.video_store):not(.custom) {
     --color-surface: #ffffff;
     --color-surface-strong: #f1f3f5;
     --color-surface-hover: #e9ecef;
@@ -559,6 +579,54 @@ html.video_store {
   --color-accent-contrast: #090b1d;
   --color-link: #58e1d4;
   --color-link-hover: #9af4eb;
+}
+
+/* Mediary (the default): dark cinematic, one amber accent, hairline borders. */
+html.mediary {
+  --theme-radius: 10px;
+  --motion-duration: 240ms;
+  --motion-distance: 4px;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: "Oswald", "Noto Sans SC", ui-sans-serif, sans-serif;
+  --color-page-bg: #0e0f13;
+  --color-sidebar: #0b0c0f;
+  --color-surface: #17181d;
+  --color-surface-strong: #22232a;
+  --color-surface-hover: #2b2c34;
+  --color-panel: #131418;
+  --color-surface-alt: #1c1d23;
+  --color-surface-muted: #24252c;
+  --color-surface-dim: #111216;
+  --color-surface-border: #33343c;
+  --color-border: #1f2026;
+  --color-hover-dim: #18191e;
+  --color-text: #f5f1e8;
+  --color-text-secondary: #ddd7cb;
+  --color-text-muted: #a39d90;
+  --color-success-text: #8fd9a8;
+  --color-warning-text: #f5cf7a;
+  --color-info-text: #c9c3f5;
+  --color-error-text: #f4a29b;
+  --color-accent: #f2b33d;
+  --color-accent-contrast: #14110a;
+  --color-link: #f2c86b;
+  --color-link-hover: #f8dc9a;
+  --color-status-clean: #6fcf97;
+  --color-status-dirty: #f2b33d;
+  --color-genre-badge-bg: rgba(242, 179, 61, 0.07);
+  --color-genre-badge-border: rgba(242, 179, 61, 0.2);
+  --color-genre-badge-text: #f5e6c4;
+  --color-genre-badge-hover-bg: rgba(242, 179, 61, 0.14);
+  color-scheme: dark;
+}
+
+html.mediary body {
+  font-family: "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.mediary ::selection {
+  background: rgb(242 179 61 / 35%);
 }
 
 html.custom {

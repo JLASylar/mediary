@@ -14784,3 +14784,22 @@ msgstr "更新觀看狀態和播放進度。"
 msgctxt "token expiry"
 msgid "Never"
 msgstr "永不過期"
+
+msgid "Mediary"
+msgstr "Mediary"
+
+msgctxt "navigation"
+msgid "Library"
+msgstr "庫"
+
+msgctxt "navigation"
+msgid "More"
+msgstr "更多"
+
+msgctxt "navigation"
+msgid "Me"
+msgstr "我的"
+
+msgctxt "navigation"
+msgid "Search your library…"
+msgstr "搜尋片庫、人物、遊戲…"
