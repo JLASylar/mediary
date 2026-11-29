@@ -47,6 +47,15 @@ def script_for_active_language():
     return None
 
 
+def _douban_title(source, media_type, media_id):
+    """Mediary: Douban's Chinese title as the last source (src/mediary_douban); never raises."""
+    try:
+        from mediary_douban import lookup as douban
+        return douban.zh_title(source, media_type, media_id)
+    except Exception:  # noqa: BLE001 - optional source, the normal title is the fallback
+        return None
+
+
 def lookup(source, media_type, media_id):
     """Return the Chinese title for the active UI language, or None."""
     script = script_for_active_language()
@@ -54,6 +63,6 @@ def lookup(source, media_type, media_id):
         return None
     entry = _load().get("%s|%s|%s" % (source, media_type, media_id))
     if not entry:
-        return None
+        return _douban_title(source, media_type, media_id)
     other = "hant" if script == "hans" else "hans"
     return entry.get(script) or entry.get(other) or None

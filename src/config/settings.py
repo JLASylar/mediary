@@ -280,6 +280,7 @@ if _CELERY_PROCESS:
         "integrations",
         "lists",
         "users",
+        "mediary_douban",
         "django_celery_beat",
         "django_celery_results",
         "simple_history",
@@ -297,6 +298,7 @@ else:
         "integrations",
         "lists",
         "users",
+        "mediary_douban",
         "django_celery_beat",
         "django_celery_results",
         "django_select2",
@@ -2307,6 +2309,21 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": crontab(minute="*/20"),
     },
 }
+
+# Mediary fork: Douban ratings + Chinese titles (src/mediary_douban). Off with
+# MEDIARY_DOUBAN=false; the refresher asks Douban at most once every 3 seconds.
+MEDIARY_DOUBAN = config("MEDIARY_DOUBAN", default=True, cast=bool)
+MEDIARY_DOUBAN_MIN_INTERVAL = config("MEDIARY_DOUBAN_MIN_INTERVAL", default=3.0, cast=float)
+MEDIARY_DOUBAN_CARD_BADGE = config("MEDIARY_DOUBAN_CARD_BADGE", default=True, cast=bool)
+if MEDIARY_DOUBAN:
+    CELERY_BEAT_SCHEDULE["mediary_douban_refresh"] = {
+        "task": "Mediary Douban refresh",
+        "schedule": 60 * 30,
+        "kwargs": {"batch_size": 15},
+    }
+
+# Mediary fork: where the "源代码" (source code) links point (AGPL-3.0 section 13).
+MEDIARY_SOURCE_URL = config("MEDIARY_SOURCE_URL", default="https://github.com/JLASylar/mediary")
 
 IS_PROD = not any(cmd in sys.argv for cmd in ("runserver", "test"))
 if IS_PROD:

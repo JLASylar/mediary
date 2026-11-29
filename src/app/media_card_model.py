@@ -435,7 +435,33 @@ def _corner_chips(ctx, media_type):
                 chip["expandedText"] = _("Next episode: %(code)s") % {"code": code}
                 chip["expandedShortText"] = f"{chip['text']}: {code}"
             chips.append(chip)
+    douban = _douban_chip(item)
+    if douban:
+        chips.append(douban)
     return chips
+
+
+def _douban_chip(item):
+    """Mediary: optional Douban score badge (src/mediary_douban, cached map, no query per card)."""
+    from django.conf import settings
+
+    if not getattr(settings, "MEDIARY_DOUBAN_CARD_BADGE", False):
+        return None
+    try:
+        from mediary_douban import lookup as douban
+
+        score = douban.card_score(_safe(item, "source"), _safe(item, "media_type"), _safe(item, "media_id"))
+    except Exception:
+        return None
+    if score is None:
+        return None
+    return {
+        "kind": "text",
+        "position": "top-right",
+        "text": _("Douban %(score)s") % {"score": f"{score:.1f}"},
+        "title": _("Douban score %(score)s") % {"score": f"{score:.1f}"},
+        "color": "#8fe3a6",
+    }
 
 
 def card_model(ctx):
