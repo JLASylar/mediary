@@ -1,0 +1,14 @@
+{% load i18n mediary_tags %}
+{# Mediary: the way back up from a season / episode page (show, then season). #}
+{% mediary_detail_trail as trail %}
+{% if trail %}
+  <nav class="mediary-trail" aria-label="{% translate 'Breadcrumb' %}">
+    {% for step in trail %}
+      <a class="mediary-trail__link{% if forloop.first %} mediary-trail__link--back{% endif %}" href="{{ step.href }}">
+        {% if forloop.first %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>{% endif %}
+        <span>{{ step.label }}</span>
+      </a>
+      {% if not forloop.last %}<span class="mediary-trail__sep" aria-hidden="true">/</span>{% endif %}
+    {% endfor %}
+  </nav>
+{% endif %}

@@ -34,6 +34,7 @@
   {% if not music_detail_kind %}
     {% if not render_secondary_only %}
       {# Top section #}
+      {% include "mediary/detail_trail.html" %}
       {% if carousel_supported %}
         {# Phones get the compact header, or the backdrop hero once the carousel fragment brings one (reserved up front for movies and TV so the page does not jump); md+ gets the two-row carousel layout. See .detail-carousel-grid in input.css. #}
         <div class="detail-carousel-grid mediary-detail-hero{% if not initial_carousel and media_type != MediaTypes.GAME.value %} detail-hero-pending{% endif %}">

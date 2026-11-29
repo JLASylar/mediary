@@ -119,3 +119,48 @@ def mediary_detail_action_props(context):
         },
         "labels": labels,
     }
+
+
+@register.simple_tag(takes_context=True)
+def mediary_detail_trail(context):
+    """Way back up from a season or an episode: the show, then the season.
+
+    A season page only offered a switch to its sibling seasons and an episode
+    page nothing at all, so there was no link back to the show. The show's
+    address is the page's own path cut at ``/season/``.
+    """
+    from django.utils.translation import gettext as _
+
+    from app import zh_titles
+
+    request = context.get("request")
+    path = getattr(request, "path", "") or ""
+    if "/season/" not in path:
+        return []
+    show_path, _sep, rest = path.partition("/season/")
+    media = context.get("media") or {}
+    get = media.get if isinstance(media, dict) else lambda key, default=None: getattr(media, key, default)
+    title = get("tv_title") or get("show_title") or get("title") or ""
+    source = get("source") or context.get("source")
+    media_id = get("media_id") or context.get("media_id")
+    show_type = "anime" if "/anime/" in show_path else "tv"
+    if not title and source and media_id:
+        # Episode pages carry no show record; the stored item has its title.
+        from app.models import Item
+
+        title = (
+            Item.objects.filter(media_type=show_type, source=source, media_id=str(media_id))
+            .values_list("title", flat=True)
+            .first()
+            or ""
+        )
+    try:
+        title = zh_titles.lookup(source, show_type, media_id) or title
+    except Exception:  # a missing titles file must not break the page
+        pass
+    trail = [{"label": title or _("TV show"), "href": show_path, "kind": "show"}]
+    season, _sep, episode = rest.partition("/episode/")
+    if episode and season.isdigit():
+        label = _("Specials") if season == "0" else _("Season %(number)s") % {"number": season}
+        trail.append({"label": label, "href": f"{show_path}/season/{season}", "kind": "season"})
+    return trail

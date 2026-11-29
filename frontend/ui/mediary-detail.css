@@ -275,3 +275,190 @@ html.light .mediary-hero-bg img {
   list-style: none;
   font-size: 0.85rem;
 }
+
+/* ── way back up from a season / episode (mediary/detail_trail.html) ── */
+.mediary-trail {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  font-size: 0.875rem;
+}
+
+.mediary-trail__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+  background: color-mix(in srgb, var(--color-page-bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--color-text);
+  font-weight: 500;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.mediary-trail__link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.mediary-trail__link svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.mediary-trail__link span {
+  max-width: 60vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mediary-trail__sep {
+  color: color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+
+/* ── one hero for every title (md+) ──
+   Upstream switches the top of the page between three shapes depending on
+   whether backdrops and a clear logo have been fetched: a flat header, a
+   gallery with the header beneath it, or the header laid over the gallery with
+   the logo standing in for the title. The same title could open in any of
+   them. Mediary keeps a single shape: poster, then eyebrow / title / facts,
+   scores, actions and synopsis beside it; the stills become a gallery row under
+   the hero instead of replacing it. */
+@media (min-width: 768px) {
+  .mediary-detail-hero.detail-carousel-grid {
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto 1fr auto !important;
+    grid-template-areas:
+      "poster title"
+      "poster chips"
+      "poster actions"
+      "poster synopsis"
+      "gallery gallery" !important;
+    column-gap: 2.5rem !important;
+    row-gap: 0 !important;
+    align-items: start;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid > .detail-carousel-grid__poster {
+    grid-area: poster !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 250px !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid > .detail-carousel-grid__header {
+    display: contents !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__title {
+    grid-area: title;
+    display: block !important;
+    position: static !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-shadow: none !important;
+    color: var(--color-text) !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__title > .mediary-hero-eyebrow {
+    display: flex !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__title > div:not([id]) {
+    display: block !important;
+    text-align: start !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__title > .mediary-hero-facts {
+    display: grid !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid #detail-carousel-logo-slot {
+    display: none !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid [id^="detail-activity-subtitle-slot"] > div::before {
+    content: none !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__chips {
+    grid-area: chips !important;
+    position: static !important;
+    margin: 1rem 0 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__actions {
+    grid-area: actions;
+    position: static !important;
+    margin: 1.25rem 0 0 !important;
+    justify-self: start;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__synopsis {
+    grid-area: synopsis !important;
+    margin: 1.5rem 0 0 !important;
+    padding: 0 !important;
+  }
+
+  /* The stills: one bounded frame and its thumbnail strip, under the hero. */
+  .mediary-detail-hero.detail-carousel-grid > .detail-carousel-grid__carousel {
+    grid-area: gallery !important;
+    display: block !important;
+    position: relative !important;
+    margin-top: 2.25rem;
+    margin-bottom: 1.75rem;
+    min-width: 0;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid #detail-carousel-wrap {
+    display: block !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid #detail-carousel-wrap:empty,
+  .mediary-detail-hero.detail-carousel-grid > .detail-carousel-grid__carousel:has(#detail-carousel-wrap:empty),
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-pending {
+    display: none !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-content {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: auto !important;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-preview {
+    grid-area: auto !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 21 / 9;
+    max-height: 40vh;
+    margin: 0 !important;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-strip-wrap {
+    grid-area: auto !important;
+    margin: 0 !important;
+  }
+}
