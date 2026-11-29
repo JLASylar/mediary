@@ -55,6 +55,7 @@
     <h2 class="text-2xl font-bold mb-6 text-[var(--color-text)]">{% translate "About Floppy" %}</h2>
 
     <div class="space-y-8">
+      {% include "mediary/credits_about.html" %}
       {{ about_props.overview|json_script:"about-overview-props" }}
       <div data-about-card-root data-props-id="about-overview-props" x-ignore>
       {# Description #}

@@ -12,6 +12,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import pgettext
 
 from app.icon_specs import file_icon
+from app.mediary_quicklog_model import quicklog_labels
 from app.sidebar_model import sidebar_model
 
 # Pages that get their own top-level slot; the rest of the sidebar's secondary
@@ -105,6 +106,7 @@ def topnav_model(request, user, media_type, global_search):
             "theme": file_icon("sun"),
             "close": file_icon("x"),
             "camera": file_icon("camera"),
+            "plus": file_icon("plus"),
         },
         "labels": {
             "navigation": _("Navigation"),
@@ -120,5 +122,9 @@ def topnav_model(request, user, media_type, global_search):
             "close": _("Close"),
             "mediaTypes": _("Media types"),
             "toggleTheme": _("Toggle theme"),
+            "quickLog": pgettext("mediary quick log", "Quick log"),
+            "quickLogShort": pgettext("mediary quick log", "Log"),
         },
+        # Mediary P5: the 「记一笔」 sheet the shell opens (top bar, tab bar, detail action bar).
+        "quickLog": quicklog_labels(),
     }

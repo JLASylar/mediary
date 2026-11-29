@@ -1,0 +1,9 @@
+{% load app_tags %}
+{# Mediary detail hero: blurred artwork + gradient behind the top section (Gallery prototype). Decorative. #}
+{% with hero_image=media.image|image_url %}
+  {% if hero_image %}
+    <div class="mediary-hero-bg" aria-hidden="true">
+      <img src="{{ hero_image }}" alt="" decoding="async" loading="eager" fetchpriority="low">
+    </div>
+  {% endif %}
+{% endwith %}

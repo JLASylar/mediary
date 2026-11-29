@@ -1,0 +1,19 @@
+{% load i18n mediary_tags %}
+{% mediary_source_url as source_url %}
+{% mediary_credit_links as credit %}
+{# Mediary: credits and licence on the About page (AGPL-3.0; upstream LICENSE kept as is). #}
+<section aria-labelledby="mediary-credits-heading" class="mediary-credits-about" data-mediary-credits="about">
+  <h3 id="mediary-credits-heading">{% translate "Credits and licence" context "mediary credits" %}</h3>
+  <p class="mediary-credits-about__lead">
+    {% blocktranslate trimmed with floppy=credit.floppy yamtrack=credit.yamtrack %}
+      Mediary is built on {{ floppy }} (dannyvfilms) and {{ yamtrack }} (FuzzyGrim), licensed under AGPL-3.0.
+    {% endblocktranslate %}
+  </p>
+  <p>{% translate "Thanks to both projects' authors and contributors. Mediary is a personal fork: it changes the interface and adds a few features, and keeps following upstream releases." context "mediary credits" %}</p>
+  <ul class="mediary-credits-about__links">
+    <li><a href="{% mediary_upstream_url 'floppy' %}" target="_blank" rel="noopener noreferrer">Floppy · dannyvfilms</a></li>
+    <li><a href="{% mediary_upstream_url 'yamtrack' %}" target="_blank" rel="noopener noreferrer">Yamtrack · FuzzyGrim</a></li>
+    {% if source_url %}<li><a href="{{ source_url }}" target="_blank" rel="noopener noreferrer" data-mediary-source-link>{% translate "Source code" context "mediary credits" %}</a></li>{% endif %}
+    <li><a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU AGPL-3.0</a></li>
+  </ul>
+</section>

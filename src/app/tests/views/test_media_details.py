@@ -779,7 +779,7 @@ class MediaDetailsViewTests(TestCase):
 
         # Movies and TV reserve the hero up front so the page does not jump
         # when the carousel fragment brings the backdrop.
-        self.assertIn('class="detail-carousel-grid detail-hero-pending"', content)
+        self.assertIn('class="detail-carousel-grid mediary-detail-hero detail-hero-pending"', content)
         self.assertIn('hx-trigger="load"', content)
         self.assertIn("detail-hero-waiting", content)
         self.assertIn("detail-carousel-grid__title", content)
@@ -812,7 +812,7 @@ class MediaDetailsViewTests(TestCase):
         content = self.client.get(detail_url).content.decode()
 
         self.assertIn("detail-carousel-grid", content)
-        self.assertIn('class="detail-carousel-grid"', content)
+        self.assertIn('class="detail-carousel-grid mediary-detail-hero"', content)
         self.assertNotIn("detail-carousel-grid detail-hero-pending", content)
         self.assertNotIn("detail-mobile-meta", content)
 

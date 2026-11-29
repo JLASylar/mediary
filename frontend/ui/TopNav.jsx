@@ -130,6 +130,20 @@ function SearchPill({ model, palette, renderIcon, onOpenSearch, compact, shortcu
   </Pressable>;
 }
 
+// 「记一笔」: the quick log entry (Mediary P5). Shown only when the adapter wires it.
+function QuickLogButton({ model, palette, renderIcon, onQuickLog }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={model.labels.quickLog} aria-haspopup="dialog"
+    onPress={onQuickLog} dataSet={{ topnavQuicklog: '1' }}
+    style={({ hovered, focused }) => [styles.quickLog, {
+      backgroundColor: hovered ? palette.accent : 'transparent', borderColor: palette.accent,
+    }, focused && palette.focusStyle]}>
+    {({ hovered }) => <React.Fragment>
+      <NavIcon spec={model.icons.plus} renderIcon={renderIcon} color={hovered ? palette.accentContrast : palette.accent} size={16} />
+      <Text numberOfLines={1} style={[styles.quickLogText, { color: hovered ? palette.accentContrast : palette.accent }]}>{model.labels.quickLog}</Text>
+    </React.Fragment>}
+  </Pressable>;
+}
+
 export function TopNav({
   model,
   compact = false,
@@ -144,6 +158,7 @@ export function TopNav({
   onOpenSearch,
   onLogout,
   onToggleTheme,
+  onQuickLog,
   panelRef,
 }) {
   const palette = { ...defaultPalette, ...paletteOverrides };
@@ -174,6 +189,7 @@ export function TopNav({
       </View>
     </View>}
     <View style={styles.right}>
+      {!compact && onQuickLog && model.icons.plus ? <QuickLogButton model={model} palette={palette} renderIcon={renderIcon} onQuickLog={onQuickLog} /> : null}
       <SearchPill model={model} palette={palette} renderIcon={renderIcon} onOpenSearch={onOpenSearch}
         compact={compact} shortcut={shortcut} />
       {compact ? null : <View style={styles.anchor}>
@@ -196,7 +212,7 @@ export function TopNav({
 }
 
 // Phone: 首页 / 库 / 搜索 / 统计 / 我的. Library and Me open a bottom sheet.
-export function TabBar({ model, openMenu, palette: paletteOverrides, renderIcon, linkProps = () => ({}), onToggleMenu, onOpenSearch }) {
+export function TabBar({ model, openMenu, palette: paletteOverrides, renderIcon, linkProps = () => ({}), onToggleMenu, onOpenSearch, onQuickLog }) {
   const palette = { ...defaultPalette, ...paletteOverrides };
   const { labels, icons } = model;
   const home = model.sections.find(item => item.key === 'home') || model.sections[0];
@@ -207,7 +223,10 @@ export function TabBar({ model, openMenu, palette: paletteOverrides, renderIcon,
   const tabs = [
     { key: 'home', label: home.label, icon: icons.home, active: !openMenu && home.active, href: home.href },
     { key: 'library', label: labels.library, icon: library?.icon, active: openMenu === 'library' || (!openMenu && library?.active), menu: true },
-    { key: 'search', label: labels.search, icon: icons.search, action: onOpenSearch },
+    // With quick log wired, the middle slot is the raised 「记一笔」 button; search stays in the top bar.
+    onQuickLog && icons.plus
+      ? { key: 'quicklog', label: labels.quickLogShort || labels.quickLog, icon: icons.plus, action: onQuickLog, raised: true }
+      : { key: 'search', label: labels.search, icon: icons.search, action: onOpenSearch },
     { key: 'statistics', label: labels.statistics, icon: icons.stats, active: !openMenu && stats?.active, href: stats?.href },
     { key: 'me', label: labels.me, icon: icons.user, active: openMenu === 'me' || (!openMenu && meActive), menu: true },
   ];
@@ -220,10 +239,13 @@ export function TabBar({ model, openMenu, palette: paletteOverrides, renderIcon,
         aria-current={tab.href && tab.active ? 'page' : undefined}
         aria-expanded={tab.menu ? openMenu === tab.key : undefined}
         onPress={press} dataSet={{ topnavTabbarItem: tab.key }}
+        aria-haspopup={tab.raised ? 'dialog' : undefined}
         style={({ focused }) => [styles.tabbarItem, focused && palette.focusStyle]}>
         {tab.active ? <View aria-hidden dataSet={{ topnavTabbarMark: '1' }} style={[styles.tabbarMark, { backgroundColor: palette.accent }]} /> : null}
-        <NavIcon spec={tab.icon} renderIcon={renderIcon} color={tab.active ? palette.accent : palette.textMuted} size={22} />
-        <Text numberOfLines={1} style={[styles.tabbarText, { color: tab.active ? palette.text : palette.textMuted }]}>{tab.label}</Text>
+        {tab.raised ? <View dataSet={{ topnavTabbarRaised: '1' }} style={[styles.tabbarRaised, { backgroundColor: palette.accent, borderColor: palette.page }]}>
+          <NavIcon spec={tab.icon} renderIcon={renderIcon} color={palette.accentContrast} size={22} />
+        </View> : <NavIcon spec={tab.icon} renderIcon={renderIcon} color={tab.active ? palette.accent : palette.textMuted} size={22} />}
+        <Text numberOfLines={1} style={[styles.tabbarText, { color: tab.raised ? palette.accent : tab.active ? palette.text : palette.textMuted }]}>{tab.label}</Text>
       </Pressable>;
     })}
   </View>;
@@ -308,6 +330,9 @@ const styles = StyleSheet.create({
   tabbarItem: { flex: 1, minHeight: 58, alignItems: 'center', justifyContent: 'center', gap: 3, position: 'relative' },
   tabbarMark: { position: 'absolute', top: 0, width: 24, height: 2, borderRadius: 1 },
   tabbarText: { fontSize: 11 },
+  tabbarRaised: { width: 46, height: 46, borderRadius: 23, marginTop: -22, borderWidth: 4, alignItems: 'center', justifyContent: 'center' },
+  quickLog: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingLeft: 12, paddingRight: 14, borderRadius: 999, borderWidth: 1 },
+  quickLogText: { fontSize: 13, fontWeight: '600' },
   sheetLayer: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, justifyContent: 'flex-end' },
   scrim: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(0, 0, 0, 0.55)' },
   sheet: { borderTopLeftRadius: 20, borderTopRightRadius: 20, borderWidth: 1, borderBottomWidth: 0, paddingTop: 8, maxHeight: '78%' },

@@ -4,6 +4,8 @@ import { mountRoot } from '../settings/root';
 import { Icon } from './Icon';
 import { NavSheet, TabBar, TopNav } from './TopNav';
 import { SearchOverlay } from './SearchOverlay';
+import { QuickLogSheet } from './QuickLog.web.jsx';
+import { useQuickLog } from './useQuickLog.web.js';
 import { requestBarcode } from './barcodeEntry.web';
 import { createWebRequest } from './webRequest.web';
 import { rootStyle } from './rootStyle.web';
@@ -236,6 +238,13 @@ function TopNavView({ host, props }) {
   const condensed = useCondensed();
   const [menu, setMenu] = useState(null);
   const search = useSearch(props.search);
+  const [toast, setToast] = useState(null);
+  const quick = useQuickLog({ labels: props.quickLog || {}, suggestionsUrl: props.search.suggestionsUrl, onToast: setToast });
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(timer);
+  }, [toast]);
   const inputRef = useRef(null);
   const restoreFocus = useRef(null);
   const menuEntrance = useEntrance('menu');
@@ -255,8 +264,19 @@ function TopNavView({ host, props }) {
   const openSearch = useCallback(() => {
     restoreFocus.current = document.activeElement;
     setMenu(null);
+    quick.close();
     search.setOpen(true);
-  }, [search]);
+  }, [search, quick]);
+  const openQuickLog = useCallback(() => {
+    restoreFocus.current = document.activeElement;
+    setMenu(null);
+    search.setOpen(false);
+    quick.openSheet();
+  }, [search, quick]);
+  const closeQuickLog = useCallback(() => {
+    quick.close();
+    restoreFocus.current?.focus?.();
+  }, [quick]);
   const closeSearch = useCallback(() => {
     search.setOpen(false);
     restoreFocus.current?.focus?.();
@@ -295,10 +315,10 @@ function TopNavView({ host, props }) {
 
   // Scroll lock while a sheet or the overlay is up.
   useEffect(() => {
-    const locked = search.open || (compact && menu);
+    const locked = search.open || quick.open || (compact && menu);
     document.documentElement.dataset.topnavLocked = locked ? '1' : '0';
     return () => { document.documentElement.dataset.topnavLocked = '0'; };
-  }, [search.open, compact, menu]);
+  }, [search.open, quick.open, compact, menu]);
 
   useEffect(() => { setMenu(null); }, [compact]);
 
@@ -344,9 +364,11 @@ function TopNavView({ host, props }) {
     <TopNav model={props} compact={compact} condensed={condensed} openMenu={compact ? null : menu}
       shortcut={isMac ? '⌘K' : 'Ctrl K'} palette={barPalette} renderIcon={renderIcon} linkProps={linkProps}
       onToggleMenu={toggleMenu} onNavigate={onNavigate} onOpenSearch={openSearch}
-      onLogout={onLogout} onToggleTheme={onToggleTheme} panelRef={menuEntrance} />
+      onLogout={onLogout} onToggleTheme={onToggleTheme} panelRef={menuEntrance}
+      onQuickLog={props.quickLog ? openQuickLog : undefined} />
     {compact ? <TabBar model={props} openMenu={menu} palette={barPalette} renderIcon={renderIcon}
-      linkProps={linkProps} onToggleMenu={toggleMenu} onOpenSearch={openSearch} /> : null}
+      linkProps={linkProps} onToggleMenu={toggleMenu} onOpenSearch={openSearch}
+      onQuickLog={props.quickLog ? openQuickLog : undefined} /> : null}
     {compact && menu ? <div data-topnav-layer="sheet">
       <NavSheet model={props} kind={menu} palette={palette} renderIcon={renderIcon} linkProps={linkProps}
         onClose={closeMenu} onNavigate={onNavigate} onLogout={onLogout} onToggleTheme={onToggleTheme}
@@ -363,6 +385,13 @@ function TopNavView({ host, props }) {
         onHover={search.setActive} onSubmit={onSubmit} onBarcode={search.barcode}
         onClose={closeSearch} onKeyPress={onKeyPress} />
     </div> : null}
+    {quick.open ? <div data-topnav-layer="quicklog">
+      <QuickLogSheet phone={compact} reduced={reducedMotion()} labels={props.quickLog} search={quick.search} pick={quick.pick}
+        draft={quick.draft} saving={quick.saving} error={quick.error} canGoBack={quick.canGoBack} inputRef={quick.inputRef}
+        onQuery={quick.setQuery} onType={quick.setType} onPick={hit => quick.choose(hit)} onDraft={quick.setDraft}
+        onBack={quick.back} onSave={quick.save} onClose={closeQuickLog} onOpenDetail={quick.openDetail} />
+    </div> : null}
+    {toast ? <div className="ql-toast" role="status" aria-live="polite" data-ql-toast>{toast}</div> : null}
   </React.Fragment>;
 }
 

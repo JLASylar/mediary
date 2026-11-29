@@ -699,7 +699,8 @@ def detail_composition(context, part="synopsis"):
         },
         "facts": facts,
         "synopsis": {
-            "text": unescape(strip_tags(str(media.get("synopsis") or ""))).strip(),
+            # Mediary: the stored English placeholder becomes "" so the component shows its translated label.
+            "text": _mediary_synopsis(unescape(strip_tags(str(media.get("synopsis") or ""))).strip()),
             "previewLines": 3,
         },
         "publicView": public_view,
@@ -1433,3 +1434,9 @@ def settings_view_react(context):
         "id": f"settings-view-{uuid4().hex}",
         "props": settings_view_model(request),
     }
+
+
+def _mediary_synopsis(text):
+    from app.templatetags.mediary_tags import is_no_synopsis_text
+
+    return "" if is_no_synopsis_text(text) else text

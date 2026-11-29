@@ -13,6 +13,16 @@ function display(value, unknown = 'Unknown') {
   return String(value);
 }
 
+// Mediary: counts go through the message catalogue instead of hard-coded English.
+// A plain module (Node tests import it), so it reads the jsi18n global directly
+// instead of importing the platform i18n adapter; without it, English as before.
+function tn(singular, plural, count, values) {
+  const message = typeof globalThis.ngettext === 'function' ? globalThis.ngettext(singular, plural, count) : (count === 1 ? singular : plural);
+  return message.replace(/%\((\w+)\)s/g, (match, key) => (key in values ? String(values[key]) : match));
+}
+const episodesText = count => tn('%(count)s episode', '%(count)s episodes', Number(count), { count });
+const seasonsText = count => tn('%(count)s season', '%(count)s seasons', Number(count), { count });
+
 function labelFor(key) {
   return key.replaceAll('_', ' ').replace(/\b\w/g, letter => letter.toUpperCase());
 }
@@ -46,14 +56,14 @@ export function detailSecondaryModel(payload = {}, { formatDate = value => Strin
     if (HIDDEN_DETAIL_KEYS.has(key) || authorKeys.has(key) || studioKeys.has(key)
       || (formats.length && key === secondary.book_formats_replaces)
       || (key === 'runtime' && details.total_runtime)) continue;
-    let label = labelFor(key);
+    let label = labels.fields?.[key] || labelFor(key);
     let values;
     if (secondary.display_details?.[key] !== undefined) {
       values = factValues(secondary.display_details[key]);
       if (key === 'first_air_date') label = labels.airDates || 'Air Dates';
       if (key === 'runtime' || key === 'total_runtime') {
         label = labels.runtime || 'Runtime';
-        if (key === 'total_runtime' && details.seasons) label += ` (${details.seasons} ${Number(details.seasons) === 1 ? 'season' : 'seasons'})`;
+        if (key === 'total_runtime' && details.seasons) label += ` (${seasonsText(details.seasons)})`;
       }
     } else if (key === 'first_air_date') {
       label = labels.airDates || 'Air Dates';
@@ -62,10 +72,9 @@ export function detailSecondaryModel(payload = {}, { formatDate = value => Strin
     } else if (key === 'runtime' || key === 'total_runtime') {
       label = labels.runtime || 'Runtime';
       if (key === 'total_runtime' && details.seasons) {
-        label += ` (${details.seasons} ${Number(details.seasons) === 1 ? 'season' : 'seasons'})`;
+        label += ` (${seasonsText(details.seasons)})`;
       }
-      const episodes = details.episodes
-        ? `${details.episodes} ${Number(details.episodes) === 1 ? 'episode' : 'episodes'}` : '';
+      const episodes = details.episodes ? episodesText(details.episodes) : '';
       values = factValues([display(raw, unknown), episodes].filter(Boolean).join(' · '));
     } else if (DATE_KEYS.has(key)) {
       values = factValues(dateValue(raw, formatDate, unknown));
@@ -83,19 +92,19 @@ export function detailSecondaryModel(payload = {}, { formatDate = value => Strin
     values: authors.map(author => ({ text: author.name, href: author.href || '', identity: author })) });
 
   const promoted = (secondary.promotion?.fields || []).map(fact => {
-    if (fact.display_value !== undefined) return { key: fact.key, label: fact.label || labelFor(fact.key), value: display(fact.display_value, unknown) };
+    if (fact.display_value !== undefined) return { key: fact.key, label: fact.label || labels.fields?.[fact.key] || labelFor(fact.key), value: display(fact.display_value, unknown) };
     let value = fact.value;
     if (fact.key === 'air_dates') value = (value || []).filter(Boolean).map(date => dateValue(date, formatDate, unknown)).join(' – ');
     else if (fact.key === 'release_date') value = dateValue(value, formatDate, unknown);
-    else if (fact.key === 'episodes') value = `${value} ${Number(value) === 1 ? 'episode' : 'episodes'}`;
+    else if (fact.key === 'episodes') value = episodesText(value);
     else if (fact.key === 'locale' && value && typeof value === 'object') {
       const language = value.languages ? display(value.languages, unknown) : '';
       const country = value.country ? display(value.country, unknown) : '';
       value = language && country ? `${language} (${country})` : language || country;
     } else if (fact.key === 'total_runtime' && payload.identity?.media_type === 'tv' && details.episodes) {
-      value = `${display(value, unknown)} · ${details.episodes} ${Number(details.episodes) === 1 ? 'episode' : 'episodes'}`;
+      value = `${display(value, unknown)} · ${episodesText(details.episodes)}`;
     }
-    return { key: fact.key, label: fact.label || labelFor(fact.key), value: display(value, unknown) };
+    return { key: fact.key, label: fact.label || labels.fields?.[fact.key] || labelFor(fact.key), value: display(value, unknown) };
   });
 
   const lengths = payload.game_lengths;

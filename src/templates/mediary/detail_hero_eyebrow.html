@@ -1,0 +1,10 @@
+{% load i18n app_tags %}
+{# Mediary detail hero: the small amber caps line above the big title (Gallery prototype). #}
+<p class="mediary-hero-eyebrow" data-mediary-hero="eyebrow">
+  <span class="mediary-hero-eyebrow__en" aria-hidden="true">{{ media_type|upper }}</span>
+  <span class="mediary-hero-eyebrow__dot" aria-hidden="true">·</span>
+  <span>{{ media_type|media_type_readable }}</span>
+  {% if current_instance and current_instance.status and not public_view %}
+    <span class="mediary-hero-eyebrow__status">{{ current_instance.status|media_status_readable }}</span>
+  {% endif %}
+</p>

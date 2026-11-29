@@ -92,7 +92,37 @@ def sidebar_labels():
         "noDetails": gettext("No details available"),
         "streaming": gettext("STREAMING"),
         "noWatchProviders": gettext("No watch providers"),
+        # Mediary: per-field headings, so the cards stop title-casing English keys.
+        "fields": detail_field_labels(),
     }
+
+
+DETAIL_FIELD_LABELS = (
+    ("release_date", "Release date"), ("first_air_date", "First air date"), ("last_air_date", "Last air date"),
+    ("start_date", "Start date"), ("end_date", "End date"), ("publish_date", "Publish date"),
+    ("store_date", "Store date"), ("cover_date", "Cover date"), ("last_updated", "Last updated"),
+    ("published", "Published"), ("founded", "Founded"), ("year", "Year"),
+    ("runtime", "Runtime"), ("total_runtime", "Total runtime"), ("duration_minutes", "Duration"),
+    ("playtime", "Playtime"), ("format", "Format"), ("status", "Status"),
+    ("status_in_country_of_origin", "Status in country of origin"), ("certification", "Certification"),
+    ("country", "Country"), ("countries", "Countries"), ("origin_country", "Country of origin"),
+    ("production_countries", "Production countries"), ("language", "Language"), ("languages", "Languages"),
+    ("original_title", "Original title"), ("genres", "Genres"), ("studios", "Studios"),
+    ("publisher", "Publisher"), ("publishers", "Publishers"), ("author", "Author"), ("authors", "Authors"),
+    ("narrator", "Narrator"), ("isbn", "ISBN"), ("number_of_pages", "Pages"), ("number_of_chapters", "Chapters"),
+    ("episodes", "Episodes"), ("seasons", "Seasons"), ("season", "Season"), ("broadcast", "Broadcast"),
+    ("source", "Source"), ("platforms", "Platforms"), ("players", "Players"), ("min_age", "Minimum age"),
+    ("physical_format", "Physical format"), ("file_type", "File type"), ("issues_count", "Issues"),
+    ("volume_name", "Volume"), ("issue_number", "Issue"), ("latest_chapter_translated", "Latest translated chapter"),
+    ("website_url", "Website"), ("developers", "Developers"), ("creators", "Creators"),
+)
+
+
+def detail_field_labels():
+    """Return translated headings for the detail facts, keyed by the provider's field name."""
+    from django.utils.translation import pgettext
+
+    return {key: pgettext("detail field", label) for key, label in DETAIL_FIELD_LABELS}
 
 
 def project_details(metadata_details, media_type, viewer):

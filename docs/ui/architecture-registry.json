@@ -4142,6 +4142,27 @@
           "evidence": "Not verified: Expo keeps its drawer shell and does not mount this component yet; no simulator on this PC."
         }
       }
+    },
+    "frontend/ui/DetailActionBar.jsx": {
+      "components": [
+        "DetailActionBar"
+      ],
+      "register": "DETAIL",
+      "purpose": "Mediary detail quick actions (status, score, +1 progress) in one bar, React Native primitives, props only.",
+      "verification": {
+        "web": {
+          "status": "verified",
+          "evidence": "Playwright Chromium on Windows (P5, 2026-11-29): 1440x900 and 390x844 in zh-hans; recordings of the quick log flow, the detail action bar opening the sheet on its title, and the About credits; no console errors (design/impl/p5p6/)."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        }
+      }
     }
   },
   "legacy": {},
@@ -6394,6 +6415,50 @@
           "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
         }
       }
+    },
+    "frontend/ui/QuickLog.web.jsx": {
+      "kind": "presentation",
+      "register": "SHELL",
+      "components": [
+        "QuickLogSheet"
+      ],
+      "purpose": "Mediary 「记一笔」 quick log sheet for the browser: search, pick, status / 1-10 score / progress, save. Web-only presentation because the sheet and its stage changes animate DOM nodes with Motion.",
+      "verification": {
+        "web": {
+          "status": "verified",
+          "evidence": "Playwright Chromium on Windows (P5, 2026-11-29): 1440x900 and 390x844 in zh-hans; recordings of the quick log flow, the detail action bar opening the sheet on its title, and the About credits; no console errors (design/impl/p5p6/)."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        }
+      }
+    },
+    "frontend/ui/QuickLog.native.jsx": {
+      "kind": "presentation",
+      "register": "SHELL",
+      "components": [
+        "QuickLogSheet"
+      ],
+      "purpose": "Native counterpart of QuickLogSheet: the same stages and fields with React Native primitives, no springs; not mounted by Expo yet.",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Native counterpart; the web uses QuickLog.web.jsx."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        }
+      }
     }
   },
   "web_adapters": {
@@ -6877,6 +6942,18 @@
     "frontend/ui/viewTransition.web.js": {
       "register": "DETAIL",
       "purpose": "Poster to detail page transition: names the clicked grid poster (or a fixed stand-in for a canvas / map poster) mediary-poster for the cross-document View Transition into the detail poster, cleans up on return, and marks browsers without support so the detail poster fades in instead."
+    },
+    "frontend/ui/quickLog.web.js": {
+      "register": "SHELL",
+      "purpose": "Browser transport for the quick log: library suggestions (search overlay endpoint), provider search (/api/v1/search/<type>/), tracking state (/state/), one POST media/<type>/ or PATCH media/<type>/<source>/<id>/."
+    },
+    "frontend/ui/useQuickLog.web.js": {
+      "register": "SHELL",
+      "purpose": "State for the quick log sheet owned by the shell adapter; also opened by the mediary:quicklog window event."
+    },
+    "frontend/ui/mountDetailActionBar.jsx": {
+      "register": "DETAIL",
+      "purpose": "Django/browser integration for DetailActionBar on phone detail pages: opens the shell's quick log on this title, posts progress_edit increase for +1 and reloads after a save for this title."
     }
   }
 }

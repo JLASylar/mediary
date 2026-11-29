@@ -1,0 +1,518 @@
+/* Mediary 「记一笔」 quick log sheet (P5). Layout from the Shelves prototype's
+   quick-log sheet, colours from the Mediary theme tokens. */
+
+/* Top-anchored on wide screens so the dialog does not jump as its height changes between stages. */
+.ql-layer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: max(5.5rem, 11vh);
+}
+
+.ql-layer:has(.ql-sheet.is-phone) {
+  padding-top: 0;
+}
+
+.ql-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 6, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.ql-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: min(44rem, calc(100dvh - max(5.5rem, 11vh) - 2rem));
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: 22px;
+  background: var(--color-surface, #17181d);
+  color: var(--color-text);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.ql-sheet.is-phone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-height: 88dvh;
+  border-radius: 22px 22px 0 0;
+  border-bottom: 0;
+  padding-bottom: var(--safe-bottom, 0px);
+}
+
+.ql-handle {
+  width: 38px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.ql-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem 0.5rem 1.4rem;
+}
+
+.ql-head h2 {
+  margin: 0;
+  font-family: var(--font-display, "Oswald", "Noto Sans SC", sans-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ql-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 1.4rem 1.4rem;
+}
+
+.ql-ic {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.ql-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ql-icon-btn:hover {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.ql-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ql-layer :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.ql-caps {
+  font-family: var(--font-display, "Oswald", "Noto Sans SC", sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ql-amber {
+  color: var(--color-accent);
+}
+
+/* search stage */
+.ql-search {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 52px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+  color: var(--color-text-muted);
+}
+
+.ql-search:focus-within {
+  border-color: var(--color-accent);
+}
+
+.ql-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.ql-search input:focus-visible {
+  outline: 0;
+}
+
+.ql-types {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ql-types button,
+.ql-status button {
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  background: transparent;
+  color: var(--color-text-muted);
+  border-radius: 999px;
+  padding: 0.38rem 0.85rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.ql-types button.is-on {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-page-bg);
+}
+
+.ql-hint {
+  margin: 0.7rem 0 0;
+  min-height: 1.2em;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.ql-group {
+  margin-top: 0.9rem;
+}
+
+.ql-group h3 {
+  margin: 0 0 0.35rem;
+}
+
+.ql-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ql-hit {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.45rem 0.4rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ql-hit:hover,
+.ql-hit.is-active {
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+
+.ql-hit-art {
+  flex: none;
+  width: 42px;
+  height: 60px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-text) 9%, transparent);
+}
+
+.ql-hit-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ql-hit-text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ql-hit-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ql-hit-sub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ql-hit-go {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+  color: var(--color-text-muted);
+}
+
+.ql-hit:hover .ql-hit-go {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* edit stage */
+.ql-pick {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface, #17181d));
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+.ql-back {
+  width: 34px;
+  height: 34px;
+}
+
+.ql-pick-art {
+  flex: none;
+  width: 64px;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-text) 10%, transparent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ql-pick-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ql-pick-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ql-pick-title {
+  font-family: var(--font-display, "Oswald", "Noto Sans SC", sans-serif);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.ql-pick-now {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.ql-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1.1rem 0 0.5rem;
+}
+
+.ql-score-now {
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ql-status {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.ql-status button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  border-radius: 14px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.ql-status button.is-on {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast, #14110a);
+  font-weight: 600;
+}
+
+.ql-score {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.ql-score button {
+  height: 40px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-display, "Oswald", "Noto Sans SC", sans-serif);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.ql-score button.is-on {
+  background: color-mix(in srgb, var(--color-accent) 85%, transparent);
+  border-color: transparent;
+  color: var(--color-accent-contrast, #14110a);
+}
+
+.ql-score button:active {
+  transform: scale(0.92);
+}
+
+.ql-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ql-progress input {
+  width: 5rem;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text);
+  text-align: center;
+  font-family: var(--font-display, "Oswald", "Noto Sans SC", sans-serif);
+  font-size: 1.15rem;
+}
+
+.ql-progress-unit {
+  flex: 1;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.ql-plus {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.ql-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+.ql-btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ql-btn-ghost {
+  border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.ql-btn-primary {
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast, #14110a);
+}
+
+.ql-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.ql-error {
+  margin: 0.8rem 0 0;
+  color: var(--color-danger, #f87171);
+  font-size: 0.85rem;
+}
+
+.ql-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.5rem + var(--safe-bottom, 0px));
+  z-index: 10060;
+  transform: translateX(-50%);
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-page-bg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  animation: ql-toast-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767.98px) {
+  .ql-toast {
+    bottom: calc(76px + var(--safe-bottom, 0px));
+  }
+
+  .ql-status {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ql-score button {
+    height: 38px;
+    font-size: 0.85rem;
+  }
+}
+
+@keyframes ql-toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ql-toast {
+    animation: none;
+  }
+
+  .ql-score button,
+  .ql-types button,
+  .ql-status button {
+    transition: none;
+  }
+}
+
+/* The raised 「记一笔」 tab sits above the bar; give it a soft glow. */
+[data-topnav-tabbar-raised] {
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}

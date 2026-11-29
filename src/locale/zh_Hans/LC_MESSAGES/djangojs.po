@@ -1947,3 +1947,7 @@ msgstr "下次备份：%(when)s"
 
 msgid "Not scheduled"
 msgstr "未安排"
+
+msgid "%(count)s season"
+msgid_plural "%(count)s seasons"
+msgstr[0] "%(count)s 季"

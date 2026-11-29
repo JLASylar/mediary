@@ -4,7 +4,9 @@
 {% load user_tags %}
 {% load humanize %}
 {% load static %}
+{% load mediary_tags %}
 {% autoescape off %}{% firstof synopsis media.synopsis as synopsis_text %}{% endautoescape %}
+{% if synopsis_text|is_no_synopsis %}{% translate "No synopsis available." as synopsis_text %}{% endif %}
 {# Description #}
 <div class="{% if episode_preview %}text-sm leading-relaxed{% else %}mb-6{% endif %}">
   {% translate " Read more" as media_i18n_50 %}<div class="relative"

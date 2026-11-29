@@ -15492,3 +15492,456 @@ msgstr "視覺小說"
 msgctxt "mediary genre"
 msgid "Card and board"
 msgstr "卡牌桌遊"
+
+msgctxt "mediary quick log"
+msgid "Quick log"
+msgstr "記一筆"
+
+msgctxt "mediary quick log"
+msgid "Log"
+msgstr "記一筆"
+
+msgctxt "mediary quick log"
+msgid "Close"
+msgstr "關閉"
+
+msgctxt "mediary quick log"
+msgid "Back to search"
+msgstr "返回搜尋"
+
+msgctxt "mediary quick log"
+msgid "Search for a title"
+msgstr "搜尋片名"
+
+msgctxt "mediary quick log"
+msgid "What did you watch, play or read?"
+msgstr "看了 / 玩了 / 讀了什麼？"
+
+msgctxt "mediary quick log"
+msgid "Type at least two characters. Pick a type to also find titles not in your library."
+msgstr "至少輸入兩個字。選一個類型，還能找到庫裡還沒有的作品。"
+
+msgctxt "mediary quick log"
+msgid "Searching…"
+msgstr "正在搜尋…"
+
+msgctxt "mediary quick log"
+msgid "Nothing found. Try another type or spelling."
+msgstr "沒有找到。換個類型或寫法試試。"
+
+msgctxt "mediary quick log"
+msgid "Pick a type above to find titles that are not in your library yet."
+msgstr "選上面的類型，可以找到庫裡還沒有的作品。"
+
+msgctxt "mediary quick log"
+msgid "Media type"
+msgstr "類型"
+
+msgctxt "mediary quick log"
+msgid "All"
+msgstr "全部"
+
+msgctxt "mediary quick log"
+msgid "In your library"
+msgstr "庫裡已有"
+
+msgctxt "mediary quick log"
+msgid "Not in your library yet"
+msgstr "還沒加入庫"
+
+msgctxt "mediary quick log"
+msgid "Add to your library"
+msgstr "加入庫"
+
+msgctxt "mediary quick log"
+msgid "Loading…"
+msgstr "正在載入…"
+
+msgctxt "mediary quick log"
+msgid "Now: "
+msgstr "現在："
+
+msgctxt "mediary quick log"
+msgid "No status"
+msgstr "未標記"
+
+msgctxt "mediary quick log"
+msgid "Status"
+msgstr "狀態"
+
+msgctxt "mediary quick log"
+msgid "Score"
+msgstr "評分"
+
+msgctxt "mediary quick log"
+msgid "Not rated"
+msgstr "未評分"
+
+msgctxt "mediary quick log"
+msgid "Progress"
+msgstr "進度"
+
+msgctxt "mediary quick log"
+msgid "One less"
+msgstr "減一"
+
+msgctxt "mediary quick log"
+msgid "One more"
+msgstr "加一"
+
+msgctxt "mediary quick log"
+msgid "Full edit"
+msgstr "完整編輯"
+
+msgctxt "mediary quick log"
+msgid "Save"
+msgstr "儲存"
+
+msgctxt "mediary quick log"
+msgid "Saving…"
+msgstr "正在儲存…"
+
+msgctxt "mediary quick log"
+msgid "Logged: %(title)s"
+msgstr "已記一筆：%(title)s"
+
+msgctxt "mediary quick log"
+msgid "Could not save. Please try again."
+msgstr "沒能儲存，請再試一次。"
+
+msgctxt "mediary quick log"
+msgid "Add manual entries from their own page."
+msgstr "手動條目請在它自己的頁面裡添加。"
+
+msgctxt "mediary quick log"
+msgid "Movie"
+msgstr "電影"
+
+msgctxt "mediary quick log"
+msgid "TV show"
+msgstr "劇集"
+
+msgctxt "mediary quick log"
+msgid "Anime"
+msgstr "動畫"
+
+msgctxt "mediary quick log"
+msgid "Game"
+msgstr "遊戲"
+
+msgctxt "mediary quick log"
+msgid "Book"
+msgstr "書"
+
+msgctxt "mediary quick log"
+msgid "Manga"
+msgstr "漫畫"
+
+msgctxt "mediary quick log"
+msgid "Season"
+msgstr "季"
+
+msgctxt "mediary quick log"
+msgid "Board game"
+msgstr "桌遊"
+
+msgctxt "mediary quick log"
+msgid "Comic"
+msgstr "美漫"
+
+msgctxt "mediary quick log"
+msgid "Podcast"
+msgstr "播客"
+
+msgctxt "mediary quick log"
+msgid "Music"
+msgstr "音樂"
+
+msgctxt "mediary quick log"
+msgid "episodes"
+msgstr "集"
+
+msgctxt "mediary quick log"
+msgid "chapters"
+msgstr "話"
+
+msgctxt "mediary quick log"
+msgid "pages"
+msgstr "頁"
+
+msgctxt "mediary quick log"
+msgid "issues"
+msgstr "期"
+
+msgctxt "mediary quick log"
+msgid "Rate"
+msgstr "評分"
+
+msgctxt "mediary quick log"
+msgid "+1"
+msgstr "+1"
+
+msgctxt "mediary quick log"
+msgid "Add one to progress"
+msgstr "進度加一"
+
+msgctxt "mediary quick log"
+msgid "Set status"
+msgstr "設狀態"
+
+msgctxt "mediary quick log"
+msgid "Progress updated"
+msgstr "進度已更新"
+
+msgctxt "mediary quick log"
+msgid "Quick actions"
+msgstr "快捷操作"
+
+msgctxt "mediary douban"
+msgid "Douban score"
+msgstr "豆瓣評分"
+
+msgctxt "mediary douban short mark"
+msgid "Db"
+msgstr "豆"
+
+msgid "Douban %(score)s"
+msgstr "豆 %(score)s"
+
+msgid "Douban score %(score)s"
+msgstr "豆瓣評分 %(score)s"
+
+msgctxt "mediary credits"
+msgid "Credits and licence"
+msgstr "致謝與許可"
+
+msgctxt "mediary credits"
+msgid "Source code"
+msgstr "源代碼"
+
+msgctxt "mediary credits"
+msgid "Thanks to both projects' authors and contributors. Mediary is a personal fork: it changes the interface and adds a few features, and keeps following upstream releases."
+msgstr "感謝兩個項目的作者和貢獻者。Mediary 是一個個人分支：改了界面、加了幾個功能，並持續跟進上游版本。"
+
+msgid "Mediary is built on %(floppy)s (dannyvfilms) and %(yamtrack)s (FuzzyGrim), licensed under AGPL-3.0."
+msgstr "Mediary 基於 %(floppy)s（dannyvfilms）與 %(yamtrack)s（FuzzyGrim）開發，遵循 AGPL-3.0"
+
+msgctxt "mediary detail"
+msgid "Last logged"
+msgstr "最近記錄"
+
+msgctxt "detail field"
+msgid "Release date"
+msgstr "上映日期"
+
+msgctxt "detail field"
+msgid "First air date"
+msgstr "首播日期"
+
+msgctxt "detail field"
+msgid "Last air date"
+msgstr "最後播出"
+
+msgctxt "detail field"
+msgid "Start date"
+msgstr "開始日期"
+
+msgctxt "detail field"
+msgid "End date"
+msgstr "結束日期"
+
+msgctxt "detail field"
+msgid "Publish date"
+msgstr "出版日期"
+
+msgctxt "detail field"
+msgid "Store date"
+msgstr "上架日期"
+
+msgctxt "detail field"
+msgid "Cover date"
+msgstr "封面日期"
+
+msgctxt "detail field"
+msgid "Last updated"
+msgstr "最近更新"
+
+msgctxt "detail field"
+msgid "Published"
+msgstr "出版"
+
+msgctxt "detail field"
+msgid "Founded"
+msgstr "成立"
+
+msgctxt "detail field"
+msgid "Year"
+msgstr "年份"
+
+msgctxt "detail field"
+msgid "Runtime"
+msgstr "片長"
+
+msgctxt "detail field"
+msgid "Total runtime"
+msgstr "總時長"
+
+msgctxt "detail field"
+msgid "Duration"
+msgstr "時長"
+
+msgctxt "detail field"
+msgid "Playtime"
+msgstr "遊玩時長"
+
+msgctxt "detail field"
+msgid "Format"
+msgstr "形式"
+
+msgctxt "detail field"
+msgid "Status"
+msgstr "狀態"
+
+msgctxt "detail field"
+msgid "Status in country of origin"
+msgstr "原產地狀態"
+
+msgctxt "detail field"
+msgid "Certification"
+msgstr "分級"
+
+msgctxt "detail field"
+msgid "Country"
+msgstr "國家 / 地區"
+
+msgctxt "detail field"
+msgid "Countries"
+msgstr "國家 / 地區"
+
+msgctxt "detail field"
+msgid "Country of origin"
+msgstr "出品地"
+
+msgctxt "detail field"
+msgid "Production countries"
+msgstr "製片國家 / 地區"
+
+msgctxt "detail field"
+msgid "Language"
+msgstr "語言"
+
+msgctxt "detail field"
+msgid "Languages"
+msgstr "語言"
+
+msgctxt "detail field"
+msgid "Original title"
+msgstr "原名"
+
+msgctxt "detail field"
+msgid "Genres"
+msgstr "類型"
+
+msgctxt "detail field"
+msgid "Studios"
+msgstr "製作公司"
+
+msgctxt "detail field"
+msgid "Publisher"
+msgstr "出版社"
+
+msgctxt "detail field"
+msgid "Publishers"
+msgstr "出版商"
+
+msgctxt "detail field"
+msgid "Author"
+msgstr "作者"
+
+msgctxt "detail field"
+msgid "Authors"
+msgstr "作者"
+
+msgctxt "detail field"
+msgid "Narrator"
+msgstr "朗讀"
+
+msgctxt "detail field"
+msgid "ISBN"
+msgstr "ISBN"
+
+msgctxt "detail field"
+msgid "Pages"
+msgstr "頁數"
+
+msgctxt "detail field"
+msgid "Chapters"
+msgstr "話數"
+
+msgctxt "detail field"
+msgid "Episodes"
+msgstr "集數"
+
+msgctxt "detail field"
+msgid "Seasons"
+msgstr "季數"
+
+msgctxt "detail field"
+msgid "Season"
+msgstr "季度"
+
+msgctxt "detail field"
+msgid "Broadcast"
+msgstr "播出時間"
+
+msgctxt "detail field"
+msgid "Source"
+msgstr "原作"
+
+msgctxt "detail field"
+msgid "Platforms"
+msgstr "平臺"
+
+msgctxt "detail field"
+msgid "Players"
+msgstr "玩家人數"
+
+msgctxt "detail field"
+msgid "Minimum age"
+msgstr "最低年齡"
+
+msgctxt "detail field"
+msgid "Physical format"
+msgstr "裝幀"
+
+msgctxt "detail field"
+msgid "File type"
+msgstr "檔案類型"
+
+msgctxt "detail field"
+msgid "Issues"
+msgstr "期數"
+
+msgctxt "detail field"
+msgid "Volume"
+msgstr "卷"
+
+msgctxt "detail field"
+msgid "Issue"
+msgstr "期"
+
+msgctxt "detail field"
+msgid "Latest translated chapter"
+msgstr "最新漢化"
+
+msgctxt "detail field"
+msgid "Website"
+msgstr "網站"
+
+msgctxt "detail field"
+msgid "Developers"
+msgstr "開發商"
+
+msgctxt "detail field"
+msgid "Creators"
+msgstr "主創"
