@@ -1,245 +1,69 @@
 <p align="center">
-  <img alt="Floppy — everything in one place" src="docs/brand/floppy-wallpaper.png" width="880" />
+  <img alt="Mediary" src="src/static/img/mediary-mark.svg" width="120" />
 </p>
+
+<h1 align="center">Mediary</h1>
 
 <p align="center">
-  <b>Your own private Trakt, Letterboxd, and Goodreads — in one app, on your own hardware.</b><br>
-  Track movies, TV, anime, books, comics, manga, games, board games, music, and podcasts in one place.
+  <b>看过的，都记得。</b> A self-hosted diary for everything you watch, read, play and listen to —<br>
+  with a cinematic interface, a full Simplified / Traditional Chinese UI and a people map of your library.
 </p>
 
-<p align="center">
-  <a href="https://yamtrack.dannyvfilms.com">Live demo</a> ·
-  <a href="#install">Install</a> ·
-  <a href="https://github.com/dannyvfilms/Floppy/wiki">Docs</a> ·
-  <a href="https://discord.gg/uFgha7Kb6n">Discord</a> ·
-  <a href="https://github.com/dannyvfilms/Floppy/releases">Releases</a> ·
-  <a href="https://github.com/sponsors/dannyvfilms?metadata_source=readme">Sponsor</a>
-</p>
+---
 
-Floppy is a self-hosted media tracker and diary for everything you watch, read,
-play, and listen to. Log
-what you finish, see what to pick up next, and get a yearly recap of how you spent
-your time. Connect Plex, Jellyfin, Emby, Pocket Casts, or Last.fm and your history
-fills itself in.
+## 这是什么 · What it is
 
-It is free and open source. You run it on a computer or server at
-home and open it from any browser, on desktop or phone. Your data never leaves
-your machine unless you connect a service that needs it.
+**Mediary** 是自托管的影视 / 游戏 / 书 / 音乐 / 播客追踪与日记工具，是 [Floppy](https://github.com/dannyvfilms/Floppy) 的分支版本；Floppy 本身源自 [Yamtrack](https://github.com/FuzzyGrim/Yamtrack)。
 
-<p align="center">
-  <img alt="A movie's detail page in Floppy, with backdrop, ratings, and check-in button" src="docs/screenshots/readme/details.jpg" width="880" />
-</p>
+Mediary is a modified version of **Floppy** by [dannyvfilms](https://github.com/dannyvfilms), which began as a fork of **Yamtrack** by [FuzzyGrim](https://github.com/FuzzyGrim). Almost all of the tracking engine — providers, imports, integrations, statistics, the API — is their work. Thank you to both projects and their contributors. 🙏
 
-## A look around
+What Mediary adds on top (full dated list: [`docs/MEDIARY-CHANGES.md`](docs/MEDIARY-CHANGES.md)):
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img alt="Home screen with In Progress and Planning rows" src="docs/screenshots/readme/home.jpg" /><br>
-      <b>Home</b> — what you're in the middle of, what's next, and rows you choose.
-    </td>
-    <td width="50%" valign="top">
-      <img alt="Statistics page with hours, streaks, and charts" src="docs/screenshots/readme/statistics.jpg" /><br>
-      <b>Statistics</b> — a recap of your year, by media type, day, and hour.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <img alt="Lists page with shareable list covers" src="docs/screenshots/readme/lists.jpg" /><br>
-      <b>Lists</b> — private, public, or smart lists that fill themselves.
-    </td>
-    <td valign="top">
-      <img alt="Collection page of owned media" src="docs/screenshots/readme/collection.jpg" /><br>
-      <b>Collection</b> — what you own, down to the format and resolution.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <img alt="Release calendar for tracked shows and games" src="docs/screenshots/readme/calendar.jpg" /><br>
-      <b>Calendar</b> — upcoming episodes and releases for everything you track.
-    </td>
-    <td valign="top">
-      <img alt="Floppy on a phone: home, a movie, and statistics" src="docs/screenshots/readme/mobile.jpg" /><br>
-      <b>On your phone</b> — built for mobile, and installable as an app.
-    </td>
-  </tr>
-</table>
+- **简体 / 繁體中文界面**：全部界面文字可翻译；繁体由简体经 OpenCC + 港台用语表生成（`scripts/i18n_zh/`）。中文片名（TMDB / Steam / IGDB 译名，可选豆瓣）。
+- **新界面**：没有左侧固定菜单，改为浮动顶栏 + ⌘K 全局搜索 + 手机底部标签栏；深色电影感主题「Mediary」。
+- **首页**：3D 弧形「在看 / 在玩」海报、数字滚动的年度数据带、横移的「最近看完」、「想看」海报墙。
+- **库画布**：上千张海报可拖拽缩放，按类型 / 年代 / 评分 / 状态 / 人物重新聚类；网格视图照旧保留。
+- **详情页**：海报跨页过渡、人物关系图（点一个人，看他在你库里的其他作品）。
+- **手机记录**：「记一笔」一步完成 搜索 → 选择 → 状态 / 评分 / 进度；卡片长按快捷操作；详情页底部操作条。
+- **豆瓣评分**（可选，`MEDIARY_DOUBAN=false` 关闭）：缓存、限速、失败时静默不显示。
+- 详情页不显示「线上观看」（watch providers）面板。
 
-Light and dark themes follow your device; switch with the moon icon or under
-**Settings → Appearance**.
+Upstream documentation, feature list and integrations guide: [`docs/UPSTREAM-README.md`](docs/UPSTREAM-README.md) and the [Floppy wiki](https://github.com/dannyvfilms/Floppy/wiki).
 
-## What it does
+## 部署 · Deploy
 
-- **One library for every kind of media.** Movies and TV through to music
-  albums, podcast episodes, board games, and comics — each with pages, progress,
-  and ratings that fit it.
-- **Knows what's next.** In-progress shows show the next episode and time
-  left; the calendar and optional notifications tell you when new ones arrive.
-- **History that fills itself in.** Plays from Plex, Jellyfin, Emby, Pocket
-  Casts, and Last.fm are logged automatically. Manual check-ins take one tap.
-- **Recaps worth reading.** Hours by media type, streaks, top people, and
-  year-over-year comparisons.
-- **Lists you can share.** Public pages, RSS feeds, and smart lists built
-  from rules.
-- **Your collection, too.** Track physical and digital copies alongside what
-  you've watched or read, with Plex collection sync.
-- **Recommendations from your own taste.** Discover rows learn from what you
-  rate and finish, and you can send requests to Seerr in one click.
-- **Bring your history with you.** Import from Trakt, TV Time, Simkl, IMDb,
-  MyAnimeList, AniList, Goodreads, StoryGraph, Steam, PlayStation, Xbox, and
-  more. Export
-  everything to CSV at any time.
+Mediary is built from this repository with the upstream `Dockerfile`; configuration is the same as Floppy's (`docs/deployment.md`, `docs/install.md`).
 
-The [full feature tour](https://github.com/dannyvfilms/Floppy/wiki/Features) on
-the wiki lists everything, including multi-user accounts, OIDC sign-in, a REST
-API, and an MCP server.
-
-## Try it
-
-The [live demo](https://yamtrack.dannyvfilms.com) is open — sign in with
-username `demo` and password `demodemo`. It's one shared account, so what
-you add is visible to everyone else trying it.
-
-## Install
-
-Floppy runs on a computer or server you leave on. You open it from any browser
-on your network. One guided installer covers the common setups. Paste the
-same line on Windows, macOS, or Linux; it selects the right installer.
-
-| Your system | What the installer does |
-| --- | --- |
-| Windows 10 and 11 | Uses Docker Desktop and offers to install it for you |
-| macOS | Uses Docker Desktop, or a native Homebrew install |
-| Ubuntu and Debian | Installs Docker for you, or runs natively with systemd |
-| Other Linux | Needs Docker already installed |
-
-The installer asks a few plain questions and asks before it installs anything.
-It never asks for a password or API key. It finishes with Floppy open in your
-browser.
-
-Open **PowerShell** on Windows or **Terminal** on macOS/Linux. Paste this entire
-line and press Enter:
-
-```text
-echo "\" | Out-Null; irm 'https://raw.githubusercontent.com/dannyvfilms/Floppy/latest/scripts/install.ps1' -ErrorAction Stop | iex; #" >/dev/null; bash -c 'p=$(mktemp) || exit; cleanup() { rm -f "$p"; }; trap cleanup EXIT; curl -fsSL https://raw.githubusercontent.com/dannyvfilms/Floppy/latest/scripts/install.sh -o "$p" && bash "$p"'
+```sh
+git clone https://github.com/JLASylar/mediary.git
+cd mediary
+docker build -t mediary:local .
 ```
 
-### Phones and tablets
+Then use the upstream `docker-compose.yml`, replacing `image: ghcr.io/dannyvfilms/floppy:latest` with `image: mediary:local`, and set at least `SECRET` (and `ALLOWED_HOSTS` / `CSRF` for your domain). An existing Floppy database works as is: Mediary only adds migrations (a theme choice and the optional Douban cache table), so **back up `db/` before switching** — migrations cannot be undone.
 
-Once Floppy is running, open it in your phone's browser and add it to your
-home screen. [Step-by-step guide](https://github.com/dannyvfilms/Floppy/wiki/2.-User-Guide#installing-floppy-on-your-phone).
+Mediary-specific settings:
 
-Native iOS and Android apps are in development but aren't available for public
-testing yet. Interested in contributing? Our [Mobile App Development guide](https://github.com/dannyvfilms/Floppy/wiki/Mobile-App-Development)
-covers getting started with Expo Go and simulators.
+| Variable | Default | Meaning |
+|---|---|---|
+| `MEDIARY_DOUBAN` | `True` | Fetch Douban ratings / Chinese titles in the background (≤ 1 request / 3 s). |
+| `MEDIARY_DOUBAN_CARD_BADGE` | `True` | Show the Douban score badge on poster cards. |
+| `MEDIARY_SOURCE_URL` | this repo | The "Source code" link in the footer and About page (AGPL §13). If you run a modified copy, point it at your source. |
 
-### If you know what you're doing
+Chinese titles: `python manage.py shell -c "from app import zh_titles_build as b; b.main()"` builds `db/zh-titles.json` (run it nightly, e.g. from cron).
 
-- [Docker Compose](docs/deployment.md#docker-compose-recommended) works for
-  Unraid, Synology and Portainer too. [`SECRET`](docs/deployment.md#secret-the-signing-key)
-  is the only setting you must fill in.
-- [Docker Run](docs/deployment.md#docker-run) if you don't use Compose.
-- [Deployment reference](docs/deployment.md) covers PostgreSQL, reverse proxies,
-  environment variables, upgrades and troubleshooting.
-- [What the installer does](docs/install.md), step by step.
+## 跟进上游 · Staying in sync
 
-## Privacy and trust
+Mediary keeps the upstream history. To pull in upstream fixes:
 
-Your library, ratings, and activity stay in the database you run. Floppy has no
-analytics and no central update check. It does contact metadata providers (such
-as TMDB) to look up titles and artwork, and connected services receive what their
-features need. Run it for yourself or people you trust, and turn off sign-ups
-after creating your account. Details:
-[security notes](docs/security-hardening.md) ·
-[reporting a vulnerability](SECURITY.md).
+```sh
+git remote add upstream https://github.com/dannyvfilms/Floppy.git
+git fetch upstream --tags
+git rebase <new upstream tag>     # conflicts concentrate in templates, locale and the shell
+```
 
-## Coming from Yamtrack?
+## 许可证 · License
 
-Floppy started as a fork of [Yamtrack](https://github.com/FuzzyGrim/Yamtrack).
-Yamtrack CSV exports import directly under **Settings → Providers → Yamtrack CSV → Import**, and existing
-containers of this project keep working after the rename — just move to the
-`ghcr.io/dannyvfilms/floppy` image. [Migration notes](https://github.com/dannyvfilms/Floppy/wiki#coming-from-yamtrack).
+[GNU AGPL-3.0](LICENSE), the same as Floppy and Yamtrack. If you run a modified Mediary for other people over a network, you must offer them its source code (AGPL §13) — the footer link (`MEDIARY_SOURCE_URL`) is there for that.
 
-## Building on Floppy
-
-Floppy has a REST API at `/api/v1` and an [MCP server](mcp_server/) for AI
-assistants. Start with the
-[API and MCP guide](https://github.com/dannyvfilms/Floppy/wiki/7.-API-and-MCP-Server);
-your running instance serves its own API index at `/api/docs/`. Download tools
-can read lists and report owned media ([FlexGet guide](docs/integrations/flexget.md)).
-
-## Community and support
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <ul>
-        <li><b>Questions and ideas:</b> <a href="https://discord.gg/uFgha7Kb6n">Discord</a> is the place to share setups and help each other out.</li>
-        <li><b>Bugs and feature requests:</b> <a href="https://github.com/dannyvfilms/Floppy/issues">open an issue</a>.</li>
-        <li><b>Contributing:</b> code, docs, and polish are welcome — see the <a href="CONTRIBUTING.md">contributing guide</a>.</li>
-        <li><b>Sponsoring:</b> <a href="https://github.com/sponsors/dannyvfilms">support Floppy on GitHub Sponsors</a>.</li>
-        <li><b>Starring</b> the repository helps more people find it.</li>
-        <li><i>The card refreshes daily from GitHub Sponsors public data.</i></li>
-      </ul>
-    </td>
-    <td width="50%" align="center" valign="middle">
-      <a href="https://github.com/sponsors/dannyvfilms">
-        <img src="docs/brand/sponsors-goal.svg" alt="Live GitHub Sponsors goal progress for Floppy" width="100%" />
-      </a>
-    </td>
-  </tr>
-</table>
-
-<hr>
-
-<p align="center">
-  Thank you to everyone who has contributed to Floppy and to Yamtrack before it.<br><br>
-</p>
-
-<p align="center">
-  <a href="https://github.com/dannyvfilms/Floppy/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=dannyvfilms/Floppy&amp;columns=16" alt="Contributors" width="60%" />
-  </a>
-</p>
-
-## Configuration and deployment
-
-The full operator reference moved to [docs/deployment.md](docs/deployment.md).
-Links into the old sections of this page land here:
-
-<a name="floppy-cant-reach-redis"></a><a name="sqlite-data-paths"></a><a name="postgresql"></a><a name="environment-variables"></a><a name="running-on-a-small-host"></a><a name="upgrading-container-images"></a><a name="verifying-a-published-image-actually-has-a-fix"></a><a name="reverse-proxy-setup"></a><a name="docker-image-tags"></a>
-
-- [Docker Compose example](docs/deployment.md#docker-compose-recommended) ·
-  [Docker Run](docs/deployment.md#docker-run) ·
-  [Portainer and Unraid](docs/deployment.md#portainer-and-unraid)
-- [SQLite data paths](docs/deployment.md#sqlite-data-paths) ·
-  [SQLite startup and migration preparation](docs/architecture/sqlite-startup.md) ·
-  [PostgreSQL](docs/deployment.md#postgresql) ·
-  [Persistence checklist](docs/deployment.md#persistence-checklist)
-- [Environment variables](docs/deployment.md#environment-variables) ·
-  [Running on a small host](docs/deployment.md#running-on-a-small-host) ·
-  [Reverse proxy setup](docs/deployment.md#reverse-proxy-setup)
-- [Floppy can't reach Redis](docs/deployment.md#floppy-cant-reach-redis) ·
-  [Startup diagnostics](docs/deployment.md#startup-diagnostics) ·
-  [I updated and my login is gone](docs/deployment.md#troubleshooting-i-updated-and-my-login-is-gone)
-- [Upgrading container images](docs/deployment.md#upgrading-container-images) ·
-  [Verifying a published image](docs/deployment.md#verifying-a-published-image-actually-has-a-fix) ·
-  [Docker image tags](docs/deployment.md#docker-image-tags)
-- Developing locally: [contributing guide](CONTRIBUTING.md#local-development)
-
-## License
-
-AGPL-3.0.
-
-## Origins and AI use
-
-Floppy began as a fork of [FuzzyGrim/Yamtrack](https://github.com/FuzzyGrim/Yamtrack)
-and still shares its foundation and data model; this repository keeps the fork
-link. It has since grown into its own project. Thanks to FuzzyGrim and Yamtrack's
-contributors for the groundwork.
-
-Floppy uses AI coding agents for implementation, tests, and documentation under
-maintainer direction. This describes Floppy's development, not all inherited
-Yamtrack history. PRs should disclose the model/workflow used and record human
-review only when it actually occurred. Agent reviews and passing checks are
-not independent security certification.
+The Mediary name and logo are this fork's own; "Floppy" and "Yamtrack" and their logos belong to their authors and are used here only for attribution. Bundled fonts: Oswald and Noto Sans SC (SIL Open Font License, see `src/static/fonts/*/OFL.txt`). Third-party service names and logos (TMDB, IGDB, Steam, Trakt, Douban …) belong to their owners.
