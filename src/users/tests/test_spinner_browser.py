@@ -136,7 +136,7 @@ class SpinnerBrowserTests(SerialStaticLiveServerTestCase):
                     )
                     # The shared sidebar mounts anchor links rather than
                     # the retired #sidebar-nav server element.
-                    page.locator('[data-sidebar-root][data-react-mounted="true"] a[href="/"]').first.evaluate(
+                    page.locator('[data-topnav-root][data-react-mounted="true"] a[href="/"]').first.evaluate(
                         "element => element.click()"
                     )
                     page.wait_for_url(self.live_server_url + "/", timeout=15000)

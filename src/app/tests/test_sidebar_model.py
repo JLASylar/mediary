@@ -1,13 +1,12 @@
-"""The signed-in sidebar is mounted as the shared React component."""
+"""The sidebar model still feeds the Mediary top navigation (app/topnav_model.py)."""
 
 import json
-import re
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from app.sidebar_model import ICON_DIR, file_icon
+from app.sidebar_model import ICON_DIR, file_icon, sidebar_model
 
 
 class SidebarModelTest(TestCase):
@@ -19,15 +18,10 @@ class SidebarModelTest(TestCase):
         self.client.force_login(self.user)
 
     def props(self, path):
-        """Return the sidebar props embedded in the page at ``path``."""
-        html = self.client.get(path).content.decode()
-        self.assertIn("data-sidebar-root", html)
-        match = re.search(
-            r'<script id="(sidebar-[0-9a-f]+)" type="application/json">(.*?)</script>',
-            html,
-            re.DOTALL,
-        )
-        return json.loads(match.group(2))
+        """Return the sidebar model for the request at ``path``."""
+        request = self.client.get(path).wsgi_request
+        media_type = path.rstrip("/").rsplit("/", 1)[-1] if "/medialist/" in path else None
+        return json.loads(json.dumps(sidebar_model(request, self.user, media_type), default=str))
 
     def test_links_and_active_page(self):
         """The movie list is active on its own page, and settings stays inactive."""
@@ -56,14 +50,14 @@ class SidebarModelTest(TestCase):
             with self.subTest(label=item["label"]):
                 self.assertEqual(self.client.get(item["href"]).status_code, 200)
 
-    def test_sidebar_fallback_keeps_alpine_state(self):
-        """A failed React mount still leaves an expandable server sidebar."""
+    def test_shell_fallback_keeps_plain_links(self):
+        """A failed React mount still leaves working links in the server top bar."""
         response = self.client.get(reverse("lists"))
         html = response.content.decode()
-        self.assertIn("sidebarNavigation(", html)
-        self.assertNotRegex(html, r"data-sidebar-root[^>]*x-ignore")
-        self.assertIn(f'href="{reverse("lists")}"', html)
-        self.assertIn(f'href="{reverse("account_logout")}"', html)
+        self.assertIn("topnav-fallback", html)
+        self.assertIn(f'href="{reverse("home")}"', html)
+        self.assertIn(f'href="{reverse("account")}"', html)
+        self.assertIn(f'href="{reverse("search")}"', html)
 
     def test_logout_get_requires_confirmation(self):
         response = self.client.get(reverse("account_logout"))

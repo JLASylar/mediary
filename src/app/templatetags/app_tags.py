@@ -2768,6 +2768,24 @@ def sidebar_react(context, media_type):
     }
 
 
+@register.simple_tag(takes_context=True)
+def topnav_react(context, media_type, search_type):
+    """Return the props the shared Mediary top navigation and search overlay need."""
+    from uuid import uuid4
+
+    from app.topnav_model import topnav_model
+
+    request = context.get("request")
+    user = context.get("user")
+    if not request or not user or not user.is_authenticated:
+        return {"id": f"topnav-{uuid4().hex[:8]}", "props": None}
+    search = global_search_react(context, search_type)["props"]
+    return {
+        "id": f"topnav-{uuid4().hex[:8]}",
+        "props": topnav_model(request, user, media_type, search),
+    }
+
+
 @register.simple_tag
 def filter_chips_react(options, label):
     """Return the props the shared React chip row needs for ``options``."""

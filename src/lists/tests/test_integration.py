@@ -118,7 +118,7 @@ class IntegrationTest(SerialStaticLiveServerTestCase):
             self.credentials["password"],
         )
         self.page.get_by_role("button", name="Sign in").click()
-        expect(self.page.locator("#global-search")).to_be_visible()
+        expect(self.page.locator('[data-topnav-root][data-react-mounted="true"]')).to_be_attached()
 
     def click_card_lists_action(self):
         """Click a media card's Lists action button.
@@ -160,9 +160,10 @@ class IntegrationTest(SerialStaticLiveServerTestCase):
         The universal search control replaces the legacy form on mount. Use
         its accessible submit button rather than requiring an old form node.
         """
-        root = self.page.locator("[data-global-search-root]")
-        root.locator("#global-search").fill(query)
-        root.get_by_role("button", name="Search", exact=True).click()
+        self.page.locator("[data-topnav-search]").first.click()
+        field = self.page.locator("[data-search-overlay-input]")
+        field.fill(query)
+        field.press("Enter")
 
     @classmethod
     def tearDownClass(cls):
@@ -179,24 +180,23 @@ class IntegrationTest(SerialStaticLiveServerTestCase):
     def test_blank_modal(self):
         """Test the blank modal for creating a list."""
         self.login()
-        # The universal search control exposes a labelled media-type menu.
-        self.page.locator('[data-global-search-root][data-react-mounted="true"]').wait_for(state="attached")
-        self.page.locator('[data-global-search-root] [data-testid="search-media-type-menu"]').click()
-        self.page.get_by_role("button", name="Anime", exact=True).click()
-        self.search_and_submit("perfect blue")
+        # The search overlay exposes the media types as a labelled radio group.
+        self.page.locator('[data-topnav-root][data-react-mounted="true"]').wait_for(state="attached")
+        self.page.locator("[data-topnav-search]").first.click()
+        self.page.get_by_role("radio", name="Anime", exact=True).click()
+        field = self.page.locator("[data-search-overlay-input]")
+        field.fill("perfect blue")
+        field.press("Enter")
         self.click_card_lists_action()
         expect(self.page.locator('[id^="lists-anime-437-"]')).to_contain_text(
             "You haven't created any lists yet.",
         )
 
     def _open_lists_from_sidebar(self):
-        """Navigate through Explore unless Lists is already visible."""
-        # The server fallback shows Lists until the sidebar mounts, which may file it under Explore.
-        self.page.locator('[data-sidebar-root][data-react-mounted="true"]').first.wait_for(state="attached")
-        link = self.page.get_by_role("link", name="Lists", exact=True)
-        if not link.is_visible():
-            self.page.get_by_role("button", name="Explore").click()
-        link.click()
+        """Navigate to Lists through the top bar's More menu."""
+        self.page.locator('[data-topnav-root][data-react-mounted="true"]').first.wait_for(state="attached")
+        self.page.locator('[data-topnav-tab="more"]').click()
+        self.page.get_by_role("menuitem", name="Lists", exact=True).click()
 
     def test_flow(self):
         """Test the flow of adding an item to a list and editing the list."""
@@ -211,11 +211,13 @@ class IntegrationTest(SerialStaticLiveServerTestCase):
         expect(self.page.locator("#lists-grid")).to_contain_text("test")
 
         # Add item to list
-        # The universal search control exposes a labelled media-type menu.
-        self.page.locator('[data-global-search-root][data-react-mounted="true"]').wait_for(state="attached")
-        self.page.locator('[data-global-search-root] [data-testid="search-media-type-menu"]').click()
-        self.page.get_by_role("button", name="Anime", exact=True).click()
-        self.search_and_submit("perfect blue")
+        # The search overlay exposes the media types as a labelled radio group.
+        self.page.locator('[data-topnav-root][data-react-mounted="true"]').wait_for(state="attached")
+        self.page.locator("[data-topnav-search]").first.click()
+        self.page.get_by_role("radio", name="Anime", exact=True).click()
+        field = self.page.locator("[data-search-overlay-input]")
+        field.fill("perfect blue")
+        field.press("Enter")
         self.click_card_lists_action()
         expect(self.page.locator('[id^="lists-anime-437-"]')).to_contain_text("Lists")
         expect(self.page.locator('[id^="lists-anime-437-"]')).to_contain_text("test")

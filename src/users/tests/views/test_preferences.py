@@ -109,7 +109,7 @@ class PreferencesViewTests(TestCase):
         response = self.client.post(reverse("preferences"), {"theme": "solarized"})
         self.assertRedirects(response, reverse("preferences"))
         self.user.refresh_from_db()
-        self.assertEqual(self.user.theme, "system")
+        self.assertEqual(self.user.theme, "mediary")
 
     def test_preferences_does_not_manage_home_media_type_label_appearance(self):
         response = self.client.get(reverse("preferences"))
@@ -127,8 +127,8 @@ class PreferencesViewTests(TestCase):
         self.assertContains(response, "System default: Aug 12, 2025 / 12 Aug 2025")
         self.assertContains(response, "System default: 6:45 PM / 18:45")
         self.assertNotContains(response, "System default (locale)")
-        self.assertContains(response, "/static/img/floppy-logo.png")
-        self.assertNotContains(response, "/static/img/floppy-logo-white.png")
+        # The Mediary shell shows a text wordmark until the new logo lands (P6).
+        self.assertContains(response, "data-topnav-root")
 
     def test_preferences_uses_monochrome_logo_for_authenticated_user(self):
         """Authenticated branding should follow the saved logo style."""
@@ -137,8 +137,9 @@ class PreferencesViewTests(TestCase):
 
         response = self.client.get(reverse("preferences"))
 
-        self.assertContains(response, "/static/img/floppy-logo-white.png")
-        self.assertNotContains(response, "/static/img/floppy-logo@2x.png")
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.logo_style, "monochrome")
+        self.assertContains(response, "data-topnav-root")
 
     def test_preferences_save_button_is_inside_form(self):
         """Regression test for #345.

@@ -578,7 +578,7 @@ class EpisodeFeedTests(TestCase):
         self.assertEqual(self._chips(response), [("3 Behind", 1, 1)])
         self.assertNotContains(response, "#all-episodes")
         self.assertNotContains(response, f"{reverse('discover')}?media_type=tv")
-        self.assertContains(response, 'id="global-search"')
+        self.assertContains(response, "data-topnav-root")
         self.assertTrue(
             HomeScreenRow.objects.filter(user=self.user, row_type="up_next").exists()
         )

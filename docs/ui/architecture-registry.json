@@ -4100,6 +4100,48 @@
           "evidence": "Compiled by the Expo export; no runtime pass."
         }
       }
+    },
+    "frontend/ui/TopNav.jsx": {
+      "components": [
+        "TopNav",
+        "TabBar",
+        "NavSheet"
+      ],
+      "register": "SHELL",
+      "verification": {
+        "web": {
+          "status": "verified",
+          "evidence": "Playwright Chromium on Windows (P1, 2026-11-29): 1440x900 and 390x844 in zh-hans on home, movie library, detail, statistics and settings; recorded condense-on-scroll, Library/More/account menus, phone sheets, Ctrl+K and / overlay with typing and type chips; no console errors."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its drawer shell and does not mount this component yet; no simulator on this PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its drawer shell and does not mount this component yet; no simulator on this PC."
+        }
+      }
+    },
+    "frontend/ui/SearchOverlay.jsx": {
+      "components": [
+        "SearchOverlay"
+      ],
+      "register": "SEARCH",
+      "verification": {
+        "web": {
+          "status": "verified",
+          "evidence": "Playwright Chromium on Windows (P1, 2026-11-29): 1440x900 and 390x844 in zh-hans on home, movie library, detail, statistics and settings; recorded condense-on-scroll, Library/More/account menus, phone sheets, Ctrl+K and / overlay with typing and type chips; no console errors."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its drawer shell and does not mount this component yet; no simulator on this PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its drawer shell and does not mount this component yet; no simulator on this PC."
+        }
+      }
     }
   },
   "legacy": {},
@@ -6648,6 +6690,10 @@
     "frontend/ui/mountRatingScaleEditor.jsx": {
       "register": "RATING",
       "purpose": "Opens the shared rating scale editor from the Preferences Rating Scale menu and saves through /api/v1/user/rating-scales/."
+    },
+    "frontend/ui/mountTopNav.jsx": {
+      "register": "SHELL",
+      "purpose": "Django/browser integration for the Mediary shell (TopNav, TabBar, NavSheet, SearchOverlay): resolve theme tokens, supply HTMX-boosted anchors, condense the bar on scroll, open the search overlay on Ctrl/Cmd+K and /, fetch saved-library JSON suggestions, remember the picked search type, submit the logout form and run Motion entrances unless reduced motion is requested."
     }
   }
 }

@@ -24,7 +24,7 @@ from integrations.models import AudiobookshelfAccount, ImportRun
 # counts below leave them out and measure the one content island.
 MOUNTED_ISLANDS = (
     '[data-react-mounted="true"]:not([data-shell-root]):not([data-global-search-root])'
-    ":not([data-sidebar-root]):not([data-modal-host-root]):not([data-bulk-actions-root])"
+    ":not([data-sidebar-root]):not([data-topnav-root]):not([data-modal-host-root]):not([data-bulk-actions-root])"
     ":not([data-settings-view-root])"
 )
 
@@ -688,7 +688,7 @@ class SettingsCardsBrowserTests(SerialStaticLiveServerTestCase):
             }
           }).observe({type: 'layout-shift', buffered: true});
           new MutationObserver(() => {
-            if (document.querySelectorAll('[data-react-mounted=true]:not([data-shell-root]):not([data-global-search-root]):not([data-sidebar-root]):not([data-modal-host-root]):not([data-bulk-actions-root]):not([data-settings-view-root])').length === 1) {
+            if (document.querySelectorAll('[data-react-mounted=true]:not([data-shell-root]):not([data-global-search-root]):not([data-sidebar-root]):not([data-topnav-root]):not([data-modal-host-root]):not([data-bulk-actions-root]):not([data-settings-view-root])').length === 1) {
               cardProof.mountedAt ||= performance.now();
             }
           }).observe(document, {subtree:true, attributes:true, attributeFilter:['data-react-mounted']});

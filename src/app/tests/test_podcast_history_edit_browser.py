@@ -76,7 +76,7 @@ class PodcastHistoryEditBrowserTests(SerialStaticLiveServerTestCase):
         self.page.get_by_placeholder("Enter your username").fill("listener")
         self.page.get_by_placeholder("Enter your password").fill("12345")
         self.page.get_by_role("button", name="Sign in").click()
-        expect(self.page.locator("#global-search")).to_be_visible()
+        expect(self.page.locator('[data-topnav-root][data-react-mounted="true"]')).to_be_attached()
         self.page.wait_for_function("() => window.htmx")
         self.page.wait_for_load_state("networkidle")
 

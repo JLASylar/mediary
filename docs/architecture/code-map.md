@@ -22,6 +22,7 @@ Django apps live under `src/`. Paths below are repository-relative.
 | Progress page (what is left to watch) | `src/app/progress_page.py` (the read, built from `src/app/tv_sort.py` time-left records), `src/app/progress_views.py` (page and breakdown), `src/api/fork_views_progress_page.py` (`/api/v1/progress/`) | `docs/architecture/library-query.md` |
 | Statistics | `src/app/statistics*.py` (pipeline), `src/app/stats_*.py` (sections), `src/app/statistics_views.py` | `docs/architecture/statistics-sync.md` |
 | Discover | `src/app/discover/`, `src/app/discover_views.py`, `src/app/tasks_discover.py` | |
+| App shell navigation (Mediary top bar, phone tab bar, search overlay props) | `src/app/sidebar_model.py` (destinations), `src/app/topnav_model.py` (top-bar sections and menus) | `docs/ui/component-register.md` (SHELL) |
 | Writing plays and tracking state | `src/app/services/` (one module per write subject), `src/app/fork_services_*.py` (movie, episode, music, podcast and history writes the API shares), `src/app/save_views.py`, `src/app/track_actions.py` | `docs/architecture/watched-state-sync.md`, `docs/architecture/podcast-plays.md` |
 | Metadata providers | `src/app/providers/` (one module per provider; `src/app/providers/services.py` dispatches and owns the HTTP session) | `docs/architecture/outbound-fetch.md`, `docs/architecture/provider-credential-consumers.md` |
 | Game artwork | `src/app/game_artwork/` | `docs/architecture/game-artwork.md` |

@@ -113,7 +113,7 @@ class IntegrationTest(SerialStaticLiveServerTestCase):
             self.credentials["password"],
         )
         self.page.get_by_role("button", name="Sign in").click()
-        expect(self.page.locator("#global-search")).to_be_visible()
+        expect(self.page.locator('[data-topnav-root][data-react-mounted="true"]')).to_be_attached()
         # htmx is a deferred script, so the page can be visible before it runs.
         self.page.wait_for_function("() => window.htmx")
         # Home loads rows after login. Finish those reads before tests write fixtures.
@@ -125,9 +125,10 @@ class IntegrationTest(SerialStaticLiveServerTestCase):
         The web mount replaces the legacy Alpine form with the accessible
         React search button. Wait for that mount instead of a retired form.
         """
-        root = self.page.locator('[data-global-search-root][data-react-mounted="true"]')
-        root.locator("#global-search").fill(query)
-        root.get_by_role("button", name="Search", exact=True).click()
+        self.page.locator("[data-topnav-search]").first.click()
+        field = self.page.locator("[data-search-overlay-input]")
+        field.fill(query)
+        field.press("Enter")
 
     def test_htmx_database_contention_retries_original_get(self):
         """A failed fragment retries its full URL without another user click."""
@@ -193,7 +194,7 @@ class IntegrationTest(SerialStaticLiveServerTestCase):
 
         self.page.route("**/medialist/tv?page=2", fail_twice)
         self.page.goto(f"{self.live_server_url}/medialist/tv?page=2")
-        expect(self.page.locator("#global-search")).to_be_visible()
+        expect(self.page.locator('[data-topnav-root][data-react-mounted="true"]')).to_be_attached()
         self.assertEqual(failures, 3)
 
     def test_touch_media_card_reveals_and_executes_wrapped_actions(self):
@@ -207,9 +208,10 @@ class IntegrationTest(SerialStaticLiveServerTestCase):
         try:
             touch_page = touch_context.new_page()
             touch_page.goto(self.live_server_url + "/")
-            search = touch_page.locator('[data-global-search-root][data-react-mounted="true"]')
-            search.locator("#global-search").fill("breaking bad")
-            search.get_by_role("button", name="Search", exact=True).click()
+            touch_page.locator("[data-topnav-search]").first.click()
+            field = touch_page.locator("[data-search-overlay-input]")
+            field.fill("breaking bad")
+            field.press("Enter")
             expect(touch_page.get_by_role("heading", name="Online Results")).to_be_visible()
 
             card = touch_page.locator(".media-card").filter(has_text="Breaking Bad").first

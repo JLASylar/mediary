@@ -208,7 +208,7 @@ class StatisticsLayoutTests(SerialStaticLiveServerTestCase):
         # Wait for the post-login document and its deferred Home rows, otherwise
         # the login/navigation can finish after the marker is set or the boosted
         # request can queue behind them on the serial test server.
-        expect(page.locator('[data-sidebar-root][data-react-mounted="true"]')).to_be_visible()
+        expect(page.locator('[data-topnav-root][data-react-mounted="true"]')).to_be_visible()
         page.wait_for_load_state("networkidle")
 
         # A full page load would drop this marker; a boosted swap keeps it.

@@ -20,16 +20,17 @@ class GlobalSearchPropsTest(TestCase):
         self.client.force_login(self.user)
 
     def test_header_search_props(self):
-        """A page has the React host, its props and the plain form fallback."""
+        """A page has the shell host, the search props and a plain search link fallback."""
         response = self.client.get(reverse("search"), {"q": "dune", "media_type": "book"})
         html = response.content.decode()
-        self.assertIn("data-global-search-root", html)
+        # The Mediary shell carries the header search props into its search overlay.
+        self.assertIn("data-topnav-root", html)
         match = re.search(
-            r'<script id="(global-search-[0-9a-f]+)" type="application/json">(.*?)</script>',
+            r'<script id="(topnav-[0-9a-f]+)" type="application/json">(.*?)</script>',
             html,
             re.DOTALL,
         )
-        props = json.loads(match.group(2))
+        props = json.loads(match.group(2))["search"]
         self.assertEqual(props["query"], "dune")
         self.assertEqual(props["action"], reverse("search"))
         self.assertIn("book", {option["value"] for option in props["mediaTypes"]})
@@ -41,7 +42,8 @@ class GlobalSearchPropsTest(TestCase):
             "barcodeUnavailable",
         ):
             self.assertIn(key, props["labels"])
-        self.assertIn('id="global-search"', html)
+        # Fallback without JavaScript: a plain link to the search page.
+        self.assertIn(f'href="{reverse('search')}"', html)
 
     def _search_props(self, response):
         match = re.search(
