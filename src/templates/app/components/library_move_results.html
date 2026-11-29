@@ -43,7 +43,7 @@
               {{ target_source_label }}{% if result.year %} · {{ result.year }}{% endif %}
             </span>
           </span>
-          <span class="shrink-0 rounded bg-indigo-600 px-2 py-1 text-xs text-white">
+          <span class="shrink-0 rounded bg-[var(--color-accent)] px-2 py-1 text-xs text-[var(--color-accent-contrast)]">
             <span x-show="!moving">{% translate "Move" %}</span>
             <span x-show="moving" class="inline-flex items-center gap-1">
               {% spinner 12 "white" %}

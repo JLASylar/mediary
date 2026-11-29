@@ -282,7 +282,7 @@
           {% translate "Collection" as collection_title %}{% detail_sidebar_props "heading" collection_title as collection_heading %}{{ collection_heading|json_script:"detail-sidebar-collection-heading" }}
           <div data-detail-sidebar-card-root data-props-id="detail-sidebar-collection-heading"><h2 class="text-xl font-bold">{{ collection_title }}</h2></div>
           <div x-data="{ collectionOpen: false }">
-            <button class="p-2 text-white rounded-md bg-indigo-600 hover:bg-indigo-700 transition-colors cursor-pointer"
+            <button class="p-2 text-[var(--color-accent-contrast)] rounded-md bg-[var(--color-accent)] hover:brightness-110 transition-colors cursor-pointer"
                     hx-get="{% media_view_url 'collection_modal' media %}"
                     hx-vals='{"return_url": "{{ detail_return_url|urlencode }}", "season_number": "{{ media.season_number|default:'' }}", "episode_number": "{{ media.episode_number|default:'' }}"}'
                     hx-target="#{% component_id 'collection' media %}"
@@ -418,7 +418,7 @@
                 {% if media_type != MediaTypes.PODCAST.value %}
                   <button @click="setLayout('grid')"
                           data-children-layout="grid"
-                          :class="epLayout === 'grid' ? 'bg-indigo-600 text-white' : 'bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]'"
+                          :class="epLayout === 'grid' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]' : 'bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]'"
                           class="p-1.5 rounded transition-colors cursor-pointer"
                           title="{% translate "Card view" %}"
                           aria-label="{% translate "Card view" %}">
@@ -428,7 +428,7 @@
                   </button>
                   <button @click="setLayout('list')"
                           data-children-layout="list"
-                          :class="epLayout === 'list' ? 'bg-indigo-600 text-white' : 'bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]'"
+                          :class="epLayout === 'list' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]' : 'bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]'"
                           class="p-1.5 rounded transition-colors cursor-pointer"
                           title="{% translate "List view" %}"
                           aria-label="{% translate "List view" %}">
@@ -607,7 +607,7 @@
             <h2 class="text-xl font-bold">{% translate "Episodes" %}</h2>
             {% if episode_manager_props %}
               <div data-podcast-episode-manager-root data-props-id="podcast-episode-manager-props">
-                <a class="px-3 py-1.5 rounded-md bg-indigo-600 text-white text-sm hover:bg-indigo-700 transition-colors"
+                <a class="px-3 py-1.5 rounded-md bg-[var(--color-accent)] text-[var(--color-accent-contrast)] text-sm hover:brightness-110 transition-colors"
                    href="{% url 'podcast_episodes_manage' podcast_show.id %}">{% translate "Manage episodes" %}</a>
               </div>
               {{ episode_manager_props|json_script:"podcast-episode-manager-props" }}

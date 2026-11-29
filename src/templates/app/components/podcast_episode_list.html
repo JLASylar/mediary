@@ -35,7 +35,7 @@
               <div x-data="{ trackOpen: false }">
                 <button @click="trackOpen = true"
                         title="{% translate "Track Episode" %}"
-                        class="p-2 {% if episode.music_wrapper and episode.music_wrapper.history.count > 0 %}bg-indigo-600 hover:bg-indigo-700{% else %}bg-gray-600 hover:bg-gray-500{% endif %} text-white rounded-full transition duration-300 cursor-pointer">
+                        class="p-2 {% if episode.music_wrapper and episode.music_wrapper.history.count > 0 %}bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:brightness-110{% else %}bg-gray-600 hover:bg-gray-500 text-gray-50{% endif %} rounded-full transition duration-300 cursor-pointer">
                   {% if episode.music_wrapper and episode.music_wrapper.history.count > 0 %}
                     {% include "app/icons/eye.svg" with classes="w-4 h-4" %}
                   {% else %}

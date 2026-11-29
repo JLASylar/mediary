@@ -24,7 +24,7 @@
         <div class="inline-flex w-full overflow-hidden rounded-xl shadow-sm sm:w-auto">
           {% with action=main %}
             <button type="button"
-                    class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap bg-indigo-600 px-5 py-3 text-white transition duration-300 hover:bg-indigo-700 cursor-pointer sm:flex-none border-r border-indigo-500"
+                    class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap bg-[var(--color-accent)] px-5 py-3 text-[var(--color-accent-contrast)] transition duration-300 hover:brightness-110 cursor-pointer sm:flex-none border-r border-indigo-500"
                     {% include "app/components/detail_track_action_attrs.html" %}>
               {% with icon_path="app/icons/"|add:action.icon|add:".svg" %}
                 {% include icon_path with classes="w-5 h-5 shrink-0" %}
@@ -35,7 +35,7 @@
           {% if rest|length == 1 %}
             {% with status_label=current_instance.status|media_status_readable %}
               <button type="button"
-                      class="inline-flex shrink-0 items-center bg-indigo-600 px-3 py-3 text-white transition duration-300 hover:bg-indigo-700 cursor-pointer"
+                      class="inline-flex shrink-0 items-center bg-[var(--color-accent)] px-3 py-3 text-[var(--color-accent-contrast)] transition duration-300 hover:brightness-110 cursor-pointer"
                       title="{% blocktranslate %}Edit entry, {{ status_label }}{% endblocktranslate %}"
                       aria-label="{% blocktranslate %}Edit entry, {{ status_label }}{% endblocktranslate %}"
                       {% include "app/components/detail_track_open_attrs.html" %}>
@@ -44,7 +44,7 @@
             {% endwith %}
           {% else %}
             <button @click="trackMenuOpen = !trackMenuOpen"
-                    class="inline-flex shrink-0 items-center bg-indigo-600 px-3 py-3 text-white transition duration-300 hover:bg-indigo-700 cursor-pointer"
+                    class="inline-flex shrink-0 items-center bg-[var(--color-accent)] px-3 py-3 text-[var(--color-accent-contrast)] transition duration-300 hover:brightness-110 cursor-pointer"
                     aria-label="{% translate "More tracking actions" %}"
                     :aria-expanded="trackMenuOpen"
                     type="button">{% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}</button>
@@ -67,7 +67,7 @@
     {% endwith %}
   {% else %}
   <button type="button"
-          class="inline-flex w-full items-center justify-center gap-3 rounded-xl px-5 py-3 text-white shadow-sm transition duration-300 cursor-pointer sm:w-auto {% if current_instance %}bg-indigo-600 hover:bg-indigo-700{% else %}bg-gray-600 hover:bg-gray-700{% endif %}"
+          class="inline-flex w-full items-center justify-center gap-3 rounded-xl px-5 py-3 shadow-sm transition duration-300 cursor-pointer sm:w-auto {% if current_instance %}bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:brightness-110{% else %}bg-gray-600 hover:bg-gray-700 text-gray-50{% endif %}"
           {% include "app/components/detail_track_open_attrs.html" %}>
     {% include "app/icons/edit.svg" with classes="w-5 h-5 shrink-0" %}
     <span class="font-medium">

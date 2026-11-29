@@ -222,7 +222,7 @@
           </a>
           <div class="flex flex-row-reverse gap-2">
             <button type="submit" formaction="{% url 'list_edit' %}?next={{ next_url|default:request.path }}"
-              class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 cursor-pointer">
+              class="px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 cursor-pointer">
               {% translate "Save" %}
             </button>
             {% if request.user == custom_list.owner %}
@@ -237,7 +237,7 @@
       {% else %}
         <div class="flex justify-end pt-4">
           <button type="submit" formaction="{% url 'list_create' %}?next={{ next_url|default:request.path }}"
-            class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer">
+            class="px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer">
             {% translate "Create List" %}
           </button>
         </div>

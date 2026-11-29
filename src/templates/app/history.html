@@ -181,7 +181,7 @@
       {% for page_num in pages %}
         {% if page_num %}
           <a href="?{% if active_filters %}{% for key, value in active_filters.items %}{{ key }}={{ value }}{% if not forloop.last %}&{% endif %}{% endfor %}{% if active_filters %}&{% endif %}{% endif %}page={{ page_num }}"
-             class="w-10 h-10 rounded-md {% if current_page == page_num %}bg-indigo-600 text-white{% else %}bg-[var(--color-surface)] hover:bg-[var(--color-surface-strong)] text-[var(--color-text)]{% endif %} flex items-center justify-center cursor-pointer">
+             class="w-10 h-10 rounded-md {% if current_page == page_num %}bg-[var(--color-accent)] text-[var(--color-accent-contrast)]{% else %}bg-[var(--color-surface)] hover:bg-[var(--color-surface-strong)] text-[var(--color-text)]{% endif %} flex items-center justify-center cursor-pointer">
             {{ page_num }}
           </a>
         {% else %}
@@ -289,7 +289,7 @@
         {% for page_num in pages %}
           {% if page_num %}
             <a href="?{% if active_filters %}{% for key, value in active_filters.items %}{{ key }}={{ value }}{% if not forloop.last %}&{% endif %}{% endfor %}{% if active_filters %}&{% endif %}{% endif %}page={{ page_num }}"
-               class="w-10 h-10 rounded-md {% if current_page == page_num %}bg-indigo-600 text-white{% else %}bg-[var(--color-surface)] hover:bg-[var(--color-surface-strong)] text-[var(--color-text)]{% endif %} flex items-center justify-center cursor-pointer">
+               class="w-10 h-10 rounded-md {% if current_page == page_num %}bg-[var(--color-accent)] text-[var(--color-accent-contrast)]{% else %}bg-[var(--color-surface)] hover:bg-[var(--color-surface-strong)] text-[var(--color-text)]{% endif %} flex items-center justify-center cursor-pointer">
               {{ page_num }}
             </a>
           {% else %}
@@ -580,7 +580,7 @@
 }" data-history-legacy-chrome>
   {# FAB button #}
   <button @click="open = true"
-          class="fixed bottom-6 right-[max(1.5rem,var(--safe-right))] z-40 w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg flex items-center justify-center cursor-pointer transition-colors"
+          class="fixed bottom-6 right-[max(1.5rem,var(--safe-right))] z-40 w-14 h-14 rounded-full bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] shadow-lg flex items-center justify-center cursor-pointer transition-colors"
           title="{% translate "Filter history" %}"
           aria-label="{% translate "Filter history" %}">
     {% include "app/icons/funnel.svg" with classes="w-5 h-5" %}
@@ -816,7 +816,7 @@
             {% translate "Save view" %}
           </button>
           <button @click="apply()"
-                  class="flex-1 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors cursor-pointer">
+                  class="flex-1 px-4 py-2 rounded-md bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] text-sm font-medium transition-colors cursor-pointer">
             {% translate "Apply" %}
           </button>
         </div>

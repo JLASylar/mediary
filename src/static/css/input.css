@@ -1,5 +1,7 @@
 @import "tailwindcss" source("../../");
 @source not "../ui";
+/* Utilities used only by React files under frontend/ (not scanned) that templates no longer happen to emit. */
+@source inline("hover:bg-indigo-600 ring-(--color-accent) focus:ring-(--color-accent)");
 @import "../fonts/noto-sans-sc/noto-sans-sc.css";
 
 /* Mediary display face: Oswald (OFL-1.1, src/static/fonts/oswald/OFL.txt), self-hosted. */

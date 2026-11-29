@@ -37,7 +37,7 @@
         <div class="flex flex-wrap gap-3">
           {% if user.is_superuser %}
           <a href="{% url 'export_logs' %}"
-             class="flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors text-sm">
+             class="flex items-center px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors text-sm">
             {% include "app/icons/vertical-sliders.svg" with classes="w-4 h-4 mr-2" %}
             {% translate "Download Sanitized Logs" %}
           </a>

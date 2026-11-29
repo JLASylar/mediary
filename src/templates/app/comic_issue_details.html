@@ -84,7 +84,7 @@
                       hx-vals='{"return_url": "{{ detail_return_url|urlencode }}"{% if current_instance %}, "instance_id": "{{ current_instance.id }}"{% endif %}}'
                       hx-target="#{% component_id 'track' media %}"
                       hx-trigger="click once"
-                      class="inline-flex w-full items-center justify-center gap-3 rounded-xl px-5 py-3 text-white shadow-sm transition duration-300 cursor-pointer sm:w-auto {% if current_instance %}bg-indigo-600 hover:bg-indigo-700{% else %}bg-gray-600 hover:bg-gray-700{% endif %}">
+                      class="inline-flex w-full items-center justify-center gap-3 rounded-xl px-5 py-3 shadow-sm transition duration-300 cursor-pointer sm:w-auto {% if current_instance %}bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:brightness-110{% else %}bg-gray-600 hover:bg-gray-700 text-gray-50{% endif %}">
                 {% if current_instance %}
                   {% include "app/icons/eye.svg" with classes="w-5 h-5 shrink-0" %}
                   <span class="font-medium">{% translate "Read" %}</span>
@@ -218,7 +218,7 @@
       <div class="flex items-center justify-between mb-2 mt-6">
         <h3 class="text-sm font-semibold text-[var(--color-text-muted)] tracking-wide">{% translate "COLLECTION" %}</h3>
         <div x-data="{ collectionOpen: false }">
-          <button class="p-1.5 text-white rounded-md bg-indigo-600 hover:bg-indigo-700 transition-colors cursor-pointer"
+          <button class="p-1.5 text-[var(--color-accent-contrast)] rounded-md bg-[var(--color-accent)] hover:brightness-110 transition-colors cursor-pointer"
                   hx-get="{% media_view_url 'collection_modal' media %}"
                   hx-vals='{"return_url": "{{ detail_return_url|urlencode }}"}'
                   hx-target="#{% component_id 'collection' media %}"

@@ -229,7 +229,7 @@
 
           <div class="flex justify-end-safe gap-3 mt-6">
             <button type="submit"
-                    class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer">
+                    class="px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer">
               {% if music and music.item and music.item.media_type == 'podcast' or track.episode_uuid %}{% translate "Add play" %}{% else %}{% translate "Add listen" %}{% endif %}
             </button>
           </div>

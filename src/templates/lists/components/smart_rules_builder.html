@@ -92,7 +92,7 @@
                 hx-include="#smart-filter-form"
                 hx-indicator="#loading-indicator"
                 class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                :class="statuses.length === 0 ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                :class="statuses.length === 0 ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                 @click="statuses = []; onRuleChange()"
                 type="button">{% translate "All" %}</button>
         {% for value, label in status_choices %}
@@ -102,7 +102,7 @@
                     hx-include="#smart-filter-form"
                     hx-indicator="#loading-indicator"
                     class="flex items-center w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="isStatusSelected('{{ value }}') ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                    :class="isStatusSelected('{{ value }}') ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                     @click="toggleStatus('{{ value }}'); onRuleChange()"
                     type="button">
               <span>{% translate label %}</span>
@@ -116,7 +116,7 @@
     </div>
 
     <div class="relative filter-control" x-data="{ sortOpen: false }" @click.outside="sortOpen = false">
-      <button class="h-10 flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer"
+      <button class="h-10 flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer"
               x-cloak
               x-show="sort === 'custom' && canEdit && isOrderEditing"
               @click="isOrderEditing = false; sortOpen = false"
@@ -174,7 +174,7 @@
                   hx-include="#smart-filter-form"
                   hx-indicator="#loading-indicator"
                   class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                  :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                  :class="sort === '{{ value }}' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                   @click="setSort('{{ value }}'); sortOpen = false"
                   type="button">{% translate label %}</button>
         {% endfor %}
@@ -199,7 +199,7 @@
                 hx-include="#smart-filter-form"
                 hx-indicator="#loading-indicator"
                 class="p-2 cursor-pointer"
-                :class="layout === 'grid' ? 'bg-indigo-600 text-white' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
+                :class="layout === 'grid' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
                 title="{% translate "Grid View" %}"
                 @click="layout = 'grid'"
                 type="button">
@@ -210,7 +210,7 @@
                 hx-include="#smart-filter-form"
                 hx-indicator="#loading-indicator"
                 class="p-2 cursor-pointer"
-                :class="layout === 'table' ? 'bg-indigo-600 text-white' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
+                :class="layout === 'table' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
                 title="{% translate "Table View" %}"
                 @click="layout = 'table'"
                 type="button">

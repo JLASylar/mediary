@@ -2,7 +2,7 @@
 
 <div x-data="{ trackOpen: false }">
   <button type="button"
-          class="p-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full transition duration-300 cursor-pointer"
+          class="p-2 bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] rounded-full transition duration-300 cursor-pointer"
           title="{% translate 'Track notes' %}"
           aria-label="{% translate 'Track notes' %}"
           hx-get="{% url 'music_track_notes' track.id %}"

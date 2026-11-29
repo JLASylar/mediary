@@ -119,7 +119,7 @@
             {% for media_type in media_types %}
               <button type="button"
                       @click="mediaType = '{{ media_type }}'"
-                      :class="mediaType === '{{ media_type }}' ? 'bg-indigo-600 border-indigo-500 text-white' : 'border-[var(--color-surface-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-strong)] hover:text-[var(--color-text)]'"
+                      :class="mediaType === '{{ media_type }}' ? 'bg-[var(--color-accent)] border-indigo-500 text-[var(--color-accent-contrast)]' : 'border-[var(--color-surface-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-strong)] hover:text-[var(--color-text)]'"
                       class="flex items-center gap-2 p-3 rounded-md border transition-colors cursor-pointer">
                 {% icon media_type is_active=False %}
                 <span class="text-sm font-medium">{{ media_type|media_type_readable }}</span>
@@ -380,7 +380,7 @@
       </div>
 
       <button type="submit"
-              class="flex items-center mt-5 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors text-sm cursor-pointer">
+              class="flex items-center mt-5 px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors text-sm cursor-pointer">
         {% include "app/icons/save.svg" with classes="w-4 h-4 mr-2" %}
         {% translate "Create Entry" %}
       </button>

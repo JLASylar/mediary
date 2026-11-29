@@ -25,7 +25,7 @@
               <button type="submit"
                       name="season"
                       value="{{ season.number }}"
-                      class="rounded-md bg-indigo-600 px-3 py-1 text-sm text-white hover:bg-indigo-700 cursor-pointer">
+                      class="rounded-md bg-[var(--color-accent)] px-3 py-1 text-sm text-[var(--color-accent-contrast)] hover:brightness-110 cursor-pointer">
                 {% translate "Request" %}
               </button>
             {% else %}
@@ -42,7 +42,7 @@
 
       {% if summary.requestable %}
         <button type="submit"
-                class="mt-2 w-full rounded-md bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700 cursor-pointer">
+                class="mt-2 w-full rounded-md bg-[var(--color-accent)] px-4 py-2 text-[var(--color-accent-contrast)] hover:brightness-110 cursor-pointer">
           {% if summary.seasons %}
             {% translate "Request all missing seasons" %}
           {% else %}

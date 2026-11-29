@@ -74,7 +74,7 @@
     <div class="{% if not music_artist_activity_subtitle and not music_artist_rating.rating and not artist_tracker %}mt-5 {% elif not music_artist_activity_subtitle and not music_artist_rating.rating and not user.ratings_enabled %}mt-5 {% endif %}mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
       <div x-data="{ trackOpen: false }" class="sm:shrink-0">
         <button type="button"
-                class="inline-flex w-full items-center justify-center gap-3 rounded-xl px-5 py-3 text-white shadow-sm transition duration-300 cursor-pointer sm:w-auto {% if detail_primary_action.active %}bg-indigo-600 hover:bg-indigo-700{% else %}bg-gray-600 hover:bg-gray-700{% endif %}"
+                class="inline-flex w-full items-center justify-center gap-3 rounded-xl px-5 py-3 shadow-sm transition duration-300 cursor-pointer sm:w-auto {% if detail_primary_action.active %}bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:brightness-110{% else %}bg-gray-600 hover:bg-gray-700 text-gray-50{% endif %}"
                 hx-get="{{ detail_primary_action.modal_url }}"
                 hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
                 hx-target="#{{ detail_primary_action.target_id }}"

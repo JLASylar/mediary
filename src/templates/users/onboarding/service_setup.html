@@ -57,7 +57,7 @@
       </form>
       {% if not current_source.inline_supported %}
         <a href="{% url 'import_data' %}?open={{ current_source.slug }}&onboarding=1"
-           class="px-4 py-2 text-sm rounded-md bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+           class="px-4 py-2 text-sm rounded-md bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:brightness-110 transition-colors">
           {% blocktranslate with value1=current_source.slug|source_name %}Connect {{ value1 }}{% endblocktranslate %}
         </a>
       {% endif %}

@@ -48,7 +48,7 @@
 {% if not provider_tab or provider_tab == "connection" %}
 <form method="post" action="{% url 'tmdb_connect' %}">
   {% csrf_token %}
-  <button type="submit" class="w-full {% if tmdb_rating_sync.account %}bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]{% else %}bg-indigo-600 hover:bg-indigo-500 text-white{% endif %} px-4 py-2 rounded-lg text-sm cursor-pointer">
+  <button type="submit" class="w-full {% if tmdb_rating_sync.account %}bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]{% else %}bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)]{% endif %} px-4 py-2 rounded-lg text-sm cursor-pointer">
     {% if tmdb_rating_sync.account %}{% translate "Reconnect TMDb" %}{% else %}{% translate "Connect TMDb" %}{% endif %}
   </button>
 </form>

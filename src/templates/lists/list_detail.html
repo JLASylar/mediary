@@ -77,12 +77,12 @@
         <div class="hidden sm:flex mb-4 items-center gap-2">
           <div class="relative inline-flex" x-data="{ open: false }" @click.outside="open = false">
             <a href="{% url 'list_add_item' custom_list.id %}"
-               class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+               class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
               {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
               <span class="text-sm">{% translate "Add New Item" %}</span>
             </a>
             <button @click="open = !open"
-                    class="h-10 inline-flex items-center px-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors cursor-pointer"
+                    class="h-10 inline-flex items-center px-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-r-md hover:brightness-110 transition-colors cursor-pointer"
                     aria-label="{% translate "More list actions" %}"
                     type="button">
               {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
@@ -138,19 +138,19 @@
           <div class="relative inline-flex" x-data="{ open: false }" @click.outside="open = false">
             {% if recommendation_count > 0 %}
               <a href="{% url 'list_recommendations' custom_list.id %}"
-                 class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+                 class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
                 {% include "app/icons/bell.svg" with classes="w-4 h-4" %}
                 <span class="text-sm">{% translate "View Recommendations" %}</span>
               </a>
             {% else %}
               <a href="{% url 'recommend_item' custom_list.id %}"
-                 class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+                 class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
                 {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
                 <span class="text-sm">{% translate "Recommend Item" %}</span>
               </a>
             {% endif %}
             <button @click="open = !open"
-                    class="h-10 inline-flex items-center px-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors cursor-pointer"
+                    class="h-10 inline-flex items-center px-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-r-md hover:brightness-110 transition-colors cursor-pointer"
                     aria-label="{% translate "More list actions" %}"
                     type="button">
               {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
@@ -194,7 +194,7 @@
       {% else %}
         <div class="hidden sm:flex mb-4 items-center gap-2">
           <a href="{% url 'list_export_csv' custom_list.public_reference %}"
-             class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer whitespace-nowrap">
+             class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer whitespace-nowrap">
             {% include "app/icons/export.svg" with classes="w-4 h-4" %}
             <span class="text-sm">{% translate "Export as CSV" %}</span>
           </a>
@@ -209,12 +209,12 @@
     <div class="mb-4 sm:hidden flex items-center gap-2">
       <div class="relative inline-flex flex-1 min-w-0" x-data="{ open: false }" @click.outside="open = false">
         <a href="{% url 'list_add_item' custom_list.id %}"
-           class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+           class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
           {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
           <span class="text-sm">{% translate "Add New Item" %}</span>
         </a>
         <button @click="open = !open"
-                class="h-10 inline-flex shrink-0 items-center px-3 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors cursor-pointer"
+                class="h-10 inline-flex shrink-0 items-center px-3 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-r-md hover:brightness-110 transition-colors cursor-pointer"
                 aria-label="{% translate "More list actions" %}"
                 type="button">
           {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
@@ -269,19 +269,19 @@
       <div class="relative inline-flex flex-1 min-w-0" x-data="{ open: false }" @click.outside="open = false">
         {% if recommendation_count > 0 %}
           <a href="{% url 'list_recommendations' custom_list.id %}"
-             class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+             class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
             {% include "app/icons/bell.svg" with classes="w-4 h-4" %}
             <span class="text-sm">{% translate "View Recommendations" %}</span>
           </a>
         {% else %}
           <a href="{% url 'recommend_item' custom_list.id %}"
-             class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+             class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
             {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
             <span class="text-sm">{% translate "Recommend Item" %}</span>
           </a>
         {% endif %}
         <button @click="open = !open"
-                class="h-10 inline-flex shrink-0 items-center px-3 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors cursor-pointer"
+                class="h-10 inline-flex shrink-0 items-center px-3 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-r-md hover:brightness-110 transition-colors cursor-pointer"
                 aria-label="{% translate "More list actions" %}"
                 type="button">
           {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
@@ -324,7 +324,7 @@
   {% else %}
     <div class="mb-4 sm:hidden flex items-center gap-2">
       <a href="{% url 'list_export_csv' custom_list.public_reference %}"
-         class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer whitespace-nowrap">
+         class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer whitespace-nowrap">
         {% include "app/icons/export.svg" with classes="w-4 h-4" %}
         <span class="text-sm">{% translate "Export as CSV" %}</span>
       </a>
@@ -510,7 +510,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#loading-indicator"
                       class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                      :class="statuses.length === 0 ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                      :class="statuses.length === 0 ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                       @click="statuses = []"
                       type="button">{% translate "All" %}</button>
               {% for value, label in status_choices %}
@@ -520,7 +520,7 @@
                           hx-include="#filter-form"
                           hx-indicator="#loading-indicator"
                           class="flex items-center w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                          :class="isStatusSelected('{{ value }}') ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                          :class="isStatusSelected('{{ value }}') ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                           @click="toggleStatus('{{ value }}')"
                           type="button">
                     <span>{% translate label %}</span>
@@ -538,7 +538,7 @@
                x-show="layout !== 'tiers'"
                x-data="{ sortOpen: false }"
                @click.outside="sortOpen = false">
-            <button class="h-10 flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer"
+            <button class="h-10 flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer"
                     x-cloak
                     x-show="sort === 'custom' && canEdit && isOrderEditing"
                     @click="isOrderEditing = false; sortOpen = false"
@@ -596,7 +596,7 @@
                         hx-include="#filter-form"
                         hx-indicator="#loading-indicator"
                         class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                        :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                        :class="sort === '{{ value }}' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                         @click="setSort('{{ value }}'); sortOpen = false"
                         type="button">{% translate label %}</button>
               {% endfor %}
@@ -623,7 +623,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#loading-indicator"
                       class="p-2 cursor-pointer"
-                      :class="layout === 'grid' ? 'bg-indigo-600 text-white' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
+                      :class="layout === 'grid' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
                       title="{% translate "Grid View" %}"
                       @click="layout = 'grid'"
                       type="button">
@@ -634,7 +634,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#loading-indicator"
                       class="p-2 cursor-pointer"
-                      :class="layout === 'table' ? 'bg-indigo-600 text-white' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
+                      :class="layout === 'table' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
                       title="{% translate "Table View" %}"
                       @click="layout = 'table'"
                       type="button">
@@ -645,7 +645,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#loading-indicator"
                       class="p-2 cursor-pointer"
-                      :class="layout === 'tiers' ? 'bg-indigo-600 text-white' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
+                      :class="layout === 'tiers' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
                       title="{% translate "Tier View" %}"
                       @click="layout = 'tiers'"
                       type="button">
@@ -703,16 +703,16 @@
               {% if can_edit %}
                 <p class="text-[var(--color-text-muted)] mb-6">{% translate "Start adding your favorite media to build your collection" %}</p>
                 <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
-                  <a href="{{ 'all'|browse_url }}" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors">{% translate "Browse Media" %}</a>
+                  <a href="{{ 'all'|browse_url }}" class="px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors">{% translate "Browse Media" %}</a>
                   {% if custom_list.can_recommend %}
                     <a href="{% url 'recommend_item' custom_list.id %}"
-                       class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors">{% translate "Recommend Item" %}</a>
+                       class="px-4 py-2 bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] rounded-md transition-colors">{% translate "Recommend Item" %}</a>
                   {% endif %}
                 </div>
               {% elif custom_list.can_recommend %}
                 <p class="text-[var(--color-text-muted)] mb-6">{% translate "Be the first to recommend something!" %}</p>
                 <div class="pt-4">
-                  <a href="{% url 'recommend_item' custom_list.id %}" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors">{% translate "Recommend Item" %}</a>
+                  <a href="{% url 'recommend_item' custom_list.id %}" class="px-4 py-2 bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] rounded-md transition-colors">{% translate "Recommend Item" %}</a>
                 </div>
               {% else %}
                 <p class="text-[var(--color-text-muted)]">{% translate "This list is empty" %}</p>
@@ -730,16 +730,16 @@
             {% if can_edit %}
               <p class="text-[var(--color-text-muted)] mb-6">{% translate "Start adding your favorite media to build your collection" %}</p>
               <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
-                <a href="{{ 'all'|browse_url }}" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors">{% translate "Browse Media" %}</a>
+                <a href="{{ 'all'|browse_url }}" class="px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors">{% translate "Browse Media" %}</a>
                 {% if custom_list.can_recommend %}
                   <a href="{% url 'recommend_item' custom_list.id %}"
-                     class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors">{% translate "Recommend Item" %}</a>
+                     class="px-4 py-2 bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] rounded-md transition-colors">{% translate "Recommend Item" %}</a>
                 {% endif %}
               </div>
             {% elif custom_list.can_recommend %}
               <p class="text-[var(--color-text-muted)] mb-6">{% translate "Be the first to recommend something!" %}</p>
               <div class="pt-4">
-                <a href="{% url 'recommend_item' custom_list.id %}" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors">{% translate "Recommend Item" %}</a>
+                <a href="{% url 'recommend_item' custom_list.id %}" class="px-4 py-2 bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] rounded-md transition-colors">{% translate "Recommend Item" %}</a>
               </div>
             {% else %}
               <p class="text-[var(--color-text-muted)]">{% translate "This list is empty" %}</p>

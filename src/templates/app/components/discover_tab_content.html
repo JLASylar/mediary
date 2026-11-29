@@ -73,7 +73,7 @@
                 class="px-4 py-2 rounded-md transition duration-300"
                 :class="selectedValue === initialValue
                   ? 'bg-gray-600 text-gray-300 cursor-not-allowed'
-                  : 'bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer'"
+                  : 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:brightness-110 cursor-pointer'"
                 x-bind:disabled="selectedValue === initialValue">
           {% translate "Save" %}
         </button>

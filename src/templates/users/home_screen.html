@@ -242,7 +242,7 @@
                                   <template x-for="option in statusFilterOptions(section)" :key="option.value">
                                     <button type="button"
                                             class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                                            :class="isRowStatusSelected(row, option.value) ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                                            :class="isRowStatusSelected(row, option.value) ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                                             @click.stop="toggleRowStatus(row, option.value)"
                                             x-text="option.label"></button>
                                   </template>
@@ -278,7 +278,7 @@
                                   <template x-for="choice in sortChoices(section, row)" :key="choice.value">
                                     <button type="button"
                                             class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                                            :class="row.sort_by === choice.value ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                                            :class="row.sort_by === choice.value ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                                             @click.stop="toggleRowSort(row, choice.value); openMenu = null"
                                             x-text="choice.label"></button>
                                   </template>
@@ -331,7 +331,7 @@
                                   <template x-for="choice in recentShowChoices" :key="choice.value">
                                     <button type="button"
                                             class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                                            :class="(row.recent_show || 'album') === choice.value ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                                            :class="(row.recent_show || 'album') === choice.value ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                                             @click.stop="row.recent_show = choice.value; openMenu = null"
                                             x-text="choice.label"></button>
                                   </template>
@@ -505,7 +505,7 @@
 
       <div class="mt-6 flex items-center justify-end">
         <button type="submit"
-                class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700 cursor-pointer">
+                class="inline-flex items-center rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-accent-contrast)] transition-colors hover:brightness-110 cursor-pointer">
           {% include "app/icons/save.svg" with classes="mr-2 h-4 w-4" %}
           {% translate "Save Home Screen" %}
         </button>

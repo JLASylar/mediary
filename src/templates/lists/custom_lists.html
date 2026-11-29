@@ -38,12 +38,12 @@
         </a>
         <div class="relative inline-flex" x-data="{ open: false }">
           <button @click="listMode = 'manual'; showModal = true"
-                  class="flex items-center px-4 py-2 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500">
+                  class="flex items-center px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500">
             {% include "app/icons/plus.svg" with classes="w-5 h-5 mr-2" %}
             {% translate "New List" %}
           </button>
           <button @click="open = !open"
-                  class="flex items-center px-2 py-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors cursor-pointer"
+                  class="flex items-center px-2 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-r-md hover:brightness-110 transition-colors cursor-pointer"
                   aria-label="{% translate "More list actions" %}"
                   type="button">
             {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
@@ -144,7 +144,7 @@
                     hx-include="#filter-form"
                     hx-indicator="#loading-indicator"
                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="mediaType === 'all' ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                    :class="mediaType === 'all' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                     @click="mediaType = 'all'; open = false"
                     type="button">{% translate "All Types" %}</button>
             {% for media_type in media_types %}
@@ -153,7 +153,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#loading-indicator"
                       class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                      :class="mediaType === '{{ media_type }}' ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                      :class="mediaType === '{{ media_type }}' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                       @click="mediaType = '{{ media_type }}'; open = false"
                       type="button">{{ media_type|media_type_readable_plural }}</button>
             {% endfor %}
@@ -197,7 +197,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#loading-indicator"
                       class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                      :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                      :class="sort === '{{ value }}' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                       @click="toggleSort('{{ value }}'); open = false"
                       type="button">{% translate label %}</button>
             {% endfor %}
@@ -223,7 +223,7 @@
             <h3 class="text-xl font-semibold mb-2">{% translate "No Lists Created Yet" %}</h3>
             <p class="text-[var(--color-text-muted)] mb-6">{% translate "Create custom lists to organize your media collection and share with friends." %}</p>
             <button @click="showModal = true"
-                    class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer">
+                    class="px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer">
               {% translate "Create Your First List" %}
             </button>
           </div>
@@ -325,7 +325,7 @@
                  target="_blank"
                  rel="noopener noreferrer"
                  @click="traktStep = 2"
-                 class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer text-center">
+                 class="flex-1 px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer text-center">
                 {% translate "Create Trakt Application" %}
               </a>
             </div>
@@ -385,7 +385,7 @@
                   {% translate "Back" %}
                 </button>
                 <button type="submit"
-                        class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer text-center">
+                        class="flex-1 px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer text-center">
                   {% translate "Save Credentials" %}
                 </button>
               </div>
@@ -569,7 +569,7 @@
                   {% translate "Cancel" %}
                 </button>
                 <button type="submit"
-                        class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer text-center">
+                        class="flex-1 px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer text-center">
                   {% translate "Connect &amp; Import" %}
                 </button>
               </div>
@@ -628,7 +628,7 @@
                 {% translate "Cancel" %}
               </button>
               <button type="submit"
-                      class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer text-center">
+                      class="flex-1 px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer text-center">
                 {% translate "Import" %}
               </button>
             </div>

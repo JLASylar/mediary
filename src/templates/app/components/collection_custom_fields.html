@@ -102,7 +102,7 @@
                           <template x-for="choice in fieldTypeChoices" :key="choice.value">
                             <button type="button"
                                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                                    :class="field.field_type === choice.value ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                                    :class="field.field_type === choice.value ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                                     @click="field.field_type = choice.value; openMenu = null"
                                     x-text="choice.label"></button>
                           </template>
@@ -128,7 +128,7 @@
                           <template x-for="choice in mediaTypeChoices" :key="choice.value">
                             <button type="button"
                                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                                    :class="field.media_types.includes(choice.value) ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                                    :class="field.media_types.includes(choice.value) ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                                     @click="toggleMediaType(field, choice.value)"
                                     x-text="choice.label"></button>
                           </template>
@@ -181,7 +181,7 @@
                 @click="saveFields()"
                 :disabled="saving"
                 :class="saving ? 'opacity-60 cursor-not-allowed' : 'hover:bg-indigo-700 cursor-pointer'"
-                class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors">
+                class="inline-flex items-center rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-accent-contrast)] transition-colors">
           {% translate "Saving…" as media_i18n_63 %}{% translate "Save Fields" as media_i18n_64 %}<span x-text="saving ? '{{ media_i18n_63|escapejs }}' : '{{ media_i18n_64|escapejs }}'"></span>
         </button>
       </div>

@@ -948,7 +948,7 @@
                   {% translate "Cancel" %}
                 </button>
                 <button @click="applyCustomRange()"
-                        class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm rounded-md transition-colors cursor-pointer flex items-center gap-2">
+                        class="px-4 py-2 bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] text-sm rounded-md transition-colors cursor-pointer flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg"
                        width="24"
                        height="24"
@@ -2046,7 +2046,7 @@
   }">
     {# FAB button #}
     <button @click="open = true"
-            class="fixed bottom-6 right-[max(1.5rem,var(--safe-right))] z-40 w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg flex items-center justify-center cursor-pointer transition-colors"
+            class="fixed bottom-6 right-[max(1.5rem,var(--safe-right))] z-40 w-14 h-14 rounded-full bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] shadow-lg flex items-center justify-center cursor-pointer transition-colors"
             title="{% translate "Statistics preferences" %}"
             aria-label="{% translate "Statistics preferences" %}">
       {% include "app/icons/vertical-sliders.svg" with classes="w-5 h-5" %}
@@ -2259,7 +2259,7 @@
             <button type="button"
                     @click="save()"
                     :disabled="saving"
-                    class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-500 transition-colors cursor-pointer disabled:opacity-50">
+                    class="flex-1 px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md text-sm font-medium hover:brightness-110 transition-colors cursor-pointer disabled:opacity-50">
               <span x-show="!saving">{% translate "Save" %}</span>
               <span x-show="saving" x-cloak>{% translate "Saving…" %}</span>
             </button>

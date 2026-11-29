@@ -16,7 +16,7 @@
     hx-trigger="click"
     @click="trackOpen = true"
     title="{% translate "Track Episode" %}"
-    class="{% if not episode.history and not episode.collection_entry and not episode.watched_by_progress %}rounded-full bg-[var(--color-surface-muted)] hover:bg-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)]{% else %}p-2 {% if watched > 0 or episode.watched_by_progress and not episode.history %}bg-indigo-600 hover:bg-indigo-700{% elif episode.history %}bg-amber-600 hover:bg-amber-700{% else %}bg-gray-600 hover:bg-gray-500{% endif %} text-white rounded-full{% endif %} transition duration-300 cursor-pointer">
+    class="{% if not episode.history and not episode.collection_entry and not episode.watched_by_progress %}rounded-full bg-[var(--color-surface-muted)] hover:bg-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)]{% else %}p-2 {% if watched > 0 or episode.watched_by_progress and not episode.history %}bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:brightness-110{% elif episode.history %}bg-amber-600 hover:bg-amber-700 text-gray-50{% else %}bg-gray-600 hover:bg-gray-500 text-gray-50{% endif %} rounded-full{% endif %} transition duration-300 cursor-pointer">
     {% if not episode.history and not episode.collection_entry and not episode.watched_by_progress %}
       {% if unreleased %}{% translate "Unreleased" %}{% else %}{% translate "Unwatched" %}{% endif %}
     {% elif episode.history or episode.watched_by_progress %}

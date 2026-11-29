@@ -24,7 +24,7 @@
             href="{{ studio_source_url }}"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full inline-flex items-center justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm text-white transition-colors hover:bg-indigo-700">
+            class="w-full inline-flex items-center justify-center rounded-md bg-[var(--color-accent)] px-3 py-2 text-sm text-[var(--color-accent-contrast)] transition-colors hover:brightness-110">
             {% translate "Visit Website" %}
           </a>
         </div>
@@ -40,7 +40,7 @@
       <h1 class="text-3xl font-bold mb-4 text-center md:text-start">{{ studio.name }}</h1>
 
       <div class="flex flex-wrap gap-2 mb-4">
-        <span class="px-3 py-1 bg-indigo-600 text-white rounded-full text-sm">
+        <span class="px-3 py-1 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-full text-sm">
           {% if credited_media_type %}
             {% if studio_games_count == 1 %}
               {{ studio_games_count }} {{ credited_media_type|media_type_readable|lower }}

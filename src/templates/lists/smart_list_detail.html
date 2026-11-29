@@ -202,19 +202,19 @@
           <div class="relative inline-flex" x-data="{ open: false }" @click.outside="open = false">
             {% if smart_edit_mode %}
               <a href="{% url 'list_detail' custom_list.public_reference %}"
-                 class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+                 class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
                 {% include "app/icons/checkmark.svg" with classes="w-4 h-4" %}
                 <span class="text-sm">{% translate "Done Editing" %}</span>
               </a>
             {% else %}
               <a href="{% url 'list_detail' custom_list.public_reference %}?edit_smart_rules=1"
-                 class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+                 class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
                 {% include "app/icons/edit.svg" with classes="w-4 h-4" %}
                 <span class="text-sm">{% translate "Edit Smart Rules" %}</span>
               </a>
             {% endif %}
             <button @click="open = !open"
-                    class="h-10 inline-flex items-center px-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors cursor-pointer"
+                    class="h-10 inline-flex items-center px-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-r-md hover:brightness-110 transition-colors cursor-pointer"
                     aria-label="{% translate "More list actions" %}"
                     type="button">
               {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
@@ -271,19 +271,19 @@
           <div class="relative inline-flex" x-data="{ open: false }" @click.outside="open = false">
             {% if recommendation_count > 0 %}
               <a href="{% url 'list_recommendations' custom_list.id %}"
-                 class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+                 class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
                 {% include "app/icons/bell.svg" with classes="w-4 h-4" %}
                 <span class="text-sm">{% translate "View Recommendations" %}</span>
               </a>
             {% else %}
               <a href="{% url 'recommend_item' custom_list.id %}"
-                 class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+                 class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
                 {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
                 <span class="text-sm">{% translate "Recommend Item" %}</span>
               </a>
             {% endif %}
             <button @click="open = !open"
-                    class="h-10 inline-flex items-center px-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors cursor-pointer"
+                    class="h-10 inline-flex items-center px-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-r-md hover:brightness-110 transition-colors cursor-pointer"
                     aria-label="{% translate "More list actions" %}"
                     type="button">
               {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
@@ -327,7 +327,7 @@
       {% else %}
         <div class="hidden sm:flex mb-4 items-center gap-2">
           <a href="{% url 'list_export_csv' custom_list.public_reference %}"
-             class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer whitespace-nowrap">
+             class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer whitespace-nowrap">
             {% include "app/icons/export.svg" with classes="w-4 h-4" %}
             <span class="text-sm">{% translate "Export as CSV" %}</span>
           </a>
@@ -343,19 +343,19 @@
         <div class="relative inline-flex flex-1 min-w-0" x-data="{ open: false }" @click.outside="open = false">
           {% if smart_edit_mode %}
             <a href="{% url 'list_detail' custom_list.public_reference %}"
-               class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+               class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
               {% include "app/icons/checkmark.svg" with classes="w-4 h-4" %}
               <span class="text-sm">{% translate "Done Editing" %}</span>
             </a>
           {% else %}
             <a href="{% url 'list_detail' custom_list.public_reference %}?edit_smart_rules=1"
-               class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+               class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
               {% include "app/icons/edit.svg" with classes="w-4 h-4" %}
               <span class="text-sm">{% translate "Edit Smart Rules" %}</span>
             </a>
           {% endif %}
           <button @click="open = !open"
-                  class="h-10 inline-flex shrink-0 items-center px-3 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors cursor-pointer"
+                  class="h-10 inline-flex shrink-0 items-center px-3 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-r-md hover:brightness-110 transition-colors cursor-pointer"
                   aria-label="{% translate "More list actions" %}"
                   type="button">
             {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
@@ -412,19 +412,19 @@
         <div class="relative inline-flex flex-1 min-w-0" x-data="{ open: false }" @click.outside="open = false">
           {% if recommendation_count > 0 %}
             <a href="{% url 'list_recommendations' custom_list.id %}"
-               class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+               class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
               {% include "app/icons/bell.svg" with classes="w-4 h-4" %}
               <span class="text-sm">{% translate "View Recommendations" %}</span>
             </a>
           {% else %}
             <a href="{% url 'recommend_item' custom_list.id %}"
-               class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-indigo-600 text-white rounded-l-md hover:bg-indigo-700 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
+               class="h-10 inline-flex flex-1 min-w-0 items-center justify-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-l-md hover:brightness-110 transition-colors cursor-pointer border-r border-indigo-500 whitespace-nowrap">
               {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
               <span class="text-sm">{% translate "Recommend Item" %}</span>
             </a>
           {% endif %}
           <button @click="open = !open"
-                  class="h-10 inline-flex shrink-0 items-center px-3 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors cursor-pointer"
+                  class="h-10 inline-flex shrink-0 items-center px-3 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-r-md hover:brightness-110 transition-colors cursor-pointer"
                   aria-label="{% translate "More list actions" %}"
                   type="button">
             {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
@@ -468,7 +468,7 @@
     {% else %}
       <div class="mb-4 sm:hidden flex items-center gap-2">
         <a href="{% url 'list_export_csv' custom_list.public_reference %}"
-           class="h-10 inline-flex items-center gap-2 px-4 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors cursor-pointer whitespace-nowrap">
+           class="h-10 inline-flex items-center gap-2 px-4 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors cursor-pointer whitespace-nowrap">
           {% include "app/icons/export.svg" with classes="w-4 h-4" %}
           <span class="text-sm">{% translate "Export as CSV" %}</span>
         </a>

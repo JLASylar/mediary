@@ -521,7 +521,7 @@
                         hx-include="#filter-form"
                         hx-indicator="#collection-loading-indicator"
                         class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                        :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                        :class="sort === '{{ value }}' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                         @click="setSort('{{ value }}'); open = false"
                         type="button">{% translate label %}</button>
               {% endfor %}
@@ -549,7 +549,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#collection-loading-indicator"
                       class="p-2 cursor-pointer"
-                      :class="layout === 'grid' ? 'bg-indigo-600 text-white' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
+                      :class="layout === 'grid' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
                       title="{% translate "Grid View" %}"
                       @click="layout = 'grid'"
                       type="button">
@@ -560,7 +560,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#collection-loading-indicator"
                       class="p-2 cursor-pointer"
-                      :class="layout === 'table' ? 'bg-indigo-600 text-white' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
+                      :class="layout === 'table' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]' : 'bg-[var(--color-surface-strong)] hover:bg-[var(--color-surface-hover)]'"
                       title="{% translate "Table View" %}"
                       @click="layout = 'table'"
                       type="button">

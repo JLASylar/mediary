@@ -26,7 +26,7 @@
         {% with action=main %}
           <button type="button"
                   data-track-action-key="{{ action.key }}"
-                  class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap bg-indigo-600 px-5 py-3 text-white transition duration-300 hover:bg-indigo-700 cursor-pointer md:flex-none {% if rest %}border-r border-indigo-500{% endif %}"
+                  class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap bg-[var(--color-accent)] px-5 py-3 text-[var(--color-accent-contrast)] transition duration-300 hover:brightness-110 cursor-pointer md:flex-none {% if rest %}border-r border-indigo-500{% endif %}"
                   {% include "app/components/detail_track_action_attrs.html" %}>
             {% with icon_path="app/icons/"|add:action.icon|add:".svg" %}
               {% include icon_path with classes="w-5 h-5 shrink-0" %}
@@ -38,7 +38,7 @@
           {% with action=rest.0 %}
             <button type="button"
                     data-track-action-key="{{ action.key }}"
-                    class="inline-flex shrink-0 items-center bg-indigo-600 px-3 py-3 text-white transition duration-300 hover:bg-indigo-700 cursor-pointer"
+                    class="inline-flex shrink-0 items-center bg-[var(--color-accent)] px-3 py-3 text-[var(--color-accent-contrast)] transition duration-300 hover:brightness-110 cursor-pointer"
                     title="{% if action.key == "edit" %}{% blocktranslate %}Edit entry, {{ status_label }}{% endblocktranslate %}{% else %}{{ action.label }}{% endif %}"
                     aria-label="{% if action.key == "edit" %}{% blocktranslate %}Edit entry, {{ status_label }}{% endblocktranslate %}{% else %}{{ action.label }}{% endif %}"
                     {% include "app/components/detail_track_action_attrs.html" %}>
@@ -49,7 +49,7 @@
           {% endwith %}
         {% elif rest %}
           <button @click="trackMenuOpen = !trackMenuOpen"
-                  class="inline-flex shrink-0 items-center bg-indigo-600 px-3 py-3 text-white transition duration-300 hover:bg-indigo-700 cursor-pointer"
+                  class="inline-flex shrink-0 items-center bg-[var(--color-accent)] px-3 py-3 text-[var(--color-accent-contrast)] transition duration-300 hover:brightness-110 cursor-pointer"
                   aria-label="{% translate "More tracking actions" %}"
                   :aria-expanded="trackMenuOpen"
                   type="button">{% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}</button>

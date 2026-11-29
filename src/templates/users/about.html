@@ -156,7 +156,7 @@
           <div x-show="canInstall" style="display: none;" class="space-y-2">
             <button type="button"
                     @click="install()"
-                    class="inline-flex items-center gap-2 px-3 py-2 rounded-md font-medium text-white bg-indigo-600 hover:bg-indigo-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">
+                    class="inline-flex items-center gap-2 px-3 py-2 rounded-md font-medium text-[var(--color-accent-contrast)] bg-[var(--color-accent)] hover:brightness-110 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">
               {% include "app/icons/download.svg" with classes="w-4 h-4" %}
               <span>{% translate "Install Floppy" %}</span>
             </button>
@@ -776,7 +776,7 @@
               {% translate "Download File" %}
             </a>
             <button @click="schemaModalOpen = false"
-                    class="px-3 py-1.5 rounded-md font-medium text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                    class="px-3 py-1.5 rounded-md font-medium text-[var(--color-accent-contrast)] bg-[var(--color-accent)] hover:brightness-110 transition-colors">
               {% translate "Done" %}
             </button>
           </div>

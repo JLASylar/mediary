@@ -92,7 +92,7 @@
             {% blocktranslate trimmed with value_1=media_type_plural value_2=media_type|media_past_verb %}Start tracking your {{ value_1 }} to keep a record of what you've {{ value_2 }}.{% endblocktranslate %}
           </p>
           <a href="{{ media_type|browse_url }}"
-             class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors">
+             class="px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors">
             {% blocktranslate trimmed with value_1=media_type|media_type_readable_plural %}Browse {{ value_1 }}{% endblocktranslate %}
           </a>
         </div>

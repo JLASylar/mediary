@@ -12,7 +12,9 @@ function Adapter({ host, actions }) {
     const updatePalette = () => {
       const css = getComputedStyle(document.documentElement);
       const token = (name, defaultValue) => css.getPropertyValue(name).trim() || defaultValue;
-      setPalette({ accent: '#6366f1', accentStrong: '#4f46e5', hoveredAccent: '#4338ca', accentContrast: '#ffffff',
+      // The primary action follows the theme accent (amber on Mediary) instead of a fixed indigo.
+      const accent = token('--color-accent', '#4f46e5');
+      setPalette({ accent, accentStrong: accent, hoveredAccent: token('--color-link-hover', accent), accentContrast: token('--color-accent-contrast', '#ffffff'),
         surfaceStrong: token('--color-surface-strong', '#27272a'),
         surfaceMuted: token('--color-surface-hover', '#3f3f46'),
         border: token('--color-surface-border', '#52525b'),

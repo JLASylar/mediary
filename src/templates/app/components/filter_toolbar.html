@@ -44,7 +44,7 @@
                   hx-include="#{{ filter_form_id|default:'filter-form' }}"
                   hx-indicator="#loading-indicator"
                   class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                  :class="statuses.length === 0 ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                  :class="statuses.length === 0 ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                   @click="statuses = []; {{ filter_on_change }}"
                   type="button">{% translate "All" %}</button>
           {% for value, label in status_choices %}
@@ -54,7 +54,7 @@
                       hx-include="#{{ filter_form_id|default:'filter-form' }}"
                       hx-indicator="#loading-indicator"
                       class="flex items-center w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                      :class="isStatusSelected('{{ value }}') ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                      :class="isStatusSelected('{{ value }}') ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                       @click="toggleStatus('{{ value }}'); {{ filter_on_change }}"
                       type="button">
                 <span>{% translate label %}</span>
@@ -104,7 +104,7 @@
           {% if value != 'critic_rating' or supports_critic_rating_sort %}
             {% if value != 'author' or filter_data.show_authors %}
               <button class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                      :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
+                      :class="sort === '{{ value }}' ? 'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] font-medium' : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]'"
                       @click="toggleSort('{{ value }}'); open = false; document.getElementById('{{ filter_form_id|default:'filter-form' }}').elements.sort.value = sort; document.getElementById('{{ filter_form_id|default:'filter-form' }}').elements.direction.value = direction; window.location.href = '{{ filter_hx_endpoint }}?' + new URLSearchParams(new FormData(document.getElementById('{{ filter_form_id|default:'filter-form' }}'))).toString(); {{ filter_on_change }}"
                       type="button">{% translate label %}</button>
             {% endif %}

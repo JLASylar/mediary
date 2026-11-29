@@ -28,7 +28,7 @@
 
       {# Primary CTA button - same as artist page #}
       <div x-data="{ trackOpen: false }">
-        <button class="mt-4 p-3 rounded-lg w-full flex items-center text-white transition duration-300 cursor-pointer {% if album_tracker %}bg-indigo-600 hover:bg-indigo-700{% else %}bg-gray-600 hover:bg-gray-700{% endif %}"
+        <button class="mt-4 p-3 rounded-lg w-full flex items-center transition duration-300 cursor-pointer {% if album_tracker %}bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:brightness-110{% else %}bg-gray-600 hover:bg-gray-700 text-gray-50{% endif %}"
                 hx-get="{% url 'album_track_modal' album.id %}"
                 hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
                 hx-target="#album-track-modal"
@@ -84,19 +84,19 @@
         {# Collection metadata chips (aggregated from tracks) #}
         {% if collection_metadata.has_collection %}
           {% if collection_metadata.audio_codec %}
-            <span class="px-3 py-1 bg-indigo-600 text-white rounded-full text-sm flex items-center gap-1.5">
+            <span class="px-3 py-1 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-full text-sm flex items-center gap-1.5">
               {% include "app/icons/microphone.svg" with classes="w-3.5 h-3.5" %}
               <span>{{ collection_metadata.audio_codec }}</span>
             </span>
           {% endif %}
           {% if collection_metadata.bitrate %}
-            <span class="px-3 py-1 bg-indigo-600 text-white rounded-full text-sm flex items-center gap-1.5">
+            <span class="px-3 py-1 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-full text-sm flex items-center gap-1.5">
               {% include "app/icons/signal.svg" with classes="w-3.5 h-3.5" %}
               <span>{{ collection_metadata.bitrate }}</span>
             </span>
           {% endif %}
           {% if collection_metadata.audio_channels %}
-            <span class="px-3 py-1 bg-indigo-600 text-white rounded-full text-sm flex items-center gap-1.5">
+            <span class="px-3 py-1 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-full text-sm flex items-center gap-1.5">
               {% include "app/icons/speaker.svg" with classes="w-3.5 h-3.5" %}
               <span>{{ collection_metadata.audio_channels }}</span>
             </span>
@@ -317,7 +317,7 @@
                         <div x-data="{ trackOpen: false }">
                           <button @click="trackOpen = true"
                                   title="{% translate "Track Song" %}"
-                                  class="p-2 {% if track_data.music %}bg-indigo-600 hover:bg-indigo-700{% else %}bg-gray-600 hover:bg-gray-500{% endif %} text-white rounded-full transition duration-300 cursor-pointer">
+                                  class="p-2 {% if track_data.music %}bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:brightness-110{% else %}bg-gray-600 hover:bg-gray-500 text-gray-50{% endif %} rounded-full transition duration-300 cursor-pointer">
                             {% if track_data.music %}
                               {% include "app/icons/eye.svg" with classes="w-4 h-4" %}
                             {% else %}
