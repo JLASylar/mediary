@@ -367,6 +367,12 @@ def build_filter_bar_props(context, *, endpoint, target, form_id, surface,
 
     labels = {
         "filters": str(_("Filters")),
+        "allFilters": str(_("All")),
+        "allTypes": str(_("All types")),
+        "types": str(_("types")),
+        "items": str(_("items")),
+        "updating": str(_("Updating results")),
+        "clearStatus": str(_("Clear status filter")),
         "allStatuses": str(_("Status")),
         "statuses": str(_("Statuses")),
         "mediaType": str(_("Media type")),

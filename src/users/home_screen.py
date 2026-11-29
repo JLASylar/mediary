@@ -1089,9 +1089,9 @@ _SUMMARY_STATIC_FILTER_LABELS = {
 def _summary_filter_label(key: str, value: str) -> str:
     label = _SUMMARY_STATIC_FILTER_LABELS.get(key, {}).get(value)
     if label:
-        return label
+        return gettext(label)
     if key == "year" and value == "unknown":
-        return "Unknown Year"
+        return gettext("Unknown Year")
     return value
 
 
@@ -1125,15 +1125,15 @@ def describe_library_query(filters: dict, user, media_type: str) -> str:
     status_values = [value for value in (normalized.get("status") or []) if value]
     status_labels = dict(Status.choices)
     if status_values:
-        parts = [" & ".join(status_labels.get(value, value) for value in status_values)]
+        parts = [" & ".join(gettext(status_labels.get(value, value)) for value in status_values)]
     else:
-        parts = ["Library"]
+        parts = [gettext("Library")]
 
     if media_type in SUBVIEWS_BY_MEDIA_TYPE:
-        subview_label = SUBVIEWS_BY_MEDIA_TYPE[media_type][1][
+        subview_label = gettext(SUBVIEWS_BY_MEDIA_TYPE[media_type][1][
             _canonical_subview(normalized.get("subview"), media_type)
-        ]
-        if parts[0] == "Library":
+        ])
+        if not status_values:
             parts[0] = subview_label
         else:
             parts.insert(1, subview_label)
@@ -1246,13 +1246,13 @@ def row_title(row: HomeScreenRow, user) -> str:
     if custom_title:
         return custom_title
     if row.row_type == HomeScreenRowTypeChoices.UP_NEXT:
-        return "Up Next"
+        return gettext("Up Next")
     if row.row_type == HomeScreenRowTypeChoices.CUSTOM_LIST:
         if row.custom_list_id and row.custom_list:
             return row.custom_list.name
-        return "List / Smart List"
+        return gettext("List / Smart List")
     if row.row_type == HomeScreenRowTypeChoices.RECENTLY_UNRATED:
-        return RECENTLY_UNRATED_LABEL
+        return gettext(RECENTLY_UNRATED_LABEL)
     return describe_library_query(row.filters or {}, user, row.media_type)
 
 

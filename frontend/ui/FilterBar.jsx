@@ -217,7 +217,7 @@ function filterSummary(filters, options, copy = defaultLabels) {
     }
   }
   if (!parts.length) {
-    return 'All';
+    return copy.all;
   }
   return parts.length === 1 ? parts[0] : `${parts[0]} +${parts.length - 1}`;
 }
