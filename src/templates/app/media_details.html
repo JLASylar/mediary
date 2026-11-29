@@ -45,7 +45,7 @@
               </div>
             {% else %}
               <img data-media-artwork alt="{{ media|display_title:user }}"
-                   class="w-full aspect-[2/3] rounded-lg shadow-lg bg-[var(--color-surface)] object-cover"
+                   class="mediary-detail-poster w-full aspect-[2/3] rounded-lg shadow-lg bg-[var(--color-surface)] object-cover"
                    src="{{ media.image|image_url }}">
             {% endif %}
           </div>
@@ -79,7 +79,7 @@
         <div class="detail-flat-top flex flex-col md:flex-row gap-8 md:gap-10 mb-2 md:mb-8">
           <div class="detail-flat-top__poster w-full md:w-1/4 max-w-[250px] mx-auto md:mx-0">
             <img data-media-artwork alt="{{ media|display_title:user }}"
-                 class="w-full rounded-lg shadow-lg bg-[var(--color-surface)] object-cover"
+                 class="mediary-detail-poster w-full rounded-lg shadow-lg bg-[var(--color-surface)] object-cover"
                  src="{{ media.image|image_url }}">
           </div>
 

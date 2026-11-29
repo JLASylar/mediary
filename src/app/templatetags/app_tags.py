@@ -2786,6 +2786,31 @@ def topnav_react(context, media_type, search_type):
     }
 
 
+@register.simple_tag(takes_context=True)
+def mediary_canvas_react(context, media_type, layout):
+    """Return the props of the Mediary library canvas island for a media list page."""
+    from django.middleware.csrf import get_token
+
+    from app.mediary_canvas_model import mediary_canvas_props
+
+    props = mediary_canvas_props(media_type, layout)
+    request = context.get("request")
+    props["csrfToken"] = get_token(request) if request is not None else ""
+    return props
+
+
+@register.simple_tag(takes_context=True)
+def mediary_people_map_react(context, media_type, source, media_id):
+    """Return the people map island props, or None when nobody on this title appears elsewhere in the library."""
+    from api.fork_views_people_graph import item_has_shared_people
+    from app.mediary_canvas_model import mediary_people_map_props
+
+    request = context.get("request")
+    if request is None or not item_has_shared_people(request.user, media_type, source, media_id):
+        return None
+    return mediary_people_map_props(media_type, source, media_id)
+
+
 @register.simple_tag
 def mediary_home_react(home_props):
     """Return the Home props extended with the Mediary island's labels and links."""

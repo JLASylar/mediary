@@ -15108,3 +15108,387 @@ msgstr "正在更新结果"
 
 msgid "Clear status filter"
 msgstr "清除状态筛选"
+
+msgctxt "mediary canvas"
+msgid "Library canvas"
+msgstr "片库画布"
+
+msgctxt "mediary canvas"
+msgid "View"
+msgstr "视图"
+
+msgctxt "mediary canvas"
+msgid "Grid"
+msgstr "网格"
+
+msgctxt "mediary canvas"
+msgid "Canvas"
+msgstr "画布"
+
+msgctxt "mediary canvas"
+msgid "Cluster by"
+msgstr "聚类方式"
+
+msgctxt "mediary canvas"
+msgid "Genre"
+msgstr "类型"
+
+msgctxt "mediary canvas"
+msgid "Decade"
+msgstr "年代"
+
+msgctxt "mediary canvas"
+msgid "My rating"
+msgstr "我的评分"
+
+msgctxt "mediary canvas"
+msgid "Status"
+msgstr "状态"
+
+msgctxt "mediary canvas"
+msgid "People"
+msgstr "人物"
+
+msgctxt "mediary canvas"
+msgid "Find on the canvas"
+msgstr "在画布上找片名"
+
+msgctxt "mediary canvas"
+msgid "Type a title, then press Enter to fly to it"
+msgstr "输入片名，回车飞过去"
+
+msgctxt "mediary canvas"
+msgid "%(count)s matches"
+msgstr "%(count)s 部匹配"
+
+msgctxt "mediary canvas"
+msgid "No title matches"
+msgstr "没有匹配的片名"
+
+msgctxt "mediary canvas"
+msgid "Zoom in"
+msgstr "放大"
+
+msgctxt "mediary canvas"
+msgid "Zoom out"
+msgstr "缩小"
+
+msgctxt "mediary canvas"
+msgid "Show everything"
+msgstr "全景"
+
+msgctxt "mediary canvas"
+msgid "Loading %(loaded)s of %(total)s"
+msgstr "正在载入 %(loaded)s / %(total)s"
+
+msgctxt "mediary canvas"
+msgid "%(count)s titles"
+msgstr "%(count)s 部"
+
+msgctxt "mediary canvas"
+msgid "Nothing matches these filters."
+msgstr "没有符合这些筛选条件的作品。"
+
+msgctxt "mediary canvas"
+msgid "The canvas could not load. Switch to the grid or try again."
+msgstr "画布载入失败。可以切回网格，或者重试。"
+
+msgctxt "mediary canvas"
+msgid "Retry"
+msgstr "重试"
+
+msgctxt "mediary canvas"
+msgid "Drag to move, pinch or scroll to zoom. Tap a poster for details; long press or right click for quick actions."
+msgstr "拖动平移 · 捏合或滚轮缩放 · 点海报看详情 · 长按或右键快速记录"
+
+msgctxt "mediary canvas"
+msgid "Genre unknown"
+msgstr "类型未知"
+
+msgctxt "mediary canvas"
+msgid "Other genres"
+msgstr "其他类型"
+
+msgctxt "mediary canvas"
+msgid "Year unknown"
+msgstr "年份未知"
+
+msgctxt "mediary canvas"
+msgid "%(decade)ss"
+msgstr "%(decade)s 年代"
+
+msgctxt "mediary canvas"
+msgid "Not rated"
+msgstr "未评分"
+
+msgctxt "mediary canvas"
+msgid "No status"
+msgstr "未标记"
+
+msgctxt "mediary canvas"
+msgid "Others"
+msgstr "其他人"
+
+msgctxt "mediary canvas"
+msgid "%(role)s · %(count)s in your library"
+msgstr "%(role)s · 你的库里 %(count)s 部"
+
+msgctxt "mediary canvas"
+msgid "Open %(name)s"
+msgstr "打开 %(name)s"
+
+msgctxt "mediary canvas"
+msgid "More actions"
+msgstr "更多操作"
+
+msgctxt "mediary canvas"
+msgid "Showing the fast grid on this device. Switch to the canvas any time."
+msgstr "这台设备默认显示快速网格，随时可以切到画布。"
+
+msgctxt "mediary canvas"
+msgid "Actor"
+msgstr "演员"
+
+msgctxt "mediary canvas"
+msgid "Director"
+msgstr "导演"
+
+msgctxt "mediary canvas"
+msgid "Writer"
+msgstr "编剧"
+
+msgctxt "mediary canvas"
+msgid "Composer"
+msgstr "配乐"
+
+msgctxt "mediary canvas"
+msgid "Cinematography"
+msgstr "摄影"
+
+msgctxt "mediary canvas"
+msgid "Producer"
+msgstr "制片"
+
+msgctxt "mediary canvas"
+msgid "Editor"
+msgstr "剪辑"
+
+msgctxt "mediary canvas"
+msgid "Creator"
+msgstr "主创"
+
+msgctxt "mediary canvas"
+msgid "Crew"
+msgstr "幕后"
+
+msgctxt "mediary people map"
+msgid "People map"
+msgstr "人物关系图"
+
+msgctxt "mediary people map"
+msgid "List"
+msgstr "列表"
+
+msgctxt "mediary people map"
+msgid "Map"
+msgstr "关系图"
+
+msgctxt "mediary people map"
+msgid "Cast and crew view"
+msgstr "演职员显示方式"
+
+msgctxt "mediary people map"
+msgid "%(name)s · %(count)s in your library"
+msgstr "%(name)s · 你的库里 %(count)s 部"
+
+msgctxt "mediary people map"
+msgid "%(count)s titles"
+msgstr "%(count)s 部"
+
+msgctxt "mediary people map"
+msgid "Back"
+msgstr "返回上一步"
+
+msgctxt "mediary people map"
+msgid "Back to this title"
+msgstr "回到本片"
+
+msgctxt "mediary people map"
+msgid "Open %(title)s"
+msgstr "打开 %(title)s"
+
+msgctxt "mediary people map"
+msgid "Open the page of %(name)s"
+msgstr "打开 %(name)s 的页面"
+
+msgctxt "mediary people map"
+msgid "Centred on %(name)s"
+msgstr "以 %(name)s 为中心"
+
+msgctxt "mediary people map"
+msgid "Click a person to centre the map on them. Hover or tap to trace a link."
+msgstr "点一个人，关系图以他为中心重新排布；悬停可以看连线。"
+
+msgctxt "mediary people map"
+msgid "Tap a person to trace their links, tap again to centre on them."
+msgstr "点一下看连线，再点一下以他为中心。"
+
+msgctxt "mediary people map"
+msgid "Loading the map…"
+msgstr "正在载入关系图…"
+
+msgctxt "mediary people map"
+msgid "Nobody from this title appears elsewhere in your library yet."
+msgstr "这部作品的人物还没有出现在你库里的其他作品中。"
+
+msgctxt "mediary people map"
+msgid "The map could not be loaded."
+msgstr "关系图载入失败。"
+
+msgctxt "mediary people map"
+msgid "+%(count)s more"
+msgstr "另有 %(count)s 人"
+
+msgctxt "mediary genre"
+msgid "Action"
+msgstr "动作"
+
+msgctxt "mediary genre"
+msgid "Adventure"
+msgstr "冒险"
+
+msgctxt "mediary genre"
+msgid "Animation"
+msgstr "动画"
+
+msgctxt "mediary genre"
+msgid "Comedy"
+msgstr "喜剧"
+
+msgctxt "mediary genre"
+msgid "Crime"
+msgstr "犯罪"
+
+msgctxt "mediary genre"
+msgid "Documentary"
+msgstr "纪录"
+
+msgctxt "mediary genre"
+msgid "Drama"
+msgstr "剧情"
+
+msgctxt "mediary genre"
+msgid "Family"
+msgstr "家庭"
+
+msgctxt "mediary genre"
+msgid "Fantasy"
+msgstr "奇幻"
+
+msgctxt "mediary genre"
+msgid "History"
+msgstr "历史"
+
+msgctxt "mediary genre"
+msgid "Horror"
+msgstr "恐怖"
+
+msgctxt "mediary genre"
+msgid "Music"
+msgstr "音乐"
+
+msgctxt "mediary genre"
+msgid "Mystery"
+msgstr "悬疑"
+
+msgctxt "mediary genre"
+msgid "Romance"
+msgstr "爱情"
+
+msgctxt "mediary genre"
+msgid "Science fiction"
+msgstr "科幻"
+
+msgctxt "mediary genre"
+msgid "Thriller"
+msgstr "惊悚"
+
+msgctxt "mediary genre"
+msgid "TV movie"
+msgstr "电视电影"
+
+msgctxt "mediary genre"
+msgid "War"
+msgstr "战争"
+
+msgctxt "mediary genre"
+msgid "Western"
+msgstr "西部"
+
+msgctxt "mediary genre"
+msgid "Reality"
+msgstr "真人秀"
+
+msgctxt "mediary genre"
+msgid "Talk show"
+msgstr "脱口秀"
+
+msgctxt "mediary genre"
+msgid "News"
+msgstr "新闻"
+
+msgctxt "mediary genre"
+msgid "Soap"
+msgstr "肥皂剧"
+
+msgctxt "mediary genre"
+msgid "Indie"
+msgstr "独立游戏"
+
+msgctxt "mediary genre"
+msgid "Simulation"
+msgstr "模拟"
+
+msgctxt "mediary genre"
+msgid "Role-playing"
+msgstr "角色扮演"
+
+msgctxt "mediary genre"
+msgid "Puzzle"
+msgstr "解谜"
+
+msgctxt "mediary genre"
+msgid "Strategy"
+msgstr "策略"
+
+msgctxt "mediary genre"
+msgid "Shooter"
+msgstr "射击"
+
+msgctxt "mediary genre"
+msgid "Platformer"
+msgstr "平台跳跃"
+
+msgctxt "mediary genre"
+msgid "Arcade"
+msgstr "街机"
+
+msgctxt "mediary genre"
+msgid "Racing"
+msgstr "竞速"
+
+msgctxt "mediary genre"
+msgid "Sports"
+msgstr "体育"
+
+msgctxt "mediary genre"
+msgid "Fighting"
+msgstr "格斗"
+
+msgctxt "mediary genre"
+msgid "Visual novel"
+msgstr "视觉小说"
+
+msgctxt "mediary genre"
+msgid "Card and board"
+msgstr "卡牌桌游"

@@ -1,0 +1,27 @@
+/*
+ * Poster -> detail page transition (viewTransition.web.js). Every page opts in
+ * to cross-document view transitions; the clicked poster and the detail
+ * page's poster share `view-transition-name: mediary-poster` and morph.
+ * Reduced motion: no transition. Browsers without cross-document view
+ * transitions: the detail poster fades in instead (html.mediary-no-vt).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: .32s; }
+  ::view-transition-group(mediary-poster) { animation-duration: .48s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  ::view-transition-old(mediary-poster),
+  ::view-transition-new(mediary-poster) { height: 100%; object-fit: cover; overflow: clip; }
+  /* The detail page's poster, unless a poster on this page was just picked to leave with. */
+  html:not(.vt-picked) .mediary-detail-poster { view-transition-name: mediary-poster; }
+  /* The floating top bar stays put instead of cross-fading. */
+  [data-topnav-root] { view-transition-name: mediary-topnav; }
+
+  html.mediary-no-vt .mediary-detail-poster { animation: mediary-poster-in .45s cubic-bezier(.22, 1, .36, 1) both; }
+}
+
+@keyframes mediary-poster-in {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}

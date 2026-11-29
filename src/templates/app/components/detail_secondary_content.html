@@ -152,9 +152,7 @@
       {% detail_sidebar_props "details" as details_props %}{{ details_props|json_script:"detail-sidebar-details-props" }}
       <div data-detail-sidebar-card-root data-props-id="detail-sidebar-details-props">
       <h2 class="detail-sidebar-details-heading text-xl font-bold mb-4">{% translate "Details" %}</h2>
-      <div class="hidden md:block">
-        {% include "app/components/detail_watch_providers.html" with placement="desktop" %}
-      </div>
+      {# Mediary: the "where to watch" providers are not shown (template only; the data is untouched). #}
 
       <div class="detail-sidebar-details-card bg-[var(--color-surface)] p-4 rounded-lg text-center md:text-start">
         {% if media.details.items %}
@@ -543,8 +541,19 @@
           </div>
         {% endif %}
 
+        {% if media_type == MediaTypes.MOVIE.value or media_type == MediaTypes.TV.value or media_type == MediaTypes.ANIME.value or media_type == MediaTypes.GAME.value %}
+          {% if not public_view|default:False %}
+            {# Mediary: people relationship map (title, its people, their other titles in my library); the cast / crew rows below stay as the list view. #}
+            {% mediary_people_map_react media_type media.source media.media_id as people_map_props %}
+            {% if people_map_props %}
+              {{ people_map_props|json_script:"mediary-people-map-props" }}
+              <div class="mediary-people-map-host" data-people-map-root data-props-id="mediary-people-map-props"></div>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+
         {% if cast_row.total %}
-          <section class="mb-3" {% detail_section_attrs user detail_family "content" "cast" %}>
+          <section class="mb-3 mediary-cast-section" {% detail_section_attrs user detail_family "content" "cast" %}>
             {% people_cast row=cast_row source=media.source collapse_key="detail-cast-open" %}
               {% include "app/components/_scrollable_row.html" with row=cast_row grid_template="app/components/detail_cast_grid.html" collapse_key="detail-cast-open" rails_mount=True %}
             {% endpeople_cast %}
@@ -552,7 +561,7 @@
         {% endif %}
 
         {% if crew_row.total %}
-          <section class="mb-3" {% detail_section_attrs user detail_family "content" "crew" %}>
+          <section class="mb-3 mediary-cast-section" {% detail_section_attrs user detail_family "content" "crew" %}>
             {% people_cast row=crew_row source=media.source collapse_key="detail-crew-open" %}
               {% include "app/components/_scrollable_row.html" with row=crew_row grid_template="app/components/detail_cast_grid.html" collapse_key="detail-crew-open" rails_mount=True %}
             {% endpeople_cast %}
@@ -627,9 +636,6 @@
       </div>
     {% endif %}
 
-    <div class="md:hidden -order-2">
-      {% include "app/components/detail_watch_providers.html" with placement="mobile" %}
-    </div>
 
     </div>
   </div>

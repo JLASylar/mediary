@@ -1,0 +1,68 @@
+/*
+ * Mediary people map (PeopleMap.web.jsx) and the poster view transition.
+ * Web-only; colours from the active theme tokens.
+ */
+
+/* The map replaces the classic cast / crew rows while it is shown. */
+html[data-people-view="map"] .mediary-cast-section { display: none; }
+
+.pm-section {
+  --pm-text: var(--color-text, #f5f1e8);
+  --pm-faint: color-mix(in srgb, var(--pm-text) 45%, transparent);
+  --pm-line: color-mix(in srgb, var(--pm-text) 12%, transparent);
+  --pm-accent: var(--color-accent, #f2b33d);
+  --pm-accent-ink: var(--color-accent-contrast, #14110a);
+  --pm-bg: var(--color-page-bg, #0e0f13);
+  --pm-card: var(--color-surface-strong, #22232a);
+  margin: 0 0 1.5rem;
+  color: var(--pm-text);
+}
+.pm-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.pm-section-head h2 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+.pm-switch { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--pm-line); background: var(--color-surface, #17181d); }
+.pm-switch button { height: 30px; padding: 0 16px; border-radius: 999px; font-size: 13px; color: var(--pm-faint); background: none; border: 0; cursor: pointer; transition: color .2s, background-color .2s; }
+.pm-switch button:hover { color: var(--pm-text); }
+.pm-switch button.is-on { background: var(--pm-accent); color: var(--pm-accent-ink); font-weight: 600; }
+.pm-switch button:focus-visible, .pm-actions button:focus-visible { outline: 2px solid var(--pm-accent); outline-offset: 2px; }
+
+.pm-root { position: relative; }
+.pm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.pm-caption { margin: 0; font-size: 14px; color: var(--pm-faint); }
+.pm-caption a { color: var(--pm-text); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--pm-accent) 50%, transparent); }
+.pm-caption a:hover { color: var(--pm-accent); }
+.pm-more { margin-left: 10px; font-size: 12px; }
+.pm-actions { display: flex; gap: 6px; }
+.pm-actions button { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--pm-line); color: var(--pm-faint); background: none; cursor: pointer; font-size: 13px; }
+.pm-actions button:hover { color: var(--pm-text); border-color: color-mix(in srgb, var(--pm-text) 30%, transparent); }
+
+.pm-host { position: relative; width: 100%; max-width: min(680px, calc(100vh - 200px)); min-width: 280px; aspect-ratio: 1; margin: 0 auto; }
+.pm-host.is-empty { aspect-ratio: auto; min-height: 0; }
+.pm-svg { width: 100%; height: 100%; display: block; overflow: visible; font-family: "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
+.pm-ring { fill: none; stroke: var(--pm-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pm-r2 { stroke-dasharray: 2 5; }
+.pm-edge { fill: none; stroke: color-mix(in srgb, var(--pm-text) 13%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke .25s, opacity .25s; }
+.pm-edge.pm-e1 { stroke: color-mix(in srgb, var(--pm-text) 20%, transparent); }
+.pm-svg.is-focus .pm-edge { opacity: .25; }
+.pm-edge.is-on { stroke: var(--pm-accent); opacity: 1 !important; stroke-width: 1.4; }
+.pm-node { cursor: pointer; outline: none; }
+.pm-node > * { transition: opacity .25s; }
+.pm-svg.is-focus .pm-node:not(.is-on) > * { opacity: .26; }
+.pm-hit { fill: transparent; }
+.pm-frame { fill: none; stroke: color-mix(in srgb, var(--pm-text) 35%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke .2s; }
+.pm-node.is-on .pm-frame, .pm-node:hover .pm-frame, .pm-node:focus-visible .pm-frame { stroke: var(--pm-accent); stroke-width: 1.5; }
+.pm-ring0 .pm-frame { stroke: color-mix(in srgb, var(--pm-accent) 80%, transparent); stroke-width: 1.5; }
+.pm-pbg, .pm-mono-bg { fill: var(--pm-card); }
+.pm-mono { fill: var(--pm-faint); text-anchor: middle; }
+.pm-nm { fill: var(--pm-text); text-anchor: middle; font-weight: 500; paint-order: stroke; stroke: var(--pm-bg); stroke-width: 4px; stroke-linejoin: round; }
+.pm-ct { fill: var(--pm-faint); text-anchor: middle; paint-order: stroke; stroke: var(--pm-bg); stroke-width: 4px; stroke-linejoin: round; }
+.pm-note { margin: 12px 0; text-align: center; font-size: 14px; color: var(--pm-faint); }
+.pm-hint { margin: 4px 0 0; text-align: center; font-size: 12px; color: var(--pm-faint); }
+
+@media (max-width: 767.98px) {
+  .pm-host { min-width: 0; margin: 0 -8px; width: calc(100% + 16px); max-width: none; }
+  .pm-head { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-edge, .pm-node > *, .pm-frame { transition: none; }
+}

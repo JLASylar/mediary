@@ -8,6 +8,10 @@
     "tailwindcss": "4.1.11"
   },
   "dependencies": {
+    "d3-force": "3.0.0",
+    "d3-interpolate": "3.0.1",
+    "d3-selection": "3.0.0",
+    "d3-zoom": "3.0.0",
     "motion": "14.14.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -24,5 +28,14 @@
     "check:page-parity": "node scripts/check_page_parity.mjs",
     "check:page-parity:strict": "node scripts/check_page_parity.mjs --strict",
     "start:native": "npm --prefix expo run start -- --lan"
+  },
+  "overrides": {
+    "d3-drag": "3.0.0",
+    "d3-timer": "3.0.1",
+    "d3-transition": "3.0.1",
+    "d3-dispatch": "3.0.1",
+    "d3-quadtree": "3.0.1",
+    "d3-color": "3.1.0",
+    "d3-ease": "3.0.1"
   }
 }

@@ -78,6 +78,13 @@
 
     <div data-page-slot="library-content">
 
+    {# Mediary: 网格 / 画布 switch and the canvas island (poster types, ungrouped lists). The grid / table below stays the server fallback. #}
+    {% if current_group_by == "item" and not is_artist_list and not is_album_list and media_type != "music" and media_type != "podcast" and media_type != "video" and media_type != "season" %}
+      {% mediary_canvas_react media_type current_layout as mediary_canvas_props %}
+      {{ mediary_canvas_props|json_script:"mediary-canvas-props" }}
+      <div class="mediary-canvas-host" data-library-canvas-root data-props-id="mediary-canvas-props"></div>
+    {% endif %}
+
     {% if not media_list and request.GET.initial|alphabet_initial %}
       <div id="empty_list">{% alphabet_filter "filter-form" "empty" %}</div>
     {% elif not media_list %}

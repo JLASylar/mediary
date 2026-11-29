@@ -679,7 +679,7 @@ function Shelf({ row, labels, reduced, phone, onOpen, onQuick, onLoadRow }) {
 }
 
 /* ───────── quick sheet (status / score / progress +1) ───────── */
-function QuickSheet({ quick, labels, phone, onClose, onAction, onOpen }) {
+export function QuickSheet({ quick, labels, phone, onClose, onAction, onOpen }) {
   const sheetRef = useRef(null);
   const scrimRef = useRef(null);
   const [item, setItem] = useState(quick.item);
@@ -743,7 +743,7 @@ function QuickSheet({ quick, labels, phone, onClose, onAction, onOpen }) {
   </div>;
 }
 
-function Toasts({ toasts }) {
+export function Toasts({ toasts }) {
   return <div className="mh-toasts" aria-live="polite">
     {toasts.map(toast => <Toast key={toast.id} toast={toast} />)}
   </div>;
