@@ -4381,7 +4381,7 @@
         },
         "ios": {
           "status": "verified",
-          "evidence": "Device Hub iPhone Duo (iOS 27.2) hot-reloaded the shared 110 pt Home shelf and compact Now Playing sizing; both right edges align at 110 pt \u00d7 3 plus the Home rail's 16 pt \u00d7 2 gaps. Comfortable and desktop variants were not exercised on iOS."
+          "evidence": "Device Hub iPhone Duo (iOS 27.2) hot-reloaded the shared 110 pt Home shelf and compact Now Playing sizing; both right edges align at 110 pt × 3 plus the Home rail's 16 pt × 2 gaps. Comfortable and desktop variants were not exercised on iOS."
         },
         "android": {
           "status": "unverified",
@@ -6231,6 +6231,50 @@
           "evidence": "Not compiled or run on an emulator."
         }
       }
+    },
+    "frontend/ui/MediaryHome.web.jsx": {
+      "kind": "presentation",
+      "register": "HOME",
+      "components": [
+        "MediaryHome"
+      ],
+      "purpose": "Mediary Home for the browser: 3D poster arc (phone deck), rolling-number data band, scroll-pinned recently finished strip, tilted watchlist wall that lifts toward the pointer, configured rows as poster shelves and the quick sheet; Motion animations honour reduced motion. Web-only presentation because it needs CSS 3D, sticky scroll pinning and pointer distance.",
+      "verification": {
+        "web": {
+          "status": "verified",
+          "evidence": "Playwright Chromium on Windows (P2, 2026-11-29): 1440x900 and 390x844 in zh-hans; screenshots of the stage, data band, strip, wall, shelves and reduced motion; recordings of sign-in intro, arc drag / deck swipe, scroll through band, pinned strip and wall, and a quick score action; no console errors (design/impl/p2/)."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not applicable to this web implementation."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not applicable to this web implementation."
+        }
+      }
+    },
+    "frontend/ui/MediaryHome.native.jsx": {
+      "kind": "presentation",
+      "register": "HOME",
+      "components": [
+        "MediaryHome"
+      ],
+      "purpose": "Native counterpart of MediaryHome: the same sections drawn flat (paged deck, numbers, horizontal strip, poster grids) with React Native primitives; not mounted by Expo yet.",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Native counterpart; the web uses MediaryHome.web.jsx."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its HomeView and does not mount this component; no simulator on this Windows PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its HomeView and does not mount this component; no simulator on this Windows PC."
+        }
+      }
     }
   },
   "web_adapters": {
@@ -6694,6 +6738,14 @@
     "frontend/ui/mountTopNav.jsx": {
       "register": "SHELL",
       "purpose": "Django/browser integration for the Mediary shell (TopNav, TabBar, NavSheet, SearchOverlay): resolve theme tokens, supply HTMX-boosted anchors, condense the bar on scroll, open the search overlay on Ctrl/Cmd+K and /, fetch saved-library JSON suggestions, remember the picked search type, submit the logout form and run Motion entrances unless reduced motion is requested."
+    },
+    "frontend/ui/mountMediaryHome.jsx": {
+      "register": "HOME",
+      "purpose": "Django/browser integration for MediaryHome: reads library status lists, statistics and Home rows over the cookie session, maps entries to plain items, loads deferred rows near the viewport and runs quick status / score / progress +1 actions."
+    },
+    "frontend/ui/mountLoginIntro.jsx": {
+      "register": "SHELL",
+      "purpose": "Plays the server-rendered Mediary logo intro on the sign-in pages once per browser session with Motion; reduced motion and later visits keep the end state."
     }
   }
 }

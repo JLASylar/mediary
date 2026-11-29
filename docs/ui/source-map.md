@@ -34,6 +34,8 @@ whether a status is true; the register header says how to check that, and
 
 ## SHELL
 
+- `frontend/ui/mountLoginIntro.jsx`, `frontend/ui/login-intro.css`, `src/templates/allauth/layouts/entrance.html` (Mediary sign-in intro since P2; logo assets `src/static/img/mediary-mark*.svg`, `src/static/favicon/*`)
+
 Restored adapter evidence: **web — Runtime**, PWA Home and Sidebar inspected beside Expo; browser source is unchanged. **iOS — Runtime**, Home, Sidebar, Search and populated library/provider Search Results inspected in Expo Go on the Duo. **Android — Runtime for Search preview only**, screenshot inspected; full Home, Sidebar and Search Results rendering remains unverified, with platform bundle and transport checks only. These checks do not establish complete interaction, theme or accessibility parity.
 
 `expo/app/surfaces/ShellSlot.jsx` → shared `Sidebar` and native drawer; direct flex layout, guided setup separate from navigation. The Expo adapter mounts the shared `Sidebar` directly in the drawer, preserving its full-height flex layout and the reviewed navigation spacing. Guided setup remains separate from the drawer; no setup banner is inserted above its rows. Account-backed pins, loading/retry, sign-out errors and onboarding remain adapter-owned. Shared Sidebar ownership stays fully React-owned with the existing coexisting web fallback and retirement conditions.
@@ -465,6 +467,8 @@ Status: `Legacy`
 - `src/templates/app/components/_scrollable_row.html`
 
 ## HOME
+
+- `frontend/ui/MediaryHome.web.jsx`, `frontend/ui/MediaryHome.native.jsx`, `frontend/ui/mountMediaryHome.jsx`, `frontend/ui/mediary-home.css`, `src/app/mediary_home_model.py`, `src/templates/app/home.html` (Mediary Home island since P2: stage arc / phone deck, data band, pinned strip, watchlist wall, configured rows as shelves, quick sheet)
 
 `expo/app/screens/HomeScreen.jsx` → shared `HomeView` → `HomeShelves` → default shared `MediaCard`; native adapter retains `WindowedRail`, row-title destinations and authenticated Home transport. The Expo Home adapter uses the default shared `HomeShelves` / `MediaCard` presentation, without an extra Library grid host, top inset, per-card progress row or floating settings button. Home row title navigation, bounded row loading, sorting, artwork refresh, signed-in transport and windowed native rails remain. Deliberate platform difference: the owner-approved native shelf opens Detail from card actions; the web adapter retains its existing in-place actions and quick progress controls. Page ownership stays partial/coexisting; server fallbacks and retirement conditions are unchanged.
 - Render cost: `frontend/ui/HomeShelves.jsx` (`ShelfCard`, stable labels/palette/loadMore).

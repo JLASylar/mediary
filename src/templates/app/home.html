@@ -102,15 +102,16 @@
          hx-on::after-swap="this.style.display=this.children.length?'':'none'">
       {% include "app/components/active_playback_cards.html" %}
     </div>
+    {# Mediary Home island: signature sections from the JSON API, then the configured Home rows. #}
+    {# The server rows below are the no-JavaScript fallback (island-reveal.css hides them until the island mounts). #}
+    {% mediary_home_react home_props as mediary_home_props %}
+    {{ mediary_home_props|json_script:"home-props" }}
+    <div data-mediary-home-root data-props-id="home-props" class="mediary-home-host">
+      <div class="mediary-home-fallback space-y-4 sm:space-y-8">
     {% if home_groups or deferred_groups %}
-      {{ home_props|json_script:"home-props" }}
-      <div data-home-root data-props-id="home-props">
+      <div data-home-fallback-rows>
         {% include "app/components/home_groups.html" %}
         {% if deferred_groups %}
-          {% comment %}
-            Remaining groups render in place; each row loads on its own so a slow
-            shelf cannot hold back the rest.
-          {% endcomment %}
           {% include "app/components/home_deferred_groups.html" %}
         {% endif %}
         {% include "app/components/home_artwork_poller.html" with active=True initial=True %}
@@ -127,10 +128,12 @@
         </p>
         <div class="pt-4">
           <a href="{% url 'home_screen' %}"
-             class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors">{% trans "Open Home Screen Settings" %}</a>
+             class="px-4 py-2 bg-[var(--color-accent)] text-[var(--color-accent-contrast)] rounded-md hover:brightness-110 transition-colors">{% trans "Open Home Screen Settings" %}</a>
         </div>
       </div>
     {% endif %}
+      </div>
+    </div>
   </div>
 {% endblock content %}
 
@@ -143,7 +146,7 @@
     // failed or stale bundle). Web-only: native clients have no HTMX placeholders.
     window.addEventListener('load', function () {
       setTimeout(function () {
-        var root = document.querySelector('[data-home-root]');
+        var root = document.querySelector('[data-mediary-home-root]');
         if (!root || root.dataset.reactMounted === 'true' || !window.htmx) return;
         document.querySelectorAll('[data-home-row-slot]').forEach(function (slot, index) {
           setTimeout(function () { htmx.trigger(slot, 'floppy:home-row-fallback'); }, index * 120);

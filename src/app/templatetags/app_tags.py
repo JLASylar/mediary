@@ -2787,6 +2787,14 @@ def topnav_react(context, media_type, search_type):
 
 
 @register.simple_tag
+def mediary_home_react(home_props):
+    """Return the Home props extended with the Mediary island's labels and links."""
+    from app.mediary_home_model import mediary_home_props
+
+    return mediary_home_props(home_props)
+
+
+@register.simple_tag
 def filter_chips_react(options, label):
     """Return the props the shared React chip row needs for ``options``."""
     from uuid import uuid4

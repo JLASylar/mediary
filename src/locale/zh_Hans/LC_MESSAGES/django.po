@@ -14803,3 +14803,308 @@ msgstr "我的"
 msgctxt "navigation"
 msgid "Search your library…"
 msgstr "搜索片库、人物、游戏…"
+
+msgctxt "mediary home"
+msgid "Now watching and playing"
+msgstr "正在看 / 正在玩"
+
+msgctxt "mediary home"
+msgid "Now watching"
+msgstr "正在看"
+
+msgctxt "mediary home"
+msgid "Now playing"
+msgstr "正在玩"
+
+msgctxt "mediary home"
+msgid "Now reading"
+msgstr "正在读"
+
+msgctxt "mediary home"
+msgid "Recently finished"
+msgstr "最近看完"
+
+msgctxt "mediary home"
+msgid "Up next on your list"
+msgstr "清单上的下一部"
+
+msgctxt "mediary home"
+msgid "Previous"
+msgstr "上一部"
+
+msgctxt "mediary home"
+msgid "Next"
+msgstr "下一部"
+
+msgctxt "mediary home"
+msgid "Drag, scroll or use the arrow keys to browse. Open the front poster for details."
+msgstr "拖动 · 滚轮 · ← → 浏览　点中间的海报打开"
+
+msgctxt "mediary home"
+msgid "Details"
+msgstr "详情"
+
+msgctxt "mediary home"
+msgid "Progress +1"
+msgstr "进度 +1"
+
+msgctxt "mediary home"
+msgid "Watched the next episode"
+msgstr "看完下一集"
+
+msgctxt "mediary home"
+msgid "Progress"
+msgstr "进度"
+
+msgctxt "mediary home"
+msgid "This year"
+msgstr "今年至今"
+
+msgctxt "mediary home"
+msgid "As of %(date)s."
+msgstr "截至 %(date)s。"
+
+msgctxt "mediary home"
+msgid "Films finished"
+msgstr "看完电影"
+
+msgctxt "mediary home"
+msgid "Series finished"
+msgstr "追完剧集"
+
+msgctxt "mediary home"
+msgid "Games finished"
+msgstr "通关游戏"
+
+msgctxt "mediary home"
+msgid "Hours watched and played"
+msgstr "观看与游玩"
+
+msgctxt "mediary home"
+msgid "Finished this year"
+msgstr "今年看完"
+
+msgctxt "mediary home"
+msgid "titles"
+msgstr "部"
+
+msgctxt "mediary home"
+msgid "hours"
+msgstr "小时"
+
+msgctxt "mediary home"
+msgid "games"
+msgstr "款"
+
+msgctxt "mediary home"
+msgid "See all %(count)s"
+msgstr "全部 %(count)s 部"
+
+msgctxt "mediary home"
+msgid "Watchlist"
+msgstr "想看"
+
+msgctxt "mediary home"
+msgid "Still going"
+msgstr "还没看完"
+
+msgctxt "mediary home"
+msgid "waiting"
+msgstr "部在排队"
+
+msgctxt "mediary home"
+msgid "Move your pointer over the wall and the posters lift. Open any of them directly."
+msgstr "把鼠标移过去，海报会浮起来。点任何一张直接打开。"
+
+msgctxt "mediary home"
+msgid "Scroll and the wall tilts with you. Open any poster directly."
+msgstr "上下滑动，海报墙会跟着倾斜。点任何一张直接打开。"
+
+msgctxt "mediary home"
+msgid "Open the list"
+msgstr "打开清单"
+
+msgctxt "mediary home"
+msgid "Your shelves"
+msgstr "我的书架"
+
+msgctxt "mediary home"
+msgid "These are the rows from your Home settings."
+msgstr "这里是你在首页设置里配置的行。"
+
+msgctxt "mediary home"
+msgid "Edit Home rows"
+msgstr "调整首页"
+
+msgctxt "mediary home"
+msgid "All"
+msgstr "全部"
+
+msgctxt "mediary home"
+msgid "Nothing here yet."
+msgstr "这里还没有内容。"
+
+msgctxt "mediary home"
+msgid "This row could not be loaded."
+msgstr "这一行没能加载出来。"
+
+msgctxt "mediary home"
+msgid "Retry"
+msgstr "重试"
+
+msgctxt "mediary home"
+msgid "Quick actions"
+msgstr "快捷操作"
+
+msgctxt "mediary home"
+msgid "More actions"
+msgstr "更多操作"
+
+msgctxt "mediary home"
+msgid "Score"
+msgstr "评分"
+
+msgctxt "mediary home"
+msgid "Clear score"
+msgstr "清除评分"
+
+msgctxt "mediary home"
+msgid "Close"
+msgstr "关闭"
+
+msgctxt "mediary home"
+msgid "Saved"
+msgstr "已保存"
+
+msgctxt "mediary home"
+msgid "%(title)s: %(status)s"
+msgstr "《%(title)s》→ %(status)s"
+
+msgctxt "mediary home"
+msgid "Scored %(score)s"
+msgstr "已评 %(score)s 分"
+
+msgctxt "mediary home"
+msgid "Score cleared"
+msgstr "已清除评分"
+
+msgctxt "mediary home"
+msgid "Progress updated"
+msgstr "进度已更新"
+
+msgctxt "mediary home"
+msgid "Could not save. Please try again."
+msgstr "保存失败，请重试。"
+
+msgctxt "mediary home"
+msgid "Nothing in progress yet. Start something from your library and it will appear here."
+msgstr "还没有在看的。从片库里开始一部，它就会出现在这里。"
+
+msgctxt "mediary home"
+msgid "Open your library"
+msgstr "打开片库"
+
+msgctxt "mediary home"
+msgid "Watching"
+msgstr "在看"
+
+msgctxt "mediary home"
+msgid "Playing"
+msgstr "在玩"
+
+msgctxt "mediary home"
+msgid "Reading"
+msgstr "在读"
+
+msgctxt "mediary home"
+msgid "Want to watch"
+msgstr "想看"
+
+msgctxt "mediary home"
+msgid "Want to play"
+msgstr "想玩"
+
+msgctxt "mediary home"
+msgid "Want to read"
+msgstr "想读"
+
+msgctxt "mediary home"
+msgid "Watched"
+msgstr "看完"
+
+msgctxt "mediary home"
+msgid "Beaten"
+msgstr "通关"
+
+msgctxt "mediary home"
+msgid "Read"
+msgstr "读完"
+
+msgctxt "mediary home"
+msgid "Paused"
+msgstr "暂停"
+
+msgctxt "mediary home"
+msgid "Dropped"
+msgstr "弃了"
+
+msgctxt "mediary home"
+msgid "Film"
+msgstr "电影"
+
+msgctxt "mediary home"
+msgid "Series"
+msgstr "剧集"
+
+msgctxt "mediary home"
+msgid "Season"
+msgstr "剧集季"
+
+msgctxt "mediary home"
+msgid "Anime"
+msgstr "动画"
+
+msgctxt "mediary home"
+msgid "Manga"
+msgstr "漫画"
+
+msgctxt "mediary home"
+msgid "Game"
+msgstr "游戏"
+
+msgctxt "mediary home"
+msgid "Book"
+msgstr "书籍"
+
+msgctxt "mediary home"
+msgid "Comic"
+msgstr "美漫"
+
+msgctxt "mediary home"
+msgid "Board game"
+msgstr "桌游"
+
+msgctxt "mediary tagline"
+msgid "Everything you watched, remembered"
+msgstr "看过的，都记得"
+
+msgid "Library"
+msgstr "全部"
+
+msgid "Paperback"
+msgstr "平装"
+
+msgid "eBook"
+msgstr "电子书"
+
+msgid "Audiobook"
+msgstr "有声书"
+
+msgid "types"
+msgstr "种类型"
+
+msgid "Updating results"
+msgstr "正在更新结果"
+
+msgid "Clear status filter"
+msgstr "清除状态筛选"
