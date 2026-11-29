@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Floppy — everything in one place" src="docs/brand/floppy-wallpaper.png" width="880" />
+  <img alt="Floppy — everything in one place" src="brand/floppy-wallpaper.png" width="880" />
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@ home and open it from any browser, on desktop or phone. Your data never leaves
 your machine unless you connect a service that needs it.
 
 <p align="center">
-  <img alt="A movie's detail page in Floppy, with backdrop, ratings, and check-in button" src="docs/screenshots/readme/details.jpg" width="880" />
+  <img alt="A movie's detail page in Floppy, with backdrop, ratings, and check-in button" src="screenshots/readme/details.jpg" width="880" />
 </p>
 
 ## A look around
@@ -35,31 +35,31 @@ your machine unless you connect a service that needs it.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img alt="Home screen with In Progress and Planning rows" src="docs/screenshots/readme/home.jpg" /><br>
+      <img alt="Home screen with In Progress and Planning rows" src="screenshots/readme/home.jpg" /><br>
       <b>Home</b> — what you're in the middle of, what's next, and rows you choose.
     </td>
     <td width="50%" valign="top">
-      <img alt="Statistics page with hours, streaks, and charts" src="docs/screenshots/readme/statistics.jpg" /><br>
+      <img alt="Statistics page with hours, streaks, and charts" src="screenshots/readme/statistics.jpg" /><br>
       <b>Statistics</b> — a recap of your year, by media type, day, and hour.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <img alt="Lists page with shareable list covers" src="docs/screenshots/readme/lists.jpg" /><br>
+      <img alt="Lists page with shareable list covers" src="screenshots/readme/lists.jpg" /><br>
       <b>Lists</b> — private, public, or smart lists that fill themselves.
     </td>
     <td valign="top">
-      <img alt="Collection page of owned media" src="docs/screenshots/readme/collection.jpg" /><br>
+      <img alt="Collection page of owned media" src="screenshots/readme/collection.jpg" /><br>
       <b>Collection</b> — what you own, down to the format and resolution.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <img alt="Release calendar for tracked shows and games" src="docs/screenshots/readme/calendar.jpg" /><br>
+      <img alt="Release calendar for tracked shows and games" src="screenshots/readme/calendar.jpg" /><br>
       <b>Calendar</b> — upcoming episodes and releases for everything you track.
     </td>
     <td valign="top">
-      <img alt="Floppy on a phone: home, a movie, and statistics" src="docs/screenshots/readme/mobile.jpg" /><br>
+      <img alt="Floppy on a phone: home, a movie, and statistics" src="screenshots/readme/mobile.jpg" /><br>
       <b>On your phone</b> — built for mobile, and installable as an app.
     </td>
   </tr>
@@ -135,13 +135,13 @@ covers getting started with Expo Go and simulators.
 
 ### If you know what you're doing
 
-- [Docker Compose](docs/deployment.md#docker-compose-recommended) works for
-  Unraid, Synology and Portainer too. [`SECRET`](docs/deployment.md#secret-the-signing-key)
+- [Docker Compose](deployment.md#docker-compose-recommended) works for
+  Unraid, Synology and Portainer too. [`SECRET`](deployment.md#secret-the-signing-key)
   is the only setting you must fill in.
-- [Docker Run](docs/deployment.md#docker-run) if you don't use Compose.
-- [Deployment reference](docs/deployment.md) covers PostgreSQL, reverse proxies,
+- [Docker Run](deployment.md#docker-run) if you don't use Compose.
+- [Deployment reference](deployment.md) covers PostgreSQL, reverse proxies,
   environment variables, upgrades and troubleshooting.
-- [What the installer does](docs/install.md), step by step.
+- [What the installer does](install.md), step by step.
 
 ## Privacy and trust
 
@@ -150,7 +150,7 @@ analytics and no central update check. It does contact metadata providers (such
 as TMDB) to look up titles and artwork, and connected services receive what their
 features need. Run it for yourself or people you trust, and turn off sign-ups
 after creating your account. Details:
-[security notes](docs/security-hardening.md) ·
+[security notes](security-hardening.md) ·
 [reporting a vulnerability](SECURITY.md).
 
 ## Coming from Yamtrack?
@@ -166,7 +166,7 @@ Floppy has a REST API at `/api/v1` and an [MCP server](mcp_server/) for AI
 assistants. Start with the
 [API and MCP guide](https://github.com/dannyvfilms/Floppy/wiki/7.-API-and-MCP-Server);
 your running instance serves its own API index at `/api/docs/`. Download tools
-can read lists and report owned media ([FlexGet guide](docs/integrations/flexget.md)).
+can read lists and report owned media ([FlexGet guide](integrations/flexget.md)).
 
 ## Community and support
 
@@ -184,7 +184,7 @@ can read lists and report owned media ([FlexGet guide](docs/integrations/flexget
     </td>
     <td width="50%" align="center" valign="middle">
       <a href="https://github.com/sponsors/dannyvfilms">
-        <img src="docs/brand/sponsors-goal.svg" alt="Live GitHub Sponsors goal progress for Floppy" width="100%" />
+        <img src="brand/sponsors-goal.svg" alt="Live GitHub Sponsors goal progress for Floppy" width="100%" />
       </a>
     </td>
   </tr>
@@ -204,27 +204,27 @@ can read lists and report owned media ([FlexGet guide](docs/integrations/flexget
 
 ## Configuration and deployment
 
-The full operator reference moved to [docs/deployment.md](docs/deployment.md).
+The full operator reference moved to [docs/deployment.md](deployment.md).
 Links into the old sections of this page land here:
 
 <a name="floppy-cant-reach-redis"></a><a name="sqlite-data-paths"></a><a name="postgresql"></a><a name="environment-variables"></a><a name="running-on-a-small-host"></a><a name="upgrading-container-images"></a><a name="verifying-a-published-image-actually-has-a-fix"></a><a name="reverse-proxy-setup"></a><a name="docker-image-tags"></a>
 
-- [Docker Compose example](docs/deployment.md#docker-compose-recommended) ·
-  [Docker Run](docs/deployment.md#docker-run) ·
-  [Portainer and Unraid](docs/deployment.md#portainer-and-unraid)
-- [SQLite data paths](docs/deployment.md#sqlite-data-paths) ·
-  [SQLite startup and migration preparation](docs/architecture/sqlite-startup.md) ·
-  [PostgreSQL](docs/deployment.md#postgresql) ·
-  [Persistence checklist](docs/deployment.md#persistence-checklist)
-- [Environment variables](docs/deployment.md#environment-variables) ·
-  [Running on a small host](docs/deployment.md#running-on-a-small-host) ·
-  [Reverse proxy setup](docs/deployment.md#reverse-proxy-setup)
-- [Floppy can't reach Redis](docs/deployment.md#floppy-cant-reach-redis) ·
-  [Startup diagnostics](docs/deployment.md#startup-diagnostics) ·
-  [I updated and my login is gone](docs/deployment.md#troubleshooting-i-updated-and-my-login-is-gone)
-- [Upgrading container images](docs/deployment.md#upgrading-container-images) ·
-  [Verifying a published image](docs/deployment.md#verifying-a-published-image-actually-has-a-fix) ·
-  [Docker image tags](docs/deployment.md#docker-image-tags)
+- [Docker Compose example](deployment.md#docker-compose-recommended) ·
+  [Docker Run](deployment.md#docker-run) ·
+  [Portainer and Unraid](deployment.md#portainer-and-unraid)
+- [SQLite data paths](deployment.md#sqlite-data-paths) ·
+  [SQLite startup and migration preparation](architecture/sqlite-startup.md) ·
+  [PostgreSQL](deployment.md#postgresql) ·
+  [Persistence checklist](deployment.md#persistence-checklist)
+- [Environment variables](deployment.md#environment-variables) ·
+  [Running on a small host](deployment.md#running-on-a-small-host) ·
+  [Reverse proxy setup](deployment.md#reverse-proxy-setup)
+- [Floppy can't reach Redis](deployment.md#floppy-cant-reach-redis) ·
+  [Startup diagnostics](deployment.md#startup-diagnostics) ·
+  [I updated and my login is gone](deployment.md#troubleshooting-i-updated-and-my-login-is-gone)
+- [Upgrading container images](deployment.md#upgrading-container-images) ·
+  [Verifying a published image](deployment.md#verifying-a-published-image-actually-has-a-fix) ·
+  [Docker image tags](deployment.md#docker-image-tags)
 - Developing locally: [contributing guide](CONTRIBUTING.md#local-development)
 
 ## License
