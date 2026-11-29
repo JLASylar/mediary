@@ -16,6 +16,7 @@ from django.db import connection
 from django.db.models import Exists, OuterRef, Q, QuerySet
 from django.db.models.functions import ExtractYear
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_noop
 
 from app.models import CollectionEntry, Item, MediaTypes, Sources, Status
 from app.providers import tmdb
@@ -118,10 +119,10 @@ RELATIVE_DATE_FIELDS = ("completed_date", "release_date", "date_added")
 # Ordered for the UI; the template renders these rather than hardcoding labels,
 # so the vocabulary has one definition.
 RELATIVE_DATE_UNIT_CHOICES = (
-    ("days", "Days"),
-    ("weeks", "Weeks"),
-    ("months", "Months"),
-    ("years", "Years"),
+    ("days", gettext_noop("Days")),
+    ("weeks", gettext_noop("Weeks")),
+    ("months", gettext_noop("Months")),
+    ("years", gettext_noop("Years")),
 )
 
 RATING_CHOICES = {"all", "rated", "not_rated"}
@@ -1370,13 +1371,13 @@ def build_filter_data_for_items(
             media_type in PROVIDER_MEDIA_TYPES for media_type in target_media_types
         ),
         "relative_date_units": [
-            {"value": value, "label": label}
+            {"value": value, "label": gettext(label)}
             for value, label in RELATIVE_DATE_UNIT_CHOICES
         ],
     }
 
     if has_unknown_year:
-        filter_data["years"].append({"value": "unknown", "label": "Unknown"})
+        filter_data["years"].append({"value": "unknown", "label": gettext("Unknown")})
 
     if precomputed_tags is not None:
         filter_data["tags"] = precomputed_tags

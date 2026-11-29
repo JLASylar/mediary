@@ -5,6 +5,7 @@ import { Button } from './Button';
 import { DetailBackdrop } from './DetailBackdrop';
 import { DetailActivitySubtitle } from './DetailActivitySubtitle';
 import { detailHeroLayout } from './detailHeroLayout';
+import { t, tf } from './i18n';
 
 const defaultLabels = {
   altTitle: 'Show alternative title',
@@ -126,13 +127,13 @@ export function DetailHero({ model, palette, onOpenVideo }) {
         style={styles.heroLogo} /> : <Text accessibilityRole="header" style={[styles.heroTitle, { color: colors.text }]}>{model?.title || ''}</Text>}
     </Pressable>
     {photos.length || gallery.video ? <ScrollView horizontal showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.heroRail} accessibilityLabel="Artwork gallery">
-      {gallery.video ? <Pressable accessibilityRole="button" accessibilityLabel="Play trailer"
+      contentContainerStyle={styles.heroRail} accessibilityLabel={t("Artwork gallery")}>
+      {gallery.video ? <Pressable accessibilityRole="button" accessibilityLabel={t("Play trailer")}
         onPress={() => onOpenVideo?.(gallery.video)} style={[styles.heroThumb, styles.heroVideoThumb, { backgroundColor: colors.surfaceStrong }]}>
         <Text style={{ color: colors.text }}>▶ Trailer</Text>
       </Pressable> : null}
       {photos.map((photo, index) => <Pressable key={`${photo.url}-${index}`} accessibilityRole="button"
-        accessibilityLabel={`Open artwork ${index + 1}`} onPress={() => setSelected(photo)}
+        accessibilityLabel={tf('Open artwork %(number)s', { number: index + 1 })} onPress={() => setSelected(photo)}
         style={[styles.heroThumb, { backgroundColor: colors.surfaceStrong }]}>
         <Image source={{ uri: photo.thumb_url || photo.url }} resizeMode="cover" style={StyleSheet.absoluteFill}
           accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
@@ -140,7 +141,7 @@ export function DetailHero({ model, palette, onOpenVideo }) {
     </ScrollView> : null}
     <Modal visible={Boolean(selected)} transparent animationType="fade" onRequestClose={() => setSelected(null)}>
       <View style={styles.lightbox}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close artwork"
+        <Pressable accessibilityRole="button" accessibilityLabel={t("Close artwork")}
           onPress={() => setSelected(null)} style={styles.lightboxClose}>
           <Text style={{ color: '#fff', fontSize: 18 }}>×</Text>
         </Pressable>
@@ -181,7 +182,7 @@ export function DetailMobileHero({ model, palette, onOpenItem, onOpenTitle, acti
       {model.activityText ? <DetailActivitySubtitle text={model.activityText} color="#fff" style={styles.mobileHeroMeta} /> : null}
       {model.mobileMeta ? <Text style={styles.mobileHeroMeta}>{model.mobileMeta}</Text> : null}
       {model.seasonLabel ? <View style={styles.seasonSelector}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Select season"
+        <Pressable accessibilityRole="button" accessibilityLabel={t("Select season")}
           accessibilityState={{ expanded: seasonsOpen }} onPress={() => setSeasonsOpen(value => !value)}
           disabled={!model.seasonOptions?.length}>
           <Text style={styles.mobileHeroMeta}>{model.seasonLabel} {model.seasonOptions?.length ? '⌄' : ''}</Text>
@@ -189,7 +190,7 @@ export function DetailMobileHero({ model, palette, onOpenItem, onOpenTitle, acti
         {seasonsOpen ? <View style={[styles.seasonMenu, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {model.seasonOptions.map(season => <Pressable key={season.key} accessibilityRole="button"
             onPress={() => { setSeasonsOpen(false); onOpenItem?.(season.identity); }} style={styles.seasonOption}>
-            <Text style={{ color: colors.text }}>{season.number === 0 ? 'Specials' : `Season ${season.number}`}</Text>
+            <Text style={{ color: colors.text }}>{season.number === 0 ? t('Specials') : tf('Season %(number)s', { number: season.number })}</Text>
           </Pressable>)}
         </View> : null}
       </View> : null}
@@ -201,7 +202,7 @@ export function DetailMobileHero({ model, palette, onOpenItem, onOpenTitle, acti
 export function DetailChips({ chips = [], palette, onOpen }) {
   const colors = resolvePalette(palette);
   if (!chips.length) return null;
-  return <View style={styles.chipRail} accessibilityLabel="Ratings and detail tags">
+  return <View style={styles.chipRail} accessibilityLabel={t("Ratings and detail tags")}>
     {chips.map((chip, index) => {
       const content = <>
       {chip.logo_src ? <Image source={{ uri: chip.logo_src }} resizeMode="contain" style={styles.chipLogo}

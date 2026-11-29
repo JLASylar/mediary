@@ -803,7 +803,7 @@
     </div>
   </div>
 
-  {% translate "Anime" as media_i18n_22 %}{% translate "Manga" as media_i18n_26 %}{% translate "Music" as media_i18n_24 %}<div x-data="dateRangePicker({
+  {% translate "Anime" as media_i18n_22 %}{% translate "Manga" as media_i18n_26 %}{% translate "Music" as media_i18n_24 %}{% translate "All media" as stats_mt_all %}{% translate "TV Shows" as stats_mt_tv %}{% translate "Movies" as stats_mt_movie %}{% translate "Games" as stats_mt_game %}{% translate "Board Games" as stats_mt_boardgame %}{% translate "Podcasts" as stats_mt_podcast %}{% translate "Videos" as stats_mt_video %}{% translate "Books" as stats_mt_book %}{% translate "Comics" as stats_mt_comic %}<div x-data="dateRangePicker({
     initialRangeName: '{{ selected_range_name|default:""|escapejs }}',
     initialStartDate: '{{ start_date_str|default:""|escapejs }}',
     initialEndDate: '{{ end_date_str|default:""|escapejs }}',
@@ -815,18 +815,18 @@
     ratingScaleMax: {{ user|rating_scale_max }},
     initialSelectedMediaTypes: '{{ selected_media_types|default:""|escapejs }}',
     initialMediaTypeOptions: [
-      {value: 'all', label: 'All media'},
-      {value: 'tv', label: 'TV Shows'},
-      {value: 'movie', label: 'Movies'},
+      {value: 'all', label: '{{ stats_mt_all|escapejs }}'},
+      {value: 'tv', label: '{{ stats_mt_tv|escapejs }}'},
+      {value: 'movie', label: '{{ stats_mt_movie|escapejs }}'},
       {value: 'anime', label: '{{ media_i18n_22|escapejs }}'},
       {% if user.manga_enabled %}{value: 'manga', label: '{{ media_i18n_26|escapejs }}'},{% endif %}
-      {value: 'game', label: 'Games'},
-      {% if user.boardgame_enabled %}{value: 'boardgame', label: 'Board Games'},{% endif %}
+      {value: 'game', label: '{{ stats_mt_game|escapejs }}'},
+      {% if user.boardgame_enabled %}{value: 'boardgame', label: '{{ stats_mt_boardgame|escapejs }}'},{% endif %}
       {% if user.music_enabled %}{value: 'music', label: '{{ media_i18n_24|escapejs }}'},{% endif %}
-      {% if user.podcast_enabled %}{value: 'podcast', label: 'Podcasts'},{% endif %}
-      {% if user.video_enabled %}{value: 'video', label: 'Videos'},{% endif %}
-      {% if user.book_enabled %}{value: 'book', label: 'Books'},{% endif %}
-      {% if user.comic_enabled %}{value: 'comic', label: 'Comics'},{% endif %}
+      {% if user.podcast_enabled %}{value: 'podcast', label: '{{ stats_mt_podcast|escapejs }}'},{% endif %}
+      {% if user.video_enabled %}{value: 'video', label: '{{ stats_mt_video|escapejs }}'},{% endif %}
+      {% if user.book_enabled %}{value: 'book', label: '{{ stats_mt_book|escapejs }}'},{% endif %}
+      {% if user.comic_enabled %}{value: 'comic', label: '{{ stats_mt_comic|escapejs }}'},{% endif %}
     ]
   })"
        data-date-format="{{ user_django_date_format }}"
@@ -1256,9 +1256,9 @@
           <div>
             <h3 class="text-xs sm:text-sm font-medium text-[var(--color-text-muted)]">{% translate "Current Streak" %}</h3>
             <div x-show="currentTypeSummary.most_active_day" style="display:none">
-              {% translate " day" as media_i18n_13 %}<div class="text-xl sm:text-2xl font-bold" x-text="currentTypeSummary.current_streak + '{{ media_i18n_13|escapejs }}' + (currentTypeSummary.current_streak === 1 ? '' : 's')"></div>
+              {% translate " day" as media_i18n_13 %}{% translate " days" as media_i18n_13p %}<div class="text-xl sm:text-2xl font-bold" x-text="currentTypeSummary.current_streak + (currentTypeSummary.current_streak === 1 ? '{{ media_i18n_13|escapejs }}' : '{{ media_i18n_13p|escapejs }}')"></div>
               <div class="flex items-center gap-1 text-xs sm:text-sm text-[var(--color-text-muted)]">
-                {% translate "Longest: " as media_i18n_14 %}{% translate " day" as media_i18n_13 %}<span x-text="'{{ media_i18n_14|escapejs }}' + currentTypeSummary.longest_streak + '{{ media_i18n_13|escapejs }}' + (currentTypeSummary.longest_streak === 1 ? '' : 's')"></span>
+                {% translate "Longest: " as media_i18n_14 %}{% translate " day" as media_i18n_13 %}{% translate " days" as media_i18n_13p %}<span x-text="'{{ media_i18n_14|escapejs }}' + currentTypeSummary.longest_streak + (currentTypeSummary.longest_streak === 1 ? '{{ media_i18n_13|escapejs }}' : '{{ media_i18n_13p|escapejs }}')"></span>
                 <div x-show="currentTypeSummary.longest_streak_start" class="relative" x-data="{ tooltipOpen: false }">
                   <button @mouseenter="tooltipOpen = true" @mouseleave="tooltipOpen = false" @click="tooltipOpen = !tooltipOpen" @click.outside="tooltipOpen = false" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer inline-flex items-center" type="button" aria-label="{% translate "Show information" %}" style="transform: translateY(1px);">
                     {% include "app/icons/info.svg" with classes="w-3.5 h-3.5" %}
@@ -2010,20 +2010,20 @@
     weekStartDayOpen: false,
     ratingScaleOpen: false,
     activityHistoryViewLabel() {
-      return this.activityHistoryView === 'heatmap' ? 'Activity Heatmap' : 'Stacked Bar Chart';
+      return this.activityHistoryView === 'heatmap' ? gettext('Activity Heatmap') : gettext('Stacked Bar Chart');
     },
     durationFormatLabel() {
-      return this.durationFormat === 'hours_minutes' ? 'Hours and minutes (500h 30min)' : 'Days and hours (20d 20h 30min)';
+      return this.durationFormat === 'hours_minutes' ? gettext('Hours and minutes (500h 30min)') : gettext('Days and hours (20d 20h 30min)');
     },
     weekStartDayLabel() {
-      return this.weekStartDay === 'monday' ? 'Monday' : 'Sunday';
+      return this.weekStartDay === 'monday' ? gettext('Monday') : gettext('Sunday');
     },
     ratingScaleLabel() {
-      return { '5': '1-5 stars', '0': 'Disabled' }[this.ratingScale] || '1-10 stars';
+      return { '5': gettext('1-5 stars'), '0': gettext('Disabled') }[this.ratingScale] || gettext('1-10 stars');
     },
     {% if not user.anime_enabled and tvdb_enabled %}
     statsAnimeGenreLabel() {
-      return this.statsAnimeGenre === 'true' ? 'Display as Anime' : 'Display in TV Shows';
+      return this.statsAnimeGenre === 'true' ? gettext('Display as Anime') : gettext('Display in TV Shows');
     },
     {% endif %}
     async save() {

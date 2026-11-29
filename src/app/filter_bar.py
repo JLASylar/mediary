@@ -6,12 +6,14 @@ normalized state the universal FilterBar renders.
 """
 
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 
+# English msgids; translated per request where the options are built.
 DEFAULT_RELATIVE_UNITS = [
-    ("days", _("Days")),
-    ("weeks", _("Weeks")),
-    ("months", _("Months")),
-    ("years", _("Years")),
+    ("days", gettext_noop("Days")),
+    ("weeks", gettext_noop("Weeks")),
+    ("months", gettext_noop("Months")),
+    ("years", gettext_noop("Years")),
 ]
 
 def title_filter_modes():
@@ -391,6 +393,10 @@ def build_filter_bar_props(context, *, endpoint, target, form_id, surface,
         "from": str(_("From")),
         "to": str(_("To")),
         "within": str(_("In the last")),
+        # FilterBar fills {count}/{unit}/{date}; gettext placeholders are named.
+        "lastWithin": str(_("Last %(count)s %(unit)s") % {"count": "{count}", "unit": "{unit}"}),
+        "fromDate": str(_("From %(date)s") % {"date": "{date}"}),
+        "toDate": str(_("To %(date)s") % {"date": "{date}"}),
         "direction": str(_("Direction")),
         "ascending": str(_("ascending")),
         "descending": str(_("descending")),

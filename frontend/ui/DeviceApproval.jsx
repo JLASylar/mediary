@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { t } from './i18n';
 
 const DEFAULT_PALETTE = {
   surface: '#27272a',
@@ -69,7 +70,7 @@ export function DeviceApprovalCard({
   const submitCode = () => onContinue?.(code.trim());
   return <View style={styles.page}>
     <View>
-      <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Authorise Application</Text>
+      <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{t("Authorise Application")}</Text>
       <Text style={[styles.lede, { color: colors.textMuted }]}>
         Enter the code shown on your device, then review the permissions before allowing access.
       </Text>
@@ -77,10 +78,10 @@ export function DeviceApprovalCard({
 
     <View style={[styles.card, { backgroundColor: colors.surface }]}>
       <View style={styles.codeBlock}>
-        <Text style={[styles.label, { color: colors.text }]}>Device code</Text>
+        <Text style={[styles.label, { color: colors.text }]}>{t("Device code")}</Text>
         <View style={[styles.codeRow, stacked ? styles.stacked : styles.inline]}>
           <TextInput
-            accessibilityLabel="Device code"
+            accessibilityLabel={t("Device code")}
             autoCapitalize="characters"
             autoComplete="one-time-code"
             autoCorrect={false}
@@ -97,7 +98,7 @@ export function DeviceApprovalCard({
               fontFamily: colors.mono,
             }]}
           />
-          <Action label="Continue" kind="primary" colors={colors} onPress={submitCode} disabled={busy || !code.trim()} stretch={stacked} />
+          <Action label={t("Continue")} kind="primary" colors={colors} onPress={submitCode} disabled={busy || !code.trim()} stretch={stacked} />
         </View>
       </View>
 
@@ -110,34 +111,34 @@ export function DeviceApprovalCard({
       </Notice> : null}
 
       {pending && authorization.state === 'approved' ? <Notice tone="success" colors={colors}>
-        <Text style={[styles.noticeText, { color: colors.text }]}>This application has already been authorised. You can return to your device.</Text>
+        <Text style={[styles.noticeText, { color: colors.text }]}>{t("This application has already been authorised. You can return to your device.")}</Text>
       </Notice> : null}
 
       {pending && authorization.state === 'denied' ? <View style={[styles.notice, { backgroundColor: colors.surfaceMuted, borderColor: colors.border }]}>
-        <Text style={[styles.noticeText, { color: colors.text }]}>This application request has already been denied.</Text>
+        <Text style={[styles.noticeText, { color: colors.text }]}>{t("This application request has already been denied.")}</Text>
       </View> : null}
 
       {pending && authorization.state === 'pending' ? <View style={[styles.decision, { borderTopColor: colors.border }]}>
         <View>
-          <Text style={[styles.small, { color: colors.textMuted }]}>Application</Text>
+          <Text style={[styles.small, { color: colors.textMuted }]}>{t("Application")}</Text>
           <Text style={[styles.client, { color: colors.text }]}>{authorization.clientName}</Text>
         </View>
 
         {authorization.fullAccount ? <Notice tone="warning" colors={colors}>
           <Text style={[styles.noticeText, { color: colors.text }]}>
-            <Text style={styles.bold}>Approving signs the Floppy app into your account with full access.</Text>
+            <Text style={styles.bold}>{t("Approving signs the Floppy app into your account with full access.")}</Text>
             {' '}It can do everything you can do when signed in, including changing your account, connections and tokens.
           </Text>
-          <Text style={[styles.noticeText, styles.noticeGap, { color: colors.text }]}>Only approve if you started this sign-in from the Floppy app yourself.</Text>
+          <Text style={[styles.noticeText, styles.noticeGap, { color: colors.text }]}>{t("Only approve if you started this sign-in from the Floppy app yourself.")}</Text>
         </Notice> : <>
           <Notice tone="warning" colors={colors}>
             <Text style={[styles.noticeText, { color: colors.text }]}>
-              <Text style={styles.bold}>Unverified application.</Text>
+              <Text style={styles.bold}>{t("Unverified application.")}</Text>
               {' '}Floppy cannot check who made it. The name above is whatever the app chose for itself.
             </Text>
           </Notice>
           <View>
-            <Text accessibilityRole="header" style={[styles.permissions, { color: colors.text }]}>Requested permissions</Text>
+            <Text accessibilityRole="header" style={[styles.permissions, { color: colors.text }]}>{t("Requested permissions")}</Text>
             <View style={styles.scopeList}>
               {(authorization.scopes || []).map(item => <View key={item.label} style={[styles.scope, { backgroundColor: colors.surfaceStrong }]}>
                 <Text style={[styles.scopeLabel, { color: colors.text }]}>{item.label}</Text>
@@ -148,8 +149,8 @@ export function DeviceApprovalCard({
         </>}
 
         <View style={styles.actions}>
-          <Action label="Allow" kind="primary" colors={colors} disabled={busy} onPress={() => onDecide?.('approve')} />
-          <Action label="Deny" kind="secondary" colors={colors} disabled={busy} onPress={() => onDecide?.('deny')} />
+          <Action label={t("Allow")} kind="primary" colors={colors} disabled={busy} onPress={() => onDecide?.('approve')} />
+          <Action label={t("Deny")} kind="secondary" colors={colors} disabled={busy} onPress={() => onDecide?.('deny')} />
         </View>
       </View> : null}
     </View>

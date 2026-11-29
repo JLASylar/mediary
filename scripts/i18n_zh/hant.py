@@ -53,7 +53,9 @@ def main():
             for k, v in list(e.msgstr_plural.items()):
                 e.msgstr_plural[k] = to_hant(v)
         out = os.path.join(LOCALE, "zh_Hant", "LC_MESSAGES", domain + ".po")
-        po.save(out)
+        # Not po.save(): on Windows it writes CRLF; the repo keeps LF.
+        with open(out, "w", encoding="utf-8", newline="") as handle:
+            handle.write(str(po))
         print("zh_Hant", domain, len(po), "entries")
 
 

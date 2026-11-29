@@ -13,6 +13,7 @@ import { CollectionGroup, CollectionRow, CollectionSwitchRow } from './Collectio
 import { SelectField } from './SelectField';
 import { actionIcons } from './actionIcons';
 import { cardTypography } from './cardTypography';
+import { t, tf } from './i18n';
 
 const FALLBACK_PALETTE = {
   surface: '#27272a',
@@ -248,7 +249,7 @@ export function CalendarLinks({
 
   if (sessionRequired) return <View style={styles.card}>
     <Text style={styles.title}>{copy.title}</Text>
-    <Text style={styles.help}>Sign in with your username and password to manage this.</Text>
+    <Text style={styles.help}>{t("Sign in with your username and password to manage this.")}</Text>
   </View>;
 
   // Expo and mobile web share the grouped-card layout (Collection sheet pattern);
@@ -264,24 +265,24 @@ export function CalendarLinks({
       }} />);
     const mediaKey = feed === 'history' ? 'historyMediaTypes' : 'releaseMediaTypes';
     const actions = [
-      onCopyLink && exportUrl ? <CollectionRow key="copy" label="Copy Calendar" value={copied ? 'Copied' : 'Copy'}
+      onCopyLink && exportUrl ? <CollectionRow key="copy" label={t("Copy Calendar")} value={copied ? t('Copied') : t('Copy')}
         icon={actionIcons.link} palette={shared} onPress={copyLink} /> : null,
-      onDownload && exportUrl ? <CollectionRow key="download" label="Download Calendar" value="Download"
+      onDownload && exportUrl ? <CollectionRow key="download" label={t("Download Calendar")} value={t('Download')}
         icon={actionIcons.download} palette={shared} onPress={() => onDownload(exportUrl)} /> : null,
     ];
     return <View style={styles.linksStack}>
-      <CollectionGroup title="Calendar Links" palette={shared} variant={variant}>
-        <CollectionRow label="Calendar Type" icon={actionIcons.calendar} palette={shared}>
-          {renderFeedPicker ? renderFeedPicker({ value: feed, options: pickerOptions, onChange: changeFeed, palette: colors }) : <SelectField label="Calendar Type" labelHidden value={feed} options={pickerOptions} displayValue={selectedPicker.displayLabel} palette={shared}
-            accessibilityLabel={`Calendar Type: ${selectedPicker.label}`}
+      <CollectionGroup title={t("Calendar Links")} palette={shared} variant={variant}>
+        <CollectionRow label={t("Calendar Type")} icon={actionIcons.calendar} palette={shared}>
+          {renderFeedPicker ? renderFeedPicker({ value: feed, options: pickerOptions, onChange: changeFeed, palette: colors }) : <SelectField label={t("Calendar Type")} labelHidden value={feed} options={pickerOptions} displayValue={selectedPicker.displayLabel} palette={shared}
+            accessibilityLabel={tf('Calendar Type: %(type)s', { type: selectedPicker.label })}
             onChange={event => changeFeed(event.target.value)} popover
             triggerStyle={styles.pickerTrigger} triggerTextStyle={styles.pickerValue}
             indicator={<Text style={styles.pickerIndicator}>⌃{'\n'}⌄</Text>} />}
         </CollectionRow>
       </CollectionGroup>
-      <CollectionGroup title="Media Types" palette={shared} variant={variant}>{switchRows(mediaOptions, selectedMedia, mediaKey)}</CollectionGroup>
-      {feed === 'releases' && statuses.length ? <CollectionGroup title="Status" palette={shared} variant={variant}>{switchRows(statuses, statusesSelection, 'statuses')}</CollectionGroup> : null}
-      {feed === 'releases' && releaseTypes.length ? <CollectionGroup title="Release Dates" palette={shared} variant={variant}>{switchRows(releaseTypes, datesSelection, 'releaseTypes')}</CollectionGroup> : null}
+      <CollectionGroup title={t("Media Types")} palette={shared} variant={variant}>{switchRows(mediaOptions, selectedMedia, mediaKey)}</CollectionGroup>
+      {feed === 'releases' && statuses.length ? <CollectionGroup title={t("Status")} palette={shared} variant={variant}>{switchRows(statuses, statusesSelection, 'statuses')}</CollectionGroup> : null}
+      {feed === 'releases' && releaseTypes.length ? <CollectionGroup title={t("Release Dates")} palette={shared} variant={variant}>{switchRows(releaseTypes, datesSelection, 'releaseTypes')}</CollectionGroup> : null}
       {actions.some(Boolean) ? <CollectionGroup title={copy.ics} palette={shared} variant={variant}>{actions}</CollectionGroup> : null}
     </View>;
   }

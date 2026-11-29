@@ -7,6 +7,7 @@ import { Icon } from './Icon';
 import { actionIcons } from './actionIcons';
 import { MediumExtras } from './People';
 import { detailSecondaryOrder } from './detailSecondaryModel';
+import { t } from './i18n';
 
 function Value({ value, palette, onOpenLink, onOpenPerson }) {
   const text = <Text style={[styles.factValue, styles.endText, { color: palette.textSecondary }]}>{value.text}</Text>;
@@ -41,7 +42,7 @@ const factLabel = label => (label && label === label.toUpperCase()
 // games are collected on it. The collected platform for this game leads the list.
 function PlatformsRow({ names, collected, counts, palette }) {
   const all = [...new Set([...collected, ...names])];
-  return <CollectionExpandRow icon={actionIcons.monitor} label="Platform" palette={palette}
+  return <CollectionExpandRow icon={actionIcons.monitor} label={t("Platform")} palette={palette}
     items={all.map(name => ({ key: name, label: name, count: counts[name] }))} />;
 }
 
@@ -112,7 +113,7 @@ export function DetailMediumExtras({ gameLengths, youtubeWatch, playedLabel, lab
 export function DetailGenres({ genres = [], title = 'Genres', palette, variant = 'native' }) {
   if (!genres.length) return null;
   return <CollectionGroup title={title} palette={palette} variant={variant}>
-    <CollectionExpandRow key="genres" icon={actionIcons.tag} label="Genre" palette={palette}
+    <CollectionExpandRow key="genres" icon={actionIcons.tag} label={t("Genre")} palette={palette}
       items={genres.map((genre, index) => ({ key: `${genre.label}-${index}`, label: genre.label, count: genre.count }))} />
   </CollectionGroup>;
 }
@@ -139,7 +140,7 @@ export function DetailTrackingHistory({ entries = [], count = entries.length + 1
         .filter(([line]) => line).map(([line, icon]) => <CollectionRow key={line} icon={icon} label={line} palette={palette} />)}
       {entry.notes ? <View key="notes" style={styles.historyNotes}><MarkdownPreview markdown={entry.notes} palette={palette} /></View> : null}
     </CollectionGroup>) : null}
-    {expanded && hasMore && onOpenHistory ? <Button label="View all history" tone="surface" palette={palette} onPress={onOpenHistory} /> : null}
+    {expanded && hasMore && onOpenHistory ? <Button label={t("View all history")} tone="surface" palette={palette} onPress={onOpenHistory} /> : null}
   </View>;
 }
 

@@ -7,6 +7,7 @@ import { ToggleChip } from '../ui/ToggleChip';
 import { BackupStatus } from './BackupStatus';
 import { ConfirmDialog } from './ConfirmDialog';
 import { SettingsCard } from './SettingsCard';
+import { t, tf } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -178,11 +179,11 @@ export function ExportScheduleCard({
 export function ExportOtherSitesCard({ icon, busy = false, error, success, palette = {}, buttonPalette = {}, onLetterboxd }) {
   const colors = { ...defaultPalette, ...palette };
   const buttons = { ...defaultButtonPalette, ...buttonPalette };
-  return <SettingsCard title="Export for Other Websites" icon={icon} palette={colors}>
-    <Text style={[styles.copy, { color: colors.textMuted }]}>Unlike the export above, these exports are trimmed and reshaped to match what a specific external site expects.</Text>
+  return <SettingsCard title={t("Export for Other Websites")} icon={icon} palette={colors}>
+    <Text style={[styles.copy, { color: colors.textMuted }]}>{t("Unlike the export above, these exports are trimmed and reshaped to match what a specific external site expects.")}</Text>
     <View style={[styles.rowCard, { backgroundColor: colors.surfaceStrong, borderColor: colors.border }]}>
       <Text style={[styles.rowTitle, { color: colors.text }]}>Letterboxd</Text>
-      <Text style={[styles.rowCopy, { color: colors.textMuted }]}>Watched movies with ratings and diary dates, ready for Letterboxd's CSV import.</Text>
+      <Text style={[styles.rowCopy, { color: colors.textMuted }]}>{t("Watched movies with ratings and diary dates, ready for Letterboxd's CSV import.")}</Text>
       <Button label={busy ? 'Preparing export\u2026' : 'Export for Letterboxd'} tone="surface" busy={busy} disabled={busy}
         onPress={onLetterboxd} palette={buttons} />
     </View>
@@ -195,19 +196,19 @@ export function ImportSettingsCard({
 }) {
   const colors = { ...defaultPalette, ...palette };
   const update = changes => onChange?.({ ...values, ...changes });
-  return <SettingsCard title="Import Settings" palette={colors}>
-    <Text style={[styles.copy, { color: colors.textMuted }]}>These preferences are shared across imports that support them.</Text>
+  return <SettingsCard title={t("Import Settings")} palette={colors}>
+    <Text style={[styles.copy, { color: colors.textMuted }]}>{t("These preferences are shared across imports that support them.")}</Text>
     <View style={styles.grid}>
       <View style={styles.column}>
-        <SelectField label="Import Frequency" name="frequency" value={values.frequency}
+        <SelectField label={t("Import Frequency")} name="frequency" value={values.frequency}
           options={frequencies} palette={colors} onChange={event => update({ frequency: event.target.value })} />
       </View>
       <View style={styles.column}>
-        <SelectField label="Import Mode" name="mode" value={values.mode}
+        <SelectField label={t("Import Mode")} name="mode" value={values.mode}
           options={modes} palette={colors} onChange={event => update({ mode: event.target.value })} />
       </View>
     </View>
-    {values.frequency && values.frequency !== 'once' ? <TextField label="Import Time" name="time"
+    {values.frequency && values.frequency !== 'once' ? <TextField label={t("Import Time")} name="time"
       value={values.time} type="text" placeholder="03:00" palette={colors}
       onChangeText={value => update({ time: value })} /> : null}
     <StatusLine busy={busy ? 'Saving\u2026' : false} error={error} success={success} palette={colors} />
@@ -247,11 +248,11 @@ export function ScheduledExportsCard({
     {schedules.length ? schedules.map(schedule => <View key={schedule.id}
       style={[styles.rowCard, { backgroundColor: colors.surfaceStrong, borderColor: colors.border }]}>
       <View style={styles.rowBody}>
-        <Text style={[styles.rowTitle, { color: colors.text }]}>CSV export · {schedule.schedule}</Text>
-        <Text style={[styles.rowCopy, { color: colors.textMuted }]}>Media types: {schedule.mediaTypesLabel}</Text>
-        <Text style={[styles.rowCopy, { color: colors.textMuted }]}>Lists: {schedule.includeLists ? 'Included' : 'Excluded'} · Collection: {schedule.includeCollection ? 'Included' : 'Excluded'}</Text>
-        <Text style={[styles.rowCopy, { color: colors.textMuted }]}>Last dispatched: {schedule.lastRun || 'Never'}</Text>
-        <Text style={[styles.rowCopy, { color: colors.textMuted }]}>Next backup: {schedule.nextRun || 'Not scheduled'}</Text>
+        <Text style={[styles.rowTitle, { color: colors.text }]}>{tf('CSV export · %(schedule)s', { schedule: schedule.schedule })}</Text>
+        <Text style={[styles.rowCopy, { color: colors.textMuted }]}>{tf('Media types: %(types)s', { types: schedule.mediaTypesLabel })}</Text>
+        <Text style={[styles.rowCopy, { color: colors.textMuted }]}>{tf('Lists: %(lists)s · Collection: %(collection)s', { lists: schedule.includeLists ? t('Included') : t('Excluded'), collection: schedule.includeCollection ? t('Included') : t('Excluded') })}</Text>
+        <Text style={[styles.rowCopy, { color: colors.textMuted }]}>{tf('Last dispatched: %(when)s', { when: schedule.lastRun || t('Never') })}</Text>
+        <Text style={[styles.rowCopy, { color: colors.textMuted }]}>{tf('Next backup: %(when)s', { when: schedule.nextRun || t('Not scheduled') })}</Text>
       </View>
       <Button label={labels.deleteSchedule} tone="ghost-danger" busy={busyId === schedule.id}
         disabled={busy} onPress={() => { setConfirmError(''); setPending(schedule); }} palette={buttons} />
@@ -362,7 +363,7 @@ export function RssFeedCard({
   const update = changes => onChange?.({ ...values, ...changes });
 
   if (model.sessionRequired) return <SettingsCard title={labels.rssTitle} palette={colors}>
-    <Text style={[styles.copy, { color: colors.textMuted }]}>Sign in with your username and password to manage this.</Text>
+    <Text style={[styles.copy, { color: colors.textMuted }]}>{t("Sign in with your username and password to manage this.")}</Text>
   </SettingsCard>;
 
   return <SettingsCard title={labels.rssTitle} palette={colors}>

@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import { Icon } from './Icon';
+import { tf } from './i18n';
 
 function ReorderRow({ children, label, index, count, positions, onMove, icon, palette, disabled }) {
   const [offset, setOffset] = useState(0);
@@ -29,7 +30,7 @@ function ReorderRow({ children, label, index, count, positions, onMove, icon, pa
     onPanResponderTerminate: () => setOffset(0),
   }), []);
   const handle = <View {...responder.panHandlers} hitSlop={8}
-    accessible accessibilityRole="adjustable" accessibilityLabel={`Reorder ${label}`}
+    accessible accessibilityRole="adjustable" accessibilityLabel={tf('Reorder %(name)s', { name: label })}
     accessibilityHint="Drag to reorder, or use the move up and move down accessibility actions."
     accessibilityState={{ disabled }}
     accessibilityValue={{ min: 1, max: count, now: index + 1 }}

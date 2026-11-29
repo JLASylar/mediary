@@ -17,7 +17,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme, urlencode
-from django.utils.translation import gettext
+from django.utils.translation import gettext, gettext_noop
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST
 
@@ -49,9 +49,9 @@ from users.templatetags import user_tags
 logger = logging.getLogger(__name__)
 
 COLLECTION_SORT_CHOICES = [
-    ("collected_at", "Date Collected"),
-    ("title", "Title"),
-    ("release_date", "Release Date"),
+    ("collected_at", gettext_noop("Date Collected")),
+    ("title", gettext_noop("Title")),
+    ("release_date", gettext_noop("Release Date")),
 ]
 COLLECTION_SORT_FIELDS = {
     "collected_at": "collected_at",
@@ -485,7 +485,13 @@ def _collection_browser_model(request, context, entries, total_count, page_obj, 
                 {"value": value, "label": value} for value in context["available_locations"]
             ],
             "sorts": [
-                {"value": value, "label": str(label)}
+                {
+                    "value": value,
+                    # Built-in sorts are English msgids; custom field labels are user data.
+                    "label": gettext(label)
+                    if value in COLLECTION_SORT_FIELDS
+                    else str(label),
+                }
                 for value, label in context["sort_choices"]
             ],
         },

@@ -6,6 +6,7 @@ import { ImportSettings } from './ImportSettings';
 import { SetupGuide } from '../ui/SetupGuide';
 import { Chip } from '../settings/Chip';
 import { Dialog } from '../ui/controls/Dialog';
+import { t } from '../ui/i18n';
 
 const defaultPalette = {
   text: '#fafafa',
@@ -401,7 +402,7 @@ export function ProviderSettingsView({
       </React.Fragment>);
     }
     if (section === 'guides') {
-      if (model.guidesSessionRequired) rendered.push(<Text key="guide-session-required" style={{ color: colors.textMuted, fontSize: 14, lineHeight: 20 }}>Sign in with your username and password to manage this.</Text>);
+      if (model.guidesSessionRequired) rendered.push(<Text key="guide-session-required" style={{ color: colors.textMuted, fontSize: 14, lineHeight: 20 }}>{t("Sign in with your username and password to manage this.")}</Text>);
       guides.forEach((guide, index) => rendered.push(<SetupGuide key={`guide-${index}`}
         {...setupGuideProps(guide, copy, pageLabels)} onCopy={onCopy} onOpenLink={onOpenLink}
         palette={palette} buttonPalette={buttonPalette} />));

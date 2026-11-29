@@ -8,6 +8,7 @@ import { Icon } from '../ui/Icon';
 import { actionIcons } from '../ui/actionIcons';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Button } from '../ui/Button';
+import { t } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -775,7 +776,7 @@ export function HomeScreenEditor({
 
                 {row.row_type === 'recently_unrated' && section.media_type === 'music' ? <SelectField iconChevron={Boolean(colors.pageCards)}
                   id={`home-${row.client_id}-recent`}
-                  label="Recent unrated plays"
+                  label={t("Recent unrated plays")}
                   options={[
                     { value: 'album', label: 'Album' },
                     { value: 'artist', label: 'Artist' },
@@ -870,14 +871,14 @@ export function HomeScreenEditor({
     </View>
 
     <ConfirmDialog visible={Boolean(colorEditor)} title={`${colorEditor?.label || ''} ${copy.labelColor}`}
-      confirmLabel="Apply" palette={colors} buttonPalette={buttonPalette}
+      confirmLabel={t("Apply")} palette={colors} buttonPalette={buttonPalette}
       error={colorEditor && !/^#[0-9a-f]{6}$/i.test(colorEditor.value) ? 'Enter a six-digit hex color.' : undefined}
       onCancel={() => setColorEditor(null)} onConfirm={() => {
         if (!colorEditor || !/^#[0-9a-f]{6}$/i.test(colorEditor.value)) return;
         setSectionColor(colorEditor.index, colorEditor.value);
         setColorEditor(null);
       }}>
-      <TextInput accessibilityLabel="Label color" value={colorEditor?.value || ''} autoCapitalize="none" autoCorrect={false}
+      <TextInput accessibilityLabel={t("Label color")} value={colorEditor?.value || ''} autoCapitalize="none" autoCorrect={false}
         onChangeText={value => setColorEditor(current => ({ ...current, value }))}
         style={[styles.colorText, { color: colors.text, borderColor: colors.fieldBorder || colors.border }]} />
     </ConfirmDialog>

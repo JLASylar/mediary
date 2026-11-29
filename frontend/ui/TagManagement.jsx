@@ -9,6 +9,7 @@ import { Icon } from './Icon';
 import { TextField } from './TextField';
 import { Chip } from '../settings/Chip';
 import { ConfirmDialog } from '../settings/ConfirmDialog';
+import { t, tf, tn } from './i18n';
 
 const TAG_ICON = {
   viewBox: '0 0 24 24',
@@ -95,18 +96,18 @@ function previewChipPalette(colors, tone) {
 }
 
 function deleteMessage(tag) {
-  return `Delete the "${tag.name}" tag from your library? This removes it from every item.`;
+  return tf('Delete the "%(tag)s" tag from your library? This removes it from every item.', { tag: tag.name });
 }
 
 function TagDeleteDialog({ tag, palette, busy = false, onCancel, onConfirm }) {
   const colors = mergePalette(palette);
   return <ConfirmDialog
     visible={!!tag}
-    title="Delete tag"
+    title={t("Delete tag")}
     message={tag ? deleteMessage(tag) : ''}
     warning={tag ? 'This removes the tag from every item that uses it.' : ''}
-    confirmLabel="Delete tag"
-    cancelLabel="Keep tag"
+    confirmLabel={t("Delete tag")}
+    cancelLabel={t("Keep tag")}
     busy={busy}
     palette={colors}
     onCancel={onCancel}
@@ -117,7 +118,7 @@ function TagTypeChips({ tag, palette, onOpenType }) {
   const colors = mergePalette(palette);
   const types = tag.types || [];
   if (!types.length) {
-    return <Text style={[styles.muted, { color: colors.textMuted }]}>Not used yet</Text>;
+    return <Text style={[styles.muted, { color: colors.textMuted }]}>{t("Not used yet")}</Text>;
   }
   return <View style={styles.chipRow}>
     {types.map(type => <Chip
@@ -133,7 +134,7 @@ function TagTypeChips({ tag, palette, onOpenType }) {
         focusStyle: {},
       }}
       onPress={onOpenType ? () => onOpenType(tag, type) : undefined}
-      accessibilityLabel={onOpenType ? `Open ${type.label} filtered by ${tag.name}` : undefined} />)}
+      accessibilityLabel={onOpenType ? tf('Open %(type)s filtered by %(tag)s', { type: type.label, tag: tag.name }) : undefined} />)}
   </View>;
 }
 
@@ -150,7 +151,7 @@ function TagRow({ tag, palette, onDelete, onOpenType }) {
       </View>
       <TagTypeChips tag={tag} palette={colors} onOpenType={onOpenType} />
     </View>
-    <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${tag.name} tag`}
+    <Pressable accessibilityRole="button" accessibilityLabel={tf('Delete %(tag)s tag', { tag: tag.name })}
       onPress={() => onDelete?.(tag)}
       style={({ hovered }) => [styles.deleteButton, hovered && { backgroundColor: 'rgba(247, 89, 89, 0.12)' }]}>
       <Text style={{ color: colors.danger, fontSize: 16, lineHeight: 16 }}>
@@ -177,11 +178,11 @@ export function TagIndex({
   return <View style={styles.stack}>
     {showControls ? <>
       <TextField
-        label="Search tags"
+        label={t("Search tags")}
         labelHidden
         value={query}
         placeholder={searchPlaceholder}
-        accessibilityLabel="Search tags"
+        accessibilityLabel={t("Search tags")}
         onChangeText={onQueryChange}
         palette={colors} />
       <View style={styles.chipRow}>
@@ -190,7 +191,7 @@ export function TagIndex({
           label={option.label}
           palette={chipPalette(colors, sort === option.value)}
           pressed={sort === option.value}
-          accessibilityLabel={`Sort tags by ${option.label}`}
+          accessibilityLabel={tf('Sort tags by %(sort)s', { sort: option.label })}
           onPress={() => onSortChange?.(option.value)} />)}
       </View>
     </> : null}
@@ -228,7 +229,7 @@ export function TagMediaFilter({
         onPress={() => onSelect?.(option.key)} />)}
     </View>
     {summary ? <Text style={[styles.filterSummary, { color: colors.textMuted }]}>
-      {`Showing ${selected.label}.`}
+      {tf('Showing %(type)s.', { type: selected.label })}
     </Text> : null}
   </View>;
 }
@@ -321,7 +322,7 @@ export function TagAssignmentDialog({
       <Text numberOfLines={1} style={[styles.plainName, { color: colors.text }]}>{tag.name}</Text>
       <View style={styles.plainActions}>
         <Pressable accessibilityRole="button" disabled={busy || tag.owned === false}
-          accessibilityLabel={`${tag.hasTag ? 'Remove' : 'Add'} ${tag.name} ${tag.hasTag ? 'from' : 'to'} this item`}
+          accessibilityLabel={tf(tag.hasTag ? 'Remove %(tag)s from this item' : 'Add %(tag)s to this item', { tag: tag.name })}
           onPress={() => onToggle?.(tag)}
           style={({ hovered }) => [styles.plainAction, hovered && { backgroundColor: colors.surfaceMuted }]}>
           <Text style={[styles.plainActionText, { color: tag.hasTag ? colors.text : colors.textSecondary }]}>
@@ -329,22 +330,22 @@ export function TagAssignmentDialog({
           </Text>
         </Pressable>
         <Pressable accessibilityRole="button" disabled={busy || tag.owned === false}
-          accessibilityLabel={`Delete ${tag.name} tag`} onPress={() => setDeleteTarget(tag)}
+          accessibilityLabel={tf('Delete %(tag)s tag', { tag: tag.name })} onPress={() => setDeleteTarget(tag)}
           style={({ hovered }) => [styles.plainTrash, hovered && { backgroundColor: 'rgba(239, 68, 68, 0.1)' }]}>
           <Icon spec={TRASH_ICON} color="#f87171" size={16} />
         </Pressable>
       </View>
-    </View>) : <Text style={[styles.plainEmpty, { color: colors.textSecondary }]}>No tags yet. Create one below.</Text>}
+    </View>) : <Text style={[styles.plainEmpty, { color: colors.textSecondary }]}>{t("No tags yet. Create one below.")}</Text>}
     <View style={styles.plainCreate}>
       <View style={styles.createField}>
-        <TextField label="New tag" labelHidden value={newName} maxLength={50} placeholder="New tag..."
-          accessibilityLabel="New tag name" onChangeText={setNewName} error={error} disabled={busy}
+        <TextField label={t("New tag")} labelHidden value={newName} maxLength={50} placeholder={t("New tag...")}
+          accessibilityLabel={t("New tag name")} onChangeText={setNewName} error={error} disabled={busy}
           palette={colors} />
       </View>
       <Pressable accessibilityRole="button" disabled={!newName.trim() || busy} onPress={createTag}
         style={({ hovered }) => [styles.plainAdd, { backgroundColor: hovered ? '#6d28d9' : '#7c3aed',
           opacity: !newName.trim() || busy ? 0.6 : 1 }]}>
-        <Text style={styles.plainAddText}>Add</Text>
+        <Text style={styles.plainAddText}>{t("Add")}</Text>
       </Pressable>
     </View>
   </View>;
@@ -352,20 +353,20 @@ export function TagAssignmentDialog({
   const panel = plain ? plainPanel : <View style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}>
     <View style={styles.dialogHead}>
       <View style={styles.dialogHeading}>
-        <Title size="sheet" color={colors.text}>Tags</Title>
+        <Title size="sheet" color={colors.text}>{t("Tags")}</Title>
         {item ? <Text numberOfLines={2} style={[styles.dialogCopy, { color: colors.textMuted }]}>
           {item.title}{item.subtitle ? ` · ${item.subtitle}` : ''}
         </Text> : null}
       </View>
-      {showClose ? <Button label="Close" tone="surface" disabled={busy}
+      {showClose ? <Button label={t("Close")} tone="surface" disabled={busy}
         onPress={close} palette={colors} /> : null}
     </View>
     <TextField
-      label="Search tags"
+      label={t("Search tags")}
       labelHidden
       value={query}
-      placeholder="Search your tags..."
-      accessibilityLabel="Search tags"
+      placeholder={t("Search your tags...")}
+      accessibilityLabel={t("Search tags")}
       onChangeText={setQuery}
       palette={colors} />
     <ScrollView style={styles.tagScroll} keyboardShouldPersistTaps="handled">
@@ -382,10 +383,10 @@ export function TagAssignmentDialog({
         <View style={styles.rowActions}>
           <Button label={tag.hasTag ? 'Remove' : 'Add'} tone={tag.hasTag ? 'surface' : 'primary'}
             disabled={busy || tag.owned === false}
-            accessibilityLabel={`${tag.hasTag ? 'Remove' : 'Add'} ${tag.name} ${tag.hasTag ? 'from' : 'to'} this item`}
+            accessibilityLabel={tf(tag.hasTag ? 'Remove %(tag)s from this item' : 'Add %(tag)s to this item', { tag: tag.name })}
             onPress={() => onToggle?.(tag)} palette={colors} />
-          <Button label="Delete" tone="ghost-danger" disabled={busy || tag.owned === false}
-            accessibilityLabel={`Delete ${tag.name} tag`} onPress={() => setDeleteTarget(tag)}
+          <Button label={t("Delete")} tone="ghost-danger" disabled={busy || tag.owned === false}
+            accessibilityLabel={tf('Delete %(tag)s tag', { tag: tag.name })} onPress={() => setDeleteTarget(tag)}
             palette={colors} />
         </View>
       </View>) : <Text style={[styles.empty, { color: colors.textSecondary }]}>
@@ -395,18 +396,18 @@ export function TagAssignmentDialog({
     <View style={[styles.createRow, { borderColor: colors.border }]}>
       <View style={styles.createField}>
         <TextField
-          label="New tag"
+          label={t("New tag")}
           labelHidden
           value={newName}
           maxLength={50}
-          placeholder="New tag..."
-          accessibilityLabel="New tag name"
+          placeholder={t("New tag...")}
+          accessibilityLabel={t("New tag name")}
           onChangeText={setNewName}
           error={error}
           disabled={busy}
           palette={colors} />
       </View>
-      <Button label="Add" disabled={!newName.trim() || busy} onPress={createTag} palette={colors} />
+      <Button label={t("Add")} disabled={!newName.trim() || busy} onPress={createTag} palette={colors} />
     </View>
   </View>;
 
@@ -440,30 +441,30 @@ export function TagBulkDialog({
   const count = selectedItems.length || itemCount;
   return <BulkActionDialog
     open={open}
-    title="Apply Tag"
-    description={`Choose one tag for ${count} selected ${count === 1 ? 'item' : 'items'}.`}
-    confirmLabel={action === 'add' ? 'Add tag' : 'Remove tag'}
-    cancelLabel="Cancel"
+    title={t("Apply Tag")}
+    description={tn('Choose one tag for %(count)s selected item.', 'Choose one tag for %(count)s selected items.', count, { count })}
+    confirmLabel={action === 'add' ? t('Add tag') : t('Remove tag')}
+    cancelLabel={t("Cancel")}
     busy={busy}
     confirmDisabled={!selectedTag || count === 0}
     palette={colors}
     onConfirm={onApply}
     onClose={onClose}>
     {selectedItems.length ? <View style={styles.bulkBlock}>
-      <Text style={[styles.bulkHeading, { color: colors.textMuted }]}>Selected items</Text>
+      <Text style={[styles.bulkHeading, { color: colors.textMuted }]}>{t("Selected items")}</Text>
       {selectedItems.map(item => <Text key={item.id} numberOfLines={1}
         style={[styles.bulkItem, { color: colors.textSecondary }]}>
         {item.title}{item.detail ? ` · ${item.detail}` : ''}
       </Text>)}
     </View> : null}
     <View style={styles.bulkBlock}>
-      <Text style={[styles.bulkHeading, { color: colors.textMuted }]}>Action</Text>
+      <Text style={[styles.bulkHeading, { color: colors.textMuted }]}>{t("Action")}</Text>
       {[{ value: 'add', label: 'Add tag' }, { value: 'remove', label: 'Remove tag' }].map(option =>
         <BulkOptionRow key={option.value} label={option.label} selected={action === option.value}
           palette={colors} onPress={() => onActionChange?.(option.value)} />)}
     </View>
     <View style={styles.bulkBlock}>
-      <Text style={[styles.bulkHeading, { color: colors.textMuted }]}>Tag</Text>
+      <Text style={[styles.bulkHeading, { color: colors.textMuted }]}>{t("Tag")}</Text>
       {tags.length ? tags.map(entry => <BulkOptionRow key={entry.id} label={entry.name}
         detail={Number.isFinite(entry.count)
           ? `${entry.count} ${entry.count === 1 ? 'item' : 'items'}`

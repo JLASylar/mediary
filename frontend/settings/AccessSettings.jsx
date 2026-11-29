@@ -9,6 +9,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { SettingsCard } from './SettingsCard';
 import { Icon } from '../ui/Icon';
 import { actionIcons } from '../ui/actionIcons';
+import { t } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -90,10 +91,10 @@ const defaultLabels = {
 };
 
 const expiryOptions = [
-  { value: '', label: 'Never' },
-  { value: '30', label: '30 days' },
-  { value: '90', label: '90 days' },
-  { value: '365', label: '1 year' },
+  { value: '', label: t('Never') },
+  { value: '30', label: t('30 days') },
+  { value: '90', label: t('90 days') },
+  { value: '365', label: t('1 year') },
 ];
 
 function StatusLine({ busy, error, success, palette }) {
@@ -147,7 +148,7 @@ export function AccessTokenCard({
 
   return <SettingsCard title={labels.accountTokenTitle} icon={icon} badge={colors.pageCards ? undefined : labels.accountTokenBadge} palette={colors}>
     <Text style={[styles.copy, { color: colors.textMuted }, colors.pageCards && { fontSize: 14, lineHeight: 20 }]}>{labels.accountTokenDescription}</Text>
-    {sessionRequired ? <Text style={[styles.copy, { color: colors.textMuted }]}>Sign in with your username and password to manage this.</Text> : <>
+    {sessionRequired ? <Text style={[styles.copy, { color: colors.textMuted }]}>{t("Sign in with your username and password to manage this.")}</Text> : <>
     <View style={[styles.secretRow, { backgroundColor: colors.surfaceDim || colors.surfaceStrong, borderColor: colors.border }, colors.pageCards && { borderWidth: 0, padding: 12 }]}>
       {tokenSlot || <Text style={[styles.secret, { color: colors.textSecondary }]}>{maskedToken}</Text>}
       <Button label={labels.copy} tone="surface" onPress={onCopy} palette={buttons} />
@@ -258,12 +259,12 @@ export function AppTokensCard({
     </View>) : <View style={[styles.empty, { borderColor: colors.border }, colors.pageCards && { borderWidth: 0, padding: 0, alignItems: 'flex-start' }]}>
       <Text style={[styles.copy, { color: colors.textMuted }, colors.pageCards && { fontSize: 14, lineHeight: 20 }]}>{labels.noAppTokens}</Text>
     </View>}
-    {model.sessionRequired ? <Text style={[styles.copy, { color: colors.textMuted }]}>Sign in with your username and password to manage this.</Text> :
+    {model.sessionRequired ? <Text style={[styles.copy, { color: colors.textMuted }]}>{t("Sign in with your username and password to manage this.")}</Text> :
     <View style={[styles.form, { backgroundColor: colors.surfaceDim || colors.surfaceStrong, borderColor: colors.border }, colors.pageCards && { borderWidth: 0, padding: 16 }]}>
-      {model.collapsible ? <Pressable accessibilityRole="button" accessibilityLabel="Create an app token" aria-expanded={formOpen}
+      {model.collapsible ? <Pressable accessibilityRole="button" accessibilityLabel={t("Create an app token")} aria-expanded={formOpen}
         onPress={() => setFormOpen(value => !value)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
         <View style={formOpen ? { transform: [{ rotate: '90deg' }] } : undefined}><Icon spec={actionIcons.chevronRight} color={colors.textMuted} size={12} /></View>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Create an app token</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t("Create an app token")}</Text>
       </Pressable> : <Text style={[styles.sectionTitle, { color: colors.text }]}>{labels.createToken}</Text>}
       {!model.collapsible || formOpen ? <View style={{ gap: 10 }}>
       <TextField label={labels.name} name="name" value={name} placeholder={labels.namePlaceholder}
@@ -347,7 +348,7 @@ export function CatalogGrantsCard({
     <Text style={[styles.copy, { color: colors.textMuted }]}>{labels.catalogDescription}</Text>
     {oneTimeSecret ? <View style={[styles.oneTime, { backgroundColor: colors.surfaceDim || colors.surfaceStrong, borderColor: colors.accent }]}>
       <Text style={[styles.rowTitle, { color: colors.text }]}>Install credential created: {oneTimeSecret.name}</Text>
-      <Text style={[styles.copy, { color: colors.textMuted }]}>Copy this credential before leaving this page.</Text>
+      <Text style={[styles.copy, { color: colors.textMuted }]}>{t("Copy this credential before leaving this page.")}</Text>
       <View style={styles.secretRow}>
         {secretSlot}
         <Button label={labels.copySecret} tone="surface" onPress={onCopySecret} palette={buttons} />
@@ -366,7 +367,7 @@ export function CatalogGrantsCard({
     </View>) : <View style={[styles.empty, { borderColor: colors.border }]}>
       <Text style={[styles.copy, { color: colors.textMuted }]}>{labels.noGrants}</Text>
     </View>}
-    {sessionRequired ? <Text style={[styles.copy, { color: colors.textMuted }]}>Sign in with your username and password to manage this.</Text> :
+    {sessionRequired ? <Text style={[styles.copy, { color: colors.textMuted }]}>{t("Sign in with your username and password to manage this.")}</Text> :
     <View style={[styles.form, { backgroundColor: colors.surfaceStrong, borderColor: colors.border }]}>
       <TextField label={labels.installName} name="grant_name" value={name} placeholder={labels.installPlaceholder}
         maxLength={255} palette={colors} onChangeText={setName} />

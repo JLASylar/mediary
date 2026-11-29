@@ -6141,6 +6141,54 @@
           "evidence": "Not run."
         }
       }
+    },
+    "frontend/ui/i18n.web.js": {
+      "kind": "adapter",
+      "components": [
+        "t",
+        "tf",
+        "tn"
+      ],
+      "purpose": "Browser message service: translates shared-component copy through the Django JavaScript catalog (window.gettext/ngettext) and fills %(name)s placeholders.",
+      "register": "UI-MESSAGES",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Built into the web bundle (npm run build:ui); Chinese catalog entries added. No browser pass recorded."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not applicable to the browser implementation."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not applicable to the browser implementation."
+        }
+      }
+    },
+    "frontend/ui/i18n.native.js": {
+      "kind": "adapter",
+      "components": [
+        "t",
+        "tf",
+        "tn"
+      ],
+      "purpose": "Native message service: the apps have no Django catalog yet, so it returns the English message and fills %(name)s placeholders.",
+      "register": "UI-MESSAGES",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Not applicable to the native implementation."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not compiled or run on a simulator."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not compiled or run on an emulator."
+        }
+      }
     }
   },
   "web_adapters": {

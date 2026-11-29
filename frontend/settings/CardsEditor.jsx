@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { FormSaveBar } from '../ui/FormSaveBar';
 import { SelectField } from '../ui/SelectField';
+import { t } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -475,7 +476,7 @@ export function CardsEditor({
     <View style={styles.section}>
       <View style={styles.sectionHeading}>
         <Text role="heading" aria-level={3} style={[styles.sectionTitle, { color: colors.text }]}>{copy.mediaCards}</Text>
-        <Text style={[styles.help, { color: colors.textMuted }]}>Choose how cards look for each media type. Add properties below; up to three can share a line.</Text>
+        <Text style={[styles.help, { color: colors.textMuted }]}>{t("Choose how cards look for each media type. Add properties below; up to three can share a line.")}</Text>
       </View>
       <SelectField
         id="cards-media-type"

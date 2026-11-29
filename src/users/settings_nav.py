@@ -7,26 +7,28 @@ permissions and URLs. Icons travel as parsed shapes, never as markup.
 
 from django.urls import reverse
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 
 from app.icon_specs import file_icon
 
 # (group id, group title, [(item id, label, page id, icon file, url name)])
+# Labels are English msgids, translated per request in settings_view_model.
 SETTINGS_NAVIGATION = [
     (
         "general",
-        _("General"),
+        gettext_noop("General"),
         [
-            ("account", _("Account"), "settingsAccount", "person", "account"),
+            ("account", gettext_noop("Account"), "settingsAccount", "person", "account"),
             (
                 "preferences",
-                _("Preferences"),
+                gettext_noop("Preferences"),
                 "settingsPreferences",
                 "vertical-sliders",
                 "preferences",
             ),
             (
                 "notifications",
-                _("Notifications"),
+                gettext_noop("Notifications"),
                 "settingsNotifications",
                 "bell",
                 "notifications",
@@ -35,36 +37,36 @@ SETTINGS_NAVIGATION = [
     ),
     (
         "display",
-        _("Display"),
+        gettext_noop("Display"),
         [
-            ("appearance", _("Appearance"), "settingsAppearance", "sun", "appearance"),
-            ("cards", _("Media Cards"), "settingsCards", "grid", "cards"),
-            ("sidebar", _("Sidebar"), "settingsSidebar", "sidebar", "sidebar"),
-            ("home", _("Home Screen"), "settingsHome", "house", "home_screen"),
+            ("appearance", gettext_noop("Appearance"), "settingsAppearance", "sun", "appearance"),
+            ("cards", gettext_noop("Media Cards"), "settingsCards", "grid", "cards"),
+            ("sidebar", gettext_noop("Sidebar"), "settingsSidebar", "sidebar", "sidebar"),
+            ("home", gettext_noop("Home Screen"), "settingsHome", "house", "home_screen"),
         ],
     ),
     (
         "providers-data",
-        _("Providers & Data"),
+        gettext_noop("Providers & Data"),
         [
-            ("providers", _("Providers"), "providers", "database", "providers"),
+            ("providers", gettext_noop("Providers"), "providers", "database", "providers"),
             (
                 "activity",
-                _("Activity"),
+                gettext_noop("Activity"),
                 "providerActivity",
                 "clock",
                 "provider_activity",
             ),
             (
                 "data",
-                _("Data Management"),
+                gettext_noop("Data Management"),
                 "settingsData",
                 "database",
                 "data_management",
             ),
             (
                 "access",
-                _("Access & Tokens"),
+                gettext_noop("Access & Tokens"),
                 "settingsAccess",
                 "padlock",
                 "access_tokens",
@@ -73,17 +75,17 @@ SETTINGS_NAVIGATION = [
     ),
     (
         "system",
-        _("System"),
+        gettext_noop("System"),
         [
-            ("advanced", _("Advanced"), "settingsAdvanced", "shield-alert", "advanced"),
+            ("advanced", gettext_noop("Advanced"), "settingsAdvanced", "shield-alert", "advanced"),
             (
                 "users",
-                _("Users"),
+                gettext_noop("Users"),
                 "settingsUsers",
                 "persons",
                 "manage_users",
             ),
-            ("about", _("About"), "settingsAbout", "info", "about"),
+            ("about", gettext_noop("About"), "settingsAbout", "info", "about"),
         ],
     ),
 ]
@@ -121,11 +123,11 @@ def settings_view_model(request):
         navigation.append(
             {
                 "id": group_id,
-                "title": str(title),
+                "title": str(_(title)),
                 "items": [
                     {
                         "id": item_id,
-                        "label": str(label),
+                        "label": str(_(label)),
                         "page": page_id,
                         "icon": icon,
                         "iconSpec": file_icon(icon),

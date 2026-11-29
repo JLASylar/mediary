@@ -16,6 +16,7 @@ import { MediaCard } from './MediaCard';
 import { highlightCardModel } from './cardModels';
 import { DateTimePicker } from './DateTimePicker';
 import { SortMenu } from './StatisticsSections';
+import { tf } from './i18n';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -365,7 +366,7 @@ export function StatisticsHighlights({ model, labels, palette, onSelectHighlight
     <View style={styles.highlightDots}>
       {cards.map((item, index) => <Pressable key={item.key || item.label}
         accessibilityRole="button"
-        accessibilityLabel={`Show ${item.label} highlight`}
+        accessibilityLabel={tf('Show %(name)s highlight', { name: item.label })}
         onPress={() => {
           setPage(index);
           scrollRef.current?.scrollTo?.({ x: index * pageWidth, animated: true });

@@ -4,6 +4,7 @@ import { SettingsCard } from '../settings/SettingsCard';
 import { Button } from '../ui/Button';
 import { DeviceConnectCard } from '../ui/DeviceConnect';
 import { TextField } from '../ui/TextField';
+import { t } from '../ui/i18n';
 
 export const providerLinkCopy = {
   title: 'Connect your account',
@@ -112,7 +113,7 @@ export function ProviderLinkCard({
       <Text style={[styles.copy, { color: palette.textMuted }]}>{copy.redirectWaiting}</Text>
       <View style={styles.row}>
         <Button label={copy.redirectDone} onPress={() => onConnected?.()} palette={buttonPalette} />
-        <Button label="Cancel" tone="surface" onPress={() => setPhase('idle')} palette={buttonPalette} />
+        <Button label={t("Cancel")} tone="surface" onPress={() => setPhase('idle')} palette={buttonPalette} />
       </View>
     </SettingsCard>;
   }

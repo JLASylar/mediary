@@ -58,9 +58,13 @@
     if (!Number.isFinite(n) || n < 1) {
       return '';
     }
-    const singular = { days: 'day', weeks: 'week', months: 'month', years: 'year' };
-    const name = singular[unit] || 'day';
-    return `Last ${n} ${name}${n === 1 ? '' : 's'}`;
+    const formats = {
+      days: ngettext('Last %(count)s day', 'Last %(count)s days', n),
+      weeks: ngettext('Last %(count)s week', 'Last %(count)s weeks', n),
+      months: ngettext('Last %(count)s month', 'Last %(count)s months', n),
+      years: ngettext('Last %(count)s year', 'Last %(count)s years', n),
+    };
+    return interpolate(formats[unit] || formats.days, { count: n }, true);
   }
 
   function applyFilterChange(endpoint, target, formId) {

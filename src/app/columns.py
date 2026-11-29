@@ -4,7 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from django.utils.translation import gettext_noop
+from django.utils.translation import gettext, gettext_noop
 
 from app.models import MediaTypes
 
@@ -637,7 +637,8 @@ def resolve_column_config(
         config.append(
             {
                 "key": column.key,
-                "label": column.label,
+                # Labels are English msgids; the column menu shows them as is.
+                "label": gettext(column.label) if column.label else "",
                 "visible": column.key not in hidden_keys,
             },
         )
@@ -688,7 +689,7 @@ def resolve_default_column_config(
     return [
         {
             "key": column.key,
-            "label": column.label,
+            "label": gettext(column.label) if column.label else "",
             "visible": True,
         }
         for column in base_columns

@@ -12,6 +12,7 @@ import { libraryGridLayout } from './mediaCardSizing';
 import { RatingStars } from './RatingStars';
 import { RefreshNotice } from './RefreshNotice';
 import { SelectField } from './SelectField';
+import { t } from './i18n';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -658,7 +659,7 @@ function ScoreStars({ entry, copy, colors, onSelect }) {
 export function HistoryActivityCalendar({ sessions, activityIntensity, selectedDay, onSelectDay, palette }) {
   const dates = sessions.map(session => session.date).filter(Boolean);
   return <View>
-    <Text style={{ color: palette.text }}>Select a day to view its activity.</Text>
+    <Text style={{ color: palette.text }}>{t("Select a day to view its activity.")}</Text>
     <DateTimePicker inline value={selectedDay} initialViewDate={sessions[0]?.date}
       markerDays={dates} selectableDays={dates} activityIntensity={activityIntensity}
       palette={palette} onChange={onSelectDay} />

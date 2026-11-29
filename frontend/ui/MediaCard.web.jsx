@@ -6,6 +6,7 @@ import { toggleListPin, useListPinned } from './sidebarPins.web';
 import { RatingStars } from './RatingStars';
 import { DropdownItem, DropdownMenu } from './DropdownMenu';
 import { saveQuickStatus } from './mediaCardQuickStatus.web';
+import { t, tf } from './i18n';
 
 const quickStatuses = ['Planning', 'In progress', 'Paused', 'Completed', 'Dropped'];
 const quickStatusColors = { Planning: 'text-sky-400', 'In progress': 'text-indigo-400',
@@ -698,7 +699,7 @@ export const MediaCard = React.memo(function MediaCard({
         onMouseEnter={() => setQuickActive(true)} onMouseLeave={() => setQuickActive(false)}
         onFocus={() => setQuickActive(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setQuickActive(false); }}>
         <button type="button" className="media-quick-status-button" disabled={quickBusy}
-          aria-label={`Change status: ${quick.status || 'Not tracked'}`} aria-expanded={quickOpen}
+          aria-label={tf('Change status: %(status)s', { status: quick.status || t('Not tracked') })} aria-expanded={quickOpen}
           onClick={event => { event.preventDefault(); event.stopPropagation(); const rect = event.currentTarget.getBoundingClientRect();
             setQuickAnchor({ x: rect.left, y: rect.top, width: rect.width, height: rect.height }); setQuickOpen(true); }}>
           <span className={`media-quick-status-icon ${quickStatusColors[quick.status] || ''}`} aria-hidden="true">{quick.status && statusIcons[quick.status]
@@ -706,7 +707,7 @@ export const MediaCard = React.memo(function MediaCard({
           <span className="media-quick-status-label">{quick.status || 'Add to tracker'}</span>
         </button>
         <DropdownMenu open={quickOpen} onClose={() => setQuickOpen(false)} anchor={quickAnchor} align="start"
-          closeLabel="Close status menu" palette={quickPalette} estimatedHeight={208}>
+          closeLabel={t("Close status menu")} palette={quickPalette} estimatedHeight={208}>
           {quickStatuses.map(status => <DropdownItem key={status} label={status} palette={quickPalette}
             selected={quick.status === status} onPress={() => chooseStatus(status)} />)}
         </DropdownMenu>

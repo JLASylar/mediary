@@ -3,6 +3,7 @@ import { Button } from './Button';
 import { ActionMenu } from './controls/Menu';
 import { Icon } from './Icon';
 import { actionIcons } from './actionIcons';
+import { t, tn } from './i18n';
 
 // The universal menu takes concrete theme values. These are the same semantic
 // tokens the legacy `.ui-menu` rules read, so it follows the active theme.
@@ -38,10 +39,10 @@ const glyphs = {
 
 export function BulkActionBar({ count, actions = [], disabled = false, deselectDisabled = false, onDeselect,
   onSelectAll, selectAllDisabled = false, selecting = false }) {
-  return <div className="ui-bulk-bar" role="toolbar" aria-label="Bulk actions">
+  return <div className="ui-bulk-bar" role="toolbar" aria-label={t("Bulk actions")}>
     <div className="ui-bulk-count">
       {glyphs.check}
-      <span><strong>{count.toLocaleString()}</strong> {count === 1 ? 'item' : 'items'} selected</span>
+      <span><strong>{count.toLocaleString()}</strong> {tn('item selected', 'items selected', count)}</span>
     </div>
     <div className="ui-bulk-buttons" style={actions.some(action => action.showLabel) ? { flexWrap: 'wrap' } : undefined}>
       {actions.map(action => action.items
@@ -55,10 +56,10 @@ export function BulkActionBar({ count, actions = [], disabled = false, deselectD
     </div>
     {onSelectAll ? <button type="button" className="ui-bulk-deselect"
       disabled={selectAllDisabled || selecting} onClick={onSelectAll}>
-      {selecting ? 'Selecting…' : 'Select all matching'}
+      {selecting ? t('Selecting…') : t('Select all matching')}
     </button> : null}
     <button type="button" className="ui-bulk-deselect" disabled={deselectDisabled} onClick={onDeselect}>
-      {glyphs.close} Deselect All
+      {glyphs.close} {t('Deselect All')}
     </button>
   </div>;
 }

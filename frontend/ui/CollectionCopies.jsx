@@ -12,6 +12,7 @@ import { DateTimePicker } from './DateTimePicker';
 import { SelectField } from './SelectField';
 import { systemSeparatorColor } from './separatorColor';
 import { FormError, FormHeader, FormSelect } from './MediaCardFormControls';
+import { t } from './i18n';
 
 const DEFAULT_PALETTE = {
   text: '#fafafa',
@@ -529,7 +530,7 @@ export function CollectionContextCard({ context, palette: suppliedPalette, varia
     : `${copies.length} ${copies.length === 1 ? 'copy' : 'copies'}`;
   const showItems = [...items.values()].some(item => item.copies.length > 1)
     || [...itemRows.values()].some(row => row.resolutions.length > 1);
-  return <CollectionSection title="Summary" palette={palette} variant={variant}>
+  return <CollectionSection title={t("Summary")} palette={palette} variant={variant}>
     <CollectionCardSurface palette={palette} variant={variant}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded }}
         accessibilityLabel={`${title}, ${expanded ? 'collapse' : 'expand'} collection breakdown`}
@@ -551,21 +552,21 @@ export function CollectionContextCard({ context, palette: suppliedPalette, varia
       </Text>
       </Pressable>
       {expanded ? <View style={[styles.contextBreakdown, { borderColor: palette.border }]}>
-        {!copies.length ? <Text style={[styles.contextMeta, { color: palette.textMuted }]}>No owned copies recorded.</Text> : null}
+        {!copies.length ? <Text style={[styles.contextMeta, { color: palette.textMuted }]}>{t("No owned copies recorded.")}</Text> : null}
         {[...groups].map(([name, count], index) => <CollectionBreakdownRow key={name} label={name} count={count}
           swatch={colors[index % colors.length]} palette={palette} />)}
         {totalEpisodes > 0 ? <View style={styles.contextRow}>
           <View style={[styles.contextSwatch, { backgroundColor: palette.surfaceStrong }]} />
-          <Text style={[styles.contextRowLabel, { color: palette.text }]}>Missing</Text>
+          <Text style={[styles.contextRowLabel, { color: palette.text }]}>{t("Missing")}</Text>
           <Text style={[styles.contextMeta, { color: palette.textMuted }]}>{Math.max(0, totalEpisodes - (stats.collected_episodes || 0))}</Text>
         </View> : null}
-        {showItems && totalEpisodes > 0 ? <Text style={[styles.contextMeta, { color: palette.textMuted }]}>Resolution reflects the latest copy of each episode.</Text> : null}
+        {showItems && totalEpisodes > 0 ? <Text style={[styles.contextMeta, { color: palette.textMuted }]}>{t("Resolution reflects the latest copy of each episode.")}</Text> : null}
         {showItems ? <View style={styles.contextItems}>
           <View style={[styles.contextDivider, { backgroundColor: palette.textMuted }]} />
           <Pressable accessibilityRole="button" accessibilityState={{ expanded: itemsExpanded }}
             accessibilityLabel={`${itemsExpanded ? 'Hide' : 'Show'} ${copies.length} collected items`}
             onPress={() => setItemsExpanded(value => !value)} style={styles.contextHeader}>
-            <Text style={[styles.contextRowLabel, { color: palette.text }]}>Collected items</Text>
+            <Text style={[styles.contextRowLabel, { color: palette.text }]}>{t("Collected items")}</Text>
             <View style={styles.contextDisclosure}>
               <Text style={[styles.contextMeta, { color: palette.textMuted }]}>{copies.length}</Text>
               <View style={itemsExpanded ? { transform: [{ rotate: '180deg' }] } : undefined}>

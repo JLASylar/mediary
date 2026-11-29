@@ -6035,13 +6035,13 @@ msgid "Redirect URI (for your Trakt app):"
 msgstr "重定向 URI（用于你的 Trakt 应用）："
 
 msgid "Client ID"
-msgstr "Client ID"
+msgstr "客户端 ID"
 
 msgid "Trakt Client ID"
-msgstr "Trakt Client ID"
+msgstr "Trakt 客户端 ID"
 
 msgid "Client Secret"
-msgstr "Client Secret"
+msgstr "客户端密钥"
 
 msgid "Trakt Client Secret (optional)"
 msgstr "Trakt Client Secret（可选）"
@@ -14615,3 +14615,172 @@ msgstr "美漫单期：为你精选"
 
 msgid "Comic Issues: Trending Right Now"
 msgstr "美漫单期：当前热门"
+
+msgid " days"
+msgstr " 天"
+
+#, python-format
+msgid "%(name)s stops working immediately. Your other apps are unaffected."
+msgstr "%(name)s 会立即失效，你的其他应用不受影响。"
+
+msgid "1 year"
+msgstr "1 年"
+
+msgid "Catalog Read"
+msgstr "读取目录"
+
+msgid "Change tracked library state and collections."
+msgstr "更改媒体库追踪状态和收藏。"
+
+msgid "Client revoked"
+msgstr "客户端已撤销"
+
+msgid "Collection/Series"
+msgstr "合集/系列"
+
+#, python-format
+msgid "Connected %(when)s"
+msgstr "连接于 %(when)s"
+
+msgid "Copy it now. Floppy stores only a hash, so this is the only time it can be shown."
+msgstr "请立即复制。Floppy 只保存它的哈希值，所以这是唯一一次显示。"
+
+msgid "Create an app token"
+msgstr "创建应用令牌"
+
+msgid "Create token"
+msgstr "创建令牌"
+
+msgid "Create, change and delete your lists and their items."
+msgstr "创建、更改和删除你的列表及其条目。"
+
+#, python-format
+msgid "Created %(when)s"
+msgstr "创建于 %(when)s"
+
+msgid "Expired"
+msgstr "已过期"
+
+msgid "Expires"
+msgstr "有效期"
+
+#, python-format
+msgid "Expires %(when)s"
+msgstr "%(when)s 过期"
+
+msgid "Franchise"
+msgstr "系列"
+
+#, python-format
+msgid "From %(date)s"
+msgstr "从 %(date)s"
+
+msgid "Give each app its own token with only the permissions it needs. Revoking one leaves your other apps connected."
+msgstr "为每个应用单独创建令牌，只授予它需要的权限。撤销其中一个不会影响其他应用的连接。"
+
+msgid "Item"
+msgstr "条目"
+
+#, python-format
+msgid "Last %(count)s %(unit)s"
+msgstr "最近 %(count)s %(unit)s"
+
+#, python-format
+msgid "Last used %(when)s"
+msgstr "上次使用于 %(when)s"
+
+msgid "Leave as Never for an always-on device."
+msgstr "常开设备请保持“永不过期”。"
+
+msgid "Library State Read"
+msgstr "读取媒体库状态"
+
+msgid "Library State Write"
+msgstr "写入媒体库状态"
+
+msgid "Lists Read"
+msgstr "读取列表"
+
+msgid "Lists Write"
+msgstr "写入列表"
+
+msgid "Never used"
+msgstr "从未使用"
+
+msgid "New token secret"
+msgstr "新令牌密钥"
+
+msgid "No app tokens yet."
+msgstr "还没有应用令牌。"
+
+msgid "No applications currently have OAuth access to your Floppy account."
+msgstr "目前没有应用拥有你 Floppy 账号的 OAuth 访问权限。"
+
+msgid "Nuvio living room"
+msgstr "客厅 Nuvio"
+
+msgid "Or continue with"
+msgstr "或使用以下方式继续"
+
+msgid "Permissions"
+msgstr "权限"
+
+msgid "Pre-selected for a tracking client: scrobbling, resume progress, and saved items."
+msgstr "已为追踪客户端预选：播放记录上报、续播进度和已保存条目。"
+
+msgid "Progress Read"
+msgstr "读取进度"
+
+msgid "Progress Write"
+msgstr "写入进度"
+
+msgid "Read provider-backed catalogue metadata."
+msgstr "读取数据源提供的目录元数据。"
+
+msgid "Read sync connections, change feeds and conflicts."
+msgstr "读取同步连接、变更记录和冲突。"
+
+msgid "Read tracked library state and collections."
+msgstr "读取媒体库追踪状态和收藏。"
+
+msgid "Read watch history and playback progress."
+msgstr "读取观看历史和播放进度。"
+
+msgid "Read your lists, their items and collaborators."
+msgstr "读取你的列表、其中的条目和协作者。"
+
+msgid "Review applications authorised through Floppy's OAuth device flow and revoke access when it is no longer needed."
+msgstr "查看通过 Floppy OAuth 设备流程授权的应用，不再需要时可撤销其访问权限。"
+
+msgid "Revoke"
+msgstr "撤销"
+
+msgid "Revoke access"
+msgstr "撤销访问权限"
+
+msgid "Scrobble Write"
+msgstr "上报播放记录"
+
+msgid "Submit playback and ListenBrainz events."
+msgstr "提交播放和 ListenBrainz 事件。"
+
+msgid "Sync Read"
+msgstr "读取同步"
+
+msgid "This application requested this permission."
+msgstr "此应用请求了该权限。"
+
+#, python-format
+msgid "To %(date)s"
+msgstr "至 %(date)s"
+
+#, python-format
+msgid "Token created: %(name)s"
+msgstr "令牌已创建：%(name)s"
+
+msgid "Update watched state and playback progress."
+msgstr "更新观看状态和播放进度。"
+
+msgctxt "token expiry"
+msgid "Never"
+msgstr "永不过期"

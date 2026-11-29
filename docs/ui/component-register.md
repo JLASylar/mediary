@@ -296,6 +296,14 @@ System theme resolution uses the React Native-supported `auto` override on iOS a
 - Validation targets: `src/app/tests/views/test_service_worker.py`, `src/users/tests/views/test_about_install_integration.py`.
 - Browser evidence: native About > Open Utilities > Copy Server URL copied the exact connected 8090 address successfully, then the prior clipboard was restored. The paired WEB About surface exposes static-cache utilities, so the platform-specific scopes remain Partial. No iOS/Android runtime verification is implied.
 
+### UI-MESSAGES — Translated copy in shared components
+
+- Purpose/usage: user-visible English in shared and web-adapter components (labels, empty states, aria labels) goes through `t()`, `tf()` (named `%(name)s` placeholders) or `tn()` (plural) from `frontend/ui/i18n`.
+- Status: `Partial`. Web resolves `i18n.web.js` (Django `jsi18n` catalog, domain `djangojs`); native resolves `i18n.native.js`, which keeps English until the apps ship a catalog.
+- Contract: messages are whole English sentences used as msgids; components never concatenate translated fragments. Server-provided `labels` props still take precedence where a component accepts them.
+- Reuse/blockers: msgids used only from `frontend/` are not found by `makemessages` (it scans `src/` and skips `static/ui/`), so they are kept in the djangojs catalogs by hand.
+- Validation targets: `npm run build:ui`, `npm run check:ui`; browser verification pending, iOS/Android not verified.
+
 ### ERRORS-DOCS — Error/recovery and API documentation pages
 
 - Purpose/usage: 400/403/CSRF/404/500 and API documentation surfaces.

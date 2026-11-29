@@ -17,6 +17,7 @@ import { actionIcons } from './actionIcons';
 import { normalizeCalendarStatuses, toggleCalendarStatus } from './calendarFilterState';
 import { cardTypography } from './cardTypography';
 import { CardRow } from './CardRow';
+import { t } from './i18n';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -524,7 +525,7 @@ export function ReleaseCalendar({
             <Text style={styles.navText}>‹</Text>
           </Pressable>
           <Text style={styles.monthTitle}>{monthName} {year}</Text>
-          {monthLoading ? <ActivityIndicator size="small" color={colors.textMuted} accessibilityLabel="Loading calendar" /> : null}
+          {monthLoading ? <ActivityIndicator size="small" color={colors.textMuted} accessibilityLabel={t("Loading calendar")} /> : null}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={copy.nextMonth}
@@ -614,7 +615,7 @@ export function ReleaseCalendar({
           <View style={styles.agendaHeading}>
             <View style={styles.mobileDateLine}>
               <Text style={styles.agendaTitle}>{dayLabels[String(activeDay)] ? `${monthName} ${activeDay}, ${year}` : copy.agenda}</Text>
-              {monthLoading ? <ActivityIndicator size="small" color={colors.textMuted} accessibilityLabel="Loading calendar" /> : null}
+              {monthLoading ? <ActivityIndicator size="small" color={colors.textMuted} accessibilityLabel={t("Loading calendar")} /> : null}
             </View>
             <Text style={styles.agendaCount}>{initialLoading ? ' ' : `${selectedReleases.length} ${selectedReleases.length === 1 ? copy.release : copy.releases}`}</Text>
           </View>

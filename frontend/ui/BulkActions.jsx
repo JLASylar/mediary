@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
 import { TextField } from './TextField';
 import { Title } from './Title';
+import { t, tf, tn } from './i18n';
 
 const FALLBACK_PALETTE = {
   background: '#18181b',
@@ -26,35 +27,47 @@ const FALLBACK_PALETTE = {
 
 const defaultLabels = {
   selected: 'selected',
-  clear: 'Clear',
-  cancel: 'Cancel Select',
-  hint: 'Pick items to use these actions.',
-  updateStatus: 'Update Status',
-  addToList: 'Add to List',
-  addToCollection: 'Add to Collection',
-  applyTag: 'Apply Tag',
-  addPlays: 'Add Plays to History',
-  assignGame: 'Assign game',
-  working: 'Working…',
-  close: 'Close',
-  cancelAction: 'Cancel',
-  confirm: 'Confirm',
-  hide: 'Hide',
-  hideHint: 'A running job keeps going.',
-  checking: 'Checking',
-  starting: 'Starting',
-  addingPlays: 'Adding plays',
+  clear: t('Clear'),
+  cancel: t('Cancel Select'),
+  hint: t('Pick items to use these actions.'),
+  updateStatus: t('Update Status'),
+  addToList: t('Add to List'),
+  addToCollection: t('Add to Collection'),
+  applyTag: t('Apply Tag'),
+  addPlays: t('Add Plays to History'),
+  assignGame: t('Assign game'),
+  working: t('Working…'),
+  close: t('Close'),
+  cancelAction: t('Cancel'),
+  confirm: t('Confirm'),
+  hide: t('Hide'),
+  hideHint: t('A running job keeps going.'),
+  checking: t('Checking'),
+  starting: t('Starting'),
+  addingPlays: t('Adding plays'),
   play: 'play',
   show: 'show',
   episode: 'episode',
   playsAdded: 'plays added',
-  nothingToAdd: 'Nothing to add with these choices.',
-  discard: 'Discard',
+  nothingToAdd: t('Nothing to add with these choices.'),
+  discard: t('Discard'),
   more: 'more',
   couldNotUse: 'could not be used',
 };
 
-const pluralize = (count, word) => `${Number(count || 0).toLocaleString()} ${word}${Number(count) === 1 ? '' : 's'}`;
+// Counted nouns as whole messages, so each language can phrase the number.
+const COUNTED = {
+  play: ['%(count)s play', '%(count)s plays'],
+  show: ['%(count)s show', '%(count)s shows'],
+  episode: ['%(count)s episode', '%(count)s episodes'],
+  'selected video': ['%(count)s selected video', '%(count)s selected videos'],
+};
+const pluralize = (count, word) => {
+  const forms = COUNTED[word];
+  const value = Number(count || 0).toLocaleString();
+  return forms ? tn(forms[0], forms[1], Number(count), { count: value })
+    : `${value} ${word}${Number(count) === 1 ? '' : 's'}`;
+};
 
 function mergePalette(palette) {
   return { ...FALLBACK_PALETTE, ...(palette || {}) };
@@ -228,7 +241,7 @@ export function BulkGameDialog({ count, palette, onSearch, onAssign, onClose }) 
         const results = await onSearch(term);
         if (active) setMatches(results);
       } catch (cause) {
-        if (active) setError(cause?.message || 'Could not search for games.');
+        if (active) setError(cause?.message || t('Could not search for games.'));
       }
     }, 250);
     return () => { active = false; clearTimeout(timer); };
@@ -241,18 +254,18 @@ export function BulkGameDialog({ count, palette, onSearch, onAssign, onClose }) 
     try {
       await onAssign(choice.id);
     } catch (cause) {
-      setError(cause?.message || 'Could not assign the game.');
+      setError(cause?.message || t('Could not assign the game.'));
     } finally {
       setBusy(false);
     }
   }
 
   const colors = mergePalette(palette);
-  return <BulkActionDialog open title="Assign game" confirmLabel="Assign game"
-    description={`Choose the game that should receive watch time from ${pluralize(count, 'selected video')}.`}
+  return <BulkActionDialog open title={t("Assign game")} confirmLabel={t("Assign game")}
+    description={tf('Choose the game that should receive watch time from %(videos)s.', { videos: pluralize(count, 'selected video') })}
     confirmDisabled={!count || !choice} busy={busy} palette={palette}
     onConfirm={assign} onClose={busy ? undefined : onClose}>
-    <TextField label="Search for a game" placeholder="Search known games" value={query} maxLength={120}
+    <TextField label={t("Search for a game")} placeholder={t("Search known games")} value={query} maxLength={120}
       disabled={busy} palette={palette} onChangeText={value => {
         if (value.trim() !== term) {
           setMatches(null);
@@ -263,11 +276,11 @@ export function BulkGameDialog({ count, palette, onSearch, onAssign, onClose }) 
       }} />
     {error ? <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text> : null}
     {term.length >= 2 && !error && !matches ? <Text accessibilityLiveRegion="polite"
-      style={{ color: colors.textMuted }}>Searching…</Text> : null}
+      style={{ color: colors.textMuted }}>{t("Searching…")}</Text> : null}
     {matches?.length === 0 ? <Text accessibilityLiveRegion="polite"
-      style={{ color: colors.textMuted }}>No known games match.</Text> : null}
+      style={{ color: colors.textMuted }}>{t("No known games match.")}</Text> : null}
     {matches?.map(game => <BulkOptionRow key={game.id} label={game.title}
-      detail={[game.year, game.watch_time_label && `${game.watch_time_label} watched`].filter(Boolean).join(' · ')}
+      detail={[game.year, game.watch_time_label && tf('%(time)s watched', { time: game.watch_time_label })].filter(Boolean).join(' · ')}
       selected={choice?.id === game.id} disabled={busy} palette={palette} onPress={() => setChoice(game)} />)}
   </BulkActionDialog>;
 }
@@ -277,7 +290,7 @@ export function BulkJobProgress({ label, done, total = 0, palette, labels }) {
   const copy = mergeLabels(labels);
   const known = total > 0 && Number.isFinite(done);
   const percent = known ? Math.max(0, Math.min(100, Math.round((done / total) * 100))) : 0;
-  const text = known ? `${label} ${done.toLocaleString()} of ${pluralize(total, copy.show)}` : label;
+  const text = known ? tf('%(label)s %(done)s of %(shows)s', { label, done: done.toLocaleString(), shows: pluralize(total, 'show') }) : label;
   return <View accessibilityRole="progressbar" accessibilityLabel={text}
     accessibilityValue={known ? { min: 0, max: total, now: done } : undefined}
     style={styles.progress}>
@@ -297,13 +310,13 @@ export function BulkJobSummary({ totals = {}, samples = [], notes = [], palette,
   return <View style={styles.jobBody}>
     <Text style={[styles.jobText, { color: colors.textSecondary }]}>
       <Text style={[styles.jobStrong, { color: colors.text }]}>
-        {pluralize(totals.plays, copy.play)}
+        {pluralize(totals.plays, 'play')}
       </Text>
-      {` across ${pluralize(totals.shows, copy.show)}.`}
+      {tf(' across %(shows)s.', { shows: pluralize(totals.shows, 'show') })}
     </Text>
     {samples.length > 0 ? <View style={styles.jobList}>
       {samples.map(sample => <Text key={sample.title} style={[styles.jobItem, { color: colors.textMuted }]}>
-        {sample.title}: {pluralize(sample.add, copy.play)}
+        {sample.title}: {pluralize(sample.add, 'play')}
       </Text>)}
     </View> : null}
     {notes.length > 0 ? <View style={styles.jobList}>
@@ -319,13 +332,13 @@ export function BulkJobProblems({ count = 0, problems = [], palette, labels }) {
   const remaining = count - problems.length;
   return <View style={styles.jobProblems}>
     <Text style={[styles.jobProblemTitle, { color: colors.warning }]}>
-      {pluralize(count, copy.show)} {copy.couldNotUse}
+      {tf('%(shows)s could not be used', { shows: pluralize(count, 'show') })}
     </Text>
     {problems.map((problem, index) => <Text key={index} style={[styles.jobItem, { color: colors.textMuted }]}>
       {problem.title}: {problem.reason}
     </Text>)}
     {remaining > 0 ? <Text style={[styles.jobItem, { color: colors.textMuted }]}>
-      And {remaining.toLocaleString()} {copy.more}.
+      {tf('And %(count)s more.', { count: remaining.toLocaleString() })}
     </Text> : null}
   </View>;
 }

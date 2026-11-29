@@ -6,6 +6,7 @@ import { Icon } from '../ui/Icon';
 import { Modal } from '../ui/Modal';
 import { Spinner } from '../ui/Spinner';
 import { CopyBlock } from '../ui/CopyBlock';
+import { t } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -463,19 +464,19 @@ export function AboutSpecificationPreview({ model, onClose, onRetry, onCopy, onD
       <View accessibilityViewIsModal style={{ width: '100%', maxWidth: 900, maxHeight: '90%', flexShrink: 1, backgroundColor: colors.surface, borderRadius: colors.radius, padding: 16, gap: 16 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           <Text role="heading" aria-level={2} style={{ color: colors.text, fontSize: 18, fontWeight: '600', flex: 1 }}>{model?.spec.label}</Text>
-          <Button label="Close" tone="surface" onPress={onClose} palette={buttonPalette} />
+          <Button label={t("Close")} tone="surface" onPress={onClose} palette={buttonPalette} />
         </View>
         {model?.loading ? <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Spinner color={colors.accent} size={18} /><Text style={{ color: colors.textMuted }}>Loading...</Text>
+          <Spinner color={colors.accent} size={18} /><Text style={{ color: colors.textMuted }}>{t("Loading...")}</Text>
         </View> : model?.error ? <View style={{ gap: 12 }}>
           <Text accessibilityRole="alert" style={{ color: colors.danger }}>{model.error}</Text>
-          <Button label="Retry" onPress={onRetry} palette={buttonPalette} />
+          <Button label={t("Retry")} onPress={onRetry} palette={buttonPalette} />
         </View> : <ScrollView style={{ flexShrink: 1, minHeight: 0 }}>
           <CopyBlock text={model?.text || ''} palette={colors} />
         </ScrollView>}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8 }}>
           <Button label={model?.copied ? copiedLabel : copyLabel} tone="surface" disabled={model?.loading || Boolean(model?.error)} onPress={onCopy} palette={buttonPalette} />
-          <Button label="Download" disabled={model?.loading || Boolean(model?.error)} onPress={onDownload} palette={buttonPalette} />
+          <Button label={t("Download")} disabled={model?.loading || Boolean(model?.error)} onPress={onDownload} palette={buttonPalette} />
         </View>
       </View>
     </View>

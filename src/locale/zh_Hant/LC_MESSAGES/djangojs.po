@@ -1200,3 +1200,750 @@ msgstr "斜體文字"
 
 msgid "label color"
 msgstr "標籤顏色"
+
+msgid " across %(shows)s."
+msgstr "，涉及 %(shows)s。"
+
+msgid "%(episodes)s skipped (already have a play)"
+msgstr "跳過 %(episodes)s（已有播放記錄）"
+
+msgid "%(episodes)s skipped (no air date)"
+msgstr "跳過 %(episodes)s（無播出日期）"
+
+msgid "%(episodes)s skipped (not aired yet)"
+msgstr "跳過 %(episodes)s（尚未播出）"
+
+msgid "%(label)s %(done)s of %(shows)s"
+msgstr "%(label)s：%(done)s / %(shows)s"
+
+msgid "%(plays)s added across %(shows)s."
+msgstr "已添加 %(plays)s，涉及 %(shows)s。"
+
+msgid "%(plays)s added."
+msgstr "已添加 %(plays)s。"
+
+msgid "%(shows)s could not be used"
+msgstr "%(shows)s無法使用"
+
+msgid "%(time)s watched"
+msgstr "已看 %(time)s"
+
+msgid "A range of seasons"
+msgstr "指定季範圍"
+
+msgid "A running job keeps going."
+msgstr "正在運行的任務會繼續進行。"
+
+msgid "About Apprise URLs"
+msgstr "關於 Apprise URL"
+
+msgid "Action"
+msgstr "操作"
+
+msgid "Activity Heatmap"
+msgstr "動態熱力圖"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Add %(plays)s"
+msgstr "添加 %(plays)s"
+
+msgid "Add Plays to History"
+msgstr "添加播放到歷史記錄"
+
+msgid "Add another play anyway"
+msgstr "仍然再添加一次播放"
+
+msgid "Add tag"
+msgstr "添加標籤"
+
+msgid "Add to Collection"
+msgstr "添加到收藏"
+
+msgid "Add to List"
+msgstr "添加到清單"
+
+msgid "Adding plays"
+msgstr "正在添加播放記錄"
+
+msgid "Adds viewing records for %(items)s. They show in History and count in activity, Statistics and streaks."
+msgstr "為 %(items)s添加觀看記錄。這些記錄會顯示在歷史記錄中，並計入動態、統計和連續天數。"
+
+msgid "Aired episodes in these seasons. Season 0 is specials."
+msgstr "這些季中已播出的集。第 0 季為特別篇。"
+
+msgid "All aired episodes"
+msgstr "所有已播出的集"
+
+msgid "Allow"
+msgstr "允許"
+
+msgid "And %(count)s more."
+msgstr "還有 %(count)s 個。"
+
+msgid "Anime Library"
+msgstr "動畫媒體庫"
+
+msgid "Application"
+msgstr "應用"
+
+msgid "Apply"
+msgstr "應用"
+
+msgid "Apply Tag"
+msgstr "應用標籤"
+
+msgid "Approving signs the Floppy app into your account with full access."
+msgstr "批准後，Floppy 應用將以完整權限登入你的帳戶。"
+
+msgid "Artwork gallery"
+msgstr "圖片集"
+
+msgid "Assign game"
+msgstr "指定遊戲"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Authorise Application"
+msgstr "授權應用"
+
+msgid "Bulk action completed."
+msgstr "批次操作已完成。"
+
+msgid "Bulk actions"
+msgstr "批次操作"
+
+msgid "Bulk jobs"
+msgstr "批次任務"
+
+msgid "Calendar Links"
+msgstr "日曆連結"
+
+msgid "Calendar Type"
+msgstr "日曆類型"
+
+msgid "Calendar Type: %(type)s"
+msgstr "日曆類型：%(type)s"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cancel Select"
+msgstr "取消選擇"
+
+msgid "Change status: %(status)s"
+msgstr "更改狀態：%(status)s"
+
+msgid "Changes status only. Completed on a show also adds plays dated today."
+msgstr "僅更改狀態。將劇集設為已完成時，還會添加日期為今天的播放記錄。"
+
+msgid "Channel"
+msgstr "頻道"
+
+msgid "Choose how cards look for each media type. Add properties below; up to three can share a line."
+msgstr "為每種作品類型選擇卡片樣式。在下方添加屬性，每行最多可放三個。"
+
+msgid "Choose the game that should receive watch time from %(videos)s."
+msgstr "選擇要接收 %(videos)s觀看時長的遊戲。"
+
+msgid "Choose where new titles come from. Existing titles keep their original provider."
+msgstr "選擇新作品的來源。已有作品保留原數據源。"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Clear the status for %(items)s? They become Not set, leave the normal library view, and can be found again with the No Status filter. Nothing is removed from History or Statistics."
+msgstr "要清除 %(items)s的狀態嗎？它們會變為“未設定”，從常規媒體庫視圖中移出，可透過“無狀態”篩選重新找到。歷史記錄和統計中的內容不會被刪除。"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Close artwork"
+msgstr "關閉圖片"
+
+msgid "Close status menu"
+msgstr "關閉狀態選單"
+
+msgid "Collected items"
+msgstr "已收藏條目"
+
+msgid "Completed also adds a play for every episode not yet played, dated today. To choose the dates, use Add Plays to History first."
+msgstr "設為已完成還會為每個尚未播放的集添加一條日期為今天的播放記錄。如需自選日期，請先使用“添加播放到歷史記錄”。"
+
+msgid "Completed shows get every aired episode. Other shows get only their completed seasons."
+msgstr "已完成的劇集添加所有已播出的集；其他劇集只添加已完成的季。"
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Continue"
+msgstr "繼續"
+
+msgid "Continue Guided Setup"
+msgstr "繼續引導設定"
+
+msgid "Copied"
+msgstr "已複製"
+
+msgid "Copy Calendar"
+msgstr "複製日曆"
+
+msgid "Copy this credential before leaving this page."
+msgstr "離開此頁面前請複製此憑據。"
+
+msgid "Could not assign the game."
+msgstr "無法指定遊戲。"
+
+msgid "Could not search for games."
+msgstr "無法搜尋遊戲。"
+
+msgid "Could not select the matching items."
+msgstr "無法選擇匹配的條目。"
+
+msgid "Create an app token"
+msgstr "建立應用令牌"
+
+msgid "Critic Rating"
+msgstr "影評人評分"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Date Added"
+msgstr "添加日期"
+
+msgid "Days and hours (20d 20h 30min)"
+msgstr "天和小時（20d 20h 30min）"
+
+msgid "Decrease %(name)s"
+msgstr "減小%(name)s"
+
+msgid "Default for new titles"
+msgstr "新作品的預設數據源"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "Delete %(tag)s tag"
+msgstr "刪除標籤 %(tag)s"
+
+msgid "Delete tag"
+msgstr "刪除標籤"
+
+msgid "Delete the \"%(tag)s\" tag from your library? This removes it from every item."
+msgstr "要從媒體庫中刪除標籤“%(tag)s”嗎？它會從所有條目上移除。"
+
+msgid "Deny"
+msgstr "拒絕"
+
+msgid "Description"
+msgstr "簡介"
+
+msgid "Deselect All"
+msgstr "取消全選"
+
+msgid "Device code"
+msgstr "設備代碼"
+
+msgid "Discard"
+msgstr "放棄"
+
+msgid "Display as Anime"
+msgstr "顯示為動畫"
+
+msgid "Display in TV Shows"
+msgstr "顯示在劇集中"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Download Calendar"
+msgstr "下載日曆"
+
+msgid "Each play is dated when the episode first aired. This is an estimate of when you watched, not a real watch time."
+msgstr "每條播放記錄的日期為該集首播日期。這只是對觀看時間的估計，並非真實觀看時間。"
+
+msgid "End Date"
+msgstr "結束日期"
+
+msgid "Episode Air Date"
+msgstr "單集播出日期"
+
+msgid "Episode air dates (estimate)"
+msgstr "單集播出日期（估計）"
+
+msgid "Episodes Left"
+msgstr "剩餘集數"
+
+msgid "Episodes already played"
+msgstr "已播放過的集"
+
+msgid "Episodes my status says I watched"
+msgstr "按我的狀態視為已看的集"
+
+msgid "Every episode that has aired. Specials are left out."
+msgstr "所有已播出的集，不含特別篇。"
+
+msgid "Every play lands on one day. Many plays on one day can distort activity, streaks and Statistics."
+msgstr "所有播放記錄都在同一天。同一天的大量播放可能使動態、連續天數和統計失真。"
+
+msgid "Existing entries on another provider or format"
+msgstr "使用其他數據源或格式的已有條目"
+
+msgid "Export for Other Websites"
+msgstr "匯出到其他網站"
+
+msgid "First season"
+msgstr "起始季"
+
+msgid "From"
+msgstr "從"
+
+msgid "Game assigned to %(videos)s."
+msgstr "已為 %(videos)s指定遊戲。"
+
+msgid "Genre"
+msgstr "類型"
+
+msgid "Group by media type"
+msgstr "按作品類型分組"
+
+msgid "Hide"
+msgstr "隱藏"
+
+msgid "Hours and minutes (500h 30min)"
+msgstr "小時和分鐘（500h 30min）"
+
+msgid "Import Frequency"
+msgstr "匯入頻率"
+
+msgid "Import Mode"
+msgstr "匯入模式"
+
+msgid "Import Settings"
+msgstr "匯入設定"
+
+msgid "Import Time"
+msgstr "匯入時間"
+
+msgid "Import preferences"
+msgstr "匯入偏好"
+
+msgid "Increase %(name)s"
+msgstr "增大%(name)s"
+
+msgid "Keep tag"
+msgstr "保留標籤"
+
+msgid "Label color"
+msgstr "標籤顏色"
+
+msgid "Last Watched"
+msgstr "最近觀看"
+
+msgid "Last season"
+msgstr "結束季"
+
+msgid "Library sources"
+msgstr "媒體庫來源"
+
+msgid "Loading calendar"
+msgstr "正在載入日曆"
+
+msgid "Loading..."
+msgstr "載入中…"
+
+msgid "Media Type"
+msgstr "作品類型"
+
+msgid "Media Types"
+msgstr "作品類型"
+
+msgid "Metadata settings"
+msgstr "元數據設定"
+
+msgid "Metadata sources"
+msgstr "元數據來源"
+
+msgid "Missing"
+msgstr "缺失"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "More actions"
+msgstr "更多操作"
+
+msgid "New tag"
+msgstr "新標籤"
+
+msgid "New tag name"
+msgstr "新標籤名稱"
+
+msgid "New tag..."
+msgstr "新標籤…"
+
+msgid "No editable lists."
+msgstr "沒有可編輯的清單。"
+
+msgid "No known games match."
+msgstr "沒有匹配的已知遊戲。"
+
+msgid "No owned copies recorded."
+msgstr "沒有擁有副本的記錄。"
+
+msgid "No tags yet."
+msgstr "還沒有標籤。"
+
+msgid "No tags yet. Create one below."
+msgstr "暫無標籤，請在下方建立。"
+
+msgid "Not configured"
+msgstr "未配置"
+
+msgid "Not tracked"
+msgstr "未追蹤"
+
+msgid "Not used yet"
+msgstr "尚未使用"
+
+msgid "Nothing to add with these choices."
+msgstr "按這些選項沒有可添加的內容。"
+
+msgid "One date for every play"
+msgstr "所有播放使用同一日期"
+
+msgid "Only approve if you started this sign-in from the Floppy app yourself."
+msgstr "僅當你本人在 Floppy 應用中發起此登入時才批准。"
+
+msgid "Open %(type)s filtered by %(tag)s"
+msgstr "打開按 %(tag)s 篩選的%(type)s"
+
+msgid "Open artwork %(number)s"
+msgstr "打開第 %(number)s 張圖片"
+
+msgid "Pick items to use these actions."
+msgstr "選擇條目後即可使用這些操作。"
+
+msgid "Platform"
+msgstr "平臺"
+
+msgid "Play dates"
+msgstr "播放日期"
+
+msgid "Play trailer"
+msgstr "播放預告片"
+
+msgid "Plays are spread evenly in order across the dates. Still an estimate."
+msgstr "播放記錄按順序平均分佈在這些日期中。仍為估計值。"
+
+msgid "Popularity"
+msgstr "熱度"
+
+msgid "Progress"
+msgstr "進度"
+
+msgid "Progress is unavailable."
+msgstr "無法獲取進度。"
+
+msgid "Provider for new titles"
+msgstr "新作品使用的數據源"
+
+msgid "Provider sections"
+msgstr "數據源分區"
+
+msgid "Provider settings"
+msgstr "數據源設定"
+
+msgid "Proxy URL"
+msgstr "代理 URL"
+
+msgid "Ratings and detail tags"
+msgstr "評分和詳情標籤"
+
+msgid "Recent unrated plays"
+msgstr "最近未評分的播放"
+
+msgid "Release Date"
+msgstr "發行日期"
+
+msgid "Release Dates"
+msgstr "發行日期"
+
+msgid "Remove tag"
+msgstr "移除標籤"
+
+msgid "Reorder %(name)s"
+msgstr "調整%(name)s的順序"
+
+msgid "Requested permissions"
+msgstr "請求的權限"
+
+msgid "Resolution reflects the latest copy of each episode."
+msgstr "解析度以每集最新的副本為準。"
+
+msgid "Retry"
+msgstr "重試"
+
+msgid "Review"
+msgstr "檢查"
+
+msgid "Review checks every show in the background and shows the counts. Nothing is added until you confirm, and you can keep browsing meanwhile."
+msgstr "“檢查”會在後臺核對每部劇集並顯示數量。確認之前不會添加任何內容，期間你可以繼續瀏覽。"
+
+msgid "Route TMDB requests through an HTTP or SOCKS5 proxy. Leave blank and save to remove it."
+msgstr "透過 HTTP 或 SOCKS5 代理發送 TMDB 請求。留空並儲存即可移除。"
+
+msgid "Runtime"
+msgstr "時長"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Search for a game"
+msgstr "搜尋遊戲"
+
+msgid "Search known games"
+msgstr "搜尋已知遊戲"
+
+msgid "Search tags"
+msgstr "搜尋標籤"
+
+msgid "Search your tags..."
+msgstr "搜尋你的標籤…"
+
+msgid "Searching…"
+msgstr "搜尋中…"
+
+msgid "Season %(number)s"
+msgstr "第 %(number)s 季"
+
+msgid "Select a day to view its activity."
+msgstr "選擇一天查看當天的動態。"
+
+msgid "Select all matching"
+msgstr "全選匹配項"
+
+msgid "Select season"
+msgstr "選擇季"
+
+msgid "Selected items"
+msgstr "所選條目"
+
+msgid "Selecting…"
+msgstr "正在選擇…"
+
+msgid "Set %(items)s to %(status)s?"
+msgstr "要將 %(items)s設為“%(status)s”嗎？"
+
+msgid "Setting %(items)s to %(status)s"
+msgstr "正在將 %(items)s設為“%(status)s”"
+
+msgid "Show %(name)s highlight"
+msgstr "顯示%(name)s亮點"
+
+msgid "Showing %(type)s."
+msgstr "正在顯示%(type)s。"
+
+msgid "Sign in with your username and password to manage this."
+msgstr "請使用用戶名稱和密碼登入後管理此項。"
+
+msgid "Skip episodes that already have a play"
+msgstr "跳過已有播放記錄的集"
+
+msgid "Something went wrong."
+msgstr "出了點問題。"
+
+msgid "Sort tags by %(sort)s"
+msgstr "按%(sort)s排序標籤"
+
+msgid "Source"
+msgstr "來源"
+
+msgid "Specials"
+msgstr "特別篇"
+
+msgid "Spread across a date range"
+msgstr "分佈在一段日期範圍內"
+
+msgid "Stacked Bar Chart"
+msgstr "堆疊柱狀圖"
+
+msgid "Start Date"
+msgstr "開始日期"
+
+msgid "Starting"
+msgstr "開始時"
+
+msgid "Status updated."
+msgstr "狀態已更新。"
+
+msgid "Summary"
+msgstr "總結"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid "TMDB Proxy"
+msgstr "TMDB 代理"
+
+msgid "Tag"
+msgstr "標籤"
+
+msgid "The bulk tag action failed."
+msgstr "批次標籤操作失敗。"
+
+msgid "The default cannot be changed. Imported titles keep their original source."
+msgstr "預設值無法更改。匯入的作品保留原來源。"
+
+msgid "The job stopped unexpectedly."
+msgstr "任務意外停止。"
+
+msgid "These preferences are shared across imports that support them."
+msgstr "這些偏好會應用到所有支援它們的匯入方式。"
+
+msgid "This application has already been authorised. You can return to your device."
+msgstr "此應用已獲授權。你可以返回你的設備。"
+
+msgid "This application request has already been denied."
+msgstr "此應用請求已被拒絕。"
+
+msgid "This changes status only. Nothing is added to History, Statistics or streaks. To record viewing activity, use Add Plays to History."
+msgstr "這隻會更改狀態，不會向歷史記錄、統計或連續天數添加任何內容。如需記錄觀看動態，請使用“添加播放到歷史記錄”。"
+
+msgid "This provider has no additional settings."
+msgstr "此數據源沒有其他設定。"
+
+msgid "This provider supplies metadata for its imported items; library defaults apply to new searches."
+msgstr "此數據源為其匯入的條目提供元數據；新的搜尋使用媒體庫預設設定。"
+
+msgid "Time Left"
+msgstr "剩餘時長"
+
+msgid "Time Watched"
+msgstr "觀看時長"
+
+msgid "Time to Beat"
+msgstr "通關時長"
+
+msgid "Title"
+msgstr "標題"
+
+msgid "To"
+msgstr "至"
+
+msgid "Unlike the export above, these exports are trimmed and reshaped to match what a specific external site expects."
+msgstr "與上面的匯出不同，這些匯出會經過精簡和調整，以符合特定外部網站的要求。"
+
+msgid "Unverified application."
+msgstr "未經驗證的應用。"
+
+msgid "Update Status"
+msgstr "更新狀態"
+
+msgid "Update status"
+msgstr "更新狀態"
+
+msgid "Used for new titles. Existing entries keep their provider until you move them."
+msgstr "用於新作品。已有條目會保留原數據源，直到你遷移它們。"
+
+msgid "User Rating"
+msgstr "用戶評分"
+
+msgid "View all history"
+msgstr "查看全部歷史記錄"
+
+msgid "Watched movies with ratings and diary dates, ready for Letterboxd's CSV import."
+msgstr "已看電影及其評分和日記日期，可直接用於 Letterboxd 的 CSV 匯入。"
+
+msgid "Which episodes"
+msgstr "哪些集"
+
+msgid "Working…"
+msgstr "處理中…"
+
+msgid "%(count)s episode"
+msgid_plural "%(count)s episodes"
+msgstr[0] "%(count)s 集"
+
+msgid "%(count)s play"
+msgid_plural "%(count)s plays"
+msgstr[0] "%(count)s 次播放"
+
+msgid "%(count)s selected item"
+msgid_plural "%(count)s selected items"
+msgstr[0] "%(count)s 個所選條目"
+
+msgid "%(count)s selected video"
+msgid_plural "%(count)s selected videos"
+msgstr[0] "%(count)s 個所選影片"
+
+msgid "%(count)s show"
+msgid_plural "%(count)s shows"
+msgstr[0] "%(count)s 部劇集"
+
+msgid "%(count)s video"
+msgid_plural "%(count)s videos"
+msgstr[0] "%(count)s 個影片"
+
+msgid "Choose one tag for %(count)s selected item."
+msgid_plural "Choose one tag for %(count)s selected items."
+msgstr[0] "為 %(count)s 個所選條目選擇一個標籤。"
+
+msgid "Last %(count)s day"
+msgid_plural "Last %(count)s days"
+msgstr[0] "最近 %(count)s 天"
+
+msgid "Last %(count)s month"
+msgid_plural "Last %(count)s months"
+msgstr[0] "最近 %(count)s 個月"
+
+msgid "Last %(count)s week"
+msgid_plural "Last %(count)s weeks"
+msgstr[0] "最近 %(count)s 周"
+
+msgid "Last %(count)s year"
+msgid_plural "Last %(count)s years"
+msgstr[0] "最近 %(count)s 年"
+
+msgid "item selected"
+msgid_plural "items selected"
+msgstr[0] "項已選擇"
+
+msgid "1 year"
+msgstr "1 年"
+
+msgid "30 days"
+msgstr "30 天"
+
+msgid "90 days"
+msgstr "90 天"
+
+msgid "CSV export · %(schedule)s"
+msgstr "CSV 匯出 · %(schedule)s"
+
+msgid "Excluded"
+msgstr "已排除"
+
+msgid "Included"
+msgstr "已包含"
+
+msgid "Last dispatched: %(when)s"
+msgstr "上次發送：%(when)s"
+
+msgid "Lists: %(lists)s · Collection: %(collection)s"
+msgstr "清單：%(lists)s · 收藏：%(collection)s"
+
+msgid "Media types: %(types)s"
+msgstr "作品類型：%(types)s"
+
+msgid "Never"
+msgstr "永不"
+
+msgid "Next backup: %(when)s"
+msgstr "下次備份：%(when)s"
+
+msgid "Not scheduled"
+msgstr "未安排"

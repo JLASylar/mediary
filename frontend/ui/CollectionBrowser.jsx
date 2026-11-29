@@ -7,6 +7,7 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { MediaCard } from './MediaCard';
 import { Rail } from './Rail';
+import { t } from './i18n';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -518,7 +519,7 @@ export function CollectionBrowser({
         value={sort.value === (filters.sort || 'collected_at') ? ((filters.direction || 'desc') === 'asc' ? labels.ascending : labels.descending) : ''}
         selected={sort.value === (filters.sort || 'collected_at')}
         onPress={() => chooseSort(sort.value)} />)}
-      {options.groupByMediaType ? <MenuRow label="Group by media type" checkbox
+      {options.groupByMediaType ? <MenuRow label={t("Group by media type")} checkbox
         selected={!!filters.groupByMediaType} disabled={view === 'table' || (filters.type && filters.type !== 'all')}
         palette={palette} onPress={() => { setMenu(null); onFilterChange?.({ type: 'set', key: 'groupByMediaType', value: !filters.groupByMediaType }); }} /> : null}
     </SheetFrame> : null}

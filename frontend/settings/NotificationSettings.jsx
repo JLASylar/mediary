@@ -9,6 +9,7 @@ import { Spinner } from '../ui/Spinner';
 import { TextField } from '../ui/TextField';
 import { ToggleChip } from '../ui/ToggleChip';
 import { SettingsCard } from './SettingsCard';
+import { t } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -149,7 +150,7 @@ export function NotificationPreferencesCard({
     {colors.pageCards ? <View style={{ gap: 12, marginBottom: -8 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <Text style={{ fontSize: 14, fontWeight: '500', color: colors.textSecondary }}>{labels.apprise}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="About Apprise URLs" accessibilityState={{ expanded: showInfo }}
+        <Pressable accessibilityRole="button" accessibilityLabel={t("About Apprise URLs")} accessibilityState={{ expanded: showInfo }}
           onPress={() => setShowInfo(value => !value)} hitSlop={8}>
           <Icon spec={actionIcons.info} color={colors.textMuted} size={16} />
         </Pressable>

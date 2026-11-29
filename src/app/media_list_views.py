@@ -20,7 +20,7 @@ from django.middleware.csrf import get_token
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext
+from django.utils.translation import gettext, gettext_noop
 from django.views.decorators.http import require_POST
 
 from app import cache_utils, helpers, history_cache
@@ -110,9 +110,9 @@ RECENTLY_NOT_RATED_DAYS = 7
 
 
 GAME_GROUP_BY_CHOICES = (
-    ("item", "Item"),
-    ("series", "Collection/Series"),
-    ("franchise", "Franchise"),
+    ("item", gettext_noop("Item")),
+    ("series", gettext_noop("Collection/Series")),
+    ("franchise", gettext_noop("Franchise")),
 )
 
 
@@ -832,7 +832,7 @@ def build_filter_data_from_items(
         for year in sorted(years_set, reverse=True)
     ]
     if has_unknown_year:
-        years.append({"value": "unknown", "label": "Unknown"})
+        years.append({"value": "unknown", "label": gettext("Unknown")})
 
     source_labels = dict(Sources.choices)
     sources = [
@@ -3313,7 +3313,11 @@ def media_list(request, media_type):
         "current_game_group_name": current_game_group_name,
         "group_back_href": group_back_href,
         "group_by_choices": GAME_GROUP_BY_CHOICES,
-        "group_by_label": dict(GAME_GROUP_BY_CHOICES).get(group_by, ""),
+        "group_by_label": (
+            gettext(dict(GAME_GROUP_BY_CHOICES)[group_by])
+            if group_by in dict(GAME_GROUP_BY_CHOICES)
+            else ""
+        ),
         "media_groups": media_groups,
         "ungrouped_page": ungrouped_page,
         "ungrouped_next_url": ungrouped_next_url,

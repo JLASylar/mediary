@@ -5,20 +5,21 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from django.conf import settings
+from django.utils.translation import gettext, gettext_noop
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
 OAUTH_SCOPE_OPTIONS = (
-    ("catalog:read", "Catalog Read", "Read provider-backed catalogue metadata."),
-    ("progress:read", "Progress Read", "Read watch history and playback progress."),
-    ("progress:write", "Progress Write", "Update watched state and playback progress."),
-    ("watchlist:read", "Library State Read", "Read tracked library state and collections."),
-    ("watchlist:write", "Library State Write", "Change tracked library state and collections."),
-    ("scrobble:write", "Scrobble Write", "Submit playback and ListenBrainz events."),
-    ("sync:read", "Sync Read", "Read sync connections, change feeds and conflicts."),
-    ("lists:read", "Lists Read", "Read your lists, their items and collaborators."),
-    ("lists:write", "Lists Write", "Create, change and delete your lists and their items."),
+    ("catalog:read", gettext_noop("Catalog Read"), gettext_noop("Read provider-backed catalogue metadata.")),
+    ("progress:read", gettext_noop("Progress Read"), gettext_noop("Read watch history and playback progress.")),
+    ("progress:write", gettext_noop("Progress Write"), gettext_noop("Update watched state and playback progress.")),
+    ("watchlist:read", gettext_noop("Library State Read"), gettext_noop("Read tracked library state and collections.")),
+    ("watchlist:write", gettext_noop("Library State Write"), gettext_noop("Change tracked library state and collections.")),
+    ("scrobble:write", gettext_noop("Scrobble Write"), gettext_noop("Submit playback and ListenBrainz events.")),
+    ("sync:read", gettext_noop("Sync Read"), gettext_noop("Read sync connections, change feeds and conflicts.")),
+    ("lists:read", gettext_noop("Lists Read"), gettext_noop("Read your lists, their items and collaborators.")),
+    ("lists:write", gettext_noop("Lists Write"), gettext_noop("Create, change and delete your lists and their items.")),
 )
 
 OAUTH_SCOPE_INFO = {
@@ -39,8 +40,10 @@ FIRST_PARTY_CLIENT_NAME = "Floppy app (full access)"
 # flow adds it server-side, only for FIRST_PARTY_CLIENT_ID.
 FULL_ACCOUNT_SCOPE = "floppy:account"
 FULL_ACCOUNT_INFO = {
-    "label": "Full account access",
-    "description": "Everything you can do when signed in, including account settings, connections and tokens.",
+    "label": gettext_noop("Full account access"),
+    "description": gettext_noop(
+        "Everything you can do when signed in, including account settings, connections and tokens."
+    ),
 }
 
 
@@ -79,13 +82,17 @@ def serialise_scopes(scopes: Iterable[str]) -> str:
 
 
 def scope_details(scopes: Iterable[str]) -> list[dict[str, str]]:
-    """Return human-readable metadata for the supplied scopes."""
+    """Return human-readable metadata for the supplied scopes, translated."""
     info = {**OAUTH_SCOPE_INFO, FULL_ACCOUNT_SCOPE: FULL_ACCOUNT_INFO}
     return [
         {
             "scope": scope,
-            "label": info.get(scope, {}).get("label", scope),
-            "description": info.get(scope, {}).get("description", "This application requested this permission."),
+            "label": gettext(info[scope]["label"]) if scope in info else scope,
+            "description": gettext(
+                info[scope]["description"]
+                if scope in info
+                else gettext_noop("This application requested this permission.")
+            ),
         }
         for scope in sorted(scopes, key=lambda value: value != FULL_ACCOUNT_SCOPE)
     ]

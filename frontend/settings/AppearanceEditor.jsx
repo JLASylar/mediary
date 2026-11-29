@@ -4,6 +4,7 @@ import { Icon } from '../ui/Icon';
 import { FormSaveBar } from '../ui/FormSaveBar';
 import { SelectField } from '../ui/SelectField';
 import { ToggleChip } from '../ui/ToggleChip';
+import { tf } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -307,7 +308,7 @@ export function AppearanceEditor({
               <View style={styles.effectRow}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`Decrease ${definition.label || key}`}
+                  accessibilityLabel={tf('Decrease %(name)s', { name: definition.label || key })}
                   disabled={disabled || value <= (definition.min ?? 0)}
                   onPress={() => stepEffect(key, -1)}
                   style={({ pressed }) => [styles.stepButton, { borderColor: colors_.border }, pressed && { backgroundColor: colors_.surfaceStrong }]}>
@@ -318,7 +319,7 @@ export function AppearanceEditor({
                 </Text>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`Increase ${definition.label || key}`}
+                  accessibilityLabel={tf('Increase %(name)s', { name: definition.label || key })}
                   disabled={disabled || value >= (definition.max ?? 100)}
                   onPress={() => stepEffect(key, 1)}
                   style={({ pressed }) => [styles.stepButton, { borderColor: colors_.border }, pressed && { backgroundColor: colors_.surfaceStrong }]}>

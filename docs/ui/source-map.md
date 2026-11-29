@@ -1577,6 +1577,8 @@ Track dialog layout restore: `TrackForm.jsx`, `TrackFormTabs.jsx`, `SelectField.
 - `frontend/ui/barcodeEntry.web.js`
 - `frontend/ui/clipboard.native.js`
 - `frontend/ui/clipboard.web.js`
+- `frontend/ui/i18n.native.js`
+- `frontend/ui/i18n.web.js`
 - `frontend/ui/controls/ActivityList.jsx`
 - `frontend/ui/controls/Catalog.jsx`
 - `frontend/ui/controls/ComboField.jsx`

@@ -66,6 +66,9 @@ const defaultLabels = {
   from: 'From',
   to: 'To',
   within: 'In the last',
+  lastWithin: 'Last {count} {unit}',
+  fromDate: 'From {date}',
+  toDate: 'To {date}',
   change: 'Change',
   all: 'All',
   searchOptions: 'Search options',
@@ -100,24 +103,26 @@ function statusSummary(filters, options, copy = defaultLabels) {
   return `${selected.length} ${copy.statuses}`;
 }
 
-function rangeSummary(range, value) {
+function rangeSummary(range, value, copy = defaultLabels) {
   if (!value) {
-    return 'Any';
+    return copy.any;
   }
   if (value.within) {
     const unit = (range.units || []).find((item) => item.value === value.unit);
-    return `Last ${value.within} ${unit ? unit.label.toLowerCase() : value.unit || 'days'}`;
+    return copy.lastWithin
+      .replace('{count}', value.within)
+      .replace('{unit}', unit ? unit.label.toLowerCase() : value.unit || 'days');
   }
   if (value.from && value.to) {
     return `${value.from} – ${value.to}`;
   }
   if (value.from) {
-    return `From ${value.from}`;
+    return copy.fromDate.replace('{date}', value.from);
   }
   if (value.to) {
-    return `To ${value.to}`;
+    return copy.toDate.replace('{date}', value.to);
   }
-  return 'Any';
+  return copy.any;
 }
 
 function isRangeActive(value) {
@@ -208,7 +213,7 @@ function filterSummary(filters, options, copy = defaultLabels) {
   for (const range of options.ranges || []) {
     const value = (filters.ranges || {})[range.key];
     if (isRangeActive(value)) {
-      parts.push(`${range.label}: ${rangeSummary(range, value)}`);
+      parts.push(`${range.label}: ${rangeSummary(range, value, copy)}`);
     }
   }
   if (!parts.length) {
@@ -396,7 +401,7 @@ export function FilterBar({
   const addedRange = ranges.find((range) => range.key === 'dateAdded');
   const hasDate = Boolean(yearSection || releaseSection || releaseRange || completedRange || addedRange);
   const rangeText = (range) => (range && isRangeActive((filters.ranges || {})[range.key])
-    ? rangeSummary(range, (filters.ranges || {})[range.key]) : '');
+    ? rangeSummary(range, (filters.ranges || {})[range.key], copy) : '');
   const sectionText = (section) => (section ? sectionSummary(section, filters) : '');
   const releaseDateText = rangeText(releaseRange) || sectionText(yearSection);
   const dateParts = [sectionText(releaseSection), releaseDateText, rangeText(completedRange), rangeText(addedRange)].filter(Boolean);
@@ -556,7 +561,7 @@ export function FilterBar({
         styles={styles} /> : null}
 
       {!toolbar && ranges.length > 0 ? <Trigger
-        label={`${copy.range}: ${ranges.map((range) => `${range.label} ${rangeSummary(range, (filters.ranges || {})[range.key])}`).join(', ')}`}
+        label={`${copy.range}: ${ranges.map((range) => `${range.label} ${rangeSummary(range, (filters.ranges || {})[range.key], copy)}`).join(', ')}`}
         value={copy.range}
         expanded={Boolean(activeRange)}
         disabled={isDisabled}
@@ -619,7 +624,7 @@ export function FilterBar({
           {rootRanges.length ? <DropdownSeparator palette={menuPalette} /> : null}
           {rootRanges.map((range) => <DropdownItem key={range.key} palette={menuPalette}
             label={sections.some((section) => section.label === range.label) ? `${range.label} range` : range.label}
-            chevron detail={rangeSummary(range, (filters.ranges || {})[range.key])} onPress={() => openRange(range)} />)}
+            chevron detail={rangeSummary(range, (filters.ranges || {})[range.key], copy)} onPress={() => openRange(range)} />)}
           <DropdownSeparator palette={menuPalette} />
           <DropdownItem label={copy.clearAll} palette={menuPalette} onPress={clearAll} />
         </> : null}
@@ -855,11 +860,11 @@ function FiltersSheet({ filters, options, copy, styles, sections, onToggleType, 
       {(options.ranges || []).map((range) => <Pressable
         key={range.key}
         accessibilityRole="button"
-        accessibilityLabel={`${range.label}: ${rangeSummary(range, (filters.ranges || {})[range.key])}`}
+        accessibilityLabel={`${range.label}: ${rangeSummary(range, (filters.ranges || {})[range.key], copy)}`}
         onPress={() => onOpenRange(range)}
         style={({ pressed }) => [styles.option, pressed && styles.pressed]}>
         <Text style={styles.optionText}>{range.label}</Text>
-        <Text style={styles.optionValue}>{rangeSummary(range, (filters.ranges || {})[range.key])}</Text>
+        <Text style={styles.optionValue}>{rangeSummary(range, (filters.ranges || {})[range.key], copy)}</Text>
         <Text style={styles.chevron}>›</Text>
       </Pressable>)}
     </Section> : null}
@@ -978,7 +983,7 @@ function SortSheet({ filters, options, copy, styles, onChoose, onDirection }) {
       <View style={styles.segments}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Sort ${copy.ascending}`}
+          accessibilityLabel={`${copy.sort} ${copy.ascending}`}
           accessibilityState={{ selected: filters.direction === 'asc' }}
           onPress={() => onDirection('asc')}
           style={({ pressed }) => [styles.segment, filters.direction === 'asc' && styles.segmentSelected, pressed && styles.pressed]}>
@@ -986,7 +991,7 @@ function SortSheet({ filters, options, copy, styles, onChoose, onDirection }) {
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Sort ${copy.descending}`}
+          accessibilityLabel={`${copy.sort} ${copy.descending}`}
           accessibilityState={{ selected: filters.direction !== 'asc' }}
           onPress={() => onDirection('desc')}
           style={({ pressed }) => [styles.segment, filters.direction !== 'asc' && styles.segmentSelected, pressed && styles.pressed]}>
