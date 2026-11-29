@@ -19,6 +19,7 @@ from . import (
     fork_views_music,
     fork_views_onboarding,
     fork_views_people,
+    fork_views_people_graph,
     fork_views_playback,
     fork_views_podcast,
     fork_views_progress_changes,
@@ -733,6 +734,11 @@ urlpatterns = [
         r"^recommendations/?$",
         fork_views_discover.RecommendationsView.as_view(),
         name="api_recommendations",
+    ),
+    re_path(
+        r"^people/graph/?$",
+        fork_views_people_graph.PeopleGraphView.as_view(),
+        name="api_people_graph",
     ),
     re_path(
         r"^people/(?P<source>[^/]+)/(?P<person_id>[^/]+)/?$",
