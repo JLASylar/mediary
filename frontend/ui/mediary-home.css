@@ -305,3 +305,5 @@ main:has(.mh-root) > .container { padding-bottom: 0; }
   .mh-root *, .mh-root *::before, .mh-root *::after { transition: none !important; }
   .mh-skel { animation: none; }
 }
+/* The copy block that is on its way out sits under the one coming in. */
+.mh-stage-copy.is-leaving { pointer-events: none; z-index: 3; }

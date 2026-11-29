@@ -158,11 +158,21 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
   const firstCopy = useRef(true);
   const item = items[Math.min(shown, items.length - 1)];
 
+  // Images past the first few are decoded one by one after the intro, so a
+  // poster never decodes while it is sliding into view.
+  const [warm, setWarm] = useState(4);
   useEffect(() => {
-    if (cur === shown) return undefined;
-    const timer = setTimeout(() => setShown(cur), 160);
-    return () => clearTimeout(timer);
-  }, [cur, shown]);
+    if (!launched || warm >= items.length) return undefined;
+    let dead = false;
+    const src = items[warm]?.imageBig;
+    const next = () => { if (!dead) setWarm(n => n + 1); };
+    if (!src) { next(); return undefined; }
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(next);
+    return () => { dead = true; };
+  }, [launched, warm, items]);
 
   // Distances follow the card's real width (set in CSS from the viewport height).
   const geometry = useCallback(() => {
@@ -179,7 +189,7 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
       if (!card) return;
       const d = i - s.pos;
       const ad = Math.abs(d);
-      const shade = card.querySelector('.mh-arc-shade');
+      const shade = card.lastElementChild;
       if (g.deck) {
         if (d < -1.2 || d > 4.5) { card.style.visibility = 'hidden'; return; }
         card.style.visibility = '';
@@ -212,7 +222,15 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
     const s = state.current;
     const to = Math.max(0, Math.min(items.length - 1, Math.round(target)));
     s.anim?.stop();
-    s.anim = animate(s.pos, to, { type: 'spring', stiffness: 140, damping: 22, velocity, onUpdate: v => { s.pos = v; layout(); } });
+    // The copy and the backdrop leave with the poster: they follow the
+    // destination, so the words turn over while the arc is still moving.
+    setShown(to);
+    const far = Math.abs(to - s.pos) > 3;
+    // A long way (autoplay wrapping round) is one eased sweep; a step is a
+    // critically damped spring, which lands without a wobble.
+    s.anim = far
+      ? animate(s.pos, to, { duration: 1.25, ease: [0.65, 0, 0.2, 1], onUpdate: v => { s.pos = v; layout(); } })
+      : animate(s.pos, to, { type: 'spring', stiffness: 170, damping: 26, velocity, restDelta: 0.001, onUpdate: v => { s.pos = v; layout(); } });
   }, [items.length, layout]);
 
   // Backdrop: the front poster, blurred, cross-fades in a layer the effect owns.
@@ -289,20 +307,43 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
 
   useEffect(() => { layout(); }, [layout, items]);
 
-  // Copy: revealed once after the intro, then a mask rise on every change.
+  // Copy: revealed once after the intro. On every change the old words lift
+  // out through their mask while the new ones rise in behind them, so the
+  // block is never empty and never cut.
+  const lastCopy = useRef(null);
   useLayoutEffect(() => {
     const copy = copyRef.current;
-    if (!copy || intro || reduced) return;
+    if (!copy || intro) return;
+    const stage = stageRef.current;
+    const old = lastCopy.current;
+    lastCopy.current = null;
+    if (reduced) return;
     const words = [...copy.querySelectorAll('.mh-hero-title .mh-mask > span')];
     const rows = [...copy.querySelectorAll('.mh-hero-eyebrow, .mh-hero-meta, .mh-hero-prog, .mh-hero-actions')];
     const first = firstCopy.current;
     firstCopy.current = false;
+    if (old && stage) {
+      stage.querySelectorAll('.mh-stage-copy.is-leaving').forEach(node => node.remove());
+      old.classList.add('is-leaving');
+      old.setAttribute('aria-hidden', 'true');
+      old.inert = true;
+      stage.insertBefore(old, copy);
+      animate([...old.querySelectorAll('.mh-hero-title .mh-mask > span')], { y: ['0%', '-105%'] }, { duration: 0.42, ease: [0.5, 0, 0.75, 0] });
+      animate([...old.querySelectorAll('.mh-hero-eyebrow, .mh-hero-meta, .mh-hero-prog, .mh-hero-actions')], { opacity: 0, y: -8 }, { duration: 0.26, ease: 'easeIn' })
+        .then(() => old.remove());
+      setTimeout(() => old.remove(), 600);
+    }
+    const wait = old ? 0.2 : 0;
     words.forEach(w => { w.style.transform = 'translateY(105%)'; });
     rows.forEach(r => { r.style.opacity = '0'; });
-    animate(words, { y: ['105%', '0%'] }, { duration: first ? 0.9 : 0.7, ease: EASE, delay: stagger(first ? 0.07 : 0.05) });
-    animate(rows, { opacity: [0, 1], y: [first ? 14 : 10, 0] }, { duration: first ? 0.6 : 0.5, ease: EASE, delay: stagger(first ? 0.07 : 0.05, { startDelay: first ? 0.25 : 0.12 }) });
+    animate(words, { y: ['105%', '0%'] }, { duration: first ? 0.9 : 0.72, ease: EASE, delay: stagger(first ? 0.07 : 0.05, { startDelay: wait }) });
+    animate(rows, { opacity: [0, 1], y: [first ? 14 : 10, 0] }, { duration: first ? 0.6 : 0.5, ease: EASE, delay: stagger(first ? 0.07 : 0.05, { startDelay: (first ? 0.25 : 0.1) + wait }) });
     if (first && uiRef.current) animate([...uiRef.current.children], { opacity: [0, 1] }, { duration: 0.8, delay: stagger(0.08, { startDelay: 0.3 }) });
   }, [shown, intro, reduced, item?.key]);
+  // Just before React swaps the keyed copy block, keep a clone of what it showed.
+  const keepCopy = () => { if (copyRef.current && !reduced && !intro) lastCopy.current = copyRef.current.cloneNode(true); };
+  const shownKey = useRef(null);
+  if (item?.key !== shownKey.current) { if (shownKey.current != null) keepCopy(); shownKey.current = item?.key; }
 
   // Drag (pointer), with inertia and rubber-banded ends.
   useEffect(() => {
@@ -428,7 +469,7 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
         className={`mh-arc-card${i === cur ? ' is-on' : ''}${entry.image ? '' : ' is-blank'}`} data-index={i}
         aria-label={entry.title} aria-current={i === cur ? 'true' : undefined}
         onClick={event => onCardClick(event, i)} {...long.handlers}>
-        {entry.imageBig ? <img src={entry.imageBig} alt="" draggable="false" decoding="async" loading={i < 4 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined}
+        {entry.imageBig && i < warm ? <img src={entry.imageBig} alt="" draggable="false" decoding="async" fetchpriority={i === 0 ? 'high' : undefined}
           onError={event => { event.currentTarget.remove(); }} /> : null}
         <span className="mh-arc-blank" aria-hidden="true">{entry.title}</span>
         <span className="mh-arc-shade" />
