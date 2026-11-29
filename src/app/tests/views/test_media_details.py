@@ -1215,8 +1215,8 @@ class MediaDetailsViewTests(TestCase):
         self.assertIn('class="w-full md:w-3/4"', content)
         # Phones stack in DOM order: the metadata column comes before the content column.
         self.assertNotIn("flex-col-reverse", content)
-        # Watch providers stay first on phones, directly under the synopsis.
-        self.assertIn('class="md:hidden -order-2"', content)
+        # Mediary fork: detail pages do not render the watch providers block.
+        self.assertNotIn('class="md:hidden -order-2"', content)
         self.assertLess(
             content.index('class="detail-secondary-sidebar w-full md:w-1/4 md:max-w-[250px] mx-auto lg:mx-0 flex flex-col"'),
             content.index('class="w-full md:w-3/4"'),
@@ -3998,14 +3998,9 @@ class MediaDetailsViewTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(
-            response,
-            'data-watch-providers-placement="desktop"',
-        )
-        self.assertContains(
-            response,
-            'data-watch-providers-placement="mobile"',
-        )
+        # Mediary fork: the providers are still fetched and stored, but not rendered.
+        self.assertNotContains(response, 'data-watch-providers-placement="desktop"')
+        self.assertNotContains(response, 'data-watch-providers-placement="mobile"')
         self.assertEqual(
             response.context["watch_providers"][0]["provider_name"], "Crunchyroll"
         )

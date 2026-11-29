@@ -42,7 +42,9 @@ function Card({ props }) {
     case 'heading':
       return <CollectionSectionHeading title={props.title} palette={palette} variant="web" />;
     case 'details': {
-      const providers = model.watchProviderRegion !== 'UNSET' && Array.isArray(model.watchProviders)
+      // Mediary fork: the "where to watch" providers are not shown on detail pages; the data stays in the payload.
+      const showProviders = false;
+      const providers = showProviders && model.watchProviderRegion !== 'UNSET' && Array.isArray(model.watchProviders)
         ? <DetailWatchProviders providers={model.watchProviders} region={model.watchProviderRegion}
           title={model.labels?.streaming} emptyLabel={model.labels?.noWatchProviders} palette={palette} variant="web" /> : null;
       return <DetailMetadata facts={model.facts} title={model.labels?.details} emptyLabel={model.labels?.noDetails}
