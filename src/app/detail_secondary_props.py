@@ -5,6 +5,12 @@ from decimal import Decimal
 
 from django.utils.translation import gettext, ngettext
 
+from app.detail_i18n import (
+    localize_country,
+    localize_detail_value,
+    localize_duration,
+    localize_language,
+)
 from app.templatetags.app_tags import (
     country_code,
     detail_promoted_facts,
@@ -115,6 +121,7 @@ DETAIL_FIELD_LABELS = (
     ("physical_format", "Physical format"), ("file_type", "File type"), ("issues_count", "Issues"),
     ("volume_name", "Volume"), ("issue_number", "Issue"), ("latest_chapter_translated", "Latest translated chapter"),
     ("website_url", "Website"), ("developers", "Developers"), ("creators", "Creators"),
+    ("budget", "Budget"), ("revenue", "Revenue"), ("companies", "Companies"),
 )
 
 
@@ -139,7 +146,7 @@ def project_details(metadata_details, media_type, viewer):
                 display = f"{display} \u2013 {user_date_format(end, viewer) if viewer else end}"
         elif key in {"total_runtime", "runtime"} and details.get("episodes"):
             count = details["episodes"]
-            display = str(value if value is not None else gettext("Unknown")) + " · " + ngettext("%(count)s episode", "%(count)s episodes", safe_count(count)) % {"count": count}
+            display = str(localize_duration(value) if value is not None else gettext("Unknown")) + " · " + ngettext("%(count)s episode", "%(count)s episodes", safe_count(count)) % {"count": count}
         elif key in {"start_date", "end_date", "publish_date", "release_date", "last_updated"}:
             display = iso_date_format(value, viewer)
         elif key == "language":
@@ -149,7 +156,10 @@ def project_details(metadata_details, media_type, viewer):
         elif key == "format" and media_type == "anime":
             display = gettext("Anime")
         elif key in {"format", "status", "country", "countries", "production_countries", "origin_country", "languages"}:
-            display = [gettext(str(entry)) if entry else gettext("Unknown") for entry in value] if isinstance(value, list) else gettext(str(value)) if value else gettext("Unknown")
+            # Known provider terms are translated; anything else stays as the provider wrote it.
+            display = localize_detail_value(key, value) if value else gettext("Unknown")
+        elif key in {"total_runtime", "runtime", "playtime"}:
+            display = localize_detail_value(key, value)
         else:
             display = value
         display_details[key] = primitive(display)
@@ -157,8 +167,9 @@ def project_details(metadata_details, media_type, viewer):
     for field in promotion["fields"]:
         key, value = field["key"], field["value"]
         if key == "locale":
-            languages = ", ".join(translate_detail_value(entry) for entry in nonempty_list(value.get("languages")))
-            countries = ", ".join(translate_detail_value(country_code(entry)) for entry in nonempty_list(value.get("country")))
+            languages = ", ".join(localize_language(entry) for entry in nonempty_list(value.get("languages")))
+            # A translated country name where there is one; otherwise the compact code, as before.
+            countries = ", ".join(localize_country(entry, default=translate_detail_value(country_code(entry))) for entry in nonempty_list(value.get("country")))
             display = f"{languages} ({countries})" if languages and countries else languages or countries
         elif key == "air_dates":
             display = " \u2013 ".join(str(user_date_format(entry, viewer) if viewer else entry) for entry in value if entry)
@@ -168,7 +179,7 @@ def project_details(metadata_details, media_type, viewer):
             display = ngettext("%(count)s episode", "%(count)s episodes", safe_count(value)) % {"count": value}
         elif key == "total_runtime" and media_type == "tv" and details.get("episodes"):
             count = details["episodes"]
-            display = str(value) + " · " + ngettext("%(count)s episode", "%(count)s episodes", safe_count(count)) % {"count": count}
+            display = str(localize_duration(value)) + " · " + ngettext("%(count)s episode", "%(count)s episodes", safe_count(count)) % {"count": count}
         elif isinstance(value, list):
             display = ", ".join(str(entry) for entry in value)
         else:

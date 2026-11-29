@@ -3,8 +3,9 @@ import { View } from 'react-native';
 import { UsersManagement } from '../users/UsersManagement';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const settingsUsersCopy = {
-  title: 'Users',
+  title: t('Users'),
   copy: '',
 };
 

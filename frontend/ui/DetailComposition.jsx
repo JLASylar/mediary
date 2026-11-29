@@ -6,6 +6,7 @@ import { DetailBackdrop } from './DetailBackdrop';
 import { DetailActivitySubtitle } from './DetailActivitySubtitle';
 import { detailHeroLayout } from './detailHeroLayout';
 import { t, tf } from './i18n';
+import { translateLabels } from './labelText';
 
 const defaultLabels = {
   altTitle: 'Show alternative title',
@@ -36,7 +37,7 @@ function resolvePalette(palette) {
 }
 
 function resolveLabels(labels) {
-  return { ...defaultLabels, ...(labels || {}) };
+  return { ...translateLabels(defaultLabels), ...(labels || {}) };
 }
 
 function AltTitle({ text, label, palette }) {
@@ -117,13 +118,13 @@ export function DetailHero({ model, palette, onOpenVideo }) {
   if (!backdrop && !logo && !photos.length && !gallery.video) return null;
   return <View style={styles.hero}>
     <Pressable accessibilityRole={backdrop ? 'button' : undefined}
-      accessibilityLabel={model?.title ? `${model.title} artwork` : 'Detail artwork'}
+      accessibilityLabel={model?.title ? tf('%(title)s artwork', { title: model.title }) : t('Detail artwork')}
       disabled={!backdrop} onPress={() => backdrop && setSelected({ url: backdrop })}
       style={[styles.heroBackdrop, { height: Math.min(320, Math.max(190, width * 0.46)), backgroundColor: colors.surfaceStrong }]}>
       {backdrop ? <Image source={{ uri: backdrop }} resizeMode="cover" style={StyleSheet.absoluteFill}
         accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" /> : null}
       <View style={[StyleSheet.absoluteFill, styles.heroScrim]} />
-      {logo ? <Image source={{ uri: logo }} resizeMode="contain" accessibilityLabel={`${model?.title || 'Media'} logo`}
+      {logo ? <Image source={{ uri: logo }} resizeMode="contain" accessibilityLabel={tf('%(title)s logo', { title: model?.title || t('Media') })}
         style={styles.heroLogo} /> : <Text accessibilityRole="header" style={[styles.heroTitle, { color: colors.text }]}>{model?.title || ''}</Text>}
     </Pressable>
     {photos.length || gallery.video ? <ScrollView horizontal showsHorizontalScrollIndicator={false}
@@ -146,7 +147,7 @@ export function DetailHero({ model, palette, onOpenVideo }) {
           <Text style={{ color: '#fff', fontSize: 18 }}>×</Text>
         </Pressable>
         {selected?.url ? <Image source={{ uri: selected.url }} resizeMode="contain" style={styles.lightboxImage}
-          accessibilityLabel={`${model?.title || 'Media'} artwork`} /> : null}
+          accessibilityLabel={tf('%(title)s artwork', { title: model?.title || t('Media') })} /> : null}
       </View>
     </Modal>
   </View>;
@@ -174,7 +175,7 @@ export function DetailMobileHero({ model, palette, onOpenItem, onOpenTitle, acti
         const titleNode = logo ? <Image source={{ uri: logo }} resizeMode="contain"
           style={{ width: layout.logoWidth, height: layout.logoHeight, marginBottom: 4 }}
           onLoad={event => { const size = event.nativeEvent?.source; if (size?.width && size?.height) setLogoAspect(size.width / size.height); }}
-          accessibilityLabel={`${model.title} logo`} /> :
+          accessibilityLabel={tf('%(title)s logo', { title: model.title })} /> :
           <Text accessibilityRole="header" style={[styles.mobileHeroTitle, { minHeight: 70 }]}>{model.title}</Text>;
         return onOpenTitle ? <Pressable accessibilityRole="link" accessibilityLabel={model.title} onPress={onOpenTitle}
           style={styles.mobileHeroLogoLink}>{titleNode}</Pressable> : titleNode;
@@ -206,7 +207,7 @@ export function DetailChips({ chips = [], palette, onOpen }) {
     {chips.map((chip, index) => {
       const content = <>
       {chip.logo_src ? <Image source={{ uri: chip.logo_src }} resizeMode="contain" style={styles.chipLogo}
-        accessibilityLabel={`${chip.label} logo`} /> : null}
+        accessibilityLabel={tf('%(title)s logo', { title: chip.label })} /> : null}
       <Text style={[styles.chipLabel, { color: colors.textMuted }]}>{chip.text || chip.label}</Text>
       {chip.text ? null : <Text style={[styles.chipValue, { color: colors.text }]}>{chip.value ?? chip.rating ?? chip.score ?? chip.tier ?? ''}</Text>}
       </>;

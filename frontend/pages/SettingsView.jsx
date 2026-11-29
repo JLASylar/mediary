@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-na
 import { Icon } from '../ui/Icon';
 import { SettingsNavLink } from './SettingsNavLink';
 
+import { t } from '../ui/i18n';
 // The Django settings navigation is the source for this model: the same groups,
 // items, order, labels and superuser-only entry appear on the web page and in
 // the Expo client. Adapters map `onNavigate(item)` to a URL or an Expo route and
@@ -10,50 +11,50 @@ import { SettingsNavLink } from './SettingsNavLink';
 export const settingsNavigation = [
   {
     id: 'general',
-    title: 'General',
+    title: t('General'),
     items: [
-      { id: 'account', label: 'Account', page: 'settingsAccount', icon: 'person' },
-      { id: 'preferences', label: 'Preferences', page: 'settingsPreferences', icon: 'vertical-sliders' },
-      { id: 'notifications', label: 'Notifications', page: 'settingsNotifications', icon: 'bell' },
+      { id: 'account', label: t('Account'), page: 'settingsAccount', icon: 'person' },
+      { id: 'preferences', label: t('Preferences'), page: 'settingsPreferences', icon: 'vertical-sliders' },
+      { id: 'notifications', label: t('Notifications'), page: 'settingsNotifications', icon: 'bell' },
     ],
   },
   {
     id: 'display',
-    title: 'Display',
+    title: t('Display'),
     items: [
-      { id: 'appearance', label: 'Appearance', page: 'settingsAppearance', icon: 'sun' },
-      { id: 'cards', label: 'Media Cards', page: 'settingsCards', icon: 'grid' },
-      { id: 'sidebar', label: 'Sidebar', page: 'settingsSidebar', icon: 'sidebar', availability: 'server' },
-      { id: 'home', label: 'Home Screen', page: 'settingsHome', icon: 'house' },
+      { id: 'appearance', label: t('Appearance'), page: 'settingsAppearance', icon: 'sun' },
+      { id: 'cards', label: t('Media Cards'), page: 'settingsCards', icon: 'grid' },
+      { id: 'sidebar', label: t('Sidebar'), page: 'settingsSidebar', icon: 'sidebar', availability: 'server' },
+      { id: 'home', label: t('Home Screen'), page: 'settingsHome', icon: 'house' },
     ],
   },
   {
     id: 'providers-data',
-    title: 'Providers & Data',
+    title: t('Providers & Data'),
     items: [
-      { id: 'providers', label: 'Providers', page: 'providers', icon: 'database' },
-      { id: 'activity', label: 'Activity', page: 'providerActivity', icon: 'clock', availability: 'server' },
-      { id: 'data', label: 'Data Management', page: 'settingsData', icon: 'database' },
-      { id: 'access', label: 'Access & Tokens', page: 'settingsAccess', icon: 'padlock' },
+      { id: 'providers', label: t('Providers'), page: 'providers', icon: 'database' },
+      { id: 'activity', label: t('Activity'), page: 'providerActivity', icon: 'clock', availability: 'server' },
+      { id: 'data', label: t('Data Management'), page: 'settingsData', icon: 'database' },
+      { id: 'access', label: t('Access & Tokens'), page: 'settingsAccess', icon: 'padlock' },
     ],
   },
   {
     id: 'system',
-    title: 'System',
+    title: t('System'),
     items: [
-      { id: 'advanced', label: 'Advanced', page: 'settingsAdvanced', icon: 'shield-alert' },
-      { id: 'users', label: 'Users', page: 'settingsUsers', icon: 'persons', permission: 'superuser' },
-      { id: 'about', label: 'About', page: 'settingsAbout', icon: 'info' },
+      { id: 'advanced', label: t('Advanced'), page: 'settingsAdvanced', icon: 'shield-alert' },
+      { id: 'users', label: t('Users'), page: 'settingsUsers', icon: 'persons', permission: 'superuser' },
+      { id: 'about', label: t('About'), page: 'settingsAbout', icon: 'info' },
     ],
   },
 ];
 
 export const settingsLabels = {
-  title: 'Settings',
-  subtitle: 'Configure your account and preferences',
-  menu: 'Menu',
-  serverOnly: 'Server only',
-  current: 'Current page',
+  title: t('Settings'),
+  subtitle: t('Configure your account and preferences'),
+  menu: t('Menu'),
+  serverOnly: t('Server only'),
+  current: t('Current page'),
 };
 
 function canSee(item, permissions) {

@@ -12,6 +12,7 @@ from django.http import HttpRequest, JsonResponse
 from django.middleware.csrf import get_token
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils.translation import gettext
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_POST
 
@@ -243,24 +244,24 @@ def oauth_device(request: HttpRequest):
     }
 
     if user_code and authorization is None:
-        context["error"] = "That device code is not valid."
+        context["error"] = gettext("That device code is not valid.")
     elif authorization is not None and authorization.is_expired:
-        context["error"] = "That device code has expired."
+        context["error"] = gettext("That device code has expired.")
     elif authorization is not None and not authorization.client.is_active:
-        context["error"] = "That application registration has been revoked."
+        context["error"] = gettext("That application registration has been revoked.")
     elif authorization is not None and authorization.consumed_at is not None:
-        context["error"] = "That device code has already been used."
+        context["error"] = gettext("That device code has already been used.")
     elif request.method == "POST" and authorization is not None:
         action = request.POST.get("action")
         try:
             if action == "approve":
                 authorization.approve(request.user)
-                context["success"] = "Application authorised."
+                context["success"] = gettext("Application authorised.")
             elif action == "deny":
                 authorization.deny(request.user)
-                context["success"] = "Application denied."
+                context["success"] = gettext("Application denied.")
             else:
-                context["error"] = "Choose whether to approve or deny this application."
+                context["error"] = gettext("Choose whether to approve or deny this application.")
         except ValueError as exc:
             context["error"] = str(exc)
 

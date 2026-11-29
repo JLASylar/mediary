@@ -5,6 +5,8 @@ import { DateTimePicker } from './DateTimePicker';
 import { FormError, FormField, FormStatus } from './MediaCardFormControls';
 import { SelectField } from './SelectField';
 import { valueFromDate } from './dateTime';
+import { translateLabels } from './labelText';
+import { t } from './i18n';
 
 const DEFAULT_PALETTE = {
   text: '#fafafa',
@@ -141,7 +143,7 @@ export function BulkEpisodeForm({
   onChange,
   onSubmit,
 }) {
-  const labels = { ...DEFAULT_LABELS, ...(suppliedLabels || {}) };
+  const labels = { ...translateLabels(DEFAULT_LABELS), ...(suppliedLabels || {}) };
   const palette = { ...DEFAULT_PALETTE, ...(suppliedPalette || {}) };
   const { width } = useWindowDimensions();
   const wide = width >= 720;
@@ -220,7 +222,7 @@ export function BulkEpisodeForm({
     const name = side === 'first' ? 'start_date' : 'end_date';
     const suggestion = selectedEpisode(side)?.air_date || '';
     const quickActions = [
-      { id: 'just-finished', label: labels.justFinished || 'Just Finished' },
+      { id: 'just-finished', label: labels.justFinished || t('Just Finished') },
     ];
     if (domain.dateShortcutLabel) {
       quickActions.push({

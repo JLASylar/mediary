@@ -311,7 +311,7 @@ def retry_startup_check(request: HttpRequest) -> HttpResponse:
     """
     messages.info(
         request,
-        "Floppy has already resumed; the startup check no longer needs a retry.",
+        _("Floppy has already resumed; the startup check no longer needs a retry."),
     )
     return redirect(_safe_return_url(request))
 
@@ -343,7 +343,7 @@ def csrf_failure(
         else:
             messages.info(
                 request,
-                "That action needed a quick refresh - please try again.",
+                _("That action needed a quick refresh - please try again."),
             )
             return redirect(return_url)
 

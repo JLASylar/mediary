@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Spinner } from '../Spinner';
+import { translateLabels } from '../labelText';
 
 /** Bounded, keyboard-focusable activity list. Mirrors the legacy provider
  * activity rows (title/meta, summary, status) while accepting either explicit
@@ -54,7 +55,7 @@ export function ActivityList({
   error = null,
 }) {
   const palette = { ...defaultPalette, ...paletteOverrides };
-  const copy = { ...defaultLabels, empty: emptyLabel || defaultLabels.empty };
+  const copy = { ...translateLabels(defaultLabels), ...(emptyLabel ? { empty: emptyLabel } : {}) };
   const rows = (items || []).map(normalizeItem);
   const hasRows = rows.length > 0 || (children !== undefined && children !== null);
   return <ScrollView

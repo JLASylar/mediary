@@ -1,6 +1,7 @@
 {% load i18n %}
 {% load app_tags %}
 {% load user_tags %}
+{% load detail_i18n_tags %}
 {% detail_layout_family media_type as detail_family %}
 {% detail_promoted_facts media_type media.details as detail_promotion %}
 {% if detail_promotion.fields %}
@@ -18,17 +19,17 @@
               {% elif fact.key == "episodes" %}
                 {% blocktranslate trimmed count count=fact.value %}{{ count }} episode{% plural %}{{ count }} episodes{% endblocktranslate %}
               {% elif fact.key == "status" or fact.key == "format" %}
-                {% translate fact.value %}
+                {{ fact.value|detail_value:fact.key }}
               {% elif fact.key == "locale" %}
-                {% if fact.value.languages %}{% if fact.value.languages|is_list %}{% for item in fact.value.languages %}{% if not forloop.first %}, {% endif %}{{ item|translate_detail_value }}{% endfor %}{% else %}{{ fact.value.languages|translate_detail_value }}{% endif %}{% endif %}{% if fact.value.languages and fact.value.country %} ({% endif %}{% if fact.value.country %}{% if fact.value.country|is_list %}{% for item in fact.value.country %}{% if not forloop.first %}, {% endif %}{{ item|country_code|translate_detail_value }}{% endfor %}{% else %}{{ fact.value.country|country_code|translate_detail_value }}{% endif %}{% if fact.value.languages %}){% endif %}{% endif %}
+                {% if fact.value.languages %}{% if fact.value.languages|is_list %}{% for item in fact.value.languages %}{% if not forloop.first %}, {% endif %}{{ item|localize_language }}{% endfor %}{% else %}{{ fact.value.languages|localize_language }}{% endif %}{% endif %}{% if fact.value.languages and fact.value.country %} ({% endif %}{% if fact.value.country %}{% if fact.value.country|is_list %}{% for item in fact.value.country %}{% if not forloop.first %}, {% endif %}{{ item|promoted_country }}{% endfor %}{% else %}{{ fact.value.country|promoted_country }}{% endif %}{% if fact.value.languages %}){% endif %}{% endif %}
               {% elif fact.key == "country" or fact.key == "languages" %}
-                {% if fact.value|is_list %}{% for item in fact.value %}{% if not forloop.first %}, {% endif %}{{ item|translate_detail_value }}{% endfor %}{% else %}{{ fact.value|translate_detail_value }}{% endif %}
+                {% if fact.value|is_list %}{% for item in fact.value %}{% if not forloop.first %}, {% endif %}{{ item|detail_value:fact.key }}{% endfor %}{% else %}{{ fact.value|detail_value:fact.key }}{% endif %}
               {% elif fact.value|is_list %}
                 {% for item in fact.value %}{% if not forloop.first %}, {% endif %}{{ item }}{% endfor %}
               {% elif fact.key == "total_runtime" and media_type == MediaTypes.TV.value %}
-                {{ fact.value }}{% if media.details.episodes %}<span class="detail-promoted-fact__runtime-separator text-[var(--color-text-muted)] mx-1">·</span><br class="detail-promoted-fact__compact-break hidden">{% blocktranslate trimmed with count=media.details.episodes count count=media.details.episodes|safe_count %}{{ count }} episode{% plural %}{{ count }} episodes{% endblocktranslate %}{% endif %}
+                {{ fact.value|localize_duration }}{% if media.details.episodes %}<span class="detail-promoted-fact__runtime-separator text-[var(--color-text-muted)] mx-1">·</span><br class="detail-promoted-fact__compact-break hidden">{% blocktranslate trimmed with count=media.details.episodes count count=media.details.episodes|safe_count %}{{ count }} episode{% plural %}{{ count }} episodes{% endblocktranslate %}{% endif %}
               {% else %}
-                {{ fact.value }}
+                {{ fact.value|detail_value:fact.key }}
               {% endif %}
             </span>
           </div>

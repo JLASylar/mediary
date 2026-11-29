@@ -9,6 +9,7 @@ import { RatingSheet } from './RatingSheet';
 import {
   CRITERION_PREFIX, criterionStep, formatResult, groupByTier, isFilled, overallSummary,
 } from './ratingScaleModel';
+import { translateLabels } from './labelText';
 
 const DEFAULT_LABELS = {
   title: 'Rating',
@@ -58,7 +59,7 @@ export function RatingScaleButton({
 export function RatingCriteriaSheet({
   open, scale, values, onChange, onClose, onCancel, palette, labels: suppliedLabels, renderWheel, subtitle,
 }) {
-  const labels = { ...DEFAULT_LABELS, ...suppliedLabels };
+  const labels = { ...translateLabels(DEFAULT_LABELS), ...suppliedLabels };
   const [openRow, setOpenRow] = useState(null);
   const inline = useInlineNumbers();
   if (!scale) return null;

@@ -5,6 +5,7 @@
 {% load humanize %}
 {% load static %}
 {% load mediary_douban %}
+{% load detail_i18n_tags %}
 {% douban_score match_item as douban_score %}
 {# Score chips #}
 {% if douban_score or media.score_count is not None or trakt_score or imdb_score or mal_score or opencritic_score or rt_extras_url or user_medias and current_instance and not public_view|default:False and user.ratings_enabled %}
@@ -209,7 +210,7 @@
           <span class="text-[12px] text-[var(--color-text-muted)] sm:text-sm">|</span>
           <span class="truncate text-[12px] text-[var(--color-text-secondary)] sm:text-sm">
             {% if opencritic_score.tier %}
-              {{ opencritic_score.tier }}
+              {{ opencritic_score.tier|critic_tier }}
             {% else %}
               {% blocktranslate trimmed with value_1=opencritic_score.percent_recommended %}{{ value_1 }}% recommend{% endblocktranslate %}
             {% endif %}

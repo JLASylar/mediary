@@ -23,7 +23,7 @@ from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 from django.views.decorators.http import require_POST
 
-from app import cache_utils, helpers, history_cache
+from app import cache_utils, helpers, history_cache, media_verbs
 from app.bulk_actions import build_bulk_action_data
 from app.columns import (
     resolve_column_config,
@@ -267,10 +267,7 @@ def _build_game_groups(entries, group_by, *, sort_key, direction):
         )
         status_labels = []
         for status, count in group["status_counts"].items():
-            try:
-                label = str(Status(status).label)
-            except ValueError:
-                label = status
+            label = str(media_verbs.status_label(status, MediaTypes.GAME.value))
             status_labels.append(f"{label} ({count})")
         group["status_label"] = ", ".join(status_labels)
         group["average_score"] = (
@@ -1727,7 +1724,11 @@ def media_list(request, media_type):
     else:
         status_filter = persisted_status_filter
 
-    status_choices = list(MediaStatusChoices.choices)
+    # Worded for this page's media type (a game is played, a book is read).
+    status_choices = [
+        (value, label if value == MediaStatusChoices.ALL else media_verbs.status_label(value, route_media_type))
+        for value, label in MediaStatusChoices.choices
+    ]
     if supports_untracked_status_filter:
         status_choices.insert(1, (MEDIA_LIST_NO_STATUS, MEDIA_LIST_NO_STATUS_LABEL))
 

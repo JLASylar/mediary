@@ -33,6 +33,7 @@ import {
   weekdayLabels,
   yearPage,
 } from './dateTime';
+import { translateLabels } from './labelText';
 
 const DEFAULT_LABELS = {
   field: '',
@@ -205,7 +206,7 @@ export function DateTimePicker({
   panelTestID = 'date-time-panel',
   testID,
 }) {
-  const labels = useMemo(() => ({ ...DEFAULT_LABELS, ...suppliedLabels }), [suppliedLabels]);
+  const labels = useMemo(() => ({ ...translateLabels(DEFAULT_LABELS), ...suppliedLabels }), [suppliedLabels]);
   const palette = useMemo(() => ({ ...DEFAULT_PALETTE, ...suppliedPalette }), [suppliedPalette]);
   const today = useNow(now);
   const { width, height } = useWindowDimensions();

@@ -13,6 +13,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 
 import app.helpers
+from app import media_verbs
 from app.artwork_sizes import card_image_url
 from app.icon_specs import file_icon, type_icon
 from app.models import MediaTypes, Status
@@ -164,6 +165,15 @@ def _progress_bar(ctx, media_type):
     }
 
 
+def _card_text(text):
+    """Return card text with any English duration ("1h 44min") in the active language.
+
+    The formatters and the history cache keep durations in English because they
+    are stored, compared and parsed back; a card only shows them.
+    """
+    return media_verbs.display_text(text)
+
+
 def _plays(count):
     return ngettext("• %(count)d play", "• %(count)d plays", count) % {"count": count}
 
@@ -224,9 +234,9 @@ def _progress_text(ctx, media_type):
             return _plays(app_tags.safe_count(repeats))
         return ""
     if aggregated:
-        return f"• {fmt_agg_}"
+        return f"• {_card_text(fmt_agg_)}"
     if _safe(media, "progress"):
-        return f"• {fmt_progress_}"
+        return f"• {_card_text(fmt_progress_)}"
     return ""
 
 
@@ -242,7 +252,7 @@ def _subtitle_lines(ctx, media_type):
                 "clamp": True,
                 "dormant": bool(line.get("dormant")),
                 "parts": [
-                    {"text": part["text"], **({"score": True} if part.get("score") else {})}
+                    {"text": _card_text(part["text"]), **({"score": True} if part.get("score") else {})}
                     for part in line["parts"]
                 ],
             }
@@ -353,7 +363,7 @@ def _item_lines_by_precedence(ctx, media_type):
                 "clamp": True,
                 "dormant": bool(line.get("dormant")),
                 "parts": [
-                    {"text": part["text"], **({"score": True} if part.get("score") else {})}
+                    {"text": _card_text(part["text"]), **({"score": True} if part.get("score") else {})}
                     for part in line["parts"]
                 ],
             }
@@ -392,7 +402,7 @@ def _corner_chips(ctx, media_type):
     credit = ctx.get("credit")
     runtime = _safe(credit, "watched_person_runtime_display") if credit else None
     if runtime:
-        chips.append({"kind": "runtime", "text": runtime})
+        chips.append({"kind": "runtime", "text": _card_text(runtime)})
     if (
         media_type == MediaTypes.SEASON.value
         and _safe(item, "provider_metadata_status") == "local_only_missing_season"
@@ -550,7 +560,7 @@ def _history_info_parts(entry, media_type, history_mode, user):
     progress = _safe(entry, "progress_display")
     if progress and media_type in {MediaTypes.GAME.value, MediaTypes.BOARDGAME.value}:
         return [
-            {"text": progress, "link": True},
+            {"text": _card_text(progress), "link": True},
             {"text": _safe(entry, "date_range_display"), "muted": True},
         ]
     if media_type in {MediaTypes.MOVIE.value, MediaTypes.PODCAST.value}:
@@ -606,12 +616,12 @@ def history_card_model(entry, card_class, history_mode, user, request=None):
         chip = {
             "kind": "status-native",
             "status": value,
-            "label": _("Status: %(value_1)s") % {"value_1": _(value)},
+            "label": _("Status: %(value_1)s") % {"value_1": media_verbs.status_label(value, media_type)},
             "colorClass": app_tags.status_color(value),
         }
     corner = []
     if _safe(entry, "runtime_display"):
-        corner.append({"kind": "runtime-top", "text": entry["runtime_display"] if isinstance(entry, dict) else entry.runtime_display})
+        corner.append({"kind": "runtime-top", "text": _card_text(entry["runtime_display"] if isinstance(entry, dict) else entry.runtime_display)})
     score = _safe(entry, "score")
     score_text = None
     if shows_score(user, media_type) and score is not None:
@@ -629,7 +639,7 @@ def history_card_model(entry, card_class, history_mode, user, request=None):
             "clamp": True,
             "dormant": bool(line.get("dormant")),
             "parts": [
-                {"text": part["text"], **({"score": True} if part.get("score") else {})}
+                {"text": _card_text(part["text"]), **({"score": True} if part.get("score") else {})}
                 for part in line["parts"]
             ],
         }
@@ -672,7 +682,7 @@ def row_card_model(item, media, title, matched_title, user, request=None):
             "clamp": True,
             "dormant": bool(line.get("dormant")),
             "parts": [
-                {"text": part["text"], **({"score": True} if part.get("score") else {})}
+                {"text": _card_text(part["text"]), **({"score": True} if part.get("score") else {})}
                 for part in line["parts"]
             ],
         }
@@ -1102,8 +1112,8 @@ def progress_changer_model(media, csrf_token=""):
         value = app.helpers.minutes_to_hhmm(total)
     formatted_max = getattr(media, "formatted_max_progress", None) or str(max_progress)
     return {
-        "value": str(value),
-        "max": str(formatted_max) if max_progress else None,
+        "value": _card_text(str(value)),
+        "max": _card_text(str(formatted_max)) if max_progress else None,
         "unit": str(unit),
         "showMax": bool(max_progress) and show_units,
         "canDecrease": progress != 0,
@@ -1250,7 +1260,7 @@ def filmography_card_model(entry, user, source=None):
         image = ""
     corner = []
     if entry.get("watched_person_runtime_display"):
-        corner.append({"kind": "runtime-top", "text": entry["watched_person_runtime_display"]})
+        corner.append({"kind": "runtime-top", "text": _card_text(entry["watched_person_runtime_display"])})
     elif entry.get("vote_average"):
         corner.append({"kind": "runtime-top", "text": f"★ {entry['vote_average']:.1f}"})
     lines = []
@@ -1260,7 +1270,7 @@ def filmography_card_model(entry, user, source=None):
                 "clamp": True,
                 "dormant": bool(line.get("dormant")),
                 "parts": [
-                    {"text": part["text"], **({"score": True} if part.get("score") else {})}
+                    {"text": _card_text(part["text"]), **({"score": True} if part.get("score") else {})}
                     for part in line["parts"]
                 ],
             }
@@ -1310,7 +1320,7 @@ def music_tracker_card_model(kind, tracker, user, request=None):
     chip = {
         "kind": "status-native",
         "status": status,
-        "label": _("Status: %(value_1)s") % {"value_1": _(status)},
+        "label": _("Status: %(value_1)s") % {"value_1": media_verbs.status_label(status, MediaTypes.MUSIC.value)},
         "colorClass": app_tags.status_color(status),
     } if status else None
     label = rating_label(user, MediaTypes.MUSIC.value, tracker.score)
@@ -1365,7 +1375,7 @@ def music_tracker_card_model(kind, tracker, user, request=None):
                 "clamp": True,
                 "dormant": bool(line.get("dormant")),
                 "parts": [
-                    {"text": part["text"], **({"score": True} if part.get("score") else {})}
+                    {"text": _card_text(part["text"]), **({"score": True} if part.get("score") else {})}
                     for part in line["parts"]
                 ],
             }

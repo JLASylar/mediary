@@ -8,6 +8,7 @@ from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext
 from django.views.decorators.http import require_GET, require_POST
 
 from app import cache_utils
@@ -78,12 +79,12 @@ def update_entry_grouping(request, media_type: str):
     field_name = preference_field(media_type)
     if field_name is None:
         return HttpResponseBadRequest(
-            "This media type does not support separate entries."
+            gettext("This media type does not support separate entries.")
         )
 
     raw_value = request.POST.get("show_separate_entries")
     if raw_value not in _BOOLEAN_VALUES:
-        return HttpResponseBadRequest("Select a valid entry display setting.")
+        return HttpResponseBadRequest(gettext("Select a valid entry display setting."))
 
     enabled = _BOOLEAN_VALUES[raw_value]
     if getattr(request.user, field_name) != enabled:

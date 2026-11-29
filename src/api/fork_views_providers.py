@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from django.core.exceptions import PermissionDenied
 from django.http import QueryDict
 from django.urls import NoReverseMatch, Resolver404, resolve, reverse
+from django.utils.translation import gettext
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import views as drf_views
@@ -67,11 +68,11 @@ def _call(request, view, *args, post=None, method="POST"):
         return response
     status = response.status_code
     if status == HTTP.FORBIDDEN:
-        return Response({"detail": "Permission denied."}, status=status)
+        return Response({"detail": gettext("Permission denied.")}, status=status)
     if status == HTTP.NOT_FOUND:
-        return Response({"detail": "Not found."}, status=status)
+        return Response({"detail": gettext("Not found.")}, status=status)
     if status >= HTTP.BAD_REQUEST:
-        return Response({"detail": "Request failed."}, status=status)
+        return Response({"detail": gettext("Request failed.")}, status=status)
     return Response({"ok": True, "messages": []}, status=HTTP.OK)
 
 
@@ -102,7 +103,10 @@ def _catalog_item(slug):
 
 
 def _status(state):
-    return {"label": state["connection"], "tone": state["connection_tone"]}
+    from django.utils.translation import gettext as _
+
+    # provider_state() returns English msgids; translate for the request here.
+    return {"label": _(state["connection"]), "tone": state["connection_tone"]}
 
 
 # /api/v1/providers/
@@ -254,7 +258,7 @@ class ProviderDetailView(drf_views.APIView):
 
         item = _catalog_item(slug)
         if item is None:
-            return Response({"detail": "Unknown provider."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Unknown provider.")}, status=HTTP.NOT_FOUND)
         django_request = request._request
         django_request.provider_context_only = True
         context = provider_views.provider_detail(django_request, slug)
@@ -303,7 +307,7 @@ class ProviderFormView(drf_views.APIView):
         from users import provider_views
 
         if _catalog_item(slug) is None:
-            return Response({"detail": "Unknown provider."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Unknown provider.")}, status=HTTP.NOT_FOUND)
         body = _json_body(request)
         values = body.get("values") if isinstance(body.get("values"), dict) else {}
         django_request = request._request
@@ -315,7 +319,7 @@ class ProviderFormView(drf_views.APIView):
         context = provider_views.provider_detail(django_request, slug)
         form = (context.get("provider_forms") or {}).get(form_key)
         if form is None:
-            return Response({"detail": "Unknown form."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Unknown form.")}, status=HTTP.NOT_FOUND)
         post = {key: value for key, value in (form.get("hidden") or {}).items() if value is not None}
         for field in form["fields"]:
             name = field["name"]
@@ -328,7 +332,7 @@ class ProviderFormView(drf_views.APIView):
         try:
             match = resolve(urlsplit(form["action"]).path)
         except Resolver404:
-            return Response({"detail": "Unknown form."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Unknown form.")}, status=HTTP.BAD_REQUEST)
         denied = _demo_blocked(request, match.url_name)
         if denied:
             return denied
@@ -364,11 +368,11 @@ def _upload_bytes(body):
     encoded = body.get("contentBase64")
     if isinstance(encoded, str) and encoded:
         if len(encoded) > MAX_FILE_IMPORT_BYTES * 4 // 3 + 8:
-            return None, Response({"detail": "This file is too large to import."}, status=HTTP.REQUEST_ENTITY_TOO_LARGE)
+            return None, Response({"detail": gettext("This file is too large to import.")}, status=HTTP.REQUEST_ENTITY_TOO_LARGE)
         try:
             return base64.b64decode(encoded, validate=True), None
         except (binascii.Error, ValueError):
-            return None, Response({"detail": "The file could not be read."}, status=HTTP.BAD_REQUEST)
+            return None, Response({"detail": gettext("The file could not be read.")}, status=HTTP.BAD_REQUEST)
     text = body.get("content")
     if isinstance(text, str) and text.strip():
         return text.encode("utf-8"), None
@@ -380,17 +384,17 @@ def _upload_error(name, data, service, label):
     allowed = FILE_IMPORT_EXTENSIONS.get(service, (".csv",))
     lowered = str(name or "").lower()
     if not data:
-        return Response({"detail": f"Choose a {label} file to import."}, status=HTTP.BAD_REQUEST)
+        return Response({"detail": gettext("Choose a %(name)s file to import.") % {"name": label}}, status=HTTP.BAD_REQUEST)
     if len(data) > MAX_FILE_IMPORT_BYTES:
-        return Response({"detail": "This file is too large to import."}, status=HTTP.REQUEST_ENTITY_TOO_LARGE)
+        return Response({"detail": gettext("This file is too large to import.")}, status=HTTP.REQUEST_ENTITY_TOO_LARGE)
     if not lowered.endswith(allowed):
         kinds = ", ".join(allowed)
-        return Response({"detail": f"Choose a {kinds} file."}, status=HTTP.UNSUPPORTED_MEDIA_TYPE)
+        return Response({"detail": gettext("Choose a %(kinds)s file.") % {"kinds": kinds}}, status=HTTP.UNSUPPORTED_MEDIA_TYPE)
     if lowered.endswith(".zip"):
         if not data.startswith(b"PK\x03\x04"):
-            return Response({"detail": "That file is not a valid zip."}, status=HTTP.UNSUPPORTED_MEDIA_TYPE)
+            return Response({"detail": gettext("That file is not a valid zip.")}, status=HTTP.UNSUPPORTED_MEDIA_TYPE)
     elif b"\x00" in data[:4096]:
-        return Response({"detail": "That file is not a text file."}, status=HTTP.UNSUPPORTED_MEDIA_TYPE)
+        return Response({"detail": gettext("That file is not a text file.")}, status=HTTP.UNSUPPORTED_MEDIA_TYPE)
     return None
 
 
@@ -408,19 +412,19 @@ def _jellyfin_playback_reporting_upload(request):
     from integrations.views import JELLYFIN_PLAYBACK_REPORTING_MAX_UPLOAD_BYTES
 
     if request.user.is_demo:
-        return Response({"detail": "This section is view-only for demo accounts."}, status=HTTP.FORBIDDEN)
+        return Response({"detail": gettext("This section is view-only for demo accounts.")}, status=HTTP.FORBIDDEN)
     body = _json_body(request)
     accounts = request.user.jellyfin_accounts
     try:
         account = accounts.get(pk=int(body.get("accountId")))
     except (TypeError, ValueError, accounts.model.DoesNotExist):
-        return Response({"detail": "Choose which Jellyfin connection to import into."}, status=HTTP.BAD_REQUEST)
+        return Response({"detail": gettext("Choose which Jellyfin connection to import into.")}, status=HTTP.BAD_REQUEST)
     name = str(body.get("name") or "playback_reporting.tsv")
     data, failure = _upload_bytes(body)
     if failure is not None:
         return failure
     if len(data) > JELLYFIN_PLAYBACK_REPORTING_MAX_UPLOAD_BYTES:
-        return Response({"detail": "The Playback Reporting export is larger than 50 MB."}, status=HTTP.REQUEST_ENTITY_TOO_LARGE)
+        return Response({"detail": gettext("The Playback Reporting export is larger than 50 MB.")}, status=HTTP.REQUEST_ENTITY_TOO_LARGE)
     failure = _upload_error(name, data, "jellyfin-playback-reporting", "Playback Reporting export")
     if failure is not None:
         return failure
@@ -474,12 +478,12 @@ class ProviderFileImportView(drf_views.APIView):
             return _jellyfin_playback_reporting_upload(request)
         service = FILE_IMPORT_SERVICES.get(slug, slug)
         if service not in _FILE_IMPORTS:
-            return Response({"detail": "This provider has no file import."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("This provider has no file import.")}, status=HTTP.NOT_FOUND)
         if request.user.is_demo:
-            return Response({"detail": "This section is view-only for demo accounts."}, status=HTTP.FORBIDDEN)
+            return Response({"detail": gettext("This section is view-only for demo accounts.")}, status=HTTP.FORBIDDEN)
         mode = _resolve_mode(request)
         if mode is None:
-            return Response({"detail": "Invalid mode."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Invalid mode.")}, status=HTTP.BAD_REQUEST)
         body = _json_body(request)
         name = str(body.get("name") or f"{slug}.csv")
         if slug == "trakt" and name.lower().endswith(".csv"):
@@ -530,12 +534,12 @@ class ProviderConnectView(drf_views.APIView):
         """Body: the provider's connection fields (see `connection.account.fields`)."""
         if slug in BROWSER_HANDOFF:
             return Response(
-                {"detail": "Finish connecting in the browser.", "handoff": True},
+                {"detail": gettext("Finish connecting in the browser."), "handoff": True},
                 status=HTTP.CONFLICT,
             )
         view = _action_view(slug, "connect")
         if view is None:
-            return Response({"detail": "This provider has no account form."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("This provider has no account form.")}, status=HTTP.NOT_FOUND)
         denied = _demo_blocked(request, f"{slug}_connect")
         if denied:
             return denied
@@ -559,7 +563,7 @@ class ProviderMetadataActionView(drf_views.APIView):
         from users import views as user_views
 
         if _catalog_item(slug) is None:
-            return Response({"detail": "Unknown provider."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Unknown provider.")}, status=HTTP.NOT_FOUND)
         body = _json_body(request)
         action = body.get("action")
         key = str(body.get("key") or "")
@@ -574,7 +578,7 @@ class ProviderMetadataActionView(drf_views.APIView):
         if action == "move":
             view = {"tv": user_views.convert_tv_library, "anime": user_views.convert_anime_library}.get(key)
             if view is None:
-                return Response({"detail": "Nothing to move for this type."}, status=HTTP.BAD_REQUEST)
+                return Response({"detail": gettext("Nothing to move for this type.")}, status=HTTP.BAD_REQUEST)
             denied = _demo_blocked(request, view.__name__)
             return denied or _call(request, view, post={})
         if action == "proxy":
@@ -582,7 +586,7 @@ class ProviderMetadataActionView(drf_views.APIView):
             if denied:
                 return denied
             return _call(request, user_views.update_tmdb_proxy, post={"tmdb_proxy_url": body.get("proxyUrl") or ""})
-        return Response({"detail": "Unknown action."}, status=HTTP.BAD_REQUEST)
+        return Response({"detail": gettext("Unknown action.")}, status=HTTP.BAD_REQUEST)
 
 
 # /api/v1/providers/<slug>/disconnect/
@@ -594,7 +598,7 @@ class ProviderDisconnectView(drf_views.APIView):
         """Body: optional {"instance_id": n} for multi-instance providers."""
         view = _action_view(slug, "disconnect")
         if view is None:
-            return Response({"detail": "This provider has nothing to disconnect."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("This provider has nothing to disconnect.")}, status=HTTP.NOT_FOUND)
         return _call(request, view, post=_json_body(request))
 
 
@@ -646,7 +650,7 @@ class ProviderTestView(drf_views.APIView):
         )
 
         if slug not in TESTABLE:
-            return Response({"detail": "This provider cannot be tested here."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("This provider cannot be tested here.")}, status=HTTP.BAD_REQUEST)
         if slug == "jellyfin":
             rows = request.user.jellyfin_accounts.all()
             instance_id = _json_body(request).get("instance_id")
@@ -674,15 +678,15 @@ class ProviderTestView(drf_views.APIView):
             errors = (import_helpers.MediaImportError,)
         targets = [target for target in targets if target[0] is not None]
         if not targets:
-            return Response({"detail": "Connect this provider first."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Connect this provider first.")}, status=HTTP.NOT_FOUND)
         for account, client_class, auth_errors in targets:
             try:
                 client_class(account.base_url, import_helpers.decrypt(account.api_key)).healthcheck()
             except errors as error:
                 connection_health.record_failure(account, str(error), auth=isinstance(error, auth_errors))
-                return Response({"ok": False, "message": "The server rejected or could not answer the check."})
+                return Response({"ok": False, "message": gettext("The server rejected or could not answer the check.")})
             connection_health.record_success(account)
-        return Response({"ok": True, "message": "Connection is working."})
+        return Response({"ok": True, "message": gettext("Connection is working.")})
 
 
 # /api/v1/providers/<slug>/sync/
@@ -693,10 +697,10 @@ class ProviderSyncView(drf_views.APIView):
     def post(self, request, slug):
         """Body: optional {"instance_id": n} for multi-instance providers."""
         if slug not in SYNC_NOW:
-            return Response({"detail": "Sync now is not available for this provider."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Sync now is not available for this provider.")}, status=HTTP.BAD_REQUEST)
         view = _view_for(SYNC_ROUTES.get(slug, f"import_{slug}"))
         if view is None:
-            return Response({"detail": "Not found."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Not found.")}, status=HTTP.NOT_FOUND)
         # The web form posts the saved import preferences along with the click.
         post = {
             "mode": request.user.import_mode,
@@ -717,7 +721,7 @@ class ProviderImportView(drf_views.APIView):
         route = IMPORT_ROUTES.get(slug)
         view = _view_for(route) if route else None
         if view is None:
-            return Response({"detail": "Use the import endpoint for this provider."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Use the import endpoint for this provider.")}, status=HTTP.NOT_FOUND)
         body = _json_body(request)
         post = {
             "user": body.get("user") or body.get("username"),
@@ -736,7 +740,7 @@ class ProviderSchedulesView(drf_views.APIView):
     def get(self, request, slug):
         """List this provider's schedules."""
         if _catalog_item(slug) is None:
-            return Response({"detail": "Unknown provider."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Unknown provider.")}, status=HTTP.NOT_FOUND)
         return Response({"results": _clean(_schedule_rows(request.user, slug))})
 
     @extend_schema(request=OpenApiTypes.OBJECT, responses={200: OpenApiTypes.OBJECT})
@@ -747,7 +751,7 @@ class ProviderSchedulesView(drf_views.APIView):
         names = {row["task_name"] for row in _schedule_rows(request.user, slug)}
         task_name = _json_body(request).get("task_name")
         if task_name not in names:
-            return Response({"detail": "Import schedule not found."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Import schedule not found.")}, status=HTTP.NOT_FOUND)
         return _call(request, delete_import_schedule, post={"task_name": task_name})
 
 
@@ -916,7 +920,7 @@ class DeviceApprovalView(drf_views.APIView):
             elif action == "deny":
                 authorization.deny(request.user)
             else:
-                return Response({"detail": "Choose whether to approve or deny this application."}, status=HTTP.BAD_REQUEST)
+                return Response({"detail": gettext("Choose whether to approve or deny this application.")}, status=HTTP.BAD_REQUEST)
         except DeviceAuthorizationStateError as error:
             return Response({"detail": error.message}, status=HTTP.BAD_REQUEST)
         return Response({"ok": True, "action": action}, status=HTTP.OK)
@@ -990,7 +994,7 @@ class MetadataReviewReferenceView(drf_views.APIView):
 
         action = _json_body(request).get("action")
         if action not in {"ignored", "remove"}:
-            return Response({"detail": "Unknown match decision."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Unknown match decision.")}, status=HTTP.BAD_REQUEST)
         return _call(request, match_reference_status, reference_id, action)
 
 
@@ -1031,7 +1035,7 @@ class MetadataMatchCandidatesView(drf_views.APIView):
 
         source_item = _match_source(request, item_id)
         if source_item is None:
-            return Response({"detail": "Not found."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Not found.")}, status=HTTP.NOT_FOUND)
         provider, providers = _provider_choice(request, source_item)
         query = (request.query_params.get("q") or "").strip()
         candidates = []
@@ -1039,7 +1043,7 @@ class MetadataMatchCandidatesView(drf_views.APIView):
             try:
                 results = services.search(source_item.media_type, query, 1, source=provider, user=request.user)
             except services.ProviderAPIError as error:
-                return Response({"detail": f"Could not search {error.provider_label}."}, status=HTTP.BAD_GATEWAY)
+                return Response({"detail": gettext("Could not search %(name)s.") % {"name": error.provider_label}}, status=HTTP.BAD_GATEWAY)
             candidates = [
                 {
                     "media_id": row["media_id"],
@@ -1104,14 +1108,14 @@ class MetadataMatchPreviewView(drf_views.APIView):
 
         source_item = _match_source(request, item_id)
         if source_item is None:
-            return Response({"detail": "Not found."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Not found.")}, status=HTTP.NOT_FOUND)
         body = _json_body(request)
         provider, _providers = _provider_choice(request, source_item)
         query = str(body.get("q") or "").strip()
         try:
             results = services.search(source_item.media_type, query, 1, source=provider, user=request.user)
         except services.ProviderAPIError as error:
-            return Response({"detail": f"Could not search {error.provider_label}."}, status=HTTP.BAD_GATEWAY)
+            return Response({"detail": gettext("Could not search %(name)s.") % {"name": error.provider_label}}, status=HTTP.BAD_GATEWAY)
         chosen = next(
             (
                 row
@@ -1124,7 +1128,7 @@ class MetadataMatchPreviewView(drf_views.APIView):
             _match_destination_from_result(chosen["result"], source_item.media_type, provider) if chosen else None
         )
         if destination is None:
-            return Response({"detail": "Choose a valid same-type destination."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Choose a valid same-type destination.")}, status=HTTP.BAD_REQUEST)
         try:
             preview = preview_match_correction(request.user, source_item, destination)
             return Response(_preview_payload(request, source_item, preview), status=HTTP.OK)
@@ -1152,11 +1156,11 @@ class MetadataMatchApplyView(drf_views.APIView):
 
         source_item = _match_source(request, item_id)
         if source_item is None:
-            return Response({"detail": "Not found."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Not found.")}, status=HTTP.NOT_FOUND)
         body = _json_body(request)
         destination = Item.objects.filter(pk=body.get("destination_item_id")).first()
         if destination is None or not body.get("token"):
-            return Response({"detail": "Refresh the correction preview before applying."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Refresh the correction preview before applying.")}, status=HTTP.BAD_REQUEST)
         invalid, missing, stale = _correction_errors()
         try:
             preview = preview_match_correction(request.user, source_item, destination)
@@ -1181,5 +1185,5 @@ class MetadataMatchApplyView(drf_views.APIView):
         except (invalid, missing) as error:
             return Response({"detail": error.message}, status=HTTP.BAD_REQUEST)
         except PermissionDenied:
-            return Response({"detail": "Permission denied."}, status=HTTP.FORBIDDEN)
+            return Response({"detail": gettext("Permission denied.")}, status=HTTP.FORBIDDEN)
         return Response({"ok": True, "item": _item_row(corrected)}, status=HTTP.OK)

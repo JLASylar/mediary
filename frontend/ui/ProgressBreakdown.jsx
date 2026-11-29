@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ProgressBar, progressFallbackPalette } from './ProgressBar';
 import { Spinner } from './Spinner';
+import { translateLabels } from './labelText';
 
 const defaultLabels = {
   watched: 'Watched',
@@ -70,7 +71,7 @@ export function DisclosureChevron({ open, label, palette, onPress, size = 12 }) 
 
 export function ProgressBreakdown({ model, palette, status = 'ready', cancelling = false, onOpenSeason, onOpenEpisode, onCancelRewatch }) {
   const colors = { ...progressFallbackPalette, ...palette };
-  const labels = { ...defaultLabels, ...(model?.labels || {}) };
+  const labels = { ...translateLabels(defaultLabels), ...(model?.labels || {}) };
   const seasons = model?.seasons || [];
   const summary = model?.summary || {};
   const [open, setOpen] = useState(() => initialOpen(model, seasons));

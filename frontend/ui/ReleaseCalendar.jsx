@@ -18,6 +18,7 @@ import { normalizeCalendarStatuses, toggleCalendarStatus } from './calendarFilte
 import { cardTypography } from './cardTypography';
 import { CardRow } from './CardRow';
 import { t } from './i18n';
+import { translateLabels } from './labelText';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -170,8 +171,8 @@ export function ReleaseCalendar({
   const { width } = useWindowDimensions();
   const compact = mobile || width < 768;
   const colors = { ...DEFAULT_PALETTE, ...(palette || {}) };
-  const copy = { ...DEFAULT_LABELS, ...(labels || {}) };
-  const menuCopy = { ...MENU_LABELS, ...(menu?.labels || {}) };
+  const copy = { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
+  const menuCopy = { ...translateLabels(MENU_LABELS), ...(menu?.labels || {}) };
   const styles = useMemo(() => createStyles(colors, compact), [colors, compact]);
 
   const allTypes = useMemo(
@@ -499,10 +500,10 @@ export function ReleaseCalendar({
       <Text style={styles.regionNoticeText}>{regionNotice}</Text>
       {onOpenPreferences ? <Pressable
         accessibilityRole="link"
-        accessibilityLabel={copy.preferences || 'Preferences'}
+        accessibilityLabel={copy.preferences || t('Preferences')}
         onPress={onOpenPreferences}
         style={styles.regionNoticeLink}>
-        <Text style={styles.regionNoticeLinkText}>{copy.preferences || 'Preferences'}</Text>
+        <Text style={styles.regionNoticeLinkText}>{copy.preferences || t('Preferences')}</Text>
       </Pressable> : null}
     </View> : null}
     {!compact || !hideToolbarControls ? <View style={styles.toolbar}>

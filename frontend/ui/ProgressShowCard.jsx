@@ -5,6 +5,7 @@ import { MediaCard } from './MediaCard';
 import { COMPACT_CARD_WIDTH } from './mediaCardSizing';
 import { ProgressBar, progressFallbackPalette } from './ProgressBar';
 import { DisclosureChevron } from './ProgressBreakdown';
+import { translateLabels } from './labelText';
 
 const defaultLabels = {
   watched: 'watched',
@@ -45,7 +46,7 @@ export function ProgressShowCard({
   onToggleSeasons,
 }) {
   const colors = { ...progressFallbackPalette, ...palette };
-  const text = { ...defaultLabels, ...labels };
+  const text = { ...translateLabels(defaultLabels), ...labels };
   const [width, setWidth] = useState(0);
   const wide = width >= WIDE;
   const episode = row.next_episode_card;

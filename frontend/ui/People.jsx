@@ -18,6 +18,9 @@ import { Icon } from './Icon';
 import { MediaCard } from './MediaCard';
 import { actionIcons } from './actionIcons';
 import { creditCardModel, personCardModel } from './cardModels';
+import { localizeDuration } from './durationText';
+import { t } from './i18n';
+import { translateLabels } from './labelText';
 
 // Shared person, studio, credit, gallery and medium-extra presentation. Values
 // arrive already shaped by the server or feature adapter; these components
@@ -103,7 +106,7 @@ function mergePalette(palette) {
 }
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
 }
 
 function badgePalette(colors) {
@@ -433,7 +436,7 @@ export function MediumExtras({
     if (playedLabel) rows.push(<CollectionRow key="played" icon={actionIcons.play} label={copy.timePlayed} value={playedLabel} palette={colors} />);
     if (youtubeWatch) {
       const { pending } = youtubeWatch;
-      const watched = youtubeWatch.seconds ? youtubeWatch.hoursLabel
+      const watched = youtubeWatch.seconds ? localizeDuration(youtubeWatch.hoursLabel)
         : pending ? copy.youtubeCalculating : copy.youtubeTimeUnavailable;
       const channels = (youtubeWatch.channels || []).filter(channel => channel.seconds > 0)
         .map(channel => {
@@ -442,7 +445,7 @@ export function MediumExtras({
           const duration = minutes
             ? `${hours ? `${hours}h ` : ''}${minutes % 60}m`
             : `${channel.seconds}s`;
-          return { key: channel.name, label: channel.name, value: `${duration} · ${channel.percent}%` };
+          return { key: channel.name, label: channel.name, value: `${localizeDuration(duration)} · ${channel.percent}%` };
         });
       // The Collection Summary's disclosure: the total stays visible, the channel split opens inline.
       if (channels.length) {
@@ -466,7 +469,7 @@ export function MediumExtras({
       rows.push(<CollectionExpandRow key="beat" icon={actionIcons.alarmClock} label={copy.timeToBeat}
         summary={gameLengths.cards[0].value} items={items} palette={colors}
         // The source (HowLongToBeat) is an i button beside the label that opens its page.
-        info={gameLengths.sourceUrl && onOpenSource ? { label: gameLengths.sourceLabel || 'Source', onPress: () => onOpenSource(gameLengths.sourceUrl) } : undefined} />);
+        info={gameLengths.sourceUrl && onOpenSource ? { label: gameLengths.sourceLabel || t('Source'), onPress: () => onOpenSource(gameLengths.sourceUrl) } : undefined} />);
     } else if (gameLengths) {
       rows.push(<CollectionRow key="beat" icon={actionIcons.alarmClock} label={copy.timeToBeat} palette={colors} multiline
         value={gameLengths.pending ? copy.timeToBeatPending : copy.timeToBeatEmpty} />);

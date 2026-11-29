@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { TrackForm } from './TrackForm';
 import { parseTrackDurationMinutes } from './trackDuration';
+import { t } from './i18n';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -264,9 +265,9 @@ groupedContent={groupedContent}
 
   return <Modal visible={Boolean(open)} transparent animationType="fade" onRequestClose={onClose}>
     <View style={styles.root}>
-      <Pressable accessible={false} accessibilityLabel={labels.close || 'Close'} onPress={onClose}
+      <Pressable accessible={false} accessibilityLabel={labels.close || t('Close')} onPress={onClose}
         style={[StyleSheet.absoluteFill, { backgroundColor: palette.backdrop }]} />
-      <View accessibilityViewIsModal role="dialog" accessibilityLabel={model?.title || labels.title || 'Tracking'}
+      <View accessibilityViewIsModal role="dialog" accessibilityLabel={model?.title || labels.title || t('Tracking')}
         style={[styles.dialog, { maxWidth, maxHeight: height * 0.92 }]}>
         {form}
       </View>

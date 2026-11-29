@@ -26,7 +26,7 @@ from django.urls import reverse
 from django.utils.translation import gettext
 from django.views.decorators.http import require_GET, require_POST
 
-from app import helpers
+from app import helpers, media_verbs
 from app.columns import sanitize_column_prefs
 from app.db_retry import is_contention_error, is_lock_error
 from app.discover import tab_cache as discover_tab_cache
@@ -34,7 +34,7 @@ from app.library_query.adapters import (
     SMART_RULES_CURRENT_SEMANTICS,
     SMART_RULES_SEMANTICS_KEY,
 )
-from app.models import Item, MediaTypes, Sources, Status
+from app.models import Item, MediaTypes, Sources
 from app.providers import services
 from app.redis_diagnosis import queue_failure_message
 from app.services import metadata_resolution
@@ -173,7 +173,7 @@ def _build_share_view_name(media_type, normalized_rules):
 
     statuses = normalized_rules.get("status") or []
     if statuses:
-        parts.append(", ".join(Status(value).label for value in statuses))
+        parts.append(", ".join(str(media_verbs.status_label(value, media_type)) for value in statuses))
 
     sort_value = normalized_rules.get("sort")
     if sort_value:
@@ -237,7 +237,7 @@ def smart_rules_update(request, list_id):
     if not custom_list.user_can_edit(request.user):
         return HttpResponse(status=403)
     if not custom_list.is_smart:
-        return JsonResponse({"error": "This list is not a smart list."}, status=400)
+        return JsonResponse({"error": gettext("This list is not a smart list.")}, status=400)
 
     payload = request.POST
     content_type = request.headers.get("Content-Type", "")
@@ -629,7 +629,7 @@ def list_item_toggle(request):
     if not custom_list.user_can_edit(request.user):
         if as_json:
             return JsonResponse(
-                {"success": False, "error": "This list is read-only."},
+                {"success": False, "error": gettext("This list is read-only.")},
                 status=403,
             )
         return HttpResponse(status=403)
@@ -637,7 +637,7 @@ def list_item_toggle(request):
     if custom_list.is_smart:
         if as_json:
             return JsonResponse(
-                {"success": False, "error": "Smart lists cannot be edited directly."},
+                {"success": False, "error": gettext("Smart lists cannot be edited directly.")},
                 status=403,
             )
         return HttpResponse(status=403)
@@ -704,7 +704,7 @@ def bulk_list_add(request):
     item_ids = posted_item_ids(request.POST)
     if not item_ids:
         return JsonResponse(
-            {"success": False, "error": "At least one item is required."},
+            {"success": False, "error": gettext("At least one item is required.")},
             status=400,
         )
 
@@ -717,12 +717,12 @@ def bulk_list_add(request):
         raise Http404(msg)
     if not custom_list.user_can_edit(request.user):
         return JsonResponse(
-            {"success": False, "error": "This list is read-only."},
+            {"success": False, "error": gettext("This list is read-only.")},
             status=403,
         )
     if custom_list.is_smart:
         return JsonResponse(
-            {"success": False, "error": "Smart lists cannot be edited directly."},
+            {"success": False, "error": gettext("Smart lists cannot be edited directly.")},
             status=403,
         )
 

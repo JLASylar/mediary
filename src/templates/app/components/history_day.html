@@ -1,5 +1,6 @@
 
 {% load i18n %}
+{% load verb_tags %}
 {% load app_tags %}
 {% load ui_tags %}
 
@@ -22,7 +23,7 @@
         </p>
       {% else %}
         <p class="text-sm text-[var(--color-text-muted)]">
-          {% blocktranslate trimmed with value_1=day.entry_count value_3=day.total_runtime_display count count=day.entry_count %}{{ value_1 }} item &middot; {{ value_3 }}{% plural %}{{ value_1 }} items &middot; {{ value_3 }}{% endblocktranslate %}
+          {% blocktranslate trimmed with value_1=day.entry_count value_3=day.total_runtime_display|durations_local count count=day.entry_count %}{{ value_1 }} item &middot; {{ value_3 }}{% plural %}{{ value_1 }} items &middot; {{ value_3 }}{% endblocktranslate %}
         </p>
       {% endif %}
     </div>

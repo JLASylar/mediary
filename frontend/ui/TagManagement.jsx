@@ -167,8 +167,8 @@ export function TagIndex({
   query = '',
   palette,
   showControls = true,
-  emptyText = 'No tags yet. Add tags to items from their detail page to see them here.',
-  searchPlaceholder = 'Search tags...',
+  emptyText = t('No tags yet. Add tags to items from their detail page to see them here.'),
+  searchPlaceholder = t('Search tags...'),
   onQueryChange,
   onSortChange,
   onDelete,
@@ -186,7 +186,7 @@ export function TagIndex({
         onChangeText={onQueryChange}
         palette={colors} />
       <View style={styles.chipRow}>
-        {SORTS.map(option => <Chip
+        {SORTS.map(option => ({ ...option, label: t(option.label) })).map(option => <Chip
           key={option.value}
           label={option.label}
           palette={chipPalette(colors, sort === option.value)}
@@ -459,7 +459,7 @@ export function TagBulkDialog({
     </View> : null}
     <View style={styles.bulkBlock}>
       <Text style={[styles.bulkHeading, { color: colors.textMuted }]}>{t("Action")}</Text>
-      {[{ value: 'add', label: 'Add tag' }, { value: 'remove', label: 'Remove tag' }].map(option =>
+      {[{ value: 'add', label: t('Add tag') }, { value: 'remove', label: t('Remove tag') }].map(option =>
         <BulkOptionRow key={option.value} label={option.label} selected={action === option.value}
           palette={colors} onPress={() => onActionChange?.(option.value)} />)}
     </View>

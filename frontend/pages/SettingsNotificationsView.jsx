@@ -6,9 +6,10 @@ import {
 } from '../settings/NotificationSettings';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const settingsNotificationsCopy = {
-  title: 'Notifications',
-  copy: 'Configure how you want to receive notifications about your media.',
+  title: t('Notifications'),
+  copy: t('Configure how you want to receive notifications about your media.'),
 };
 
 // Release/premiere/digest preferences, the playback webhook and the excluded

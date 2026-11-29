@@ -40,87 +40,87 @@ const defaultButtonPalette = {
 
 const defaultLabels = {
   banner: {
-    updated: 'Floppy was updated to {tag}.',
-    whatsNew: "See what's new",
-    dismiss: 'Dismiss update notice',
+    updated: t('Floppy was updated to {tag}.'),
+    whatsNew: t('See what\'s new'),
+    dismiss: t('Dismiss update notice'),
   },
   overview: {
-    title: 'About Floppy',
-    description: 'Floppy is an open-source, self-hosted media tracker and personal diary. Track, rate, and organize movies, shows, video games, books, music, podcasts, anime, comics, and more in one unified library.',
-    support: 'Floppy is free and supported by',
-    supportLink: 'users like you',
+    title: t('About Floppy'),
+    description: t('Floppy is an open-source, self-hosted media tracker and personal diary. Track, rate, and organize movies, shows, video games, books, music, podcasts, anime, comics, and more in one unified library.'),
+    support: t('Floppy is free and supported by'),
+    supportLink: t('users like you'),
   },
   whatsNew: {
-    title: "What's new",
-    empty: 'Release notes could not be loaded from GitHub.',
-    loading: 'Loading release notes…',
-    noHighlights: 'See the release page for what changed.',
-    releasePage: 'Release page on GitHub',
-    allReleases: 'All releases on GitHub',
-    installed: 'Installed',
-    newer: 'Newer than yours',
-    releaseNotes: '{tag} release notes',
-    releasePageLabel: '{tag} release page on GitHub',
+    title: t('What\'s new'),
+    empty: t('Release notes could not be loaded from GitHub.'),
+    loading: t('Loading release notes…'),
+    noHighlights: t('See the release page for what changed.'),
+    releasePage: t('Release page on GitHub'),
+    allReleases: t('All releases on GitHub'),
+    installed: t('Installed'),
+    newer: t('Newer than yours'),
+    releaseNotes: t('{tag} release notes'),
+    releasePageLabel: t('{tag} release page on GitHub'),
   },
   install: {
-    title: 'Install Floppy',
-    intro: 'Floppy is an installable PWA. Add it to your Home Screen to launch it like an app directly from your browser.',
-    install: 'Install Floppy',
-    iosTitle: 'iOS and iPadOS',
+    title: t('Install Floppy'),
+    intro: t('Floppy is an installable PWA. Add it to your Home Screen to launch it like an app directly from your browser.'),
+    install: t('Install Floppy'),
+    iosTitle: t('iOS and iPadOS'),
     iosSteps: [
-      'Open this instance in Safari.',
-      'Tap the Share button.',
-      'Choose Add to Home Screen.',
-      'Turn on Open as Web App if it is shown, then tap Add.',
+      t('Open this instance in Safari.'),
+      t('Tap the Share button.'),
+      t('Choose Add to Home Screen.'),
+      t('Turn on Open as Web App if it is shown, then tap Add.'),
     ],
-    androidTitle: 'Android',
+    androidTitle: t('Android'),
     androidSteps: [
-      'Open this instance in Chrome.',
-      'Open the browser menu.',
-      'Choose Add to Home screen.',
-      "Confirm with Install, following your browser's wording.",
+      t('Open this instance in Chrome.'),
+      t('Open the browser menu.'),
+      t('Choose Add to Home screen.'),
+      t('Confirm with Install, following your browser\'s wording.'),
     ],
-    guidePrefix: 'Installing on a phone instead? The',
-    guideLink: 'installation guide',
-    guideSuffix: 'has the iOS and Android steps.',
-    noControl: 'No install control anywhere? Serve the instance over HTTPS and open it in a full browser rather than an in-app one. Tracking still needs a connection to your Floppy server.',
-    guideLabel: 'Installation guide',
-    installedStatus: 'Installing Floppy. Look for it alongside your other apps.',
-    dismissedStatus: 'Installation dismissed. You can still add Floppy using the steps below.',
-    failedStatus: 'Your browser could not open the install prompt. Use the steps below instead.',
-    unavailableStatus: 'The install prompt is not available right now. Use the steps below instead.',
-    installedBadge: 'Installed',
-    webBadge: 'Web install',
+    guidePrefix: t('Installing on a phone instead? The'),
+    guideLink: t('installation guide'),
+    guideSuffix: t('has the iOS and Android steps.'),
+    noControl: t('No install control anywhere? Serve the instance over HTTPS and open it in a full browser rather than an in-app one. Tracking still needs a connection to your Floppy server.'),
+    guideLabel: t('Installation guide'),
+    installedStatus: t('Installing Floppy. Look for it alongside your other apps.'),
+    dismissedStatus: t('Installation dismissed. You can still add Floppy using the steps below.'),
+    failedStatus: t('Your browser could not open the install prompt. Use the steps below instead.'),
+    unavailableStatus: t('The install prompt is not available right now. Use the steps below instead.'),
+    installedBadge: t('Installed'),
+    webBadge: t('Web install'),
   },
-  links: { open: 'Open' },
+  links: { open: t('Open') },
   resources: {
-    title: 'Project Resources',
-    columns: ['Resource', 'Purpose', 'Destination'],
+    title: t('Project Resources'),
+    columns: [t('Resource'), t('Purpose'), t('Destination')],
   },
   specs: {
-    title: 'Developer & API Specifications',
-    columns: ['Specification', 'Format / Standard', 'Actions'],
-    open: 'Open',
-    openDocs: 'Open Docs',
-    preview: 'Preview',
-    download: 'Download',
-    previewLabel: 'Preview {label}',
-    downloadLabel: 'Download {label}',
+    title: t('Developer & API Specifications'),
+    columns: [t('Specification'), t('Format / Standard'), t('Actions')],
+    open: t('Open'),
+    openDocs: t('Open Docs'),
+    preview: t('Preview'),
+    download: t('Download'),
+    previewLabel: t('Preview {label}'),
+    downloadLabel: t('Download {label}'),
   },
   attributions: {
-    title: 'Metadata & Attributions',
-    columns: ['Provider / Service', 'Supported Media', 'Attribution Link'],
-    open: 'Open',
+    title: t('Metadata & Attributions'),
+    columns: [t('Provider / Service'), t('Supported Media'), t('Attribution Link')],
+    open: t('Open'),
   },
   licenses: {
-    title: 'License & Legal',
-    columns: ['Subject', 'License / Terms', 'Details'],
-    open: 'Open',
+    title: t('License & Legal'),
+    columns: [t('Subject'), t('License / Terms'), t('Details')],
+    open: t('Open'),
   },
   version: {
-    version: 'Version:',
-    commit: 'Commit:',
-    unavailable: 'Unavailable',
+    version: t('Version:'),
+    commit: t('Commit:'),
+    unavailable: t('Unavailable'),
   },
 };
 
@@ -249,7 +249,7 @@ export function AboutOverviewCard({
     <Text style={[styles.bodyCopy, { color: colors.textSecondary }]}>{description || copy.description}</Text>
     <Text style={[styles.metaCopy, { color: colors.textMuted }]}>{copy.support}{' '}
       <InlineLink label={copy.supportLink} onPress={() => onOpenUrl?.(sponsorUrl)}
-        accessibilityLabel={`${copy.supportLink} (opens in a new tab)`} colors={colors} />.
+        accessibilityLabel={`${copy.supportLink} ${t('(opens in a new tab)')}`} colors={colors} />.
     </Text>
   </Section>;
 }
@@ -351,12 +351,12 @@ export function InstallCard({
     {showGuideNote ? <Text style={[styles.metaCopy, { color: colors.textMuted }]}>
       {copy.guidePrefix}{' '}
       <InlineLink label={copy.guideLink} onPress={() => onOpenUrl?.(guideUrl)}
-        accessibilityLabel={`${copy.guideLink} (opens in a new tab)`} colors={colors} />{' '}
+        accessibilityLabel={`${copy.guideLink} ${t('(opens in a new tab)')}`} colors={colors} />{' '}
       {copy.guideSuffix}
     </Text> : null}
     <Text style={[styles.metaCopy, { color: colors.textMuted }]}>{copy.noControl}{' '}
       <InlineLink label={copy.guideLabel} onPress={() => onOpenUrl?.(guideUrl)}
-        accessibilityLabel={`${copy.guideLabel} (opens in a new tab)`} colors={colors} />
+        accessibilityLabel={`${copy.guideLabel} ${t('(opens in a new tab)')}`} colors={colors} />
     </Text>
   </Section>;
 }
@@ -378,7 +378,7 @@ export function ProjectResourcesCard({ resources = [], onOpenUrl, palette = {}, 
       <Text style={[styles.rowMeta, { color: colors.textMuted }]}>{item.description}</Text>,
       <TableLink label={item.action || defaultLabels.links.open} url={item.url}
         onOpenUrl={onOpenUrl} colors={colors} icons={suppliedIcons}
-        accessibilityLabel={`${item.action || defaultLabels.links.open} (opens in a new tab)`} />,
+        accessibilityLabel={`${item.action || defaultLabels.links.open} ${t('(opens in a new tab)')}`} />,
     ],
   }));
   return <Section icon={suppliedIcons.externalLink} title={copy.title} colors={colors}>
@@ -457,7 +457,7 @@ export function DeveloperSpecsCard({ specs = [], onOpenUrl, onPreview, onDownloa
   </Section>;
 }
 
-export function AboutSpecificationPreview({ model, onClose, onRetry, onCopy, onDownload, copyLabel = 'Copy', copiedLabel = 'Copied!', palette = {}, buttonPalette = {} }) {
+export function AboutSpecificationPreview({ model, onClose, onRetry, onCopy, onDownload, copyLabel = t('Copy'), copiedLabel = t('Copied!'), palette = {}, buttonPalette = {} }) {
   const colors = useColors(palette);
   return <Modal transparent visible={Boolean(model)} animationType="fade" onRequestClose={onClose}>
     <View style={{ flex: 1, padding: 16, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.overlay }}>
@@ -494,7 +494,7 @@ export function AttributionsCard({ attributions = [], onOpenUrl, palette = {}, l
       <Text style={[styles.rowMeta, { color: colors.textMuted }]}>{item.media}</Text>,
       <TableLink label={item.action || copy.open} url={item.url} onOpenUrl={onOpenUrl}
         colors={colors} icons={suppliedIcons}
-        accessibilityLabel={`${item.action || copy.open} (opens in a new tab)`} />,
+        accessibilityLabel={`${item.action || copy.open} ${t('(opens in a new tab)')}`} />,
     ],
   }));
   return <Section icon={suppliedIcons.page} title={copy.title} colors={colors}>
@@ -515,7 +515,7 @@ export function LicenseCard({ licenses = [], onOpenUrl, palette = {}, labels = {
       <Text style={[styles.rowMeta, { color: colors.textMuted }]}>{item.terms}</Text>,
       <TableLink label={item.action || copy.open} url={item.url} onOpenUrl={onOpenUrl}
         colors={colors} icons={suppliedIcons}
-        accessibilityLabel={`${item.action || copy.open} (opens in a new tab)`} />,
+        accessibilityLabel={`${item.action || copy.open} ${t('(opens in a new tab)')}`} />,
     ],
   }));
   return <Section icon={suppliedIcons.page} title={copy.title} colors={colors}>

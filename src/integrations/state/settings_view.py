@@ -7,6 +7,8 @@ honour: showing only the first would tell someone a direction is on when
 nothing will ever travel down it.
 """
 
+from django.utils.translation import gettext, gettext_noop
+
 from integrations.models import (
     CAPABILITY_WATCHED_PUSH_PLAYED,
     CAPABILITY_WATCHED_PUSH_UNPLAYED,
@@ -19,17 +21,18 @@ from integrations.models import (
     SyncDirection,
 )
 
-# The four choices a connection offers, in the order they are shown.
+# The four choices a connection offers, in the order they are shown. Labels
+# here and below are English msgids; binding_rows() translates them per request.
 DIRECTION_OFF = "off"
 DIRECTION_INBOUND = "inbound"
 DIRECTION_OUTBOUND = "outbound"
 DIRECTION_BOTH = "both"
 
 DIRECTION_CHOICES = (
-    (DIRECTION_OFF, "Off"),
-    (DIRECTION_INBOUND, "Provider to Floppy"),
-    (DIRECTION_OUTBOUND, "Floppy to provider"),
-    (DIRECTION_BOTH, "Both"),
+    (DIRECTION_OFF, gettext_noop("Off")),
+    (DIRECTION_INBOUND, gettext_noop("Provider to Floppy")),
+    (DIRECTION_OUTBOUND, gettext_noop("Floppy to provider")),
+    (DIRECTION_BOTH, gettext_noop("Both")),
 )
 DIRECTION_LABELS = dict(DIRECTION_CHOICES)
 
@@ -44,11 +47,11 @@ OUTBOUND_CAPABILITIES = (
 )
 
 CAPABILITY_LABELS = {
-    CAPABILITY_WATCHED_READ: "Read watched state",
-    CAPABILITY_WATCHED_WRITE_PLAYED: "Accept 'watched' from the provider",
-    CAPABILITY_WATCHED_WRITE_UNPLAYED: "Accept 'unwatched' from the provider",
-    CAPABILITY_WATCHED_PUSH_PLAYED: "Send 'watched' to the provider",
-    CAPABILITY_WATCHED_PUSH_UNPLAYED: "Send 'unwatched' to the provider",
+    CAPABILITY_WATCHED_READ: gettext_noop("Read watched state"),
+    CAPABILITY_WATCHED_WRITE_PLAYED: gettext_noop("Accept 'watched' from the provider"),
+    CAPABILITY_WATCHED_WRITE_UNPLAYED: gettext_noop("Accept 'unwatched' from the provider"),
+    CAPABILITY_WATCHED_PUSH_PLAYED: gettext_noop("Send 'watched' to the provider"),
+    CAPABILITY_WATCHED_PUSH_UNPLAYED: gettext_noop("Send 'unwatched' to the provider"),
 }
 
 
@@ -100,7 +103,7 @@ def _capability_rows(approved, supported):
         rows.append(
             {
                 "code": capability,
-                "label": label,
+                "label": gettext(label),
                 "approved": capability in approved,
                 "supported": is_supported,
                 # An approved capability the adapter cannot honour is the case
@@ -136,8 +139,10 @@ def binding_rows(user):
                 "is_operational": binding.is_operational(),
                 "kill_switch": binding.kill_switch,
                 "direction": current_direction(binding),
-                "direction_label": DIRECTION_LABELS[current_direction(binding)],
-                "direction_choices": DIRECTION_CHOICES,
+                "direction_label": gettext(DIRECTION_LABELS[current_direction(binding)]),
+                "direction_choices": [
+                    (value, gettext(label)) for value, label in DIRECTION_CHOICES
+                ],
                 "capability_rows": _capability_rows(approved, supported),
                 "has_adapter": adapter is not None,
                 "can_write": bool(supported & set(OUTBOUND_CAPABILITIES)),

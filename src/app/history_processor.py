@@ -1,8 +1,8 @@
 from django.apps import apps
 from django.template.defaultfilters import pluralize
-from django.utils.translation import gettext
+from django.utils.translation import gettext, pgettext
 
-from app import config, helpers
+from app import config, helpers, media_verbs
 from app.models import MediaTypes, Status
 from app.templatetags import app_tags
 
@@ -251,11 +251,105 @@ def build_changes_list(changes, processed_entry):
     processed_entry["changes"].extend(changes["other_changes"])
 
 
+def _unit_text(media_type, count=None):
+    """Return the progress unit for a sentence: "episode", "chapters", or its translation."""
+    title = config.get_unit(media_type, short=False)
+    translated = pgettext("progress unit", title)
+    if translated != title:
+        return translated
+    return f"{title.lower()}{pluralize(count)}" if count is not None else title.lower()
+
+
+def _status_set_text(new_value, media_type):
+    """Describe a first status, worded for watching, playing, reading or listening."""
+    family = media_verbs.verb_family(media_type) or media_verbs.WATCH
+    texts = {
+        media_verbs.WATCH: {
+            Status.IN_PROGRESS.value: gettext("Marked as currently watching"),
+            Status.COMPLETED.value: gettext("Marked as finished watching"),
+            Status.PLANNING.value: gettext("Added to watching list"),
+            Status.PAUSED.value: gettext("Marked as paused watching"),
+        },
+        media_verbs.PLAY: {
+            Status.IN_PROGRESS.value: gettext("Marked as currently playing"),
+            Status.COMPLETED.value: gettext("Marked as finished playing"),
+            Status.PLANNING.value: gettext("Added to playing list"),
+            Status.PAUSED.value: gettext("Marked as paused playing"),
+        },
+        media_verbs.READ: {
+            Status.IN_PROGRESS.value: gettext("Marked as currently reading"),
+            Status.COMPLETED.value: gettext("Marked as finished reading"),
+            Status.PLANNING.value: gettext("Added to reading list"),
+            Status.PAUSED.value: gettext("Marked as paused reading"),
+        },
+        media_verbs.LISTEN: {
+            Status.IN_PROGRESS.value: gettext("Marked as currently listening"),
+            Status.COMPLETED.value: gettext("Marked as finished listening"),
+            Status.PLANNING.value: gettext("Added to listening list"),
+            Status.PAUSED.value: gettext("Marked as paused listening"),
+        },
+    }[family]
+    if new_value == Status.DROPPED.value:
+        return gettext("Marked as dropped")
+    return texts.get(new_value)
+
+
+def _status_change_text(old_value, new_value, media_type):
+    """Describe a status transition, worded for the media type."""
+    family = media_verbs.verb_family(media_type) or media_verbs.WATCH
+    planning, in_progress, completed, paused, dropped = (
+        Status.PLANNING.value,
+        Status.IN_PROGRESS.value,
+        Status.COMPLETED.value,
+        Status.PAUSED.value,
+        Status.DROPPED.value,
+    )
+    transitions = {
+        media_verbs.WATCH: {
+            (planning, in_progress): gettext("Currently watching"),
+            (in_progress, completed): gettext("Finished watching"),
+            (in_progress, paused): gettext("Paused watching"),
+            (paused, in_progress): gettext("Resumed watching"),
+            (in_progress, dropped): gettext("Stopped watching"),
+        },
+        media_verbs.PLAY: {
+            (planning, in_progress): gettext("Currently playing"),
+            (in_progress, completed): gettext("Finished playing"),
+            (in_progress, paused): gettext("Paused playing"),
+            (paused, in_progress): gettext("Resumed playing"),
+            (in_progress, dropped): gettext("Stopped playing"),
+        },
+        media_verbs.READ: {
+            (planning, in_progress): gettext("Currently reading"),
+            (in_progress, completed): gettext("Finished reading"),
+            (in_progress, paused): gettext("Paused reading"),
+            (paused, in_progress): gettext("Resumed reading"),
+            (in_progress, dropped): gettext("Stopped reading"),
+        },
+        media_verbs.LISTEN: {
+            (planning, in_progress): gettext("Currently listening"),
+            (in_progress, completed): gettext("Finished listening"),
+            (in_progress, paused): gettext("Paused listening"),
+            (paused, in_progress): gettext("Resumed listening"),
+            (in_progress, dropped): gettext("Stopped listening"),
+        },
+    }[family]
+    text = transitions.get((old_value, new_value))
+    if text:
+        return text
+    return gettext("Changed status from %(old)s to %(new)s") % {
+        "old": media_verbs.status_label(old_value, media_type, raw=True),
+        "new": media_verbs.status_label(new_value, media_type, raw=True),
+    }
+
+
 def format_description(field_name, old_value, new_value, media_type=None, user=None):
     """Format change description in a human-readable way.
 
     Provides natural language descriptions for various types of changes,
-    taking into account the media type and status transitions.
+    taking into account the media type and status transitions. The wording
+    follows the media type (watching, playing, reading, listening) and every
+    sentence is a complete translatable message.
     """
     rating_scale_max = user.rating_scale_max if user else 10
 
@@ -266,121 +360,116 @@ def format_description(field_name, old_value, new_value, media_type=None, user=N
     # If old_value is None, treat it as an initial setting
     if old_value is None:
         if field_name == "status":
-            verb = config.get_verb(media_type, past_tense=False)
-            action = "Marked as"
-            if new_value == Status.IN_PROGRESS.value:
-                return f"{action} currently {verb}ing"
-            if new_value == Status.COMPLETED.value:
-                return f"{action} finished {verb}ing"
-            if new_value == Status.PLANNING.value:
-                return f"Added to {verb}ing list"
-            if new_value == Status.DROPPED.value:
-                return f"{action} dropped"
-            if new_value == Status.PAUSED.value:
-                return f"{action} paused {verb}ing"
+            text = _status_set_text(new_value, media_type)
+            if text:
+                return text
 
         if field_name == "score":
             display_score = (
                 user.format_score_for_display(new_value) if user else new_value
             )
-            return f"Rated {display_score}/{rating_scale_max}"
+            return gettext("Rated %(score)s/%(max)s") % {
+                "score": display_score,
+                "max": rating_scale_max,
+            }
 
         if field_name == "progress" and media_type:
-            verb = config.get_verb(media_type, past_tense=True).title()
+            verb = media_verbs.done_label(media_type)
             if media_type == MediaTypes.GAME.value:
-                return f"{verb} for {helpers.minutes_to_hhmm(new_value)}"
-            unit = config.get_unit(media_type, short=False).lower()
-            return f"{verb} up to {unit} {new_value}"
+                return gettext("%(verb)s for %(duration)s") % {
+                    "verb": verb,
+                    "duration": helpers.minutes_to_hhmm(new_value),
+                }
+            return gettext("%(verb)s up to %(unit)s %(number)s") % {
+                "verb": verb,
+                "unit": _unit_text(media_type),
+                "number": new_value,
+            }
 
         if field_name in ["start_date", "end_date"]:
-            field_display = "Started" if field_name == "start_date" else "Finished"
+            started = field_name == "start_date"
             if new_value:
-                return f"{field_display} on {new_value}"
-            return f"{field_display} without date"
+                message = gettext("Started on %(date)s") if started else gettext("Finished on %(date)s")
+                return message % {"date": new_value}
+            return gettext("Started without date") if started else gettext("Finished without date")
 
         if field_name == "notes":
-            return "Added notes"
+            return gettext("Added notes")
 
         if field_name == "entry_source":
-            return f"Added via {new_value}" if new_value else "Source not recorded"
+            if new_value:
+                return gettext("Added via %(source)s") % {"source": new_value}
+            return gettext("Source not recorded")
 
-        return f"Set {field_name.replace('_', ' ').lower()} to {new_value}"
+        return gettext("Set %(field)s to %(value)s") % {
+            "field": field_name.replace("_", " ").lower(),
+            "value": new_value,
+        }
 
     # Regular change (old_value to new_value)
     if field_name == "status":
-        verb = config.get_verb(media_type, past_tense=False)
-        # Status transitions
-        transitions = {
-            (
-                Status.PLANNING.value,
-                Status.IN_PROGRESS.value,
-            ): f"Currently {verb}ing",
-            (
-                Status.IN_PROGRESS.value,
-                Status.COMPLETED.value,
-            ): f"Finished {verb}ing",
-            (
-                Status.IN_PROGRESS.value,
-                Status.PAUSED.value,
-            ): f"Paused {verb}ing",
-            (
-                Status.PAUSED.value,
-                Status.IN_PROGRESS.value,
-            ): f"Resumed {verb}ing",
-            (
-                Status.IN_PROGRESS.value,
-                Status.DROPPED.value,
-            ): f"Stopped {verb}ing",
-        }
-        return transitions.get(
-            (old_value, new_value),
-            f"Changed status from {old_value} to {new_value}",
-        )
+        return _status_change_text(old_value, new_value, media_type)
 
     if field_name == "score":
         display_new = user.format_score_for_display(new_value) if user else new_value
         if old_value == 0:
-            return f"Rated {display_new}/{rating_scale_max}"
+            return gettext("Rated %(score)s/%(max)s") % {
+                "score": display_new,
+                "max": rating_scale_max,
+            }
         display_old = user.format_score_for_display(old_value) if user else old_value
-        return f"Changed rating from {display_old} to {display_new}"
+        return gettext("Changed rating from %(old)s to %(new)s") % {
+            "old": display_old,
+            "new": display_new,
+        }
 
     if field_name == "progress":
         diff = new_value - old_value
         diff_abs = abs(diff)
 
         if media_type == MediaTypes.GAME.value:
+            duration = helpers.minutes_to_hhmm(diff_abs)
             if diff > 0:
-                return f"Added {helpers.minutes_to_hhmm(diff_abs)} of playtime"
-            return f"Removed {helpers.minutes_to_hhmm(diff_abs)} of playtime"
+                return gettext("Added %(duration)s of playtime") % {"duration": duration}
+            return gettext("Removed %(duration)s of playtime") % {"duration": duration}
 
-        unit = (
-            f"{config.get_unit(media_type, short=False).lower()}{pluralize(new_value)}"
-        )
-
-        return f"Progress set to {new_value} {unit}"
+        return gettext("Progress set to %(number)s %(unit)s") % {
+            "number": new_value,
+            "unit": _unit_text(media_type, new_value),
+        }
 
     if field_name in ["start_date", "end_date"]:
-        field_display = "Start" if field_name == "start_date" else "End"
+        started = field_name == "start_date"
         if not new_value:
-            return f"Removed {field_display.lower()} date"
+            return gettext("Removed start date") if started else gettext("Removed end date")
         if not old_value:
-            return f"{field_display}ed on {new_value}"
-        return f"{field_display} date changed to {new_value}"
+            # English keeps the historical wording "Ended on" for an end date.
+            message = gettext("Started on %(date)s") if started else gettext("Ended on %(date)s")
+            return message % {"date": new_value}
+        message = (
+            gettext("Start date changed to %(date)s")
+            if started
+            else gettext("End date changed to %(date)s")
+        )
+        return message % {"date": new_value}
 
     if field_name == "notes":
         if not old_value:
-            return "Added notes"
+            return gettext("Added notes")
         if not new_value:
-            return "Removed notes"
-        return "Updated notes"
+            return gettext("Removed notes")
+        return gettext("Updated notes")
 
     if field_name == "entry_source":
         if not new_value:
-            return "Source cleared"
-        return f"Source changed to {new_value}"
+            return gettext("Source cleared")
+        return gettext("Source changed to %(source)s") % {"source": new_value}
 
-    field_label = field_name.replace("_", " ").lower()
-    return f"Updated {field_label} from {old_value} to {new_value}"
+    return gettext("Updated %(field)s from %(old)s to %(new)s") % {
+        "field": field_name.replace("_", " ").lower(),
+        "old": old_value,
+        "new": new_value,
+    }
 
 
 # Recorded on history rows the user makes through the track form, so the

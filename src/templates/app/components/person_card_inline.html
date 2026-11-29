@@ -1,5 +1,5 @@
 {% load app_tags %}
 {# Same wrapper as home_grid.html so the pre-mount card matches the mounted rail width (shelfCardWidth). React (mountPeople) draws the card; the shell is the first paint. #}
 <div class="home-row-card {{ media_list.card_width_class|default:'w-44' }} shrink-0">
-  {% include "app/components/card_shell.html" with href=card.href title=person.name|default:"Unknown Person" image=person.image|default:IMG_NONE|image_url aspect="2/3" %}
+  {% include "app/components/card_shell.html" with href=card.href title=person.name|default:_("Unknown Person") image=person.image|default:IMG_NONE|image_url aspect="2/3" %}
 </div>

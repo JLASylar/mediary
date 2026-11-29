@@ -4,7 +4,10 @@ import { Icon } from '../ui/Icon';
 import { FormSaveBar } from '../ui/FormSaveBar';
 import { SelectField } from '../ui/SelectField';
 import { ToggleChip } from '../ui/ToggleChip';
-import { tf } from '../ui/i18n';
+import { t, tf } from '../ui/i18n';
+
+// Configuration labels arrive as English msgids (users/appearance.py).
+const label = value => (value ? t(value) : value);
 
 const defaultPalette = {
   background: '#18181b',
@@ -28,29 +31,29 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  title: 'Appearance',
-  theme: 'Theme',
-  themeHelp: 'Choose a starting point, then make it yours.',
-  customPalette: 'Custom palette',
-  detailPages: 'Detail pages',
-  detailHelp: 'Keep useful sections visible and place them where you expect them.',
-  pageType: 'Page type',
-  shown: 'Shown',
-  hidden: 'Hidden',
-  moveUp: 'Move up',
-  moveDown: 'Move down',
-  save: 'Save appearance',
-  saving: 'Saving…',
-  savedTitle: 'All changes saved',
-  savedCopy: 'Your appearance is up to date.',
-  dirtyTitle: 'Unsaved changes',
-  dirtyCopy: 'Changes apply after saving.',
-  savingTitle: 'Saving appearance',
-  savingCopy: 'Applying your appearance…',
-  errorTitle: 'Could not save appearance',
-  saveError: 'Check the highlighted settings and try again.',
-  validationError: 'Some appearance settings need attention.',
-  invalidColor: 'Enter a color like #10141f.',
+  title: t('Appearance'),
+  theme: t('Theme'),
+  themeHelp: t('Choose a starting point, then make it yours.'),
+  customPalette: t('Custom palette'),
+  detailPages: t('Detail pages'),
+  detailHelp: t('Keep useful sections visible and place them where you expect them.'),
+  pageType: t('Page type'),
+  shown: t('Shown'),
+  hidden: t('Hidden'),
+  moveUp: t('Move up'),
+  moveDown: t('Move down'),
+  save: t('Save appearance'),
+  saving: t('Saving…'),
+  savedTitle: t('All changes saved'),
+  savedCopy: t('Your appearance is up to date.'),
+  dirtyTitle: t('Unsaved changes'),
+  dirtyCopy: t('Changes apply after saving.'),
+  savingTitle: t('Saving appearance'),
+  savingCopy: t('Applying your appearance…'),
+  errorTitle: t('Could not save appearance'),
+  saveError: t('Check the highlighted settings and try again.'),
+  validationError: t('Some appearance settings need attention.'),
+  invalidColor: t('Enter a color like #10141f.'),
 };
 
 const presetSwatches = {
@@ -196,13 +199,13 @@ export function AppearanceEditor({
       Object.entries(colors).forEach(([key, definition]) => {
         const color = paletteValues[key] ?? definition.default;
         if (!hexColor.test(String(color || ''))) {
-          problems[`color:${key}`] = `${definition.label || key}: ${copy.invalidColor}`;
+          problems[`color:${key}`] = `${label(definition.label) || key}: ${copy.invalidColor}`;
         }
       });
       Object.entries(effects).forEach(([key, definition]) => {
         const value = Number(paletteValues[key] ?? definition.default ?? 0);
         if (!Number.isFinite(value) || value < (definition.min ?? 0) || value > (definition.max ?? 100)) {
-          problems[`effect:${key}`] = `${definition.label || key} is out of range.`;
+          problems[`effect:${key}`] = tf('%(name)s is out of range.', { name: label(definition.label) || key });
         }
       });
     }
@@ -233,7 +236,7 @@ export function AppearanceEditor({
   const colorEntries = Object.entries(colors);
   const effectEntries = Object.entries(effects);
   const family = activeFamily ? families[activeFamily] : null;
-  const familyOptions = familyKeys.map(key => ({ value: key, label: families[key].label || key }));
+  const familyOptions = familyKeys.map(key => ({ value: key, label: label(families[key].label) || key }));
 
   return <View style={styles.form}>
     <View style={[styles.section, colors_.pageCards && { padding: 16, backgroundColor: colors_.surface, borderRadius: 8, gap: 16 }]}>
@@ -254,7 +257,7 @@ export function AppearanceEditor({
             key={value}
             accessibilityRole="radio"
             aria-checked={selected}
-            accessibilityLabel={preset.label || value}
+            accessibilityLabel={label(preset.label) || value}
             accessibilityState={{ checked: selected, disabled }}
             disabled={disabled}
             onPress={() => setTheme(value)}
@@ -266,7 +269,7 @@ export function AppearanceEditor({
             <View style={[styles.swatch, { backgroundColor: presetSwatches[value] || colors_.accent }, colors_.pageCards && { width: 44, height: 44, borderRadius: 12, borderWidth: 1, borderColor: colors_.border, overflow: 'hidden' }]}>
               {swatches[value] ? <Icon spec={swatches[value]} size={44} /> : null}
             </View>
-            <Text style={[styles.themeLabel, { color: colors_.text }, colors_.pageCards && { fontSize: 16, fontWeight: '500' }]}>{preset.label || value}</Text>
+            <Text style={[styles.themeLabel, { color: colors_.text }, colors_.pageCards && { fontSize: 16, fontWeight: '500' }]}>{label(preset.label) || value}</Text>
             {selected && !colors_.pageCards ? <Text style={[styles.selectedMark, { color: colors_.accent }]}>✓</Text> : null}
           </Pressable>;
         })}
@@ -279,11 +282,11 @@ export function AppearanceEditor({
             const value = String(paletteValues[key] ?? definition.default ?? '');
             const invalid = Boolean(localErrors[`color:${key}`]);
             return <View key={key} style={[styles.colorField, { backgroundColor: colors_.background }]}>
-              <Text style={[styles.label, { color: colors_.textSecondary }]}>{definition.label || key}</Text>
+              <Text style={[styles.label, { color: colors_.textSecondary }]}>{label(definition.label) || key}</Text>
               <View style={styles.colorRow}>
                 <View style={[styles.colorSwatch, { backgroundColor: hexColor.test(value) ? value : colors_.surfaceMuted, borderColor: colors_.border }]} />
                 <TextInput
-                  accessibilityLabel={`${definition.label || key} color`}
+                  accessibilityLabel={tf('%(name)s color', { name: label(definition.label) || key })}
                   value={value}
                   editable={!disabled}
                   autoCapitalize="none"
@@ -305,11 +308,11 @@ export function AppearanceEditor({
             const value = Number(paletteValues[key] ?? definition.default ?? 0);
             const invalid = Boolean(localErrors[`effect:${key}`]);
             return <View key={key} style={[styles.effectField, { backgroundColor: colors_.background }]}>
-              <Text style={[styles.label, { color: colors_.textSecondary }]}>{definition.label || key}</Text>
+              <Text style={[styles.label, { color: colors_.textSecondary }]}>{label(definition.label) || key}</Text>
               <View style={styles.effectRow}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={tf('Decrease %(name)s', { name: definition.label || key })}
+                  accessibilityLabel={tf('Decrease %(name)s', { name: label(definition.label) || key })}
                   disabled={disabled || value <= (definition.min ?? 0)}
                   onPress={() => stepEffect(key, -1)}
                   style={({ pressed }) => [styles.stepButton, { borderColor: colors_.border }, pressed && { backgroundColor: colors_.surfaceStrong }]}>
@@ -320,7 +323,7 @@ export function AppearanceEditor({
                 </Text>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={tf('Increase %(name)s', { name: definition.label || key })}
+                  accessibilityLabel={tf('Increase %(name)s', { name: label(definition.label) || key })}
                   disabled={disabled || value >= (definition.max ?? 100)}
                   onPress={() => stepEffect(key, 1)}
                   style={({ pressed }) => [styles.stepButton, { borderColor: colors_.border }, pressed && { backgroundColor: colors_.surfaceStrong }]}>
@@ -352,7 +355,7 @@ export function AppearanceEditor({
         const order = enabledKeys(layouts, activeFamily, zoneKey);
         const sections = orderedSections(zone.sections || [], order);
         return <View key={zoneKey} style={[styles.zone, { borderColor: colors_.surfaceBorder || colors_.border, backgroundColor: colors_.panel || colors_.surface }, colors_.pageCards && { padding: 16, borderRadius: 12, gap: 8 }]}>
-          <Text role="heading" aria-level={4} style={[styles.zoneTitle, { color: colors_.text }]}>{zone.label || zoneKey}</Text>
+          <Text role="heading" aria-level={4} style={[styles.zoneTitle, { color: colors_.text }]}>{label(zone.label) || zoneKey}</Text>
           {sections.map(section => {
             const enabled = order.includes(section.key);
             return <View key={section.key} style={[styles.sectionRow, colors_.pageCards && { flexDirection: 'row', alignItems: 'center', backgroundColor: colors_.surface, borderRadius: 8, padding: 12, gap: 12 }]}>
@@ -360,7 +363,7 @@ export function AppearanceEditor({
                 <ToggleChip
                   checkbox={Boolean(colors_.pageCards)}
                   value={enabled}
-                  label={section.label || section.key}
+                  label={label(section.label) || section.key}
                   offLabel={copy.hidden}
                   onLabel={copy.shown}
                   disabled={disabled}
@@ -371,7 +374,7 @@ export function AppearanceEditor({
               <View style={styles.moveRow}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`${copy.moveUp}: ${section.label || section.key}`}
+                  accessibilityLabel={`${copy.moveUp}: ${label(section.label) || section.key}`}
                   disabled={disabled || !enabled || !canMove(order, section.key, -1)}
                   onPress={() => moveSection(activeFamily, zoneKey, section.key, -1)}
                   style={({ pressed }) => [styles.moveButton, { borderColor: colors_.border }, colors_.pageCards && { width: 24, height: 36, borderWidth: 0, opacity: !enabled || !canMove(order, section.key, -1) ? 0.25 : 1 }, pressed && { backgroundColor: colors_.surfaceStrong }]}>
@@ -379,7 +382,7 @@ export function AppearanceEditor({
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`${copy.moveDown}: ${section.label || section.key}`}
+                  accessibilityLabel={`${copy.moveDown}: ${label(section.label) || section.key}`}
                   disabled={disabled || !enabled || !canMove(order, section.key, 1)}
                   onPress={() => moveSection(activeFamily, zoneKey, section.key, 1)}
                   style={({ pressed }) => [styles.moveButton, { borderColor: colors_.border }, colors_.pageCards && { width: 24, height: 36, borderWidth: 0, opacity: !enabled || !canMove(order, section.key, 1) ? 0.25 : 1 }, pressed && { backgroundColor: colors_.surfaceStrong }]}>

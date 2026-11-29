@@ -5,6 +5,7 @@
 {% load user_tags %}
 {% load humanize %}
 {% load static %}
+{% load detail_i18n_tags %}
 {% detail_layout_family media_type as detail_family %}
 {% detail_promoted_facts media_type media.details as detail_promotion %}
 
@@ -82,7 +83,7 @@
                         {% if media_type == MediaTypes.SEASON.value %}
                           {% blocktranslate trimmed with value_1=user_media.completed_episode_count %}Progress: {{ value_1 }}{% endblocktranslate %}{% if media.max_progress %} / {{ media.max_progress }}{% endif %}
                         {% else %}
-                          {% blocktranslate trimmed with value_1=user_media.formatted_progress %}Progress: {{ value_1 }}{% endblocktranslate %}
+                          {% blocktranslate trimmed with value_1=user_media.formatted_progress|localize_duration %}Progress: {{ value_1 }}{% endblocktranslate %}
                           {% if media.media_type != MediaTypes.GAME.value and not user_media.progress_is_percentage and user_media.progress_unit != 'minutes' %}
                             {% with progress_unit=media_type|long_unit|lower %}{% if user_media.progress == 1 %}{% translate progress_unit context "progress unit" %}{% else %}{% with progress_unit_plural=progress_unit|add:"s" %}{% translate progress_unit_plural context "progress unit" %}{% endwith %}{% endif %}{% endwith %}
                           {% endif %}
@@ -91,7 +92,7 @@
                     {% endif %}
 
                     {% if user_media.reading_time %}
-                      <div class="text-xs text-[var(--color-text-muted)]">{% blocktranslate trimmed with value_1=user_media.reading_time|minutes_hhmm %}Reading time: {{ value_1 }}{% endblocktranslate %}</div>
+                      <div class="text-xs text-[var(--color-text-muted)]">{% blocktranslate trimmed with value_1=user_media.reading_time|minutes_hhmm|localize_duration %}Reading time: {{ value_1 }}{% endblocktranslate %}</div>
                     {% endif %}
 
                     {% if user_media.start_date %}
@@ -104,7 +105,7 @@
 
                     {% if user_media.notes %}
                       {% with user_notes_id=user_media.id|stringformat:"s"|add:"-notes-preview" %}
-                        {{ user_media.notes|json_script:user_notes_id }}
+                        {{ user_media.notes|import_note|json_script:user_notes_id }}
                         <div class="flex items-start mt-3"
                              x-data="{ isExpanded:false, isClamped:false, measure(){ const el = this.$refs.notesPreview; this.isClamped = el.scrollHeight > el.clientHeight }, rafMeasure(){ requestAnimationFrame(() => this.measure()) }, reset(){ this.isExpanded = false; this.$nextTick(() => this.rafMeasure()) } }"
                              x-init="rafMeasure(); $watch('showRepeats', v => { if (v) reset() })"
@@ -169,15 +170,13 @@
                   {% elif key == "total_runtime" %}
                     <h3 class="text-sm font-semibold text-[var(--color-text-muted)] tracking-wide">{% translate "RUNTIME" %}{% if media.details.seasons %} {% blocktranslate trimmed with value_1=media.details.seasons count count=media.details.seasons|safe_count %}({{ value_1 }} SEASON){% plural %}({{ value_1 }} SEASONs){% endblocktranslate %}{% endif %}</h3>
                     <p class="text-sm text-[var(--color-text-secondary)]">
-                      {{ value|default_if_none:_("Unknown") }}{% if media.details.episodes %}<span class="text-[var(--color-text-muted)] mx-1">·</span>{% blocktranslate trimmed with value_1=media.details.episodes count count=media.details.episodes|safe_count %}{{ value_1 }} episode{% plural %}{{ value_1 }} episodes{% endblocktranslate %}{% endif %}
+                      {{ value|localize_duration|default_if_none:_("Unknown") }}{% if media.details.episodes %}<span class="text-[var(--color-text-muted)] mx-1">·</span>{% blocktranslate trimmed with value_1=media.details.episodes count count=media.details.episodes|safe_count %}{{ value_1 }} episode{% plural %}{{ value_1 }} episodes{% endblocktranslate %}{% endif %}
                     </p>
                   {% else %}
-                    {% with detail_label=key|no_underscore|title %}
-                      <h3 class="text-sm font-semibold text-[var(--color-text-muted)] tracking-wide">{% translate detail_label %}</h3>
-                    {% endwith %}
+                    <h3 class="text-sm font-semibold text-[var(--color-text-muted)] tracking-wide">{{ key|detail_field_label }}</h3>
                     {% if value|is_list %}
                       {% if key == "languages" or key == "country" or key == "countries" or key == "production_countries" or key == "origin_country" %}
-                        {% for item in value %}<p class="text-sm text-[var(--color-text-secondary)]">{% if item %}{% translate item %}{% else %}{% translate "Unknown" %}{% endif %}</p>{% endfor %}
+                        {% for item in value %}<p class="text-sm text-[var(--color-text-secondary)]">{{ item|detail_value:key }}</p>{% endfor %}
                       {% else %}
                         {% for item in value %}<p class="text-sm text-[var(--color-text-secondary)]">{{ item }}</p>{% endfor %}
                       {% endif %}
@@ -185,7 +184,9 @@
                       {% if key == 'format' and media_type == MediaTypes.ANIME.value %}
                         <p class="text-sm text-[var(--color-text-secondary)]">{% translate "Anime" %}</p>
                       {% elif key == 'format' or key == 'status' or key == 'country' or key == 'countries' or key == 'production_countries' or key == 'origin_country' %}
-                        <p class="text-sm text-[var(--color-text-secondary)]">{% if value %}{% translate value %}{% else %}{% translate "Unknown" %}{% endif %}</p>
+                        <p class="text-sm text-[var(--color-text-secondary)]">{{ value|detail_value:key }}</p>
+                      {% elif key == 'playtime' %}
+                        <p class="text-sm text-[var(--color-text-secondary)]">{{ value|localize_duration|default_if_none:_("Unknown") }}</p>
                       {% elif key == 'season' or key == 'broadcast' or key == 'source' or key == 'players' %}
                         <p class="text-sm text-[var(--color-text-secondary)]">{{ value|translate_detail_value }}</p>
                       {% elif key == 'language' %}
@@ -202,7 +203,7 @@
                 <div class="detail-sidebar-fact mb-4 {% if key in detail_promotion.suppressed_keys %}detail-sidebar-fact--promoted{% endif %}">
                   <h3 class="text-sm font-semibold text-[var(--color-text-muted)] tracking-wide">{% translate "RUNTIME" %}</h3>
                   <p class="text-sm text-[var(--color-text-secondary)]">
-                    {{ value|default_if_none:_("Unknown") }}{% if media.details.episodes %}<span class="text-[var(--color-text-muted)] mx-1">·</span>{% blocktranslate trimmed with value_1=media.details.episodes count count=media.details.episodes|safe_count %}{{ value_1 }} episode{% plural %}{{ value_1 }} episodes{% endblocktranslate %}{% endif %}
+                    {{ value|localize_duration|default_if_none:_("Unknown") }}{% if media.details.episodes %}<span class="text-[var(--color-text-muted)] mx-1">·</span>{% blocktranslate trimmed with value_1=media.details.episodes count count=media.details.episodes|safe_count %}{{ value_1 }} episode{% plural %}{{ value_1 }} episodes{% endblocktranslate %}{% endif %}
                   </p>
                 </div>
                 {% endif %}
@@ -264,7 +265,7 @@
             {% for studio in studios_linked|slice:":12" %}
               <a href="{{ studio|studio_url }}"
                  class="text-sm text-[var(--color-text-secondary)] hover:text-indigo-500 transition-colors duration-200">
-                {{ studio.name|default:"Unknown Studio" }}
+                {% if studio.name %}{{ studio.name }}{% else %}{% translate "Unknown Studio" %}{% endif %}
               </a>
             {% endfor %}
           </div>

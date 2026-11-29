@@ -3,9 +3,10 @@ import { View } from 'react-native';
 import { HomeScreenEditor } from '../settings/HomeScreenEditor';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const settingsHomeCopy = {
-  title: 'Home Screen',
-  copy: 'These groups are the rows on the home screen. Use the arrows to reorder, click to edit.',
+  title: t('Home Screen'),
+  copy: t('These groups are the rows on the home screen. Use the arrows to reorder, click to edit.'),
 };
 
 // Home rows, filters, status, sort and display options. Section order and copy

@@ -5,24 +5,25 @@ import { Icon } from '../ui/Icon';
 import { ReorderList } from '../ui/ReorderList';
 import { ToggleChip } from '../ui/ToggleChip';
 
+import { t, tf } from '../ui/i18n';
 export const sidebarCopy = {
-  title: 'Sidebar',
-  description: 'Choose which media types appear and how they are ordered.',
-  typesTitle: 'Media Types',
-  typesCopy: 'Control which media types are visible throughout the app (sidebar, search, calendar, notifications). Use the arrows to set their sidebar order.',
-  discover: 'Discover',
-  save: 'Save Preferences',
+  title: t('Sidebar'),
+  description: t('Choose which media types appear and how they are ordered.'),
+  typesTitle: t('Media Types'),
+  typesCopy: t('Control which media types are visible throughout the app (sidebar, search, calendar, notifications). Use the arrows to set their sidebar order.'),
+  discover: t('Discover'),
+  save: t('Save Preferences'),
 };
 
 function Row({ label, icon, enabled, onToggle, onUp, onDown, upDisabled, downDisabled, palette, arrows, handle, drag }) {
   return <View style={[styles.row, { backgroundColor: palette.surfaceStrong, borderRadius: drag ? 6 : palette.radius ?? 6 }]}>
     <View style={styles.label}>
       {handle || (onUp ? <View style={styles.arrows}>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Move ${label} up`} disabled={upDisabled}
+        <Pressable accessibilityRole="button" accessibilityLabel={tf('Move %(name)s up', { name: label })} disabled={upDisabled}
           onPress={onUp} style={[styles.arrow, upDisabled && styles.dim]}>
           <Icon spec={arrows.up} color={palette.textMuted} size={16} />
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Move ${label} down`} disabled={downDisabled}
+        <Pressable accessibilityRole="button" accessibilityLabel={tf('Move %(name)s down', { name: label })} disabled={downDisabled}
           onPress={onDown} style={[styles.arrow, downDisabled && styles.dim]}>
           <Icon spec={arrows.down} color={palette.textMuted} size={16} />
         </Pressable>
@@ -68,7 +69,7 @@ export function SettingsSidebarView({
     {error ? <Text accessibilityRole="alert" style={[styles.copy, { color: palette.danger }]}>{error}</Text> : null}
     {success ? <Text accessibilityRole="status" style={[styles.copy, { color: palette.success }]}>{success}</Text> : null}
     <View style={styles.save}>
-      <Button label={saving ? 'Saving…' : copy.save} busy={saving} onPress={onSave} palette={buttonPalette} />
+      <Button label={saving ? t('Saving…') : copy.save} busy={saving} onPress={onSave} palette={buttonPalette} />
     </View>
   </View>;
 }

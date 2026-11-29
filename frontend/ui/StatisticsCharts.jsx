@@ -9,6 +9,14 @@ import {
   View,
 } from 'react-native';
 import { StatisticsState } from './StatisticsSummary';
+import { t, tf } from './i18n';
+import {
+  localizeAxisLabel,
+  localizeHourLabel,
+  localizeMonthShort,
+  localizeWeekdayShort,
+  monthShortName,
+} from './statisticsLocale';
 
 const DEFAULT_PALETTE = {
   background: '#181b2e',
@@ -33,67 +41,70 @@ const DEFAULT_PALETTE = {
   featuredShows: '#34d399',
 };
 
-const DEFAULT_LABELS = {
-  rhythmTitle: 'Activity Rhythm',
-  rhythmCopy: 'Each cell is one day. Brighter means more.',
-  rhythmEmpty: 'No activity data for this range.',
-  low: 'Low',
-  high: 'High',
-  heatmapTitle: 'Activity History',
-  heatmapCopy: 'Each cell is one day. Brighter means more activity.',
-  heatmapEmpty: 'No activity history for this range.',
-  less: 'Less',
-  more: 'More',
-  hoursTitle: 'Hours by Media Type',
-  hoursCopy: 'Where your hours go.',
-  hoursTotal: 'total',
-  hoursEmpty: 'No time data available for this range.',
-  hoursMonthTitle: 'Hours by Month',
-  hoursWeekdayTitle: 'Hours by Day of Week',
-  hoursTimeTitle: 'Hours by Time of Day',
-  hoursChartEmpty: 'No data for this filter.',
-  statusTitle: 'Status Composition',
-  statusCopy: 'What portion of your library is in each state.',
-  statusEmpty: 'No status data available for this range.',
-  statusTotal: 'total items',
-  ratingTitle: 'Rating Distribution',
-  ratingCopy: 'How your {count} rated items are distributed.',
-  ratingEmpty: 'No ratings yet for this filter.',
-  breakdownTitle: 'Status Breakdown',
-  breakdownCopy: 'Breakdown by type across all status states.',
-  breakdownEmpty: 'No status data available for this range.',
-  breakdownTotal: 'Total',
-  completionTitle: 'Completion by Media Type',
-  completionCopy: 'Completed items by type.',
-  completionEmpty: 'No completion data for this range.',
-  featuredTitle: 'Featured Repeat Player',
-  featuredCopy: 'The most recurring talent in your library.',
-  featuredEmpty: 'No repeat cast or crew found for this range.',
-  featuredTitles: 'titles',
-  featuredMovies: 'Movies',
-  featuredGames: 'Games',
-  featuredShows: 'Shows',
-  featuredOfTitles: 'of titles',
-  featuredKnownFor: 'Known For:',
-  featuredNoRoles: 'No primary roles available.',
-  featuredViewProfile: 'View Profile',
-  ratingLabel: 'Rating {rating}',
-  itemsLabel: '{count} items',
-  loadError: 'Statistics charts could not be loaded.',
-  loadErrorCopy: 'Check the server connection and try again.',
-  empty: 'Nothing tracked in this range',
-  emptyCopy: 'Choose a wider range or add something to your library.',
-  loading: 'Loading charts...',
-  loadingCopy: 'Calculated on the server from your tracked history.',
-  retry: 'Try again',
-};
+// Default copy, translated when a component renders (the message catalog is
+// loaded by then). Adapters may still override any key through `labels`.
+function defaultLabels() {
+  return {
+    rhythmTitle: t('Activity Rhythm'),
+    rhythmCopy: t('Each cell is one day. Brighter means more.'),
+    rhythmEmpty: t('No activity data for this range.'),
+    low: t('Low'),
+    high: t('High'),
+    heatmapTitle: t('Activity History'),
+    heatmapCopy: t('Each cell is one day. Brighter means more activity.'),
+    heatmapEmpty: t('No activity history for this range.'),
+    less: t('Less'),
+    more: t('More'),
+    hoursTitle: t('Hours by Media Type'),
+    hoursCopy: t('Where your hours go.'),
+    hoursTotal: t('total'),
+    hoursEmpty: t('No time data available for this range.'),
+    hoursMonthTitle: t('Hours by Month'),
+    hoursWeekdayTitle: t('Hours by Day of Week'),
+    hoursTimeTitle: t('Hours by Time of Day'),
+    hoursChartEmpty: t('No data for this filter.'),
+    statusTitle: t('Status Composition'),
+    statusCopy: t('What portion of your library is in each state.'),
+    statusEmpty: t('No status data available for this range.'),
+    statusTotal: t('total items'),
+    ratingTitle: t('Rating Distribution'),
+    ratingCopy: t('How your %(count)s rated items are distributed.'),
+    ratingEmpty: t('No ratings yet for this filter.'),
+    breakdownTitle: t('Status Breakdown'),
+    breakdownCopy: t('Breakdown by type across all status states.'),
+    breakdownEmpty: t('No status data available for this range.'),
+    breakdownTotal: t('Total'),
+    completionTitle: t('Completion by Media Type'),
+    completionCopy: t('Completed items by type.'),
+    completionEmpty: t('No completion data for this range.'),
+    featuredTitle: t('Featured Repeat Player'),
+    featuredCopy: t('The most recurring talent in your library.'),
+    featuredEmpty: t('No repeat cast or crew found for this range.'),
+    featuredTitles: t('titles'),
+    featuredMovies: t('Movies'),
+    featuredGames: t('Games'),
+    featuredShows: t('Shows'),
+    featuredOfTitles: t('of titles'),
+    featuredKnownFor: t('Known For:'),
+    featuredNoRoles: t('No primary roles available.'),
+    featuredViewProfile: t('View Profile'),
+    loadError: t('Statistics charts could not be loaded.'),
+    loadErrorCopy: t('Check the server connection and try again.'),
+    empty: t('Nothing tracked in this range'),
+    emptyCopy: t('Choose a wider range or add something to your library.'),
+    loading: t('Loading charts...'),
+    loadingCopy: t('Calculated on the server from your tracked history.'),
+    retry: t('Try again'),
+  };
+}
 
-const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const RHYTHM_HOUR_LABELS = ['12 AM', '6 AM', '12 PM', '6 PM'];
 const MAX_TICK_COLOR = '#D1D5DB';
 const AXIS_MUTED = '#6b7280';
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...defaultLabels(), ...(labels || {}) };
 }
 
 function mergePalette(palette) {
@@ -109,9 +120,11 @@ function formatNumber(value) {
 }
 
 function interpolate(template, values) {
-  return String(template).replace(/\{(\w+)\}/g, (match, key) => (
-    Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match
-  ));
+  // Accepts both {name} (adapter labels) and %(name)s (catalog messages).
+  return String(template).replace(/\{(\w+)\}|%\((\w+)\)s/g, (match, braced, named) => {
+    const key = braced || named;
+    return Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match;
+  });
 }
 
 function withAlpha(hex, alpha) {
@@ -128,7 +141,10 @@ function withAlpha(hex, alpha) {
 
 function formatChartHours(hours) {
   const minutes = Math.round(numberValue(hours) * 60);
-  return `${Math.floor(minutes / 60)}h ${minutes % 60}min`;
+  return tf('%(hours)sh %(minutes)smin', {
+    hours: Math.floor(minutes / 60),
+    minutes: minutes % 60,
+  });
 }
 
 function niceStep(max) {
@@ -241,8 +257,13 @@ export function StatisticsRhythmChart({ chart = {}, labels, palette }) {
   const active = matrix.reduce((sum, row) => sum + row.filter(value => numberValue(value) > 0).length, 0);
   let peak = 0;
   matrix.forEach(row => row.forEach(value => { peak = Math.max(peak, numberValue(value)); }));
-  const summary = `${copy.rhythmTitle}. ${active} active hours across ${formatNumber(sessions)} sessions. Peak ${formatNumber(peak)} sessions.`;
-  const dayLabels = chart.weekdayLabels || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const summary = tf('%(title)s. %(hours)s active hours across %(sessions)s sessions. Peak %(peak)s sessions.', {
+    title: copy.rhythmTitle,
+    hours: active,
+    sessions: formatNumber(sessions),
+    peak: formatNumber(peak),
+  });
+  const dayLabels = (chart.weekdayLabels || WEEKDAY_LABELS).map(localizeWeekdayShort);
   const tiers = [0.33, 0.47, 0.6, 0.73, 0.87, 1];
   return <ChartCard title={copy.rhythmTitle} copy={copy.rhythmCopy} palette={colors}
       padding={sizing.padding}
@@ -260,10 +281,10 @@ export function StatisticsRhythmChart({ chart = {}, labels, palette }) {
         ? <EmptyCopy text={copy.rhythmEmpty} palette={colors} />
         : <View accessible accessibilityRole="image" accessibilityLabel={summary} style={styles.rhythmBody}>
           <View style={styles.rhythmHours}>
-            {['12 AM', '6 AM', '12 PM', '6 PM'].map((label, index) => <View key={label} style={[styles.rhythmHourSlot, {
+            {RHYTHM_HOUR_LABELS.map((label, index) => <View key={label} style={[styles.rhythmHourSlot, {
               left: `${(index + 0.5) * 25 - 7}%`,
             }]}>
-              <Text style={[styles.rhythmHourLabel, { color: AXIS_MUTED }]}>{label}</Text>
+              <Text style={[styles.rhythmHourLabel, { color: AXIS_MUTED }]}>{localizeHourLabel(label)}</Text>
             </View>)}
           </View>
           {matrix.map((row, rowIndex) => <View key={rowIndex} style={styles.rhythmRow}>
@@ -294,7 +315,7 @@ export function StatisticsHeatmapChart({ chart = {}, labels, palette }) {
   const sizing = usePadding();
   const weeks = chart.weeks || [];
   const monthLabels = chart.monthLabels || [];
-  const dayLabels = chart.weekdayLabels || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const dayLabels = chart.weekdayLabels || WEEKDAY_LABELS;
   const levels = [
     colors.surfaceMuted,
     '#4338ca',
@@ -303,7 +324,11 @@ export function StatisticsHeatmapChart({ chart = {}, labels, palette }) {
     '#818cf8',
   ];
   const activeDays = weeks.reduce((sum, week) => sum + week.days.filter(day => numberValue(day.level) > 0).length, 0);
-  const summary = `${copy.heatmapTitle}. ${activeDays} active days${chart.rangeLabel ? ` in ${chart.rangeLabel}` : ''}.`;
+  const summary = chart.rangeLabel
+    ? tf('%(title)s. %(days)s active days in %(range)s.', {
+      title: copy.heatmapTitle, days: activeDays, range: chart.rangeLabel,
+    })
+    : tf('%(title)s. %(days)s active days.', { title: copy.heatmapTitle, days: activeDays });
   const cell = 16;
   const gap = 4;
   if (!weeks.length) {
@@ -332,13 +357,13 @@ export function StatisticsHeatmapChart({ chart = {}, labels, palette }) {
                   borderLeftColor: colors.border,
                   paddingLeft: index === 0 ? 0 : 4,
                 }]}>
-                <Text numberOfLines={1} style={[styles.heatmapMonth, { color: colors.textMuted }]}>{month.label}</Text>
+                <Text numberOfLines={1} style={[styles.heatmapMonth, { color: colors.textMuted }]}>{localizeMonthShort(month.label)}</Text>
               </View>)}
             </View>
             <View style={styles.heatmapBody}>
               <View style={styles.heatmapDays}>
                 {dayLabels.map((day, index) => <View key={day} style={[styles.heatmapDaySlot, { height: cell }]}>
-                  {index % 2 === 0 ? <Text style={[styles.heatmapDay, { color: colors.textMuted }]}>{(day || '').slice(0, 3)}</Text> : null}
+                  {index % 2 === 0 ? <Text style={[styles.heatmapDay, { color: colors.textMuted }]}>{localizeWeekdayShort((day || '').slice(0, 3))}</Text> : null}
                 </View>)}
               </View>
               <View style={[styles.heatmapWeeks, { width: gridWidth, gap }]}>
@@ -381,7 +406,7 @@ export function StatisticsHoursByMediaTypeChart({ chart = {}, labels, palette })
       percent: total > 0 ? Math.round((segment.value / total) * 100) : 0,
     }))
     .sort((a, b) => b.value - a.value);
-  const summary = `${chart.title || copy.hoursTitle}. Total ${formatChartHours(total)}. ${rows.map(row => `${row.label} ${formatChartHours(row.value)}, ${row.percent} percent`).join('. ')}.`;
+  const summary = `${chart.title || copy.hoursTitle}. ${copy.breakdownTotal} ${formatChartHours(total)}. ${rows.map(row => `${row.label} ${formatChartHours(row.value)}, ${row.percent}%`).join('. ')}.`;
   return <ChartCard title={chart.title || copy.hoursTitle} copy={chart.copy || copy.hoursCopy}
       palette={colors} padding={sizing.padding}>
       {total <= 0
@@ -464,12 +489,13 @@ export function StatisticsHoursChart({ chart = {}, labels, palette, title, flat 
   const copy = mergeLabels(labels);
   const colors = mergePalette(palette);
   const sizing = usePadding();
-  const chartLabels = (chart.labels || []).map(label => MONTH_NAMES[Number(label)] || label);
-  const rawLabels = chart.labels || [];
+  const chartLabels = (chart.labels || []).map(label => (
+    monthShortName(Number(label)) || localizeAxisLabel(label)
+  ));
   const data = (chart.data || []).map(numberValue);
   const total = data.reduce((sum, value) => sum + value, 0);
   const heading = title || chart.title || copy.hoursTitle;
-  const summary = `${heading}. ${rawLabels.map((label, index) => `${label} ${formatChartHours(data[index] || 0)}`).join('. ')}.`;
+  const summary = `${heading}. ${chartLabels.map((label, index) => `${label} ${formatChartHours(data[index] || 0)}`).join('. ')}.`;
   const rotate = (chart.labels || []).length > 7;
   return <ChartCard title={heading} copy={chart.copy} palette={colors} padding={sizing.padding} flat={flat}>
       <BarChart labels={chartLabels} values={data}
@@ -499,7 +525,7 @@ export function StatisticsStatusCompositionChart({ chart = {}, labels, palette }
     key: segment.key || index,
     percent: total > 0 ? Math.round((segment.value / total) * 100) : 0,
   })).sort((a, b) => b.value - a.value);
-  const summary = `${copy.statusTitle}. Total ${formatNumber(total)} items. ${rows.map(row => `${row.label} ${formatNumber(row.value)}, ${row.percent} percent`).join('. ')}.`;
+  const summary = `${copy.statusTitle}. ${formatNumber(total)} ${copy.statusTotal}. ${rows.map(row => `${row.label} ${formatNumber(row.value)}, ${row.percent}%`).join('. ')}.`;
   return <ChartCard title={copy.statusTitle} copy={copy.statusCopy} palette={colors}
       padding={sizing.padding}>
       {total <= 0
@@ -529,7 +555,7 @@ export function StatisticsRatingDistributionChart({ chart = {}, labels, palette 
   const data = (chart.data || []).map(numberValue);
   const total = data.reduce((sum, value) => sum + value, 0);
   const copyText = interpolate(copy.ratingCopy, { count: formatNumber(total) });
-  const summary = `${copy.ratingTitle}. ${chartLabels.map((label, index) => `${label}: ${formatNumber(data[index] || 0)} items`).join('. ')}.`;
+  const summary = `${copy.ratingTitle}. ${chartLabels.map((label, index) => `${label}: ${formatNumber(data[index] || 0)}`).join('. ')}.`;
   return <ChartCard title={copy.ratingTitle} copy={copyText} palette={colors}
       padding={sizing.padding}>
       {total <= 0
@@ -550,7 +576,7 @@ export function StatisticsStatusBreakdownChart({ chart = {}, labels, palette }) 
   const rows = chart.rows || [];
   const columns = (chart.columns || []).filter(column => rows.some(row => numberValue(row.statuses?.[column.label]) > 0));
   const sortedRows = rows.slice().sort((a, b) => numberValue(b.total) - numberValue(a.total));
-  const summary = `${copy.breakdownTitle}. ${sortedRows.map(row => `${row.label} total ${formatNumber(row.total)}`).join('. ')}.`;
+  const summary = `${copy.breakdownTitle}. ${sortedRows.map(row => `${row.label} ${copy.breakdownTotal} ${formatNumber(row.total)}`).join('. ')}.`;
   return <ChartCard title={copy.breakdownTitle} palette={colors} padding={sizing.padding}>
       {!sortedRows.length || !columns.length
         ? <EmptyCopy text={copy.breakdownEmpty} palette={colors} />
@@ -594,7 +620,7 @@ export function StatisticsCompletionChart({ chart = {}, labels, palette }) {
   const colors = mergePalette(palette);
   const sizing = usePadding();
   const rows = (chart.rows || []).filter(row => numberValue(row.total) > 0);
-  const summary = `${copy.completionTitle}. ${rows.map(row => `${row.label} ${formatNumber(row.completed)} of ${formatNumber(row.total)} completed`).join('. ')}.`;
+  const summary = `${copy.completionTitle}. ${rows.map(row => `${row.label} ${formatNumber(row.completed)} / ${formatNumber(row.total)}`).join('. ')}.`;
   return <ChartCard title={copy.completionTitle} copy={copy.completionCopy} palette={colors}
       padding={sizing.padding}>
       {!rows.length
@@ -633,7 +659,7 @@ export function StatisticsFeaturedRepeat({ model = {}, labels, palette, onSelect
     { label: copy.featuredShows, value: numberValue(featured?.uniqueShows), color: colors.featuredShows },
   ].filter(Boolean);
   const summary = featured
-    ? `${featured.name}, featured in ${formatNumber(featured.uniqueTitles)} titles, ${pct} percent of titles. `
+    ? `${featured.name}, ${formatNumber(featured.uniqueTitles)} ${copy.featuredTitles}, ${pct}% ${copy.featuredOfTitles}. `
       + split.map(item => `${item.label} ${formatNumber(item.value)}`).join(', ')
     : copy.featuredEmpty;
   return <View style={[styles.featuredCard, {

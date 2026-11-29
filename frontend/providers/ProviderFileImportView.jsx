@@ -8,6 +8,7 @@ import { TextField } from '../ui/TextField';
 import { Chip } from '../settings/Chip';
 import { SettingsCard } from '../settings/SettingsCard';
 
+import { t } from '../ui/i18n';
 const defaultPalette = {
   background: '#18181b',
   surface: '#27272a',
@@ -34,9 +35,9 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  submit: 'Import',
-  select: 'Select File',
-  blocked: 'This import mode is not supported by this provider.',
+  submit: t('Import'),
+  select: t('Select File'),
+  blocked: t('This import mode is not supported by this provider.'),
 };
 
 const BLOCKED_MODES = ['update_collection', 'watchlist'];

@@ -5,6 +5,7 @@ import { CollectionGroup, CollectionRow, CollectionTextRow } from './CollectionC
 import { sectionSpacing } from './sectionSpacing';
 import { FormError, FormHeader, FormSelect, FormStatus, FormTextField } from './MediaCardFormControls';
 import { ALL_LISTS, listsCount, listsCountLabel, visibleLists } from './mediaCardForms';
+import { translateLabels } from './labelText';
 
 const DEFAULT_LABELS = {
   title: 'Lists',
@@ -64,7 +65,7 @@ export function ListsForm({
   closeRef,
   nativeID,
 }) {
-  const labels = { ...DEFAULT_LABELS, ...(suppliedLabels || {}) };
+  const labels = { ...translateLabels(DEFAULT_LABELS), ...(suppliedLabels || {}) };
   const palette = { ...DEFAULT_PALETTE, ...(suppliedPalette || {}) };
   const { height, width } = useWindowDimensions();
   const [creating, setCreating] = useState(false);

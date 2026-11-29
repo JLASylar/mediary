@@ -2,6 +2,7 @@ import { RailTitle } from './RailTitle';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Spinner } from './Spinner';
+import { t } from './i18n';
 
 // Native loads every mounted image at once, a few at a time in order, so a row
 // of 14 covers keeps the ones a person is waiting for in a queue. Mount only the
@@ -50,15 +51,15 @@ export function Rail({
   sortLabel,
   onTitlePress,
   onLoadMore,
-  loadingLabel = 'Loading more',
+  loadingLabel = t('Loading more'),
   emptyLabel,
   collapsible = false,
   collapsed,
   defaultCollapsed = false,
   onCollapsedChange,
-  collapseLabel = 'Toggle section',
-  scrollLeftLabel = 'Scroll left',
-  scrollRightLabel = 'Scroll right',
+  collapseLabel = t('Toggle section'),
+  scrollLeftLabel = t('Scroll left'),
+  scrollRightLabel = t('Scroll right'),
   // Removed, not hidden, when false so the header keeps no empty space. The native app
   // passes false (see WindowedRail): touch devices swipe the row; web keeps mouse arrows.
   showArrows = true,

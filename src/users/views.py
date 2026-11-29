@@ -852,7 +852,7 @@ def password_recover(request):
             if native:
                 return JsonResponse({"ok": True})
             messages.success(
-                request, "Password updated. Sign in with your new password."
+                request, gettext("Password updated. Sign in with your new password.")
             )
             return redirect("account_login")
 
@@ -880,7 +880,7 @@ def notifications(request):
         form = NotificationSettingsForm(request.POST, instance=request.user)
         if form.is_valid():
             form.save()
-            messages.success(request, "Notification settings updated successfully!")
+            messages.success(request, gettext("Notification settings updated successfully!"))
         else:
             for errors in form.errors.values():
                 for error in errors:
@@ -1028,7 +1028,7 @@ def test_notification(request):
             if url.strip()
         ]
         if not notification_urls:
-            messages.error(request, "No notification URLs configured.")
+            messages.error(request, gettext("No notification URLs configured."))
             return redirect("notifications")
 
         for url in notification_urls:
@@ -1046,9 +1046,9 @@ def test_notification(request):
         )
 
         if result:
-            messages.success(request, "Test notification sent successfully!")
+            messages.success(request, gettext("Test notification sent successfully!"))
         else:
-            messages.error(request, "Failed to send test notification.")
+            messages.error(request, gettext("Failed to send test notification."))
     except Exception:
         logger.exception("Error sending notification")
 
@@ -1106,7 +1106,7 @@ def sidebar(request):
     if request.method == "POST":
         # Prevent demo users from updating preferences
         if request.user.is_demo:
-            messages.error(request, "This section is view-only for demo accounts.")
+            messages.error(request, gettext("This section is view-only for demo accounts."))
             return redirect("sidebar")
 
         fields_to_update = []
@@ -1127,9 +1127,9 @@ def sidebar(request):
             request.user.save(update_fields=fields_to_update)
             # Mixed Home rows depend on which media types are enabled.
             cache_utils.clear_library_view_caches(request.user.id, cache_utils.HOME_SETTING)
-            messages.success(request, "Settings updated successfully.")
+            messages.success(request, gettext("Settings updated successfully."))
         else:
-            messages.info(request, "No changes to save.")
+            messages.info(request, gettext("No changes to save."))
 
         return redirect("sidebar")
 
@@ -1153,7 +1153,7 @@ def home_screen(request):
     """Render and persist Home screen row settings."""
     if request.method == "POST":
         if request.user.is_demo:
-            messages.error(request, "This section is view-only for demo accounts.")
+            messages.error(request, gettext("This section is view-only for demo accounts."))
             return redirect("home_screen")
 
         try:
@@ -1200,7 +1200,7 @@ def home_screen(request):
 
             if fields_to_update:
                 request.user.save(update_fields=fields_to_update)
-            messages.success(request, "Home screen updated successfully.")
+            messages.success(request, gettext("Home screen updated successfully."))
         return redirect("home_screen")
 
     sections = serialize_settings_sections(request.user)
@@ -1342,7 +1342,7 @@ def _htmx_toast_response(message: str, *, status: int) -> HttpResponse:
 def toggle_obfuscate_episodes(request):
     """Flip the user's obfuscate_episodes setting and return to the referrer."""
     if request.user.is_demo:
-        messages.error(request, "This section is view-only for demo accounts.")
+        messages.error(request, gettext("This section is view-only for demo accounts."))
     else:
         user = request.user
         user.obfuscate_episodes = not user.obfuscate_episodes
@@ -1367,12 +1367,12 @@ def appearance(request):
     """Configure application colors and detail page composition."""
     if request.method == "POST":
         if request.user.is_demo:
-            messages.error(request, "This section is view-only for demo accounts.")
+            messages.error(request, gettext("This section is view-only for demo accounts."))
             return redirect("appearance")
 
         theme = request.POST.get("theme")
         if theme not in ThemeChoices.values:
-            messages.error(request, "Unsupported theme.")
+            messages.error(request, gettext("Unsupported theme."))
             return redirect("appearance")
         try:
             custom_theme = appearance_config.parse_custom_theme(
@@ -1395,7 +1395,7 @@ def appearance(request):
                 "detail_page_layouts",
             ]
         )
-        messages.success(request, "Appearance updated")
+        messages.success(request, gettext("Appearance updated"))
         return redirect("appearance")
 
     saved_palette = (
@@ -1459,7 +1459,7 @@ def cards(request, media_type=None):
         media_type = None
     if request.method == "POST":
         if request.user.is_demo:
-            messages.error(request, "This section is view-only for demo accounts.")
+            messages.error(request, gettext("This section is view-only for demo accounts."))
             return _cards_redirect(media_type)
         request.user.card_metadata = parse_card_metadata(
             request.POST.get("card_metadata")
@@ -1471,7 +1471,7 @@ def cards(request, media_type=None):
             )
             fields.append("clickable_media_cards")
         request.user.save(update_fields=fields)
-        messages.success(request, "Media cards updated")
+        messages.success(request, gettext("Media cards updated"))
         return _cards_redirect(media_type)
     if media_type is None:
         return _cards_redirect(None)
@@ -1770,14 +1770,15 @@ def preferences(request):
             code,
             gettext("Server Default (%(language)s)") % {"language": settings.TMDB_LANG}
             if not code
-            else label,
+            # TMDB sends English language names; they are catalog msgids.
+            else gettext(label),
         )
         for code, label in metadata_language_choices
     ]
     if request.method == "POST":
         # Prevent demo users from updating preferences
         if request.user.is_demo:
-            messages.error(request, "This section is view-only for demo accounts.")
+            messages.error(request, gettext("This section is view-only for demo accounts."))
             return redirect("preferences")
 
         # Process form submission for user preferences
@@ -2150,8 +2151,8 @@ def convert_anime_library(request):
     convert_anime_library_shape_task.delay(request.user.id)
     messages.success(
         request,
-        "Converting your existing anime. This runs in the background; titles "
-        "that cannot be converted safely are left as they are.",
+        gettext("Converting your existing anime. This runs in the background; titles "
+        "that cannot be converted safely are left as they are."),
     )
     return redirect(
         app_helpers.safe_return_url(
@@ -2169,8 +2170,8 @@ def convert_tv_library(request):
     move_user_tv_library_task.delay(request.user.id)
     messages.success(
         request,
-        "Moving your tracked TV shows. This runs in the background; shows that "
-        "cannot be moved safely are left as they are.",
+        gettext("Moving your tracked TV shows. This runs in the background; shows that "
+        "cannot be moved safely are left as they are."),
     )
     return redirect(
         app_helpers.safe_return_url(
@@ -2188,8 +2189,8 @@ def repair_duplicate_anime_libraries(request):
     repair_duplicated_anime_libraries_task.delay(user_id=request.user.id)
     messages.success(
         request,
-        "Repairing duplicated anime libraries. This runs in the background; "
-        "shows that cannot be merged safely are left untouched.",
+        gettext("Repairing duplicated anime libraries. This runs in the background; "
+        "shows that cannot be merged safely are left untouched."),
     )
     return redirect(
         app_helpers.safe_return_url(
@@ -3619,7 +3620,7 @@ def bulk_delete_by_import_source(request, media_type, source):
     imported from Last.fm" before re-importing from Koito. Irreversible.
     """
     if media_type == MediaTypes.EPISODE.value or media_type not in MediaTypes.values:
-        messages.error(request, "Unknown media type.")
+        messages.error(request, gettext("Unknown media type."))
         return redirect(
             app_helpers.safe_return_url(
                 request, request.POST.get("next"), reverse("import_data")
@@ -3627,7 +3628,7 @@ def bulk_delete_by_import_source(request, media_type, source):
         )
 
     if not ImportRun.objects.filter(user=request.user, source=source).exists():
-        messages.error(request, "Unknown import source.")
+        messages.error(request, gettext("Unknown import source."))
         return redirect(
             app_helpers.safe_return_url(
                 request, request.POST.get("next"), reverse("import_data")
@@ -3644,7 +3645,7 @@ def bulk_delete_by_import_source(request, media_type, source):
     ).exists():
         messages.error(
             request,
-            "Cancel the running import from this source before deleting it.",
+            gettext("Cancel the running import from this source before deleting it."),
         )
         return redirect(
             app_helpers.safe_return_url(
@@ -3679,9 +3680,9 @@ def bulk_delete_by_import_source(request, media_type, source):
     cache.delete(f"import_source_media:{request.user.pk}")
 
     if deleted_count:
-        messages.success(request, f"Permanently deleted {deleted_count} item(s).")
+        messages.success(request, gettext("Permanently deleted %(count)s item(s).") % {"count": deleted_count})
     else:
-        messages.info(request, "Nothing to delete.")
+        messages.info(request, gettext("Nothing to delete."))
     return redirect(
         app_helpers.safe_return_url(
             request, request.POST.get("next"), reverse("import_data")
@@ -3774,7 +3775,7 @@ def bulk_delete_by_media_type(request):
     """Permanently delete all of the requesting user's media of one type."""
     media_type = request.POST.get("media_type", "").strip().lower()
     if media_type not in DELETABLE_MEDIA_TYPES:
-        messages.error(request, "Unknown media type.")
+        messages.error(request, gettext("Unknown media type."))
         return redirect("advanced")
 
     delete_metadata = request.POST.get("delete_metadata") == "true"
@@ -3834,7 +3835,7 @@ def bulk_delete_by_media_type(request):
             request.user.id,
         )
     else:
-        messages.info(request, "Nothing to delete for that media type.")
+        messages.info(request, gettext("Nothing to delete for that media type."))
 
     return redirect("advanced")
 
@@ -3991,7 +3992,7 @@ def cancel_import_run(request, run_id):
     run = get_object_or_404(ImportRun, id=run_id, user=request.user)
 
     if run.status != ImportRun.Status.RUNNING:
-        messages.error(request, "This import is not running.")
+        messages.error(request, gettext("This import is not running."))
         return redirect(
             app_helpers.safe_return_url(
                 request, request.POST.get("next"), reverse("import_data")
@@ -4007,7 +4008,7 @@ def cancel_import_run(request, run_id):
         finished_at=timezone.now(),
     )
     _reset_history_import_status(request.user, run.source)
-    messages.success(request, "Import cancelled.")
+    messages.success(request, gettext("Import cancelled."))
     return redirect(
         app_helpers.safe_return_url(
             request, request.POST.get("next"), reverse("import_data")
@@ -4086,8 +4087,8 @@ def cancel_pending_import(request, task_id):
     if not claimed:
         messages.error(
             request,
-            "This import is no longer queued. A running import can be cancelled "
-            "from Recent Import Runs.",
+            gettext("This import is no longer queued. A running import can be cancelled "
+            "from Recent Import Runs."),
         )
         return redirect(
             app_helpers.safe_return_url(
@@ -4108,7 +4109,7 @@ def cancel_pending_import(request, task_id):
             finished_at=timezone.now(),
         )
     _reset_history_import_status(request.user, pending["source"])
-    messages.success(request, "Import cancelled.")
+    messages.success(request, gettext("Import cancelled."))
     return redirect(
         app_helpers.safe_return_url(
             request, request.POST.get("next"), reverse("import_data")
@@ -4131,7 +4132,7 @@ def rollback_import_run(request, run_id):
     run = get_object_or_404(ImportRun, id=run_id, user=request.user)
 
     if run.status == ImportRun.Status.RUNNING:
-        messages.error(request, "Cancel the import before rolling it back.")
+        messages.error(request, gettext("Cancel the import before rolling it back."))
         return redirect(
             app_helpers.safe_return_url(
                 request, request.POST.get("next"), reverse("import_data")
@@ -4162,9 +4163,9 @@ def rollback_import_run(request, run_id):
             parts.append(f"removed {total_deleted} item(s)")
         if total_reverted:
             parts.append(f"reverted {total_reverted} play(s)")
-        messages.success(request, f"Undo complete: {' and '.join(parts)}.")
+        messages.success(request, gettext("Undo complete: %(summary)s.") % {"summary": " and ".join(parts)})
     else:
-        messages.info(request, "Nothing to remove for this import.")
+        messages.info(request, gettext("Nothing to remove for this import."))
     return redirect(
         app_helpers.safe_return_url(
             request, request.POST.get("next"), reverse("import_data")
@@ -4200,7 +4201,7 @@ def delete_import_schedule(request):
     try:
         task = PeriodicTask.objects.get(name=task_name)
     except PeriodicTask.DoesNotExist:
-        messages.error(request, "Import schedule not found.")
+        messages.error(request, gettext("Import schedule not found."))
         return _schedule_form_redirect(request)
 
     # Last.fm polling is a single shared task covering every connected
@@ -4209,11 +4210,11 @@ def delete_import_schedule(request):
     # can only mean disconnecting that user's account.
     if task.task == "Poll Last.fm for all users":
         LastFMAccount.objects.filter(user=request.user).delete()
-        messages.info(request, "Disconnected Last.fm.")
+        messages.info(request, gettext("Disconnected Last.fm."))
         return _schedule_form_redirect(request)
 
     if not _task_belongs_to_user(task, request.user):
-        messages.error(request, "Import schedule not found.")
+        messages.error(request, gettext("Import schedule not found."))
         return _schedule_form_redirect(request)
 
     if task.task == WATCHLIST_TASK_NAME:
@@ -4225,7 +4226,7 @@ def delete_import_schedule(request):
             mark_watched_sync_enabled=False,
         )
     task.delete()
-    messages.success(request, "Import schedule deleted.")
+    messages.success(request, gettext("Import schedule deleted."))
     return _schedule_form_redirect(request)
 
 
@@ -4242,7 +4243,7 @@ def edit_import_schedule(request):
             name=task_name
         )
     except PeriodicTask.DoesNotExist:
-        messages.error(request, "Import schedule not found.")
+        messages.error(request, gettext("Import schedule not found."))
         return _schedule_form_redirect(request)
 
     # The shared Last.fm poll covers every connected user; one user cannot
@@ -4250,13 +4251,13 @@ def edit_import_schedule(request):
     if task.task == "Poll Last.fm for all users" or not _task_belongs_to_user(
         task, request.user
     ):
-        messages.error(request, "Import schedule not found.")
+        messages.error(request, gettext("Import schedule not found."))
         return _schedule_form_redirect(request)
 
     frequency = request.POST.get("frequency", "")
     minutes = helpers.schedule_frequency_minutes(frequency)
     if minutes is None and frequency not in helpers.SCHEDULE_DAY_OF_WEEK:
-        messages.error(request, "Invalid import frequency.")
+        messages.error(request, gettext("Invalid import frequency."))
         return _schedule_form_redirect(request)
 
     task.interval = None
@@ -4278,7 +4279,7 @@ def edit_import_schedule(request):
                 request.POST.get("time") or "00:00", "%H:%M"
             ).time()
         except ValueError:
-            messages.error(request, "Invalid import time.")
+            messages.error(request, gettext("Invalid import time."))
             return _schedule_form_redirect(request)
         task.crontab, _ = CrontabSchedule.objects.get_or_create(
             hour=parsed_time.hour,
@@ -4289,7 +4290,7 @@ def edit_import_schedule(request):
     # The task name keeps its original cadence text; identity lookups and the
     # displayed schedule read the task/schedule objects, not the name.
     task.save()
-    messages.success(request, "Import schedule updated.")
+    messages.success(request, gettext("Import schedule updated."))
     return _schedule_form_redirect(request)
 
 
@@ -4301,7 +4302,7 @@ def create_export_schedule(request):
     from django_celery_beat.models import CrontabSchedule
 
     if request.user.is_demo:
-        messages.error(request, "This section is view-only for demo accounts.")
+        messages.error(request, gettext("This section is view-only for demo accounts."))
         return redirect("export_data")
 
     frequency = request.POST.get("frequency", "once")
@@ -4315,7 +4316,7 @@ def create_export_schedule(request):
     if not selected_media_types and not (include_lists or include_collection):
         messages.error(
             request,
-            "Select at least one media type, Custom Lists, or Collection to export.",
+            gettext("Select at least one media type, Custom Lists, or Collection to export."),
         )
         return redirect("export_data")
 
@@ -4341,7 +4342,7 @@ def create_export_schedule(request):
     try:
         parsed_time = dt.datetime.strptime(export_time, "%H:%M").time()  # noqa: DTZ007  # date-only value; no timezone applies
     except ValueError:
-        messages.error(request, "Invalid export time.")
+        messages.error(request, gettext("Invalid export time."))
         return redirect("export_data")
 
     if frequency == "daily":
@@ -4351,7 +4352,7 @@ def create_export_schedule(request):
     elif frequency == "weekly":
         day_of_week = "0"  # Sunday
     else:
-        messages.error(request, "Invalid export frequency.")
+        messages.error(request, gettext("Invalid export frequency."))
         return redirect("export_data")
 
     crontab, _ = CrontabSchedule.objects.get_or_create(
@@ -4386,7 +4387,7 @@ def create_export_schedule(request):
         ):
             messages.error(
                 request,
-                "An identical backup schedule already exists.",
+                gettext("An identical backup schedule already exists."),
             )
             return redirect("export_data")
 
@@ -4421,9 +4422,9 @@ def delete_export_schedule(request):
             **periodic_task_user_kwargs(request.user.id),
         )
         task.delete()
-        messages.success(request, "Backup schedule deleted.")
+        messages.success(request, gettext("Backup schedule deleted."))
     except PeriodicTask.DoesNotExist:
-        messages.error(request, "Backup schedule not found.")
+        messages.error(request, gettext("Backup schedule not found."))
     return redirect("export_data")
 
 
@@ -4460,7 +4461,7 @@ def create_catalog_grant(request):
     """Mint a revocable add-on install credential."""
     name = (request.POST.get("name") or "").strip()[:MAX_TOKEN_NAME_LENGTH]
     if not name:
-        messages.error(request, "Give the install a name so you can recognise it.")
+        messages.error(request, gettext("Give the install a name so you can recognise it."))
         return redirect(
             reverse("provider_detail", args=["stremio"]) + "?tab=connection"
         )
@@ -4471,7 +4472,7 @@ def create_catalog_grant(request):
         name=name,
         allow_playback_start=allow_playback_start,
     )
-    messages.success(request, f"Created add-on install '{grant.name}'.")
+    messages.success(request, gettext("Created add-on install '%(name)s'.") % {"name": grant.name})
     return redirect(reverse("provider_detail", args=["stremio"]) + "?tab=connection")
 
 
@@ -4486,7 +4487,7 @@ def revoke_catalog_grant(request, grant_id):
     )
     grant.revoked_at = timezone.now()
     grant.save(update_fields=["revoked_at"])
-    messages.success(request, f"Revoked add-on install '{grant.name}'.")
+    messages.success(request, gettext("Revoked add-on install '%(name)s'.") % {"name": grant.name})
     return redirect(reverse("provider_detail", args=["stremio"]) + "?tab=connection")
 
 
@@ -4495,13 +4496,13 @@ def create_integration_token(request):
     """Mint a named, scoped API token and show its secret once."""
     name = (request.POST.get("name") or "").strip()[:MAX_TOKEN_NAME_LENGTH]
     if not name:
-        messages.error(request, "Give the token a name so you can recognise it later.")
+        messages.error(request, gettext("Give the token a name so you can recognise it later."))
         return redirect("access_tokens")
 
     requested = request.POST.getlist("scopes")
     scopes = [scope for scope in requested if scope in api_scopes.ALL_SCOPES]
     if not scopes:
-        messages.error(request, "Select at least one permission for the token.")
+        messages.error(request, gettext("Select at least one permission for the token."))
         return redirect("access_tokens")
 
     expires_at = None
@@ -4510,10 +4511,10 @@ def create_integration_token(request):
         try:
             days = int(raw_expiry)
         except ValueError:
-            messages.error(request, "Expiry must be a number of days.")
+            messages.error(request, gettext("Expiry must be a number of days."))
             return redirect("access_tokens")
         if days < 1:
-            messages.error(request, "Expiry must be at least one day.")
+            messages.error(request, gettext("Expiry must be at least one day."))
             return redirect("access_tokens")
         expires_at = timezone.now() + timedelta(days=days)
 
@@ -4528,7 +4529,7 @@ def create_integration_token(request):
         "name": token.name,
         "secret": raw_token,
     }
-    messages.success(request, f"Created token '{token.name}'.")
+    messages.success(request, gettext("Created token '%(name)s'.") % {"name": token.name})
     return redirect("access_tokens")
 
 
@@ -4543,7 +4544,7 @@ def revoke_integration_token(request, token_id):
     )
     token.revoked_at = timezone.now()
     token.save(update_fields=["revoked_at"])
-    messages.success(request, f"Revoked token '{token.name}'.")
+    messages.success(request, gettext("Revoked token '%(name)s'.") % {"name": token.name})
     return redirect("access_tokens")
 
 
@@ -4553,7 +4554,7 @@ def regenerate_token(request):
     while True:
         try:
             request.user.regenerate_token()
-            messages.success(request, "Token regenerated successfully.")
+            messages.success(request, gettext("Token regenerated successfully."))
             break
         except IntegrityError:
             continue
@@ -4583,7 +4584,7 @@ def update_plex_usernames(request):
     if cleaned_usernames != request.user.plex_usernames:
         request.user.plex_usernames = cleaned_usernames
         request.user.save(update_fields=["plex_usernames"])
-        messages.success(request, "Plex usernames updated successfully")
+        messages.success(request, gettext("Plex usernames updated successfully"))
 
     return redirect(redirect_target)
 
@@ -4598,14 +4599,14 @@ def update_plex_mark_watched(request):
     )
     account = getattr(request.user, "plex_account", None)
     if not account:
-        messages.error(request, "Connect Plex before changing this setting.")
+        messages.error(request, gettext("Connect Plex before changing this setting."))
         return redirect(redirect_target)
 
     plex_import.set_mark_watched_sync(
         account,
         enabled="plex_mark_watched_enabled" in request.POST,
     )
-    messages.success(request, "Plex watched settings updated successfully")
+    messages.success(request, gettext("Plex watched settings updated successfully"))
     return redirect(redirect_target)
 
 
@@ -4629,7 +4630,7 @@ def update_jellyfin_webhook_events(request):
             "jellyfin_mark_unplayed_enabled",
         ],
     )
-    messages.success(request, "Jellyfin webhook settings updated successfully")
+    messages.success(request, gettext("Jellyfin webhook settings updated successfully"))
 
     return redirect(redirect_target)
 
@@ -4669,7 +4670,7 @@ def update_plex_webhook_share(request):
     user = request.user
     plex_account = getattr(user, "plex_account", None)
     if not plex_account or not plex_account.plex_token:
-        messages.error(request, "Connect Plex before sharing its webhook.")
+        messages.error(request, gettext("Connect Plex before sharing its webhook."))
         return redirect(redirect_target)
 
     share_id = request.POST.get("plex_webhook_share_id")
@@ -4689,7 +4690,7 @@ def update_plex_webhook_share(request):
             is_test_account=False,
         )
         if recipient == user:
-            messages.error(request, "You cannot share a Plex webhook with yourself.")
+            messages.error(request, gettext("You cannot share a Plex webhook with yourself."))
             return redirect(redirect_target)
         share = PlexWebhookShare(owner=user, recipient=recipient)
 
@@ -4707,7 +4708,7 @@ def update_plex_webhook_share(request):
             plex_usernames.append(username)
 
     if not plex_usernames:
-        messages.error(request, "Enter one or more Plex usernames for this share.")
+        messages.error(request, gettext("Enter one or more Plex usernames for this share."))
         return redirect(redirect_target)
 
     duplicate_usernames = {username.casefold() for username in plex_usernames}
@@ -4727,7 +4728,7 @@ def update_plex_webhook_share(request):
     ):
         messages.error(
             request,
-            "One or more Plex usernames are already assigned to another shared profile.",
+            gettext("One or more Plex usernames are already assigned to another shared profile."),
         )
         return redirect(redirect_target)
 
@@ -4742,7 +4743,7 @@ def update_plex_webhook_share(request):
 
     invalid_libraries = set(selected_libraries) - valid_library_values
     if invalid_libraries:
-        messages.error(request, "One or more selected Plex libraries are invalid.")
+        messages.error(request, gettext("One or more selected Plex libraries are invalid."))
         return redirect(redirect_target)
 
     share.plex_username = ", ".join(plex_usernames)
@@ -4754,7 +4755,7 @@ def update_plex_webhook_share(request):
     share.save()
     messages.success(
         request,
-        f"Plex webhook shared with {recipient.username}. They must enable it from Integrations.",
+        gettext("Plex webhook shared with %(username)s. They must enable it from Integrations.") % {"username": recipient.username},
     )
     return redirect(redirect_target)
 
@@ -4776,7 +4777,7 @@ def toggle_plex_webhook_share(request):
     if enabled:
         owner_account = getattr(share.owner, "plex_account", None)
         if not owner_account or not owner_account.plex_token:
-            messages.error(request, "The Plex owner is not currently connected.")
+            messages.error(request, gettext("The Plex owner is not currently connected."))
             return redirect(redirect_target)
 
     share.recipient_enabled = enabled
@@ -4803,7 +4804,7 @@ def delete_plex_webhook_share(request):
     )
     recipient_name = share.recipient.username
     share.delete()
-    messages.success(request, f"Plex webhook access revoked for {recipient_name}.")
+    messages.success(request, gettext("Plex webhook access revoked for %(username)s.") % {"username": recipient_name})
     return redirect(redirect_target)
 
 
@@ -4843,7 +4844,7 @@ def update_plex_webhook_libraries(request):
 
     request.user.plex_webhook_libraries = deduplicated_libraries
     request.user.save(update_fields=["plex_webhook_libraries"])
-    messages.success(request, "Plex webhook libraries updated successfully")
+    messages.success(request, gettext("Plex webhook libraries updated successfully"))
     return redirect(redirect_target)
 
 
@@ -4932,7 +4933,7 @@ def update_jellyseerr_settings(request):
         # Not URLValidator: it refuses bare LAN/Docker hosts like http://seerr:5055.
         parsed = urlparse(seerr_url)
         if parsed.scheme not in {"http", "https"} or not parsed.hostname:
-            messages.error(request, "Seerr URL must be an http(s) address.")
+            messages.error(request, gettext("Seerr URL must be an http(s) address."))
             return redirect(redirect_target)
     raw_api_key = (request.POST.get("seerr_api_key") or "").strip()
     seerr_username = (request.POST.get("seerr_username") or "").strip()
@@ -4952,7 +4953,7 @@ def update_jellyseerr_settings(request):
     elif seerr_url:
         if not seerr_username:
             messages.error(
-                request, "A Seerr username is required to request from Seerr."
+                request, gettext("A Seerr username is required to request from Seerr.")
             )
             return redirect(redirect_target)
         try:
@@ -4961,7 +4962,7 @@ def update_jellyseerr_settings(request):
                 seerr_username
             )
         except (seerr_api.SeerrError, MediaImportError) as error:
-            messages.error(request, f"Seerr settings not saved: {error}")
+            messages.error(request, gettext("Seerr settings not saved: %(error)s") % {"error": error})
             return redirect(redirect_target)
 
     # Save
@@ -4990,7 +4991,7 @@ def update_jellyseerr_settings(request):
         ],
     )
 
-    messages.success(request, "Seerr settings saved.")
+    messages.success(request, gettext("Seerr settings saved."))
     return redirect(
         app_helpers.safe_return_url(
             request,

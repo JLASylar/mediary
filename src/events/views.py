@@ -668,7 +668,7 @@ def _release_props(request, release):
 def reload_calendar(request):
     """Refresh the calendar with the latest dates."""
     tasks.reload_calendar.delay(user_id=request.user.id)
-    messages.info(request, "The task to refresh upcoming releases has been queued.")
+    messages.info(request, gettext("The task to refresh upcoming releases has been queued."))
     return redirect("calendar")
 
 

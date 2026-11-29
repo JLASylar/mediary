@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import { Icon } from './Icon';
-import { tf } from './i18n';
+import { t, tf } from './i18n';
 
 function ReorderRow({ children, label, index, count, positions, onMove, icon, palette, disabled }) {
   const [offset, setOffset] = useState(0);
@@ -36,8 +36,8 @@ function ReorderRow({ children, label, index, count, positions, onMove, icon, pa
     accessibilityValue={{ min: 1, max: count, now: index + 1 }}
     aria-valuemin={1} aria-valuemax={count} aria-valuenow={index + 1}
     accessibilityActions={disabled ? [] : [
-      ...(index > 0 ? [{ name: 'decrement', label: 'Move up' }] : []),
-      ...(index < count - 1 ? [{ name: 'increment', label: 'Move down' }] : []),
+      ...(index > 0 ? [{ name: 'decrement', label: t('Move up') }] : []),
+      ...(index < count - 1 ? [{ name: 'increment', label: t('Move down') }] : []),
     ]}
     onAccessibilityAction={event => {
       if (disabled) return;

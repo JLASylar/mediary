@@ -10,6 +10,7 @@ import { shouldRevealMediaCardActions, shouldShowMediaCardCorner, shouldShowMedi
 import { actionIcons } from './actionIcons';
 import { getCardMenu } from './cardMenuHost';
 import { buildCardMenu } from './cardMenu';
+import { t } from './i18n';
 
 const ASPECT = { poster: 2 / 3, square: 1, landscape: 16 / 9 };
 const DEFAULT_PALETTE = {
@@ -143,7 +144,7 @@ function CornerChip({ chip, palette, labels, onOpenLink, onAction, compact }) {
     ? styles.bottomLeft
     : chip.kind === 'runtime' || chip.kind === 'collected' ? styles.bottomRight : styles.topRight);
   const text = chip.kind === 'next-episode'
-    ? `› ${compact ? (chip.compactText || labels.nextEpisodeCompact || 'Next') : chip.text}`
+    ? `› ${compact ? (chip.compactText || labels.nextEpisodeCompact || t('Next')) : chip.text}`
     : chip.kind === 'queue' ? `${chip.text} ›` : chip.text;
   const label = chip.kind === 'next-episode' ? labels.nextEpisode : chip.title || chip.text;
   const appearance = [styles.cornerChip, position, chip.icon && styles.cornerChipRow, local ? {

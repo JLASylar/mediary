@@ -6,6 +6,7 @@ import { actionIcons } from './actionIcons';
 import { systemFillColor } from './separatorColor';
 import { TrackCalendar } from './TrackCalendar';
 import { formatDisplayText, pad2, parseDateValue, valueFromDate } from './dateTime';
+import { t } from './i18n';
 
 // A date row modelled on iOS Calendar's: at rest two buttons show the chosen date and, when the form
 // tracks time, the time. Pressing the date opens a calendar beneath the row, pressing the time opens
@@ -50,12 +51,12 @@ export function TrackDateRow({
   return <View>
     <CollectionRow icon={icon} label={label} palette={palette}>
       <View style={styles.pills}>
-        {mode && parts ? <Pressable accessibilityRole="button" accessibilityLabel={`${label}: ${labels.clear || 'Clear'}`}
+        {mode && parts ? <Pressable accessibilityRole="button" accessibilityLabel={`${label}: ${labels.clear || t('Clear')}`}
           onPress={() => { onChange('', { source: 'picker' }); onModeChange(null); }}
           style={({ pressed }) => [styles.clearButton, { backgroundColor: systemFillColor() || palette.surfaceStrong, opacity: pressed ? 0.72 : 1 }]}>
           <Icon spec={actionIcons.x} size={14} color={palette.textMuted} />
         </Pressable> : null}
-        {pill('date', parts ? formatDisplayText(parts, false, false) : (labels.notSet || 'Not set'), !parts)}
+        {pill('date', parts ? formatDisplayText(parts, false, false) : (labels.notSet || t('Not set')), !parts)}
         {parts && trackTime ? pill('time', timeText(parts)) : null}
       </View>
     </CollectionRow>

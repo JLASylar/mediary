@@ -34,6 +34,7 @@ def export_vars(request):
         "REGISTRATION": settings.REGISTRATION,
         "REDIRECT_LOGIN_TO_SSO": settings.REDIRECT_LOGIN_TO_SSO,
         "IMG_NONE": settings.IMG_NONE,
+        "SITE_NAME": settings.SITE_NAME,
         "TRACK_TIME": settings.TRACK_TIME,
         "FORK_OWNER_NAME": settings.FORK_OWNER_NAME,
         "FORK_OWNER_URL": settings.FORK_OWNER_URL,

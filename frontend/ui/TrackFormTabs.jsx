@@ -5,6 +5,8 @@ import { Button } from './Button';
 import { FormError, FormStatus, FormTextField } from './MediaCardFormControls';
 import { SelectField } from './SelectField';
 import { GroupedTabBody } from './TrackTabsGrouped';
+import { translateLabels } from './labelText';
+import { t } from './i18n';
 
 const DEFAULT_LABELS = {
   general: 'General',
@@ -59,7 +61,7 @@ function resolvePalette(palette) {
 }
 
 function labelsFor(supplied) {
-  return { ...DEFAULT_LABELS, ...(supplied || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(supplied || {}) };
 }
 
 function tabLabel(tab, labels) {
@@ -247,19 +249,19 @@ function DiscoverBody({ tab, palette, labels, onDiscoverToggle }) {
       help={labels.discoverHelp} palette={palette} />
     <View style={[styles.panel, { backgroundColor: palette.surfaceStrong }]}>
       <View style={styles.panelTop}>
-        <Text style={[styles.panelLabel, { color: palette.textSecondary }]}>{labels.discoverStatus || 'Status'}</Text>
+        <Text style={[styles.panelLabel, { color: palette.textSecondary }]}>{labels.discoverStatus || t('Status')}</Text>
         <Text style={[styles.panelHint, { color: palette.textMuted }]}>
           {tab.hidden ? labels.currentlyHidden : labels.currentlyVisible}
         </Text>
       </View>
-      <SelectField labelHidden filter label={labels.discoverStatus || 'Status'} value={value}
-        options={[{ value: 'visible', label: labels.discoverVisible || 'Visible' },
-          { value: 'hidden', label: labels.discoverHiddenOption || 'Hidden' }]}
+      <SelectField labelHidden filter label={labels.discoverStatus || t('Status')} value={value}
+        options={[{ value: 'visible', label: labels.discoverVisible || t('Visible') },
+          { value: 'hidden', label: labels.discoverHiddenOption || t('Hidden') }]}
         palette={{ ...palette, surfaceStrong: palette.surface, border: palette.inputBorder || palette.border }}
         onChange={event => setValue(event.target.value)} />
     </View>
     <View style={styles.panelActions}>
-      <Button label={labels.save || 'Save'} tone={changed ? 'primary' : 'surface'} busy={busy}
+      <Button label={labels.save || t('Save')} tone={changed ? 'primary' : 'surface'} busy={busy}
         disabled={busy || !tab.canToggle || !changed} onPress={async () => {
           setBusy(true);
           setError('');

@@ -7,6 +7,7 @@ import { RatingStars } from './RatingStars';
 import { DropdownItem, DropdownMenu } from './DropdownMenu';
 import { saveQuickStatus } from './mediaCardQuickStatus.web';
 import { t, tf } from './i18n';
+import { statusLabel } from './statusLabels';
 
 const quickStatuses = ['Planning', 'In progress', 'Paused', 'Completed', 'Dropped'];
 const quickStatusColors = { Planning: 'text-sky-400', 'In progress': 'text-indigo-400',
@@ -626,11 +627,11 @@ export const MediaCard = React.memo(function MediaCard({
   className = '',
 }) {
   const copy = {
-    altTitle: 'Show alternative title',
-    nextEpisode: 'Jump to next episode',
-    noStatus: 'No Status',
-    rate: 'Rate',
-    close: 'Close',
+    altTitle: t('Show alternative title'),
+    nextEpisode: t('Jump to next episode'),
+    noStatus: t('No Status'),
+    rate: t('Rate'),
+    close: t('Close'),
     ...labels,
   };
   const shownActions = readOnly ? null : (actions === undefined ? model.actions : actions);
@@ -699,16 +700,16 @@ export const MediaCard = React.memo(function MediaCard({
         onMouseEnter={() => setQuickActive(true)} onMouseLeave={() => setQuickActive(false)}
         onFocus={() => setQuickActive(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setQuickActive(false); }}>
         <button type="button" className="media-quick-status-button" disabled={quickBusy}
-          aria-label={tf('Change status: %(status)s', { status: quick.status || t('Not tracked') })} aria-expanded={quickOpen}
+          aria-label={tf('Change status: %(status)s', { status: statusLabel(quick.status, quick.identity?.mediaType) || t('Not tracked') })} aria-expanded={quickOpen}
           onClick={event => { event.preventDefault(); event.stopPropagation(); const rect = event.currentTarget.getBoundingClientRect();
             setQuickAnchor({ x: rect.left, y: rect.top, width: rect.width, height: rect.height }); setQuickOpen(true); }}>
           <span className={`media-quick-status-icon ${quickStatusColors[quick.status] || ''}`} aria-hidden="true">{quick.status && statusIcons[quick.status]
             ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{statusIcons[quick.status]}</svg> : '+'}</span>
-          <span className="media-quick-status-label">{quick.status || 'Add to tracker'}</span>
+          <span className="media-quick-status-label">{statusLabel(quick.status, quick.identity?.mediaType) || t('Add to tracker')}</span>
         </button>
         <DropdownMenu open={quickOpen} onClose={() => setQuickOpen(false)} anchor={quickAnchor} align="start"
           closeLabel={t("Close status menu")} palette={quickPalette} estimatedHeight={208}>
-          {quickStatuses.map(status => <DropdownItem key={status} label={status} palette={quickPalette}
+          {quickStatuses.map(status => <DropdownItem key={status} label={statusLabel(status, quick.identity?.mediaType)} palette={quickPalette}
             selected={quick.status === status} onPress={() => chooseStatus(status)} />)}
         </DropdownMenu>
       </div>}

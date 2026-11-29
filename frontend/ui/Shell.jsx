@@ -9,6 +9,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { translateLabels } from './labelText';
 
 // The application and public shells share one top bar contract. Browser
 // adapters supply navigation values, theme colours and link attributes; this
@@ -111,7 +112,7 @@ export function TopBar({
   palette: paletteOverrides,
 }) {
   const palette = { ...defaultPalette, ...paletteOverrides };
-  const labels = { ...defaultLabels, ...labelOverrides };
+  const labels = { ...translateLabels(defaultLabels), ...labelOverrides };
   const { width } = useWindowDimensions();
   const compact = width < 1024;
   const app = variant === 'app';
@@ -160,7 +161,7 @@ export function MobileNav({
   palette: paletteOverrides,
 }) {
   const palette = { ...defaultPalette, ...paletteOverrides };
-  const labels = { ...defaultLabels, ...labelOverrides };
+  const labels = { ...translateLabels(defaultLabels), ...labelOverrides };
   return <Modal visible={open} transparent animationType="fade"
     onRequestClose={onClose} statusBarTranslucent>
     <View style={styles.modalRoot}>

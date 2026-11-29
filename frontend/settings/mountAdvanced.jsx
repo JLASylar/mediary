@@ -8,6 +8,7 @@ import {
   ServerPortCard,
 } from './AdvancedSettings';
 
+import { t } from '../ui/i18n';
 export const systemPalette = {
   background: 'var(--color-surface)',
   surface: 'var(--color-surface)',
@@ -57,7 +58,7 @@ async function postJson(url, csrfToken, fields = {}) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.message || data.error || 'The request failed.');
+    throw new Error(data.message || data.error || t('The request failed.'));
   }
   return data;
 }

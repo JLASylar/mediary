@@ -6,6 +6,8 @@ import { ProgressDialog } from '../ui/ProgressDialog';
 import { ProgressShowCard } from '../ui/ProgressShowCard';
 import { PageHeading, PageState } from './PageChrome';
 import { progressSorts, progressStatuses } from './useProgressPage';
+import { t } from '../ui/i18n';
+import { translateLabels } from '../ui/labelText';
 
 export const progressPageLabels = {
   title: 'Progress',
@@ -18,8 +20,8 @@ export const progressPageLabels = {
 };
 
 // Same labels the media list passes its toolbar, so the controls read alike.
-const filterLabels = { filters: 'Filters', status: 'Status', allStatuses: 'Status', statuses: 'Statuses', sort: 'Sort' };
-const filterOptions = { filters: false, statuses: progressStatuses, sorts: progressSorts };
+const FILTER_LABELS = { filters: 'Filters', status: 'Status', allStatuses: 'Status', statuses: 'Statuses', sort: 'Sort' };
+const translated = options => options.map(option => ({ ...option, label: t(option.label) }));
 
 // One Progress page for web and native. It follows the media list's order: the
 // heading with its count, the filter toolbar, then the results. `page` is the
@@ -35,7 +37,12 @@ export function ProgressPageView({
   style,
   testID,
 }) {
-  const text = { ...progressPageLabels, ...labels };
+  const text = { ...translateLabels(progressPageLabels), ...labels };
+  // Translated while rendering, not at module load, so the catalog is in place.
+  const filterLabels = React.useMemo(() => translateLabels(FILTER_LABELS), []);
+  const filterOptions = React.useMemo(() => ({
+    filters: false, statuses: translated(progressStatuses), sorts: translated(progressSorts),
+  }), []);
   const { dialog, summary } = page;
   const shows = summary?.shows;
   return <View style={[styles.root, style]} testID={testID}>

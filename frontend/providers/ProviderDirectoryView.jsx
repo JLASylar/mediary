@@ -5,6 +5,7 @@ import { Icon, SearchIcon } from '../ui/Icon';
 import { CatalogCard, CatalogGrid } from '../ui/controls/Catalog';
 import { FilterDropdown } from '../ui/controls/Menu';
 
+import { t as translateMessage } from '../ui/i18n';
 const DEFAULT_PALETTE = {
   background: '#18181b',
   surface: '#27272a',
@@ -75,7 +76,12 @@ function normalizeOptions(options) {
 }
 
 function resolveLabels(defaults, model, labels, t) {
-  const translate = typeof t === 'function' ? t : text => model?.labels?.[text] ?? text;
+  // Defaults are English msgids: a supplied lookup wins, then the message catalog.
+  const lookup = typeof t === 'function' ? t : text => model?.labels?.[text] ?? text;
+  const translate = text => {
+    const found = lookup(text);
+    return found === text ? translateMessage(text) : found;
+  };
   const translated = {};
   for (const [key, text] of Object.entries(defaults)) translated[key] = translate(text);
   return { ...translated, ...(model?.labels || {}), ...(labels || {}) };

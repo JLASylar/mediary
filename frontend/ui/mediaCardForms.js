@@ -1,4 +1,5 @@
 import { ratingFormValues } from './ratingScaleModel.js';
+import { t } from './i18n';
 
 export const ALL_LISTS = '';
 
@@ -148,16 +149,16 @@ export function validateTrackValues(model, values, labels = {}) {
     if (!empty && field.type === 'number') {
       const number = Number(value);
       if (Number.isNaN(number)) {
-        errors[field.name] = asString(labels.invalidNumber || 'Enter a number.');
+        errors[field.name] = asString(labels.invalidNumber || t('Enter a number.'));
       } else if (field.min != null && number < Number(field.min)) {
-        errors[field.name] = asString(labels.minimum || 'Must be at least %s.').replace('%s', String(field.min));
+        errors[field.name] = asString(labels.minimum || t('Must be at least %s.')).replace('%s', String(field.min));
       } else if (field.max != null && number > Number(field.max)) {
-        errors[field.name] = asString(labels.maximum || 'Must be at most %s.').replace('%s', String(field.max));
+        errors[field.name] = asString(labels.maximum || t('Must be at most %s.')).replace('%s', String(field.max));
       }
     }
   }
   if (values?.start_date && values?.end_date && values.start_date > values.end_date) {
-    errors.end_date = labels.dateOrder || 'End date must be on or after the start date.';
+    errors.end_date = labels.dateOrder || t('End date must be on or after the start date.');
   }
   return errors;
 }

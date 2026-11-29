@@ -5,6 +5,7 @@ import { CollectionGroup, CollectionSectionHeading } from './CollectionCopies';
 import { Icon } from './Icon';
 import { actionIcons } from './actionIcons';
 import { systemFillColor } from './separatorColor';
+import { translateLabels } from './labelText';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -74,7 +75,7 @@ export function MarkdownNotes({
   // Write / Preview segmented control with the formatting tools, then a borderless text area.
   grouped = false,
 }) {
-  const labels = { ...DEFAULT_LABELS, ...(suppliedLabels || {}) };
+  const labels = { ...translateLabels(DEFAULT_LABELS), ...(suppliedLabels || {}) };
   const palette = { ...DEFAULT_PALETTE, ...(suppliedPalette || {}) };
   const [tab, setTab] = useState('write');
   // The info tip opens on hover (web) or when tapped (native); a tap pins it open until tapped again.

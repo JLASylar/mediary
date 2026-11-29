@@ -871,7 +871,9 @@ def _people_island(context, root, props, body):
 def _people_cast_props(context, row, source, collapse_key):
     """Shape one cast or crew row for the shared person card rail."""
     from django.conf import settings
+    from django.utils.translation import gettext
 
+    from app.detail_i18n import localize_credit_role
     from app.templatetags.app_tags import image_url
     from app.templatetags.app_tags import slug as slug_value
     from users.card_metadata import (
@@ -894,8 +896,9 @@ def _people_cast_props(context, row, source, collapse_key):
     for person in row.get("items") or []:
         name = person.get("name") or "Unknown Person"
         person_id = person.get("person_id")
-        role = person.get("role") or ""
-        department = person.get("department") or ""
+        # A job or department name is translated; a character name is left alone.
+        role = localize_credit_role(person.get("role") or "")
+        department = localize_credit_role(person.get("department") or "")
         href = ""
         if person_id and source:
             href = reverse(
@@ -908,12 +911,15 @@ def _people_cast_props(context, row, source, collapse_key):
             )
         items.append({
             "id": f"{source}:{person_id}" if person_id else name,
-            "name": name,
+            # The id and the link slug keep the English fallback; only the shown name is translated.
+            "name": person.get("name") or gettext("Unknown Person"),
             "subtitle": role,
             "lines": [department] if department and department != role else [],
             "cardLines": [
                 {"text": line["text"], "dormant": bool(line.get("dormant"))}
-                for line in card_lines(user, "person", person, None)
+                for line in card_lines(
+                    user, "person", {**person, "role": role, "department": department}, None,
+                )
             ],
             "subtitleAlways": subtitle_always,
             "imageUrl": image_url(person.get("image") or settings.IMG_NONE),
@@ -931,7 +937,7 @@ def _people_cast_props(context, row, source, collapse_key):
         }
     return {
         "kind": "cast",
-        "title": str(row.get("title") or ""),
+        "title": gettext(str(row["title"])) if row.get("title") else "",
         "items": items,
         "viewAll": view_all,
         "collapseKey": collapse_key or "",
@@ -943,6 +949,8 @@ def _people_game_lengths_props(game_lengths, pending):
     """Shape the game length cards for the shared medium extras view."""
     from django.utils.translation import gettext as _
 
+    from app.detail_i18n import localize_duration
+
     if not game_lengths:
         return {
             "available": False,
@@ -952,7 +960,7 @@ def _people_game_lengths_props(game_lengths, pending):
     cards = [
         {
             "label": str(_(card.get("label") or "")),
-            "value": card.get("value") or "",
+            "value": localize_duration(card.get("value") or ""),
             "count": card.get("count"),
             "glyph": "◷",
         }
@@ -984,6 +992,7 @@ def _person_hero_props(context):
     from django.utils.translation import gettext as _
     from django.utils.translation import ngettext
 
+    from app.detail_i18n import localize_credit_role, localize_duration
     from app.templatetags.app_tags import image_url, source_readable
     from users.templatetags.user_tags import user_date_format
 
@@ -1025,7 +1034,7 @@ def _person_hero_props(context):
             })
             tracked_hours_count = context.get("tracked_hours_count")
             if tracked_hours_count:
-                counts.append({"label": str(tracked_hours_count)})
+                counts.append({"label": str(localize_duration(tracked_hours_count))})
 
     return {
         "kind": "person",
@@ -1034,7 +1043,7 @@ def _person_hero_props(context):
             "name": str(person.get("name") or _("Unknown Person")),
             "imageUrl": image_url(person.get("image") or settings.IMG_NONE),
             "biography": _people_plain_text(person.get("biography")),
-            "knownForDepartment": person.get("known_for_department") or "",
+            "knownForDepartment": localize_credit_role(person.get("known_for_department") or ""),
             "birthDate": user_date_format(person.get("birth_date"), user)
             if person.get("birth_date") else "",
             "deathDate": user_date_format(person.get("death_date"), user)
@@ -1268,6 +1277,8 @@ class PeopleExtrasNode(template.Node):
                 return self.body.render(context)
             game_lengths = context.get("game_lengths")
             youtube_watch_url = context.get("youtube_watch_url")
+            from app.detail_i18n import localize_duration
+
             played = (context.get("activity_subtitle") or {}).get("duration_text") or ""
             props = {
                 "kind": "extras",
@@ -1275,7 +1286,7 @@ class PeopleExtrasNode(template.Node):
                     game_lengths, context.get("game_lengths_pending"),
                 ) if game_lengths else None,
                 "youtubeWatchUrl": youtube_watch_url,
-                "playedLabel": played.removesuffix(" played"),
+                "playedLabel": localize_duration(played.removesuffix(" played")),
                 "labels": _people_labels(),
             }
             if not (game_lengths or youtube_watch_url or played):

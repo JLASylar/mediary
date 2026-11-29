@@ -3,8 +3,9 @@ import { View } from 'react-native';
 import { CardsEditor } from '../settings/CardsEditor';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const settingsCardsCopy = {
-  title: 'Media Cards',
+  title: t('Media Cards'),
   copy: '',
 };
 

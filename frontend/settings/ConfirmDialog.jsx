@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button } from '../ui/Button';
 
+import { t, tf } from '../ui/i18n';
 const defaultPalette = {
   text: '#fafafa',
   textSecondary: '#d4d4d8',
@@ -27,11 +28,11 @@ const defaultButtonPalette = {
 
 export function ConfirmDialog({
   visible = false,
-  title = 'Are you sure?',
+  title = t('Are you sure?'),
   message,
   warning,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel = t('Confirm'),
+  cancelLabel = t('Cancel'),
   requirePhrase,
   phraseLabel,
   phrasePlaceholder,
@@ -60,9 +61,9 @@ export function ConfirmDialog({
         {message ? <Text style={[styles.copy, { color: colors.textSecondary }]}>{message}</Text> : null}
         {warning ? <Text style={[styles.warning, { color: colors.warning }]}>{warning}</Text> : null}
         {requirePhrase ? <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.textMuted }]}>{phraseLabel || `Type ${requirePhrase} to confirm.`}</Text>
+          <Text style={[styles.label, { color: colors.textMuted }]}>{phraseLabel || tf('Type %(phrase)s to confirm.', { phrase: requirePhrase })}</Text>
           <TextInput
-            accessibilityLabel={phraseLabel || `Type ${requirePhrase} to confirm`}
+            accessibilityLabel={phraseLabel || tf('Type %(phrase)s to confirm', { phrase: requirePhrase })}
             autoCapitalize="characters"
             autoCorrect={false}
             editable={!busy}

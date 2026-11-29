@@ -4,14 +4,15 @@ import { ProviderActivityView } from '../providers/ProviderActivityView';
 import { ProviderDirectoryView } from '../providers/ProviderDirectoryView';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const providersCopy = {
-  title: 'Providers',
-  copy: 'Find services and their available settings.',
+  title: t('Providers'),
+  copy: t('Find services and their available settings.'),
 };
 
 export const providerActivityCopy = {
-  title: 'Activity',
-  copy: 'Import and sync activity across your providers.',
+  title: t('Activity'),
+  copy: t('Import and sync activity across your providers.'),
 };
 
 // Provider directory page. The shared directory owns filters, rows and empty

@@ -1,7 +1,7 @@
-{% load app_tags %}
+{% load app_tags detail_i18n_tags %}
 {# Year and runtime under the title; phones only (see .detail-mobile-meta in input.css). #}
 {% with year=media.details|release_year runtime=media.details.runtime %}
   {% if year or runtime %}
-    <p class="detail-mobile-meta md:hidden">{% if year %}{{ year }}{% endif %}{% if year and runtime %} · {% endif %}{% if runtime %}{{ runtime }}{% endif %}</p>
+    <p class="detail-mobile-meta md:hidden">{% if year %}{{ year }}{% endif %}{% if year and runtime %} · {% endif %}{% if runtime %}{{ runtime|localize_duration }}{% endif %}</p>
   {% endif %}
 {% endwith %}

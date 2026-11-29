@@ -151,10 +151,11 @@ def _field_view(spec, field, user):
     personal = credentials.user_value(spec, field, user)
     return {
         "name": field.name,
-        "label": field.label,
+        # Registry copy is English msgids; translate per request.
+        "label": gettext(field.label),
         "secret": field.secret,
         "required": field.required,
-        "placeholder": field.placeholder,
+        "placeholder": gettext(field.placeholder) if field.placeholder else "",
         "setting": field.setting,
         "source": source,
         "locked": bool(env),
@@ -186,9 +187,9 @@ def _provider_view(spec, user):
         "slug": spec.slug,
         "label": spec.label,
         "logo_slug": spec.logo_slug or spec.slug,
-        "description": spec.description,
+        "description": gettext(spec.description) if spec.description else "",
         "docs_url": spec.docs_url,
-        "setup_hint": spec.setup_hint,
+        "setup_hint": gettext(spec.setup_hint) if spec.setup_hint else "",
         "user_scope": spec.user_scope,
         "configured": credentials.is_configured(spec.slug, user),
         "status": status,
@@ -330,7 +331,7 @@ def set_media_type_provider(request, media_type):
     if media_type not in PROVIDER_DEFAULT_MEDIA_TYPES:
         return HttpResponse(status=404)
     if request.user.is_demo:
-        messages.error(request, "This section is view-only for demo accounts.")
+        messages.error(request, gettext("This section is view-only for demo accounts."))
         return _metadata_redirect(request)
 
     source = request.POST.get("source", "")
@@ -339,7 +340,7 @@ def set_media_type_provider(request, media_type):
         for choice in metadata_resolution.available_metadata_sources(media_type, request.user)
     }
     if source not in valid_sources:
-        messages.error(request, "That provider isn't available for this media type.")
+        messages.error(request, gettext("That provider isn't available for this media type."))
         return _metadata_redirect(request)
 
     field = _provider_default_field(media_type)
@@ -358,7 +359,7 @@ def set_media_type_provider(request, media_type):
             request.user.anime_library_mode = anime_library_mode
             request.user.save(update_fields=["anime_library_mode"])
 
-    messages.success(request, "Metadata provider updated.")
+    messages.success(request, gettext("Metadata provider updated."))
     return _metadata_redirect(request)
 
 
@@ -400,12 +401,12 @@ def save_provider_credential(request, slug):
     if spec.validator is not None and any(values.values()):
         error = spec.validator(values)
         if error:
-            messages.error(request, f"{spec.label}: {error}")
+            messages.error(request, gettext("%(name)s: %(error)s") % {"name": spec.label, "error": error})
             return _metadata_redirect(request)
 
     credentials.set_instance(slug, values, actor=request.user)
     _reopen_game_groups_if_igdb(slug)
-    messages.success(request, f"{spec.label} credentials saved.")
+    messages.success(request, gettext("%(name)s credentials saved.") % {"name": spec.label})
     return _metadata_redirect(request)
 
 
@@ -420,7 +421,7 @@ def clear_provider_credential(request, slug):
         return HttpResponse(status=404)
 
     credentials.clear_instance(slug)
-    messages.success(request, f"{spec.label} credentials removed.")
+    messages.success(request, gettext("%(name)s credentials removed.") % {"name": spec.label})
     return _metadata_redirect(request)
 
 
@@ -438,13 +439,13 @@ def save_personal_credential(request, slug):
     if spec.validator is not None and any(values.values()):
         error = spec.validator(values)
         if error:
-            messages.error(request, f"{spec.label}: {error}")
+            messages.error(request, gettext("%(name)s: %(error)s") % {"name": spec.label, "error": error})
             return _metadata_redirect(request)
 
     credentials.set_user(slug, request.user, values)
     _reopen_game_groups_if_igdb(slug, request.user)
     if any(values.values()):
-        messages.success(request, f"Your {spec.label} key was saved.")
+        messages.success(request, gettext("Your %(name)s key was saved.") % {"name": spec.label})
     else:
-        messages.success(request, f"Your {spec.label} key was removed.")
+        messages.success(request, gettext("Your %(name)s key was removed.") % {"name": spec.label})
     return _metadata_redirect(request)

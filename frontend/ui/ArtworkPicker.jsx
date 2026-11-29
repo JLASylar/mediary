@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Button } from './Button';
 import { Spinner } from './Spinner';
+import { translateLabels } from './labelText';
 
 const defaultPalette = {
   text: '#fafafa',
@@ -117,7 +118,7 @@ export function ArtworkPicker({
   testID,
 }) {
   const palette = { ...defaultPalette, ...paletteOverrides };
-  const copy = { ...defaultLabels, ...labels };
+  const copy = { ...translateLabels(defaultLabels), ...labels };
   const [failed, setFailed] = useState({});
   const currentUri = current?.uri ?? current ?? '';
   const selectedKind = selected?.kind ?? 'current';
@@ -258,7 +259,7 @@ export function EditionPicker({
   testID,
 }) {
   const palette = { ...defaultPalette, ...paletteOverrides };
-  const copy = { ...defaultLabels, ...labels };
+  const copy = { ...translateLabels(defaultLabels), ...labels };
   const selectedRow = selectedId != null
     ? results.find(row => String(row.id) === String(selectedId))
     : null;

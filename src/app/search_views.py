@@ -1025,7 +1025,7 @@ def get_saved_suggestions(user, media_type, query, limit=8, superseded=None):
                 suggestions.append(
                     {
                         "title": tracker.artist.name,
-                        "subtitle": "Artist",
+                        "subtitle": gettext("Artist"),
                         "image": getattr(tracker.artist, "image", None) or None,
                         "url": url,
                     }

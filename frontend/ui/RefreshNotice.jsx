@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
 import { Icon } from './Icon';
 import { actionIcons } from './actionIcons';
+import { translateLabels } from './labelText';
 
 const DEFAULT_PALETTE = {
   surface: '#27272a',
@@ -70,7 +71,7 @@ export function RefreshNotice({
 }) {
   if (!state || state === 'idle') return null;
   const colors = { ...DEFAULT_PALETTE, ...palette };
-  const copy = { ...DEFAULT_LABELS, ...labels };
+  const copy = { ...translateLabels(DEFAULT_LABELS), ...labels };
   const tone = TONES[state] || 'warning';
   const textColor = color || colors[tone] || colors.text;
   const toneBackground = background

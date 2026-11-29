@@ -1,1 +1,0 @@
-function r(t){return typeof globalThis.gettext=="function"?globalThis.gettext(t):t}function c(t,n={}){return r(t).replace(/%\((\w+)\)s/g,(o,e)=>e in n?String(n[e]):o)}function x(t,n,o,e={}){return(typeof globalThis.ngettext=="function"?globalThis.ngettext(t,n,o):o===1?t:n).replace(/%\((\w+)\)s/g,(i,g)=>g in e?String(e[g]):i)}export{r as a,c as b,x as c};

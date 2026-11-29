@@ -5,6 +5,7 @@ import { Button } from './Button';
 import { TextField } from './TextField';
 import { Title } from './Title';
 import { t, tf, tn } from './i18n';
+import { translateLabels } from './labelText';
 
 const FALLBACK_PALETTE = {
   background: '#18181b',
@@ -74,7 +75,7 @@ function mergePalette(palette) {
 }
 
 function mergeLabels(labels) {
-  return { ...defaultLabels, ...(labels || {}) };
+  return { ...translateLabels(defaultLabels), ...(labels || {}) };
 }
 
 function buttonPalette(colors) {

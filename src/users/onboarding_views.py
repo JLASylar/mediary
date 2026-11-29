@@ -31,6 +31,7 @@ from __future__ import annotations
 from django.contrib import messages
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext
 from django.views.decorators.http import require_GET, require_http_methods
 
 from app.game_artwork import screenscraper
@@ -87,7 +88,7 @@ _MEDIA_TYPE_WALK_ORDER = [
 def _blocked_for_demo(request):
     """Demo accounts don't get a persisted wizard; send them straight home."""
     if request.user.is_demo:
-        messages.info(request, "Guided setup isn't available for demo accounts.")
+        messages.info(request, gettext("Guided setup isn't available for demo accounts."))
         return redirect("home")
     return None
 
@@ -130,7 +131,7 @@ def onboarding_media_types(request):
 
         selected_media_types = request.POST.getlist("media_types_checkboxes")
         if not selected_media_types:
-            messages.error(request, "Choose at least one media type to continue.")
+            messages.error(request, gettext("Choose at least one media type to continue."))
             return redirect("onboarding_media_types")
 
         fields = apply_media_type_preferences(
@@ -260,10 +261,10 @@ def onboarding_metadata(request):
             )
             if error:
                 failed = True
-                messages.error(request, f"{spec.label}: {error}")
+                messages.error(request, gettext("%(name)s: %(error)s") % {"name": spec.label, "error": error})
                 continue
             credentials.set_user(spec.slug, request.user, values)
-            messages.success(request, f"Your {spec.label} key was saved.")
+            messages.success(request, gettext("Your %(name)s key was saved.") % {"name": spec.label})
         if failed:
             return redirect("onboarding_metadata")
         return _advance(request.user, request, "services")

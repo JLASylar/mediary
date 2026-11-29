@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { MediaCard } from './MediaCard';
 import { musicAlbumCardModel } from './cardModels';
+import { translateLabels } from './labelText';
 
 const PALETTE = {
   card: '#27272a',
@@ -43,7 +44,7 @@ function mergePalette(palette) {
 }
 
 export function MusicAlbumCard({ album, width, labels, palette, onOpen }) {
-  const copy = { ...DEFAULT_LABELS, ...(labels || {}) };
+  const copy = { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
   // `variant` is the browser card's grid layout; the native card ignores it.
   return <MediaCard
     variant="grid-square"

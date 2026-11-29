@@ -5,6 +5,7 @@ import { actionIcons } from './actionIcons';
 import { IconButton } from './IconButton';
 import { MediaCard } from './MediaCard';
 import { RailTitle } from './RailTitle';
+import { translateLabels } from './labelText';
 
 const defaultLabels = {
   nowPlaying: 'Now Playing',
@@ -78,7 +79,7 @@ function clampPercent(value) {
 export function PlaybackCard({ model, labels, palette, onOpenDetails, onPause, onStop, onCancel, busyAction, width = '100%' }) {
   const { width: viewportWidth } = useWindowDimensions();
   const colors = { ...fallbackPalette, ...(palette || {}) };
-  const text = { ...defaultLabels, ...(labels || {}) };
+  const text = { ...translateLabels(defaultLabels), ...(labels || {}) };
   const status = model?.status || 'playing';
   const duration = Math.max(0, Number(model?.durationSeconds) || 0);
   const offset = Math.max(0, Number(model?.offsetSeconds) || 0);
@@ -167,7 +168,7 @@ function actionTone(action) {
  */
 export function CheckInState({ model, actions = [], labels, palette, onAction, busyKey }) {
   const colors = { ...fallbackPalette, ...(palette || {}) };
-  const text = { ...defaultLabels, ...(labels || {}) };
+  const text = { ...translateLabels(defaultLabels), ...(labels || {}) };
   const phase = model?.phase || 'active';
   const [now, setNow] = useState(() => Date.now());
   const ticking = phase === 'active' || phase === 'session';

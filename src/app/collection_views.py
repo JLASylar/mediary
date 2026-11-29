@@ -1173,7 +1173,7 @@ def collection_update(request, entry_id):
         )
         if request.headers.get("HX-Request"):
             return JsonResponse(
-                {"success": True, "message": "Updated collection entry"}
+                {"success": True, "message": gettext("Updated collection entry")}
             )
     else:
         helpers.form_error_messages(form, request)

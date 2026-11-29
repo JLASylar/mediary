@@ -16,7 +16,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_datetime
-from django.utils.translation import gettext, pgettext
+from django.utils.translation import gettext, ngettext, pgettext
 from django.views.decorators.http import require_GET, require_POST
 
 from app import cache_utils, fork_services_episode, helpers, history_cache
@@ -731,7 +731,7 @@ def media_delete(request):
                 {
                     "closeModal": {},
                     "showToast": {
-                        "message": f"Removed watch for episode {episode_item.episode_number}.",
+                        "message": gettext("Removed watch for episode %(number)s.") % {"number": episode_item.episode_number},
                         "type": "success",
                     },
                 },
@@ -802,7 +802,7 @@ def media_rewatch(request):
     action = request.POST.get("action") or request.GET.get("action") or "start"
 
     if media_type not in {MediaTypes.TV.value, MediaTypes.SEASON.value}:
-        return HttpResponseBadRequest("Only shows and seasons can be rewatched.")
+        return HttpResponseBadRequest(gettext("Only shows and seasons can be rewatched."))
 
     model = apps.get_model(app_label="app", model_name=media_type)
     media = get_object_or_404(model, pk=instance_id, user=request.user)
@@ -824,7 +824,7 @@ def media_rewatch(request):
         try:
             started_at = _parse_rewatch_start(request.POST.get("rewatch_started_at"))
         except ValueError:
-            return HttpResponseBadRequest("Enter a rewatch start date in the past.")
+            return HttpResponseBadRequest(gettext("Enter a rewatch start date in the past."))
         try:
             skipped_seasons = media.start_rewatch(started_at=started_at) or []
         except RewatchAlreadyCompleteError as error:
@@ -1386,7 +1386,7 @@ def episode_drop(request):
             {
                 "closeModal": {},
                 "showToast": {
-                    "message": f"Dropped episode {episode_number}.",
+                    "message": gettext("Dropped episode %(number)s.") % {"number": episode_number},
                     "type": "success",
                 },
             },
@@ -1586,13 +1586,16 @@ def episode_bulk_save(request):
     )
 
     if request.headers.get("HX-Request"):
-        plural = "s" if episode_count != 1 else ""
         response = HttpResponse(status=204)
         response["HX-Trigger"] = json.dumps(
             {
                 "closeModal": {},
                 "showToast": {
-                    "message": f"Adding plays to {episode_count} episode{plural}.",
+                    "message": ngettext(
+                        "Adding plays to %(count)s episode.",
+                        "Adding plays to %(count)s episodes.",
+                        episode_count,
+                    ) % {"count": episode_count},
                     "type": "info",
                 },
             }

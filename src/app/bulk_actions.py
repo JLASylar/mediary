@@ -65,7 +65,7 @@ def build_bulk_action_data(
         "selectAllUrl": select_all_url,
         "csrfToken": get_token(request),
         "statuses": [
-            {"value": value, "label": str(label)}
+            {"value": value, "label": str(_(label))}
             for value, label in Status.choices
         ]
         + [{"value": NO_STATUS_VALUE, "label": str(_("No status"))}],

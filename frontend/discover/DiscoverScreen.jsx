@@ -6,6 +6,7 @@ import { Icon } from '../ui/Icon';
 import { MediaCard } from '../ui/MediaCard';
 import { RefreshNotice } from '../ui/RefreshNotice';
 import { Rail } from '../ui/Rail';
+import { translateLabels } from '../ui/labelText';
 
 const defaultPalette = {
   text: '#fafafa',
@@ -58,7 +59,7 @@ function resolvePalette(palette) {
 }
 
 function copyFor(labels) {
-  return { ...defaultLabels, ...(labels || {}) };
+  return { ...translateLabels(defaultLabels), ...(labels || {}) };
 }
 
 function countLabel(copy, count) {

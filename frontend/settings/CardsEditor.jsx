@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { FormSaveBar } from '../ui/FormSaveBar';
 import { SelectField } from '../ui/SelectField';
-import { t } from '../ui/i18n';
+import { t, tf } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -27,67 +27,67 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  mediaCards: 'Media Cards',
-  cardActions: 'Card actions',
-  cardActionsHelp: 'Applies to every media type. Desktop hover actions stay available.',
-  hoverActions: 'Hover actions on mobile',
-  mediaType: 'Media type',
-  copyFrom: 'Copy settings from',
-  chooseType: 'Choose a media type',
-  settingsActions: 'Settings actions',
-  chooseAction: 'Choose an action',
-  resetType: 'Reset type',
-  useDefaults: 'Use defaults',
-  allHover: 'Show all lines on hover',
-  allAlways: 'Always show all lines',
-  preview: 'Preview',
-  sampleTitle: 'Sample title',
-  ratingDisplay: 'Rating display',
-  showRating: 'Show rating',
-  hideRating: 'Hide rating',
-  zeroRatings: 'Zero ratings',
-  showZeros: 'Show zero ratings',
-  hideZeros: 'Hide zero ratings',
-  titleOverflow: 'Title overflow',
-  ellipsis: 'Shorten with ellipsis',
-  wrap: 'Wrap onto multiple lines',
-  clip: 'Clip at the edge',
-  titleLines: 'Title lines',
+  mediaCards: t('Media Cards'),
+  cardActions: t('Card actions'),
+  cardActionsHelp: t('Applies to every media type. Desktop hover actions stay available.'),
+  hoverActions: t('Hover actions on mobile'),
+  mediaType: t('Media type'),
+  copyFrom: t('Copy settings from'),
+  chooseType: t('Choose a media type'),
+  settingsActions: t('Settings actions'),
+  chooseAction: t('Choose an action'),
+  resetType: t('Reset type'),
+  useDefaults: t('Use defaults'),
+  allHover: t('Show all lines on hover'),
+  allAlways: t('Always show all lines'),
+  preview: t('Preview'),
+  sampleTitle: t('Sample title'),
+  ratingDisplay: t('Rating display'),
+  showRating: t('Show rating'),
+  hideRating: t('Hide rating'),
+  zeroRatings: t('Zero ratings'),
+  showZeros: t('Show zero ratings'),
+  hideZeros: t('Hide zero ratings'),
+  titleOverflow: t('Title overflow'),
+  ellipsis: t('Shorten with ellipsis'),
+  wrap: t('Wrap onto multiple lines'),
+  clip: t('Clip at the edge'),
+  titleLines: t('Title lines'),
   oneLine: '1 line',
   twoLines: '2 lines',
   threeLines: '3 lines',
-  allLines: 'All lines',
-  titleHover: 'Title on hover',
-  expandTitle: 'Expand title',
-  keepTitle: 'Keep title unchanged',
-  titleHoverLines: 'Title lines on hover',
-  addLine: 'Add a line',
-  chooseProperty: 'Choose a property',
-  onCard: 'On card',
-  noProperties: 'No properties yet. Choose a property above to add a line.',
-  lineVisibility: 'Line visibility',
-  showOnHover: 'Show on hover',
-  alwaysShow: 'Always show',
-  addToLine: 'Add to this line',
-  remove: 'Remove',
-  moveFieldLeft: 'Move property left',
-  moveFieldRight: 'Move property right',
-  moveLineUp: 'Move line up',
-  moveLineDown: 'Move line down',
-  unmatched: 'Not available on this media type',
-  save: 'Save',
-  saving: 'Saving…',
-  savedTitle: 'All changes saved',
-  savedCopy: 'Your card layouts are up to date.',
-  dirtyTitle: 'Unsaved changes',
-  dirtyCopy: 'Save your card layouts to keep your changes.',
-  savingTitle: 'Saving card layouts',
-  savingCopy: 'Applying your card layouts…',
-  errorTitle: 'Could not save card layouts',
-  saveError: 'Check the highlighted settings and try again.',
-  validationError: 'Some card settings need attention.',
-  lineError: 'Each line needs one to three properties.',
-  progressError: 'Progress must be on its own line.',
+  allLines: t('All lines'),
+  titleHover: t('Title on hover'),
+  expandTitle: t('Expand title'),
+  keepTitle: t('Keep title unchanged'),
+  titleHoverLines: t('Title lines on hover'),
+  addLine: t('Add a line'),
+  chooseProperty: t('Choose a property'),
+  onCard: t('On card'),
+  noProperties: t('No properties yet. Choose a property above to add a line.'),
+  lineVisibility: t('Line visibility'),
+  showOnHover: t('Show on hover'),
+  alwaysShow: t('Always show'),
+  addToLine: t('Add to this line'),
+  remove: t('Remove'),
+  moveFieldLeft: t('Move property left'),
+  moveFieldRight: t('Move property right'),
+  moveLineUp: t('Move line up'),
+  moveLineDown: t('Move line down'),
+  unmatched: t('Not available on this media type'),
+  save: t('Save'),
+  saving: t('Saving…'),
+  savedTitle: t('All changes saved'),
+  savedCopy: t('Your card layouts are up to date.'),
+  dirtyTitle: t('Unsaved changes'),
+  dirtyCopy: t('Save your card layouts to keep your changes.'),
+  savingTitle: t('Saving card layouts'),
+  savingCopy: t('Applying your card layouts…'),
+  errorTitle: t('Could not save card layouts'),
+  saveError: t('Check the highlighted settings and try again.'),
+  validationError: t('Some card settings need attention.'),
+  lineError: t('Each line needs one to three properties.'),
+  progressError: t('Progress must be on its own line.'),
 };
 
 function clone(value) {
@@ -463,8 +463,8 @@ export function CardsEditor({
         id="cards-touch-actions"
         label={copy.hoverActions}
         options={[
-          { value: 'off', label: 'Show actions on touch devices' },
-          { value: 'on', label: 'Hide actions on touch devices' },
+          { value: 'off', label: t('Show actions on touch devices') },
+          { value: 'on', label: t('Hide actions on touch devices') },
         ]}
         value={touchActions ? 'on' : 'off'}
         disabled={disabled}
@@ -645,7 +645,7 @@ export function CardsEditor({
             const lineAvailable = available.filter(field => !field.unmatched && field.id !== 'progress' && !line.fields.includes(field.id) && !line.fields.includes('progress') && line.fields.length < 3);
             return <View key={`line-${lineIndex}`} style={[styles.line, { borderColor: colors.border, backgroundColor: colors.background }]}>
               <View style={styles.lineHeader}>
-                <Text style={[styles.lineTitle, { color: colors.text }]}>{`Line ${lineIndex + 1}`}</Text>
+                <Text style={[styles.lineTitle, { color: colors.text }]}>{tf('Line %(number)s', { number: lineIndex + 1 })}</Text>
                 <View style={styles.moveRow}>
                   <Pressable
                     accessibilityRole="button"

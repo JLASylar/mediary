@@ -13,6 +13,7 @@ import { rankedRowModel } from './cardModels';
 import { Title } from './Title';
 import { StatisticsState } from './StatisticsSummary';
 import { StatisticsHoursChart } from './StatisticsCharts';
+import { t, tn } from './i18n';
 
 const DEFAULT_PALETTE = {
   background: '#181b2e',
@@ -44,36 +45,42 @@ const DEFAULT_PALETTE = {
   menuBorder: '#4b5563',
 };
 
-const DEFAULT_LABELS = {
-  comparisonTitle: 'Comparison',
-  comparisonCopy: 'Your activity against another period.',
-  compareTo: 'Compare to:',
-  comparisonEmpty: 'No comparison data available for this range.',
-  roleTitle: 'Role Leaders',
-  roleCopy: 'Top contributors by role across your library.',
-  roleEmpty: 'No cast or crew data available for this range.',
-  studioTitle: 'Studio Footprint',
-  studioCopy: 'Studios that appear most often.',
-  studioTop: 'Top Studios',
-  studioEmpty: 'No studio data available for this range.',
-  tasteTitle: 'Taste Signals',
-  tasteCopy: 'What your library says about your taste.',
-  genresTitle: 'Top Genres',
-  erasTitle: 'Era Spotlight',
-  genresEmpty: 'No genre data available for this range.',
-  erasEmpty: 'No release-year data available for this range.',
-  overviewTitle: 'Activity Overview',
-  overviewEmpty: 'No activity data available for this range.',
-  noItems: 'No data available for this range.',
-  noRatings: 'No ratings yet.',
-  time: 'Time',
-  plays: 'Plays',
-  titles: 'Titles',
-  selectSort: 'Sort',
-};
+// Default copy, translated when a component renders (the message catalog is
+// loaded by then). Adapters may still override any key through `labels`.
+function defaultLabels() {
+  return {
+    comparisonTitle: t('Comparison'),
+    comparisonCopy: t('Your activity against another period.'),
+    compareTo: t('Compare to:'),
+    comparisonEmpty: t('No comparison data available for this range.'),
+    roleTitle: t('Role Leaders'),
+    roleCopy: t('Top contributors by role across your library.'),
+    roleEmpty: t('No cast or crew data available for this range.'),
+    studioTitle: t('Studio Footprint'),
+    studioCopy: t('Studios that appear most often.'),
+    studioTop: t('Top Studios'),
+    studioEmpty: t('No studio data available for this range.'),
+    tasteTitle: t('Taste Signals'),
+    tasteCopy: t('What your library says about your taste.'),
+    genresTitle: t('Top Genres'),
+    erasTitle: t('Era Spotlight'),
+    genresEmpty: t('No genre data available for this range.'),
+    erasEmpty: t('No release-year data available for this range.'),
+    overviewTitle: t('Activity Overview'),
+    overviewEmpty: t('No activity data available for this range.'),
+    noItems: t('No data available for this range.'),
+    noRatings: t('No ratings yet.'),
+    time: t('Time'),
+    plays: t('Plays'),
+    titles: t('Titles'),
+    selectSort: t('Sort'),
+    topRated: t('Top Rated'),
+    mostPlayed: t('Most Played'),
+  };
+}
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...defaultLabels(), ...(labels || {}) };
 }
 
 function mergePalette(palette) {
@@ -84,8 +91,8 @@ function text(value) {
   return value === null || value === undefined ? '' : String(value);
 }
 
-function plural(count, one, many) {
-  return Number(count) === 1 ? one : many;
+function playCount(count) {
+  return tn('%(count)s play', '%(count)s plays', Number(count) || 0, { count });
 }
 
 export function SortMenu({ options = [], selected, palette, onChange, label, bare = false }) {
@@ -187,7 +194,7 @@ export function StatisticsComparison({
   const options = model.options || [];
   const summary = rows.map(row => (
     `${row.label}: ${row.currentLabel || row.current || ''}`
-    + (row.comparisonLabel ? ` versus ${row.comparisonLabel}` : '')
+    + (row.comparisonLabel ? ` / ${row.comparisonLabel}` : '')
     + (row.deltaLabel ? `, ${row.deltaLabel}` : '')
   )).join('. ');
   if (model.loading || model.error || model.empty) {
@@ -302,7 +309,7 @@ export function StatisticsStudioFootprint({
     { value: 'plays', label: copy.plays },
     { value: 'time', label: copy.time },
   ];
-  const summary = studios.map(studio => `${studio.name} ${studio.pct} percent, ${studio.metricLabel}`).join('. ');
+  const summary = studios.map(studio => `${studio.name} ${studio.pct}%, ${studio.metricLabel}`).join('. ');
   return <View style={[styles.card, !bare && {
     backgroundColor: colors.surface,
     borderRadius: colors.radius,
@@ -332,9 +339,9 @@ export function StatisticsStudioFootprint({
   </View>;
 }
 
-function TastePanel({ title, icon, iconColor, rows, palette, emptyCopy, emptyCentered }) {
+function TastePanel({ title, icon, iconColor, rows, palette, emptyCopy, emptyCentered, era = false }) {
   const summary = (rows || []).map(row => (
-    `${row.name || row.label} ${row.formattedDuration || `${row.plays} ${plural(row.plays, 'play', 'plays')}`}, ${row.pct} percent`
+    `${row.name || row.label} ${row.formattedDuration || playCount(row.plays)}, ${row.pct}%`
   )).join('. ');
   return <View style={styles.tastePanel}>
     <SubHeader icon={icon} iconColor={iconColor} label={title} palette={palette} />
@@ -347,8 +354,8 @@ function TastePanel({ title, icon, iconColor, rows, palette, emptyCopy, emptyCen
             label={row.name || row.label}
             labelWidth={88}
             percent={row.pct}
-            color={row.color || (title === DEFAULT_LABELS.erasTitle ? palette.eraAccent : palette.accent)}
-            value={row.formattedDuration || `${row.plays} ${plural(row.plays, 'play', 'plays')}`}
+            color={row.color || (era ? palette.eraAccent : palette.accent)}
+            value={row.formattedDuration || playCount(row.plays)}
             valueWidth={60}
             palette={palette} />)}
         </View>
@@ -388,7 +395,7 @@ export function StatisticsTasteSignals({
       </View>
       <View style={styles.tasteColumn}>
         <TastePanel title={model.erasTitle || copy.erasTitle} icon={'\u25D4'} iconColor={colors.eraIcon}
-          rows={model.eras} palette={colors} emptyCopy={model.erasEmpty || copy.erasEmpty} />
+          rows={model.eras} palette={colors} emptyCopy={model.erasEmpty || copy.erasEmpty} era />
       </View>
     </View>
   </View>;
@@ -431,7 +438,7 @@ function OverviewPanel({ panel, palette, onSelectItem }) {
     {!items.length
       ? <View style={styles.overviewPanelEmpty}>
         <Text style={[styles.overviewPanelEmptyText, { color: palette.textMuted }]}>
-          {panel.empty || DEFAULT_LABELS.noRatings}
+          {panel.empty || t('No ratings yet.')}
         </Text>
       </View>
       : <ScrollView style={styles.overviewPanelScroll} showsVerticalScrollIndicator={false}>
@@ -446,11 +453,12 @@ function OverviewPanel({ panel, palette, onSelectItem }) {
 }
 
 const RATED_OVERVIEW_TYPES = ['tv', 'anime', 'movie'];
-const EMPTY_PLAYED_COPY = {
-  tv: 'No TV show data available.',
-  anime: 'No anime data available.',
-  movie: 'No movie data available.',
-};
+function emptyPlayedCopy(typeValue) {
+  if (typeValue === 'tv') return t('No TV show data available.');
+  if (typeValue === 'anime') return t('No anime data available.');
+  if (typeValue === 'movie') return t('No movie data available.');
+  return '';
+}
 
 export function StatisticsMediaTypeOverview({
   model = {},
@@ -470,7 +478,7 @@ export function StatisticsMediaTypeOverview({
     && !panels.some(panel => panel.key === `${model.typeValue}-top-rated`)) {
     panels.push({
       key: `${model.typeValue}-top-rated`,
-      title: 'Top Rated',
+      title: copy.topRated,
       items: [],
       empty: copy.noRatings,
     });
@@ -479,9 +487,9 @@ export function StatisticsMediaTypeOverview({
     && !panels.some(panel => panel.key === `${model.typeValue}-most-played`)) {
     panels.unshift({
       key: `${model.typeValue}-most-played`,
-      title: 'Most Played',
+      title: copy.mostPlayed,
       items: [],
-      empty: EMPTY_PLAYED_COPY[model.typeValue] || copy.overviewEmpty,
+      empty: emptyPlayedCopy(model.typeValue) || copy.overviewEmpty,
     });
   }
   const facts = model.facts || [];

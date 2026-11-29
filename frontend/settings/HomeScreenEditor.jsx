@@ -8,7 +8,7 @@ import { Icon } from '../ui/Icon';
 import { actionIcons } from '../ui/actionIcons';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Button } from '../ui/Button';
-import { t } from '../ui/i18n';
+import { t, tf } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -34,64 +34,64 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  title: 'Home screen',
-  copy: 'These groups are the rows on the home screen. Expand a group to edit its rows.',
-  preview: 'Preview',
-  expand: 'Expand section',
-  collapse: 'Collapse section',
-  reorderSection: 'Reorder section',
-  moveUp: 'Move up',
-  moveDown: 'Move down',
-  labelColor: 'label color',
-  noRows: 'No Home rows configured yet for this library.',
-  rowName: 'Row name',
-  renameRow: 'Rename this row',
-  allItems: 'All items',
-  filters: 'Filters',
-  settings: 'Row settings',
-  all: 'All',
-  active: 'Active',
-  any: 'Any',
-  status: 'Status',
-  sort: 'Sort',
-  ascending: 'Ascending',
-  descending: 'Descending',
-  addRow: 'Add Row',
-  libraryRow: 'Library Row',
-  lastWatched: 'Last Watched',
-  upNext: 'Up Next',
-  hideCaughtUp: 'Hide caught-up shows',
-  hideCaughtUpHelp: 'Leave out shows you have watched up to the latest episode until the next one airs.',
-  recentlyPlayed: 'Recently Played Row',
-  addList: 'Add List',
-  deleteRow: 'Delete row',
-  listSelection: 'List Selection',
-  listHelp: 'Search your owned and collaborator lists. Smart lists are included here too.',
-  searchLists: 'Search lists and smart lists',
-  selected: 'Selected:',
-  noList: 'No list selected yet',
-  smartList: 'Smart list',
-  manualList: 'Manual list',
-  mediaTypeHeaders: 'Media Type Headers',
-  mediaTypeHeadersHelp: 'Show an icon and media type above each group of Home rows.',
-  toggleHeaders: 'Toggle media type headers',
-  mediaTypeLabels: 'Media Type Labels',
-  mediaTypeLabelsHelp: 'Show labels on posters in Home rows that mix media types.',
-  toggleLabels: 'Toggle media type labels',
-  labelAppearance: 'Label appearance',
-  save: 'Save Home Screen',
-  saving: 'Saving…',
-  savedTitle: 'All changes saved',
-  savedCopy: 'Your Home screen is up to date.',
-  dirtyTitle: 'Unsaved changes',
-  dirtyCopy: 'Save your Home screen to keep your changes.',
-  savingTitle: 'Saving Home screen',
-  savingCopy: 'Applying your Home rows…',
-  errorTitle: 'Could not save Home screen',
-  saveError: 'Check the highlighted rows and try again.',
-  validationError: 'Some Home rows need attention.',
-  listError: 'Choose a list for each List row.',
-  tagMode: 'Tag mode',
+  title: t('Home screen'),
+  copy: t('These groups are the rows on the home screen. Expand a group to edit its rows.'),
+  preview: t('Preview'),
+  expand: t('Expand section'),
+  collapse: t('Collapse section'),
+  reorderSection: t('Reorder section'),
+  moveUp: t('Move up'),
+  moveDown: t('Move down'),
+  labelColor: t('label color'),
+  noRows: t('No Home rows configured yet for this library.'),
+  rowName: t('Row name'),
+  renameRow: t('Rename this row'),
+  allItems: t('All items'),
+  filters: t('Filters'),
+  settings: t('Row settings'),
+  all: t('All'),
+  active: t('Active'),
+  any: t('Any'),
+  status: t('Status'),
+  sort: t('Sort'),
+  ascending: t('Ascending'),
+  descending: t('Descending'),
+  addRow: t('Add Row'),
+  libraryRow: t('Library Row'),
+  lastWatched: t('Last Watched'),
+  upNext: t('Up Next'),
+  hideCaughtUp: t('Hide caught-up shows'),
+  hideCaughtUpHelp: t('Leave out shows you have watched up to the latest episode until the next one airs.'),
+  recentlyPlayed: t('Recently Played Row'),
+  addList: t('Add List'),
+  deleteRow: t('Delete row'),
+  listSelection: t('List Selection'),
+  listHelp: t('Search your owned and collaborator lists. Smart lists are included here too.'),
+  searchLists: t('Search lists and smart lists'),
+  selected: t('Selected:'),
+  noList: t('No list selected yet'),
+  smartList: t('Smart list'),
+  manualList: t('Manual list'),
+  mediaTypeHeaders: t('Media Type Headers'),
+  mediaTypeHeadersHelp: t('Show an icon and media type above each group of Home rows.'),
+  toggleHeaders: t('Toggle media type headers'),
+  mediaTypeLabels: t('Media Type Labels'),
+  mediaTypeLabelsHelp: t('Show labels on posters in Home rows that mix media types.'),
+  toggleLabels: t('Toggle media type labels'),
+  labelAppearance: t('Label appearance'),
+  save: t('Save Home Screen'),
+  saving: t('Saving…'),
+  savedTitle: t('All changes saved'),
+  savedCopy: t('Your Home screen is up to date.'),
+  dirtyTitle: t('Unsaved changes'),
+  dirtyCopy: t('Save your Home screen to keep your changes.'),
+  savingTitle: t('Saving Home screen'),
+  savingCopy: t('Applying your Home rows…'),
+  errorTitle: t('Could not save Home screen'),
+  saveError: t('Check the highlighted rows and try again.'),
+  validationError: t('Some Home rows need attention.'),
+  listError: t('Choose a list for each List row.'),
+  tagMode: t('Tag mode'),
 };
 
 function sameValues(left, right) {
@@ -141,7 +141,7 @@ function rowFilterPills(section, row) {
   if (section.media_type === 'all') {
     const selected = rowMediaTypeValues(row);
     const mediaField = fieldDefinition('media_types');
-    if (!selected.length) pills.push({ key: 'media_types', label: mediaField?.label || 'Media types', value: 'No media' });
+    if (!selected.length) pills.push({ key: 'media_types', label: mediaField?.label || t('Media types'), value: t('No media') });
     else if (selected.length !== (mediaField?.options?.length || 0)) addPill('media_types', selected);
     // Same summary the web row shows: each chosen family with its display level.
     (mediaField?.options || []).forEach(option => {
@@ -165,7 +165,7 @@ function rowFilterPills(section, row) {
     const mode = row.filters?.tag_mode || 'or';
     pills.push({
       key: 'tag',
-      label: mode === 'not' ? 'Not tagged' : 'Tags',
+      label: mode === 'not' ? t('Not tagged') : t('Tags'),
       value: tags.join(mode === 'and' ? ' & ' : ' or '),
     });
   }
@@ -173,14 +173,14 @@ function rowFilterPills(section, row) {
 }
 
 function rowAutoTitle(section, row) {
-  if (row.row_type === 'up_next') return 'Up Next';
-  if (row.row_type === 'custom_list') return row.custom_list_name || 'List / Smart List';
-  if (row.row_type === 'recently_unrated') return 'Recently Played - Not Rated';
+  if (row.row_type === 'up_next') return t('Up Next');
+  if (row.row_type === 'custom_list') return row.custom_list_name || t('List / Smart List');
+  if (row.row_type === 'recently_unrated') return t('Recently Played - Not Rated');
   const statuses = rowStatusValues(row);
   const statusField = (section.filter_fields || []).find(field => field.key === 'status');
   const first = statuses.length === 1
     ? (statusField?.options || []).find(option => String(option.value) === String(statuses[0]))?.label || statuses[0]
-    : (statuses.length > 1 ? `${statuses.length} Statuses` : 'Library');
+    : (statuses.length > 1 ? tf('%(count)s Statuses', { count: statuses.length }) : t('Library'));
   const parts = [first];
   const subview = mediaSubviewDefaults(section.media_type);
   if (subview) {
@@ -191,7 +191,7 @@ function rowAutoTitle(section, row) {
     else parts.push(label);
   }
   rowFilterPills(section, row).filter(pill => !['status', 'media_types', 'subview'].includes(pill.key))
-    .forEach(pill => parts.push(pill.key === 'tag' && row.filters?.tag_mode === 'not' ? `Not tagged ${pill.value}` : pill.value));
+    .forEach(pill => parts.push(pill.key === 'tag' && row.filters?.tag_mode === 'not' ? tf('Not tagged %(tag)s', { tag: pill.value }) : pill.value));
   return parts.slice(0, 4).join(' • ');
 }
 
@@ -452,7 +452,7 @@ export function HomeScreenEditor({
     nextSections.forEach(section => {
       (section.rows || []).forEach(row => {
         if (row.row_type === 'custom_list' && !row.custom_list_id) problems.lists = copy.listError;
-        if (String(row.custom_title || '').length > 100) problems.titles = 'Row names are limited to 100 characters.';
+        if (String(row.custom_title || '').length > 100) problems.titles = t('Row names are limited to 100 characters.');
       });
     });
     return problems;
@@ -653,8 +653,8 @@ export function HomeScreenEditor({
                         key={`status-${option.value}`}
                         value={option.value === 'all' ? rowStatusValues(row).length === 0 : rowStatusValues(row).includes(option.value)}
                         label={option.label}
-                        offLabel="Off"
-                        onLabel="On"
+                        offLabel={t('Off')}
+                        onLabel={t('On')}
                         disabled={disabled}
                         palette={colors}
                         onChange={() => updateRow(sectionIndex, rowIndex, entry => toggleStatus(entry, option.value))}
@@ -679,8 +679,8 @@ export function HomeScreenEditor({
                             key={`${field.key}-${option.value}`}
                             value={(field.key === 'tag' ? rowTagValues(row) : rowMediaTypeValues(row)).includes(option.value)}
                             label={option.label}
-                            offLabel="Off"
-                            onLabel="On"
+                            offLabel={t('Off')}
+                            onLabel={t('On')}
                             disabled={disabled}
                             palette={colors}
                             onChange={() => updateRow(sectionIndex, rowIndex, entry => {
@@ -727,7 +727,7 @@ export function HomeScreenEditor({
                   {filterFields(section).filter(field => field.key === 'media_types').flatMap(field => (field.options || []).filter(option => (option.subviews || []).length).map(option => <SelectField iconChevron={Boolean(colors.pageCards)}
                     key={`subview-${option.value}`}
                     id={`home-${row.client_id}-subview-${option.value}`}
-                    label={`${option.label} display level`}
+                    label={tf('%(name)s display level', { name: option.label })}
                     options={option.subviews || []}
                     value={row.filters?.media_subviews?.[option.value] || option.default_subview}
                     disabled={disabled}
@@ -767,8 +767,8 @@ export function HomeScreenEditor({
                   value={row.hide_caught_up === true}
                   label={copy.hideCaughtUp}
                   help={copy.hideCaughtUpHelp}
-                  offLabel="Off"
-                  onLabel="On"
+                  offLabel={t('Off')}
+                  onLabel={t('On')}
                   disabled={disabled}
                   palette={colors}
                   onChange={() => updateRow(sectionIndex, rowIndex, entry => { entry.hide_caught_up = entry.hide_caught_up !== true; })}
@@ -778,10 +778,10 @@ export function HomeScreenEditor({
                   id={`home-${row.client_id}-recent`}
                   label={t("Recent unrated plays")}
                   options={[
-                    { value: 'album', label: 'Album' },
-                    { value: 'artist', label: 'Artist' },
-                    { value: 'track', label: 'Track' },
-                    { value: 'all', label: 'Album, artist, and track' },
+                    { value: 'album', label: t('Album') },
+                    { value: 'artist', label: t('Artist') },
+                    { value: 'track', label: t('Track') },
+                    { value: 'all', label: t('Album, artist, and track') },
                   ]}
                   value={row.recent_show || 'album'}
                   disabled={disabled}
@@ -827,8 +827,8 @@ export function HomeScreenEditor({
           value={values.showMediaTypeHeaders}
           label={copy.mediaTypeHeaders}
           help={copy.mediaTypeHeadersHelp}
-          offLabel="Hidden"
-          onLabel="Shown"
+          offLabel={t('Hidden')}
+          onLabel={t('Shown')}
           disabled={disabled}
           palette={colors}
           onChange={next => update(sections, { showMediaTypeHeaders: next })}
@@ -839,8 +839,8 @@ export function HomeScreenEditor({
           value={values.mediaTypeChipsEnabled}
           label={copy.mediaTypeLabels}
           help={copy.mediaTypeLabelsHelp}
-          offLabel="Hidden"
-          onLabel="Shown"
+          offLabel={t('Hidden')}
+          onLabel={t('Shown')}
           disabled={disabled}
           palette={colors}
           onChange={next => update(sections, { mediaTypeChipsEnabled: next })}
@@ -872,7 +872,7 @@ export function HomeScreenEditor({
 
     <ConfirmDialog visible={Boolean(colorEditor)} title={`${colorEditor?.label || ''} ${copy.labelColor}`}
       confirmLabel={t("Apply")} palette={colors} buttonPalette={buttonPalette}
-      error={colorEditor && !/^#[0-9a-f]{6}$/i.test(colorEditor.value) ? 'Enter a six-digit hex color.' : undefined}
+      error={colorEditor && !/^#[0-9a-f]{6}$/i.test(colorEditor.value) ? t('Enter a six-digit hex color.') : undefined}
       onCancel={() => setColorEditor(null)} onConfirm={() => {
         if (!colorEditor || !/^#[0-9a-f]{6}$/i.test(colorEditor.value)) return;
         setSectionColor(colorEditor.index, colorEditor.value);

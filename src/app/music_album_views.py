@@ -236,7 +236,7 @@ def album_save(request):
             htmx_trigger = {
                 "closeModal": {},
                 "showToast": {
-                    "message": f"Saved {album.title}.",
+                    "message": gettext("Saved %(title)s.") % {"title": album.title},
                     "type": "success",
                 },
             }
@@ -440,7 +440,7 @@ def song_save(request):
             {
                 "closeModal": {},
                 "showToast": {
-                    "message": f"Added listen for {track.title if track else 'track'}.",
+                    "message": gettext("Added listen for %(title)s.") % {"title": track.title if track else gettext("track")},
                     "type": "success",
                 },
             },

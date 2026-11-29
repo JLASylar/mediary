@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
 import { CollectionGroup, CollectionRow, CollectionSelectRow, CollectionSwitchRow, CollectionTextRow } from './CollectionCopies';
 import { FormError } from './MediaCardFormControls';
+import { t } from './i18n';
 
 // The Tracking tabs in the iOS grouped-list layout the Collection modal and the Media Details
 // sidebar use. Native only: web keeps the compact form bodies in TrackFormTabs (see the
@@ -115,15 +116,15 @@ function DiscoverBody({ tab, palette, labels, onDiscoverToggle, renderSelectPick
   const changed = value !== initial;
   return <View style={styles.stack}>
     <CollectionGroup title={labels.discoverTitle || labels.discover} palette={palette}>
-      <CollectionSelectRow label={labels.discoverStatus || 'Status'} value={value} palette={palette}
+      <CollectionSelectRow label={labels.discoverStatus || t('Status')} value={value} palette={palette}
         renderPicker={renderSelectPicker} filter popover
-        options={[{ value: 'visible', label: labels.discoverVisible || 'Visible' },
-          { value: 'hidden', label: labels.discoverHiddenOption || 'Hidden' }]}
+        options={[{ value: 'visible', label: labels.discoverVisible || t('Visible') },
+          { value: 'hidden', label: labels.discoverHiddenOption || t('Hidden') }]}
         onChange={event => setValue(event.target.value)} />
     </CollectionGroup>
     {labels.discoverHelp ? <Text style={[styles.detail, { color: palette.textMuted }]}>{labels.discoverHelp}</Text> : null}
     <View style={styles.actions}>
-      <Button label={labels.save || 'Save'} tone={changed ? 'primary' : 'surface'} busy={busy} palette={palette}
+      <Button label={labels.save || t('Save')} tone={changed ? 'primary' : 'surface'} busy={busy} palette={palette}
         disabled={busy || !tab.canToggle || !changed} onPress={async () => {
           setBusy(true);
           setError('');

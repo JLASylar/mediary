@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArtworkPicker as SharedArtworkPicker, EditionPicker as SharedEditionPicker } from './ArtworkPicker.jsx';
 import { rootStyle } from './rootStyle.web';
+import { t } from './i18n';
 
 const canvas = document.createElement('canvas');
 canvas.width = canvas.height = 1;
@@ -270,7 +271,7 @@ export function ArtworkPicker({ host, props }) {
         .then(response => { window.location.assign(response.url || nextInput?.value || props.nextUrl || '/'); })
         .catch(() => {
           setSaving(false);
-          setError(props.labels?.saveError || 'Could not save that cover.');
+          setError(props.labels?.saveError || t('Could not save that cover.'));
         });
       return;
     }

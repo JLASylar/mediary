@@ -41,71 +41,71 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  title: 'Export Data',
-  description: 'Export your media, ratings, and lists as CSV, or create a recurring export schedule and download the initial CSV immediately. This is a data export, not a database backup. It does not restore your account, integrations, or preferences, and it cannot replace a damaged database file.',
-  frequency: 'Export Frequency',
-  time: 'Export Time',
-  content: 'Export Content',
-  contentHelp: 'Keep at least one media type, Custom Lists, or Collection enabled. Keep every media type and both additional content options enabled for a full export; turn off all media types and leave Lists or Collection enabled for a subset export.',
-  lists: 'Custom Lists',
-  collection: 'Collection',
-  submitOnce: 'Export as CSV',
-  submitScheduled: 'Export as CSV and Save Schedule',
-  submitBusy: 'Preparing export…',
-  noneSelected: 'Choose at least one media type, Custom Lists, or Collection.',
-  scheduledTitle: 'Active Scheduled Exports',
-  scheduledDescription: 'Automated exports that run on a schedule. These will continue until disabled.',
-  scheduledEmpty: 'No scheduled exports configured',
-  scheduledEmptyHint: 'Set up a schedule above to automatically export your data',
-  deleteSchedule: 'Delete schedule',
-  deleteScheduleTitle: 'Delete export schedule?',
-  deleteScheduleCopy: 'This stops the recurring CSV export. Files already written stay on the server.',
-  historyTitle: 'Export History',
-  historyDescription: 'Showing export activity from the last 7 days.',
-  historyEmpty: 'No exports in the last 7 days',
-  historyEmptyHint: 'Set up a schedule to see the history here',
-  restoreTitle: 'Restore a Floppy backup',
-  restoreDescription: 'Restore replaces tracked media, progress and history from a Floppy backup file.',
-  restoreWarning: 'Restoring is destructive. Entries created after the backup may be lost.',
-  chooseBackup: 'Choose backup file',
-  restore: 'Restore backup',
-  restoreBusy: 'Restoring…',
-  restoreTitleConfirm: 'Restore this backup?',
-  restoreCopy: 'Type RESTORE to replace the current library with the selected backup.',
+  title: t('Export Data'),
+  description: t('Export your media, ratings, and lists as CSV, or create a recurring export schedule and download the initial CSV immediately. This is a data export, not a database backup. It does not restore your account, integrations, or preferences, and it cannot replace a damaged database file.'),
+  frequency: t('Export Frequency'),
+  time: t('Export Time'),
+  content: t('Export Content'),
+  contentHelp: t('Keep at least one media type, Custom Lists, or Collection enabled. Keep every media type and both additional content options enabled for a full export; turn off all media types and leave Lists or Collection enabled for a subset export.'),
+  lists: t('Custom Lists'),
+  collection: t('Collection'),
+  submitOnce: t('Export as CSV'),
+  submitScheduled: t('Export as CSV and Save Schedule'),
+  submitBusy: t('Preparing export…'),
+  noneSelected: t('Choose at least one media type, Custom Lists, or Collection.'),
+  scheduledTitle: t('Active Scheduled Exports'),
+  scheduledDescription: t('Automated exports that run on a schedule. These will continue until disabled.'),
+  scheduledEmpty: t('No scheduled exports configured'),
+  scheduledEmptyHint: t('Set up a schedule above to automatically export your data'),
+  deleteSchedule: t('Delete schedule'),
+  deleteScheduleTitle: t('Delete export schedule?'),
+  deleteScheduleCopy: t('This stops the recurring CSV export. Files already written stay on the server.'),
+  historyTitle: t('Export History'),
+  historyDescription: t('Showing export activity from the last 7 days.'),
+  historyEmpty: t('No exports in the last 7 days'),
+  historyEmptyHint: t('Set up a schedule to see the history here'),
+  restoreTitle: t('Restore a Floppy backup'),
+  restoreDescription: t('Restore replaces tracked media, progress and history from a Floppy backup file.'),
+  restoreWarning: t('Restoring is destructive. Entries created after the backup may be lost.'),
+  chooseBackup: t('Choose backup file'),
+  restore: t('Restore backup'),
+  restoreBusy: t('Restoring…'),
+  restoreTitleConfirm: t('Restore this backup?'),
+  restoreCopy: t('Type RESTORE to replace the current library with the selected backup.'),
   rssTitle: 'RSS feed',
-  rssDescription: 'Turn a Discover row into a feed for Radarr, Sonarr or another RSS reader.',
-  mediaType: 'Media type',
-  row: 'Row',
-  skipPlanning: 'Skip Planning',
-  skipCollected: 'Skip Collected',
-  feedUrl: 'Feed URL',
-  copy: 'Copy',
-  preview: 'Preview',
-  previewLoading: 'Loading preview…',
-  previewEmpty: 'This row has no items to preview.',
-  previewReady: 'Feed preview ready.',
-  feedHint: 'Regenerating your API token from Access & Tokens invalidates old feed links.',
+  rssDescription: t('Turn a Discover row into a feed for Radarr, Sonarr or another RSS reader.'),
+  mediaType: t('Media type'),
+  row: t('Row'),
+  skipPlanning: t('Skip Planning'),
+  skipCollected: t('Skip Collected'),
+  feedUrl: t('Feed URL'),
+  copy: t('Copy'),
+  preview: t('Preview'),
+  previewLoading: t('Loading preview…'),
+  previewEmpty: t('This row has no items to preview.'),
+  previewReady: t('Feed preview ready.'),
+  feedHint: t('Regenerating your API token from Access & Tokens invalidates old feed links.'),
 };
 
 const frequencyOptions = [
-  { value: 'once', label: 'Export Once' },
-  { value: 'daily', label: 'Every Day' },
-  { value: '2days', label: 'Every 2 Days' },
-  { value: 'weekly', label: 'Weekly' },
+  { value: 'once', label: t('Export Once') },
+  { value: 'daily', label: t('Every Day') },
+  { value: '2days', label: t('Every 2 Days') },
+  { value: 'weekly', label: t('Weekly') },
 ];
 
 const statusTones = {
-  SUCCESS: { label: 'Success', color: '#34d399' },
-  STARTED: { label: 'Started', color: '#60a5fa' },
-  FAILURE: { label: 'Failed', color: '#f87171' },
-  PENDING: { label: 'Pending', color: '#fbbf24' },
+  SUCCESS: { label: t('Success'), color: '#34d399' },
+  STARTED: { label: t('Started'), color: '#60a5fa' },
+  FAILURE: { label: t('Failed'), color: '#f87171' },
+  PENDING: { label: t('Pending'), color: '#fbbf24' },
 };
 
 function StatusLine({ busy, error, success, palette }) {
   if (!busy && !error && !success) return null;
   const color = error ? palette.danger : success ? palette.success : palette.textMuted;
   return <Text accessibilityRole={error ? 'alert' : undefined} accessibilityLiveRegion="polite"
-    style={[styles.status, { color }]}>{error || success || (typeof busy === 'string' ? busy : 'Working…')}</Text>;
+    style={[styles.status, { color }]}>{error || success || (typeof busy === 'string' ? busy : t('Working…'))}</Text>;
 }
 
 function Meta({ label, value, palette }) {
@@ -162,12 +162,12 @@ export function ExportScheduleCard({
     </View>
     <View style={styles.toggleList}>
       {(model.mediaTypes || []).map(item => <ToggleChip key={item.value} label={item.label}
-        value={selected.includes(item.value)} offLabel="Excluded" onLabel="Included"
+        value={selected.includes(item.value)} offLabel={t('Excluded')} onLabel={t('Included')}
         palette={colors} onChange={active => toggleMediaType(item.value, active)} />)}
-      <ToggleChip label={labels.lists} value={Boolean(model.includeLists)} offLabel="Excluded"
-        onLabel="Included" palette={colors} onChange={value => update({ includeLists: value })} />
-      <ToggleChip label={labels.collection} value={Boolean(model.includeCollection)} offLabel="Excluded"
-        onLabel="Included" palette={colors} onChange={value => update({ includeCollection: value })} />
+      <ToggleChip label={labels.lists} value={Boolean(model.includeLists)} offLabel={t('Excluded')}
+        onLabel={t('Included')} palette={colors} onChange={value => update({ includeLists: value })} />
+      <ToggleChip label={labels.collection} value={Boolean(model.includeCollection)} offLabel={t('Excluded')}
+        onLabel={t('Included')} palette={colors} onChange={value => update({ includeCollection: value })} />
     </View>
     {!hasContent ? <Text accessibilityRole="alert" style={[styles.error, { color: colors.danger }]}>{labels.noneSelected}</Text> : null}
     <StatusLine busy={busy} error={error} success={success} palette={colors} />
@@ -184,7 +184,7 @@ export function ExportOtherSitesCard({ icon, busy = false, error, success, palet
     <View style={[styles.rowCard, { backgroundColor: colors.surfaceStrong, borderColor: colors.border }]}>
       <Text style={[styles.rowTitle, { color: colors.text }]}>Letterboxd</Text>
       <Text style={[styles.rowCopy, { color: colors.textMuted }]}>{t("Watched movies with ratings and diary dates, ready for Letterboxd's CSV import.")}</Text>
-      <Button label={busy ? 'Preparing export\u2026' : 'Export for Letterboxd'} tone="surface" busy={busy} disabled={busy}
+      <Button label={busy ? t('Preparing export…') : t('Export for Letterboxd')} tone="surface" busy={busy} disabled={busy}
         onPress={onLetterboxd} palette={buttons} />
     </View>
     <StatusLine busy={false} error={error} success={success} palette={colors} />
@@ -211,7 +211,7 @@ export function ImportSettingsCard({
     {values.frequency && values.frequency !== 'once' ? <TextField label={t("Import Time")} name="time"
       value={values.time} type="text" placeholder="03:00" palette={colors}
       onChangeText={value => update({ time: value })} /> : null}
-    <StatusLine busy={busy ? 'Saving\u2026' : false} error={error} success={success} palette={colors} />
+    <StatusLine busy={busy ? t('Saving…') : false} error={error} success={success} palette={colors} />
   </SettingsCard>;
 }
 
@@ -238,7 +238,7 @@ export function ScheduledExportsCard({
       await onDelete?.(pending);
       setPending(null);
     } catch (failure) {
-      setConfirmError(failure?.message || 'Could not delete the schedule.');
+      setConfirmError(failure?.message || t('Could not delete the schedule.'));
     }
   }
 
@@ -261,7 +261,7 @@ export function ScheduledExportsCard({
       <Text style={[styles.rowCopy, { color: colors.textMuted }]}>{labels.scheduledEmptyHint}</Text>
     </View>}
     <ConfirmDialog visible={Boolean(pending)} title={labels.deleteScheduleTitle} message={labels.deleteScheduleCopy}
-      warning={pending ? `${pending.schedule} stops running immediately.` : undefined}
+      warning={pending ? tf('%(name)s stops running immediately.', { name: pending.schedule }) : undefined}
       confirmLabel={labels.deleteSchedule} busy={Boolean(busyId)} error={confirmError}
       palette={colors} buttonPalette={buttons}
       onCancel={() => setPending(null)} onConfirm={confirm} />
@@ -284,7 +284,7 @@ export function ExportHistoryCard({ icon, results = [], palette = {} }) {
         </View>
         {result.summary ? <Text style={[styles.rowCopy, { color: colors.textSecondary }]}>{result.summary}</Text> : null}
         {result.errors ? <>
-          <Button label={expanded ? 'Hide details' : 'Show details'} tone="surface"
+          <Button label={expanded ? t('Hide details') : t('Show details')} tone="surface"
             onPress={() => setOpenId(expanded ? null : result.id)} palette={defaultButtonPalette} />
           {expanded ? <View style={[styles.errorBox, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             {String(result.errors).split('\n').map((line, index) => <Text key={index} style={[styles.errorLine, { color: colors.danger }]}>{line}</Text>)}
@@ -321,7 +321,7 @@ export function RestoreBackupCard({
       await onRestore?.();
       setConfirming(false);
     } catch (failure) {
-      setConfirmError(failure?.message || 'Could not restore the backup.');
+      setConfirmError(failure?.message || t('Could not restore the backup.'));
     }
   }
 
@@ -329,15 +329,15 @@ export function RestoreBackupCard({
     <Text style={[styles.copy, { color: colors.textMuted }]}>{labels.restoreDescription}</Text>
     <Text style={[styles.warning, { color: colors.warning }]}>{labels.restoreWarning}</Text>
     <View style={[styles.fileRow, { backgroundColor: colors.surfaceStrong, borderColor: colors.border }]}>
-      <Text style={[styles.fileName, { color: fileName ? colors.textSecondary : colors.textMuted }]}>{fileName || 'No backup selected'}</Text>
+      <Text style={[styles.fileName, { color: fileName ? colors.textSecondary : colors.textMuted }]}>{fileName || t('No backup selected')}</Text>
       <Button label={labels.chooseBackup} tone="surface" onPress={onChoose} palette={buttons} />
     </View>
     <StatusLine busy={busy} error={error} success={success} palette={colors} />
     <Button label={busy ? labels.restoreBusy : labels.restore} tone="danger-solid" busy={busy}
       disabled={!fileName || busy} onPress={() => { setConfirmError(''); setConfirming(true); }} palette={buttons} />
     <ConfirmDialog visible={confirming} title={labels.restoreTitleConfirm} message={labels.restoreCopy}
-      warning={fileName ? `Selected file: ${fileName}` : undefined} requirePhrase="RESTORE"
-      phraseLabel="Type RESTORE to confirm." confirmLabel={labels.restore} busy={busy}
+      warning={fileName ? tf('Selected file: %(name)s', { name: fileName }) : undefined} requirePhrase="RESTORE"
+      phraseLabel={t('Type RESTORE to confirm.')} confirmLabel={labels.restore} busy={busy}
       error={confirmError} palette={colors} buttonPalette={buttons}
       onCancel={() => setConfirming(false)} onConfirm={restore} />
   </SettingsCard>;
@@ -380,12 +380,12 @@ export function RssFeedCard({
     </View>
     <View style={styles.toggleRow}>
       <View style={styles.column}>
-        <ToggleChip label={labels.skipPlanning} value={Boolean(values.skipPlanning)} offLabel="Include"
-          onLabel="Skipped" palette={colors} onChange={value => update({ skipPlanning: value })} />
+        <ToggleChip label={labels.skipPlanning} value={Boolean(values.skipPlanning)} offLabel={t('Include')}
+          onLabel={t('Skipped')} palette={colors} onChange={value => update({ skipPlanning: value })} />
       </View>
       <View style={styles.column}>
-        <ToggleChip label={labels.skipCollected} value={Boolean(values.skipCollected)} offLabel="Include"
-          onLabel="Skipped" palette={colors} onChange={value => update({ skipCollected: value })} />
+        <ToggleChip label={labels.skipCollected} value={Boolean(values.skipCollected)} offLabel={t('Include')}
+          onLabel={t('Skipped')} palette={colors} onChange={value => update({ skipCollected: value })} />
       </View>
     </View>
     <View style={[styles.previewBox, { backgroundColor: colors.surfaceStrong, borderColor: colors.border }]}>
@@ -403,7 +403,7 @@ export function RssFeedCard({
     </View>
     <Text style={[styles.metaLabel, { color: colors.textMuted }]}>{labels.feedUrl}</Text>
     <View style={[styles.feedRow, { backgroundColor: colors.surfaceStrong, borderColor: colors.border }]}>
-      <Text selectable style={[styles.feedUrl, { color: colors.textSecondary }]}>{model.feedUrl || 'Choose a media type and row.'}</Text>
+      <Text selectable style={[styles.feedUrl, { color: colors.textSecondary }]}>{model.feedUrl || t('Choose a media type and row.')}</Text>
       <Button label={labels.copy} tone="surface" disabled={!model.feedUrl} onPress={onCopy} palette={buttons} />
     </View>
     <Text style={[styles.copy, { color: colors.textMuted }]}>{labels.feedHint}</Text>
@@ -412,19 +412,19 @@ export function RssFeedCard({
 }
 
 const maintenanceLabels = {
-  title: 'Library maintenance',
-  templateCopy: 'Download a CSV template for importing your own data.',
-  template: 'Download an import template',
-  repairCopy: 'Fold duplicated Anime and TV tracking rows back together, or move tracked TV shows to your default TV provider. These run in the background.',
-  repair: 'Repair duplicate anime libraries',
-  convert: 'Move TV shows to default provider',
-  dangerTitle: 'Danger Zone',
-  dangerCopy: 'Permanently delete every tracked entry for one media type in your account, including its progress, ratings, notes, and history. This cannot be undone.',
-  mediaTypeToDelete: 'Media type to delete',
-  choose: 'Choose a media type...',
-  deleteMetadata: 'Also remove metadata no one else uses',
-  deleteType: 'Delete Selected Type',
-  confirmTitle: 'Are you sure?',
+  title: t('Library maintenance'),
+  templateCopy: t('Download a CSV template for importing your own data.'),
+  template: t('Download an import template'),
+  repairCopy: t('Fold duplicated Anime and TV tracking rows back together, or move tracked TV shows to your default TV provider. These run in the background.'),
+  repair: t('Repair duplicate anime libraries'),
+  convert: t('Move TV shows to default provider'),
+  dangerTitle: t('Danger Zone'),
+  dangerCopy: t('Permanently delete every tracked entry for one media type in your account, including its progress, ratings, notes, and history. This cannot be undone.'),
+  mediaTypeToDelete: t('Media type to delete'),
+  choose: t('Choose a media type...'),
+  deleteMetadata: t('Also remove metadata no one else uses'),
+  deleteType: t('Delete Selected Type'),
+  confirmTitle: t('Are you sure?'),
 };
 
 // Import template, library repair and the media-type danger zone from the web
@@ -461,7 +461,7 @@ export function LibraryMaintenanceCard({
       setMediaType('');
       setDeleteMetadata(false);
     } catch (failure) {
-      setConfirmError(failure?.message || 'Could not delete the library.');
+      setConfirmError(failure?.message || t('Could not delete the library.'));
     }
   }
 
@@ -483,18 +483,18 @@ export function LibraryMaintenanceCard({
       <Text style={[styles.copy, { color: colors.textMuted }, colors.pageCards && styles.pageCopy]}>{copy.dangerCopy}</Text>
       <SelectField label={copy.mediaTypeToDelete} name="mediaType" value={mediaType} options={options}
         palette={colors} onChange={event => setMediaType(event.target.value)} />
-      {!colors.pageCards ? <ToggleChip label={copy.deleteMetadata} value={deleteMetadata} offLabel="Keep" onLabel="Remove"
+      {!colors.pageCards ? <ToggleChip label={copy.deleteMetadata} value={deleteMetadata} offLabel={t('Keep')} onLabel={t('Remove')}
         palette={colors} onChange={setDeleteMetadata} /> : null}
       <Button label={copy.deleteType} tone="danger-solid" disabled={!mediaType || busy}
         onPress={() => { setConfirmError(''); setConfirming(true); }} palette={buttons} />
     </View>
     <StatusLine busy={busy} error={error} success={success} palette={colors} />
     <ConfirmDialog visible={confirming} title={copy.confirmTitle}
-      message={`This permanently deletes every ${label} entry in your account.`}
-      warning="This cannot be undone." requirePhrase="DELETE" phraseLabel="Type DELETE to confirm."
+      message={tf('This permanently deletes every %(label)s entry in your account.', { label })}
+      warning={t('This cannot be undone.')} requirePhrase="DELETE" phraseLabel={t('Type DELETE to confirm.')}
       confirmLabel={copy.deleteType} busy={busy} error={confirmError} palette={colors}
       buttonPalette={buttons} onCancel={() => setConfirming(false)} onConfirm={confirmDelete}>
-      {colors.pageCards ? <ToggleChip label={copy.deleteMetadata} value={deleteMetadata} offLabel="Keep" onLabel="Remove"
+      {colors.pageCards ? <ToggleChip label={copy.deleteMetadata} value={deleteMetadata} offLabel={t('Keep')} onLabel={t('Remove')}
         palette={colors} onChange={setDeleteMetadata} /> : null}
     </ConfirmDialog>
   </SettingsCard>;

@@ -600,7 +600,7 @@ def tag_create(request):
     item_id = request.POST.get("item_id")
 
     if not name:
-        return HttpResponseBadRequest("Tag name is required.")
+        return HttpResponseBadRequest(gettext("Tag name is required."))
 
     if Tag.objects.filter(user=request.user, name__iexact=name).exists():
         messages.error(
@@ -645,7 +645,7 @@ def tag_delete(request):
     item_id = request.POST.get("item_id")
 
     if not tag_id:
-        return HttpResponseBadRequest("Tag is required.")
+        return HttpResponseBadRequest(gettext("Tag is required."))
 
     tag = get_object_or_404(Tag, id=tag_id, user=request.user)
     tag.delete()

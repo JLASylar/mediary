@@ -1,6 +1,7 @@
 {% load i18n %}
 {% load app_tags %}
 {% load static %}
+{% load detail_i18n_tags %}
 {# Deferred Rotten Tomatoes extras, swapped in after the detail page renders. #}
 {# The score cards and link chip arrive out-of-band: the cards join the score #}
 {# row's #detail-score-rt slot and the chip joins the links popup's "External #}
@@ -26,7 +27,7 @@
         <span class="text-[12px] font-semibold text-[var(--color-text)] sm:text-sm">{{ rt_scores.tomatometer.value }}{{ rt_scores.tomatometer.suffix }}</span>
         {% if rt_scores.tomatometer.count %}
           <span class="text-[12px] text-[var(--color-text-muted)] sm:text-sm">|</span>
-          <span class="truncate text-[12px] text-[var(--color-text-secondary)] sm:text-sm">{{ rt_scores.tomatometer.count }}</span>
+          <span class="truncate text-[12px] text-[var(--color-text-secondary)] sm:text-sm">{{ rt_scores.tomatometer.count|score_count }}</span>
         {% else %}
           {# card-mode grid keys off :last-child; keep the count slot present #}
           <span class="truncate text-[12px] text-[var(--color-text-secondary)] sm:text-sm"></span>
@@ -52,7 +53,7 @@
         <span class="text-[12px] font-semibold text-[var(--color-text)] sm:text-sm">{{ rt_scores.popcornmeter.value }}{{ rt_scores.popcornmeter.suffix }}</span>
         {% if rt_scores.popcornmeter.count %}
           <span class="text-[12px] text-[var(--color-text-muted)] sm:text-sm">|</span>
-          <span class="truncate text-[12px] text-[var(--color-text-secondary)] sm:text-sm">{{ rt_scores.popcornmeter.count }}</span>
+          <span class="truncate text-[12px] text-[var(--color-text-secondary)] sm:text-sm">{{ rt_scores.popcornmeter.count|score_count }}</span>
         {% else %}
           {# card-mode grid keys off :last-child; keep the count slot present #}
           <span class="truncate text-[12px] text-[var(--color-text-secondary)] sm:text-sm"></span>

@@ -2,6 +2,7 @@ import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Button } from '../ui/Button';
 import { HomeShelves } from '../ui/HomeShelves';
+import { translateLabels } from '../ui/labelText';
 
 const defaultLabels = {
   loading: 'Loading Home…',
@@ -44,7 +45,7 @@ export function HomeView({
   onRefreshCovers,
   onOpenSettings,
 }) {
-  const copy = { ...defaultLabels, ...(labels || {}) };
+  const copy = { ...translateLabels(defaultLabels), ...(labels || {}) };
   return <View style={styles.root}>
     {notice || null}
     {playback || null}

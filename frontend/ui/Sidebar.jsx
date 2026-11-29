@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { DropdownItem, DropdownMenu } from './DropdownMenu';
 import { Reveal } from './Reveal';
+import { translateLabels } from './labelText';
 
 // The signed-in sidebar as shared React Native presentation. The browser
 // adapter supplies links, storage, drag and transport; this file only lays out
@@ -405,7 +406,7 @@ export function Sidebar({
   palette: paletteOverrides,
   style,
 }) {
-  const labels = { ...defaultLabels, ...labelOverrides };
+  const labels = { ...translateLabels(defaultLabels), ...labelOverrides };
   const palette = { ...defaultPalette, ...paletteOverrides };
   const [navOpen, setNavOpen] = useState(false);
   const [rootHeight, setRootHeight] = useState(0);

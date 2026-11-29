@@ -9,6 +9,7 @@ import { Modal } from './Modal';
 import { actionIcons } from './actionIcons';
 import { CollectionGroup, CollectionRow, CollectionSectionHeading } from './CollectionCopies';
 import { DetailTrackSplit } from './DetailTrackSplit';
+import { t, tf } from './i18n';
 
 // Shared presentation for the detail page's own controls: the track action bar,
 // provider score chips and series graph, the collection and notes blocks, the
@@ -72,7 +73,7 @@ function ScoreChip({ chip, palette, onPress, compact }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={`${chip.label} ${chip.value}`} onPress={onPress} style={style}>{body}</Pressable>;
 }
 
-export function DetailScoreRow({ children, chips = [], progressSlot, palette, graphs, graphTitle = 'Series Graph', onOpenLink, ratingWide = false, compact = false }) {
+export function DetailScoreRow({ children, chips = [], progressSlot, palette, graphs, graphTitle = t('Series Graph'), onOpenLink, ratingWide = false, compact = false }) {
   const [graphKey, setGraphKey] = React.useState('');
   if (!children && !chips.length && !progressSlot) return null;
   // The web row scrolls sideways: progress card, then each source's card, then the viewer's rating.
@@ -107,7 +108,7 @@ export function DetailSeriesGraph({ graph, title, palette, onClose }) {
           {(graph.episode_rows || []).map(row => <View key={row.ep} style={styles.graphRow}>
             <Text style={[styles.graphCorner, { color: palette.textMuted }]}>{row.ep}</Text>
             {row.cells.map((cell, index) => <View key={index} accessible
-              accessibilityLabel={cell.score == null ? 'No rating' : `${cell.score}`}
+              accessibilityLabel={cell.score == null ? t('No rating') : `${cell.score}`}
               style={[styles.graphCell, { backgroundColor: cell.score == null ? palette.surfaceMuted : cell.color }]}>
               <Text style={[styles.graphCellText, { color: palette.accentContrast }]}>{cell.score == null ? '' : String(cell.score)}</Text>
             </View>)}
@@ -213,8 +214,8 @@ function EpisodeCard({ episode, palette, labels, renderRating, onOpen, onAction,
       <Text numberOfLines={1} style={[styles.linkText, { color: palette.text }]}>{episode.title}</Text>
       <Text numberOfLines={1} style={[styles.activity, { color: palette.textMuted }]}>{episode.subtitle}</Text>
     </Pressable>
-    <Pressable accessibilityRole="button" accessibilityLabel="Track Episode" onPress={() => onAction?.('track', episode)} style={pill}>
-      <Text style={[styles.linkText, { color: palette.text }]}>{episode.watched ? 'Watched' : 'Unwatched'}</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel={t("Track Episode")} onPress={() => onAction?.('track', episode)} style={pill}>
+      <Text style={[styles.linkText, { color: palette.text }]}>{episode.watched ? t('Watched') : t('Unwatched')}</Text>
     </Pressable>
   </View>;
   return <View style={[styles.episodeCard, { backgroundColor: palette.surface }]}>
@@ -268,15 +269,15 @@ function EpisodeCard({ episode, palette, labels, renderRating, onOpen, onAction,
       {nativeAnime ? <View>
         <Text numberOfLines={nativeAnime && !expanded ? 3 : undefined} style={[styles.noteText, { color: palette.textSecondary }]}>{episode.overview}</Text>
         {nativeAnime && episode.overview?.length > 126 ? <Pressable accessibilityRole="button" onPress={() => setExpanded(value => !value)}>
-          <Text style={{ color: palette.accent, fontSize: 13, fontWeight: '600' }}>{expanded ? 'Show less' : 'Read more'}</Text>
+          <Text style={{ color: palette.accent, fontSize: 13, fontWeight: '600' }}>{expanded ? t('Show less') : t('Read more')}</Text>
         </Pressable> : null}
       </View> : <Text style={[styles.noteText, { color: palette.textSecondary }]}>{episode.overview}</Text>}
       <View style={styles.episodeFooter}>
-        {nativeAnime ? <Pressable accessibilityRole="button" accessibilityLabel="Track Episode" onPress={() => onAction?.('track', episode)} style={pill}>
-          <Text style={[styles.linkText, { color: palette.text }]}>{episode.watched ? 'Watched' : 'Unwatched'}</Text>
-        </Pressable> : <View style={pill}><Text style={[styles.linkText, { color: palette.text }]}>{episode.watched ? 'Watched' : 'Unwatched'}</Text></View>}
+        {nativeAnime ? <Pressable accessibilityRole="button" accessibilityLabel={t("Track Episode")} onPress={() => onAction?.('track', episode)} style={pill}>
+          <Text style={[styles.linkText, { color: palette.text }]}>{episode.watched ? t('Watched') : t('Unwatched')}</Text>
+        </Pressable> : <View style={pill}><Text style={[styles.linkText, { color: palette.text }]}>{episode.watched ? t('Watched') : t('Unwatched')}</Text></View>}
         {collection ? <Pressable accessibilityRole="button" accessibilityLabel={collection.label} onPress={() => onAction?.('collection', episode)}
-          style={pill}><Text style={[styles.linkText, { color: palette.text }]}>{episode.collected ? 'Collected' : 'Uncollected'}</Text></Pressable> : null}
+          style={pill}><Text style={[styles.linkText, { color: palette.text }]}>{episode.collected ? t('Collected') : t('Uncollected')}</Text></Pressable> : null}
         {circle('lists', palette.success)}
         {circle('history', palette.warning)}
         {!nativeAnime && episode.canRate ? <Pressable accessibilityRole="button" accessibilityLabel={labels.rate}
@@ -297,12 +298,12 @@ export function DetailEpisodeCards({ title, count, order, orderLabel, onOrderCha
     <View style={styles.blockHeader}>
       <Text accessibilityRole="header" style={[styles.blockTitle, { color: palette.text }]}>{title}</Text>
       {nativeAnime ? <View style={styles.railControls}>
-        {[['grid', 'fourSquare', 'Card view'], ['list', 'list', 'List view']].map(([value, icon, label]) => <Pressable key={value}
+        {[['grid', 'fourSquare', t('Card view')], ['list', 'list', t('List view')]].map(([value, icon, label]) => <Pressable key={value}
           accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: layout === value }}
           onPress={() => setLayout(value)} style={[styles.roundButton, { backgroundColor: layout === value ? palette.accentStrong : palette.surface }]}>
           <Icon spec={actionIcons[icon]} size={16} color={layout === value ? palette.accentContrast : palette.textMuted} />
         </Pressable>)}
-        <Pressable accessibilityRole="button" accessibilityLabel="Toggle section" accessibilityState={{ expanded: !collapsed }}
+        <Pressable accessibilityRole="button" accessibilityLabel={t("Toggle section")} accessibilityState={{ expanded: !collapsed }}
           onPress={() => setCollapsed(value => !value)} style={styles.railControl}>
           <View style={collapsed ? null : styles.flipped}><Icon spec={actionIcons.chevronDown} size={16} color={palette.textMuted} /></View>
         </Pressable>
@@ -318,14 +319,14 @@ export function DetailEpisodeCards({ title, count, order, orderLabel, onOrderCha
         renderRating={renderRating} onOpen={onOpen} onAction={onAction} onRate={onRate} />)}
       {loadMore ? <Pressable accessibilityRole="button" disabled={loadingMore} onPress={onMore}
         style={[styles.linkButton, { alignSelf: 'center', backgroundColor: palette.surfaceStrong }]}>
-        <Text style={[styles.linkText, { color: palette.text }]}>{loadingMore ? 'Loading…' : `Show ${loadMore.label}`}</Text>
+        <Text style={[styles.linkText, { color: palette.text }]}>{loadingMore ? t('Loading…') : tf('Show %(label)s', { label: loadMore.label })}</Text>
       </Pressable> : null}
     </>}
   </View>;
 }
 
 /** The web related-media grid (franchise collection, DLC): three cards a row, current title outlined. */
-export function DetailRelatedGrid({ title, items, palette, onOpen, current, moreLabel = 'Show more', lessLabel = 'Show less' }) {
+export function DetailRelatedGrid({ title, items, palette, onOpen, current, moreLabel = t('Show more'), lessLabel = t('Show less') }) {
   const [all, setAll] = React.useState(false);
   if (!items.length) return null;
   const shown = all ? items : items.slice(0, 6);
@@ -346,7 +347,7 @@ export function DetailRelatedGrid({ title, items, palette, onOpen, current, more
 
 
 /** The comic "Issues" cards: cover, title, issue number and date, with Track and Lists. */
-export function DetailIssueCards({ title = 'Issues', rows, total, loading, error, layout, onLayout, onOpen, onTrack, onLists, onMore, palette, labels = {} }) {
+export function DetailIssueCards({ title = t('Issues'), rows, total, loading, error, layout, onLayout, onOpen, onTrack, onLists, onMore, palette, labels = {} }) {
   const [collapsed, setCollapsed] = React.useState(false);
   const toggle = (value, icon, label) => <Pressable accessibilityRole="button" accessibilityLabel={label}
     accessibilityState={{ selected: layout === value }} onPress={() => onLayout(value)}
@@ -357,9 +358,9 @@ export function DetailIssueCards({ title = 'Issues', rows, total, loading, error
     <View style={styles.blockHeader}>
       <Text accessibilityRole="header" style={[styles.blockTitle, { color: palette.text }]}>{title}</Text>
       <View style={styles.railControls}>
-        {toggle('grid', 'fourSquare', 'Card view')}
-        {toggle('list', 'list', 'List view')}
-        <Pressable accessibilityRole="button" accessibilityLabel="Toggle section" accessibilityState={{ expanded: !collapsed }}
+        {toggle('grid', 'fourSquare', t('Card view'))}
+        {toggle('list', 'list', t('List view'))}
+        <Pressable accessibilityRole="button" accessibilityLabel={t("Toggle section")} accessibilityState={{ expanded: !collapsed }}
           onPress={() => setCollapsed(value => !value)} style={styles.railControl}>
           <View style={collapsed ? null : styles.flipped}><Icon spec={actionIcons.chevronDown} size={18} color={palette.text} /></View>
         </Pressable>
@@ -383,11 +384,11 @@ export function DetailIssueCards({ title = 'Issues', rows, total, loading, error
         <View style={styles.issueActions}>
           <Pressable accessibilityRole="button" onPress={() => (onTrack || onOpen)(issue)}
             style={[styles.issueButton, { backgroundColor: palette.accentStrong }]}>
-            <Text style={[styles.linkText, { color: palette.accentContrast }]}>{labels.track || 'Track'}</Text>
+            <Text style={[styles.linkText, { color: palette.accentContrast }]}>{labels.track || t('Track')}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={() => onLists(issue)}
             style={[styles.issueButton, { borderColor: palette.border, borderWidth: 1 }]}>
-            <Text style={[styles.linkText, { color: palette.text }]}>{labels.lists || 'Lists'}</Text>
+            <Text style={[styles.linkText, { color: palette.text }]}>{labels.lists || t('Lists')}</Text>
           </Pressable>
         </View>
       </View>)}

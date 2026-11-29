@@ -24,9 +24,9 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.utils import formats, timezone
 from django.utils.dateparse import parse_date
-from django.utils.html import strip_tags
+from django.utils.html import escape, strip_tags
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_noop
+from django.utils.translation import gettext_noop, pgettext
 from django.views.decorators.http import require_GET, require_http_methods
 
 from app import (
@@ -34,6 +34,7 @@ from app import (
     helpers,
     history_cache,
     history_cache_reader,
+    media_verbs,
 )
 from app import statistics as stats
 from app.models import (
@@ -114,32 +115,32 @@ def delete_history_record(request, media_type, history_id):
                 last_date_formatted = (
                     user_date_format(last_entry.end_date, request.user)
                     if last_entry.end_date
-                    else "No date provided"
+                    else _("No date provided")
                 )
 
-                if remaining_count == 1:
-                    history_text = f"Last listened: {last_date_formatted}"
-                else:
-                    history_text = (
-                        f"Last listened: {last_date_formatted} "
-                        f"• Listened {remaining_count} times"
-                    )
+                history_text = _("Last listened: %(value_1)s") % {
+                    "value_1": last_date_formatted,
+                }
+                if remaining_count != 1:
+                    history_text += " " + _("• Listened %(value_1)s times") % {
+                        "value_1": remaining_count,
+                    }
 
                 response = HttpResponse()
                 response.write(
                     f'<p id="track-history-{music.id}" hx-swap-oob="true" '
                     'class="text-xs text-gray-400 mt-2 px-4">'
-                    f"{history_text}</p>",
+                    f"{escape(history_text)}</p>",
                 )
                 modal_text = (
-                    "Listened once"
+                    _("Listened once")
                     if remaining_count == 1
-                    else f"Listened {remaining_count} times"
+                    else _("Listened %(value_1)s times") % {"value_1": remaining_count}
                 )
                 response.write(
                     f'<p id="modal-listen-count-{music.id}" hx-swap-oob="true" '
                     'class="text-sm text-gray-400 mt-1">'
-                    f"{modal_text}</p>",
+                    f"{escape(modal_text)}</p>",
                 )
                 return response
             response = HttpResponse()
@@ -149,7 +150,7 @@ def delete_history_record(request, media_type, history_id):
             )
             response.write(
                 f'<p id="modal-listen-count-{music.id}" hx-swap-oob="true" '
-                'class="text-sm text-gray-400 mt-1">Not listened yet</p>',
+                f'class="text-sm text-gray-400 mt-1">{escape(_("Not listened yet"))}</p>',
             )
         except Music.DoesNotExist:
             pass
@@ -169,38 +170,23 @@ def delete_history_record(request, media_type, history_id):
             remaining_count = len(remaining_history)
 
             if remaining_count > 0:
-                last_entry = remaining_history[0]
-                last_date_formatted = (
-                    user_date_format(last_entry.end_date, request.user)
-                    if last_entry.end_date
-                    else "No date provided"
-                )
-
-                if remaining_count == 1:
-                    history_text = f"Last played: {last_date_formatted}"
-                else:
-                    history_text = (
-                        f"Last played: {last_date_formatted} "
-                        f"• Played {remaining_count} times"
-                    )
-
                 response = HttpResponse()
                 modal_text = (
-                    "Played once"
+                    _("Played once")
                     if remaining_count == 1
-                    else f"Played {remaining_count} times"
+                    else _("Played %(value_1)s times") % {"value_1": remaining_count}
                 )
                 response.write(
                     f'<p id="modal-listen-count-{podcast.id}" hx-swap-oob="true" '
                     'class="text-sm text-gray-400 mt-1">'
-                    f"{modal_text}</p>",
+                    f"{escape(modal_text)}</p>",
                 )
                 response["HX-Trigger"] = "history-refresh-start"
                 return response
             response = HttpResponse()
             response.write(
                 f'<p id="modal-listen-count-{podcast.id}" hx-swap-oob="true" '
-                'class="text-sm text-gray-400 mt-1">Not played yet</p>',
+                f'class="text-sm text-gray-400 mt-1">{escape(_("Not played yet"))}</p>',
             )
             response["HX-Trigger"] = "history-refresh-start"
         except Podcast.DoesNotExist:
@@ -1481,7 +1467,9 @@ def _history_feed_verb(entry):
         return _("Listened")
     if media_type == MediaTypes.BOOK.value and entry_key.startswith("book-session"):
         return _("Listened")
-    return _("Read")
+    # "Read" is also the present tense; the past tense has its own entry.
+    worded = pgettext("past tense", "Read")
+    return _("Read") if worded == "Read" else worded
 
 
 def _history_feed_entry(entry, history_mode, user, request, index=0):
@@ -1544,8 +1532,9 @@ def _history_feed_entry(entry, history_mode, user, request, index=0):
         "verb": _("Released") if history_mode == "release"
         else _history_feed_verb(entry),
         "when": when,
-        "runtime": entry.get("runtime_display")
-        or entry.get("progress_display") or "",
+        "runtime": media_verbs.display_text(
+            entry.get("runtime_display") or entry.get("progress_display") or "",
+        ),
         "score": card.get("scoreText"),
         "status": entry.get("status") or None,
         "date": played_at.date().isoformat() if hasattr(played_at, "date") else None,
@@ -1585,7 +1574,7 @@ def _history_feed_day(day, history_mode, user, request):
         "releaseCount": day.get("release_count")
         if history_mode == "release"
         else None,
-        "runtimeLabel": day.get("total_runtime_display", "")
+        "runtimeLabel": media_verbs.display_text(day.get("total_runtime_display", ""))
         if history_mode != "release"
         else "",
         "lazy": lazy,

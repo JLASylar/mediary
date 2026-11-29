@@ -5,6 +5,7 @@ The Django sidebar template and this module read the same helpers
 order and the active page agree. Icons travel as parsed shapes, never as markup.
 """
 
+from django.conf import settings
 from django.middleware.csrf import get_token
 from django.templatetags.static import static
 from django.urls import reverse
@@ -119,6 +120,8 @@ def sidebar_model(request, user, media_type):
             "src": static("img/floppy-logo-white.png" if mono else "img/floppy-logo.png"),
             "srcSet": None if mono else f'{static("img/floppy-logo.png")} 1x, {static("img/floppy-logo@2x.png")} 2x',
             "mono": bool(mono),
+            # The product name, from the one place it is defined.
+            "alt": settings.SITE_NAME,
         },
         "primary": primary,
         "secondary": secondary,

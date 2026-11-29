@@ -571,7 +571,10 @@ export function LibraryCanvas({ items, people, total, loaded, loading, error, la
   const peopleOk = useMemo(() => hasPeopleClusters(items, people), [items, people]);
   const modes = MODES.filter(m => m !== 'people' || peopleOk);
   const activeMode = modes.includes(mode) ? mode : 'genre';
-  const statusLabel = useCallback(status => quickLabels.status?.[status]?.watch || status, [quickLabels]);
+  // One library page holds one media type, so its items share a verb family.
+  const groupFamily = items.find(item => item?.family)?.family || 'watch';
+  const statusLabel = useCallback(status => quickLabels.status?.[status]?.[groupFamily] || quickLabels.status?.[status]?.watch || status,
+    [quickLabels, groupFamily]);
   const groups = useMemo(() => makeGroups(items, activeMode, { labels, people, statusLabel }), [items, activeMode, labels, people, statusLabel]);
   const matches = useMemo(() => matchItems(items, query), [items, query]);
 

@@ -8,6 +8,7 @@ import { Button } from './Button';
 import { MediaCard } from './MediaCard';
 import { Rail } from './Rail';
 import { t } from './i18n';
+import { translateLabels } from './labelText';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -87,7 +88,7 @@ function mergePalette(palette) {
 }
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
 }
 
 function filterCount(filters) {
@@ -277,10 +278,10 @@ function cardHandlers(item, labels, onOpenCopy, onOpenItem) {
     onOpen: () => onOpenItem(item),
     onAction: () => onOpenCopy?.(item),
     actions: {
-      title: labels.open || 'Open',
+      title: labels.open || t('Open'),
       ordering: null,
       clickable: true,
-      items: [{ kind: 'action', key: 'copies', title: labels.editCopies || 'Open copies', icon: actionIcons.edit, tone: 'indigo' }],
+      items: [{ kind: 'action', key: 'copies', title: labels.editCopies || t('Open copies'), icon: actionIcons.edit, tone: 'indigo' }],
     },
   };
 }

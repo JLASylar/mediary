@@ -14,6 +14,7 @@ import { SelectField } from './SelectField';
 import { actionIcons } from './actionIcons';
 import { cardTypography } from './cardTypography';
 import { t, tf } from './i18n';
+import { translateLabels } from './labelText';
 
 const FALLBACK_PALETTE = {
   surface: '#27272a',
@@ -55,7 +56,7 @@ function mergePalette(palette) {
 }
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
 }
 
 function valuesFor(items) {
@@ -232,8 +233,8 @@ export function CalendarLinks({
     { value: 'history', label: copy.historyTab },
   ];
   const pickerOptions = [
-    { value: 'releases', label: 'Upcoming Releases', displayLabel: 'Upcoming' },
-    { value: 'history', label: 'Watch History', displayLabel: 'History' },
+    { value: 'releases', label: t('Upcoming Releases'), displayLabel: t('Upcoming') },
+    { value: 'history', label: t('Watch History'), displayLabel: t('History') },
   ];
   const selectedPicker = pickerOptions.find(option => option.value === feed);
   const mediaOptions = feed === 'history' ? historyMediaTypes : releaseMediaTypes;

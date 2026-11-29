@@ -10,6 +10,8 @@ import {
   PersonHero,
   StudioHero,
 } from '../ui/People';
+import { tn } from '../ui/i18n';
+import { translateLabels } from '../ui/labelText';
 
 // One People/studio composition for web and native. Section order is shared:
 // hero, watched credits, filmography/bibliography, cast, crew, gallery and
@@ -39,8 +41,12 @@ export const peopleLabels = {
   showMore: 'Show more',
 };
 
-function countLabel(count, singular, plural) {
-  return count === 1 ? `1 ${singular}` : `${count} ${plural}`;
+function titleCount(count) {
+  return tn('%(count)s title', '%(count)s titles', count, { count });
+}
+
+function peopleCount(count) {
+  return tn('%(count)s person', '%(count)s people', count, { count });
 }
 
 // The web's credit grid: auto-fill columns of at least 150 wide, 16 apart (two
@@ -132,7 +138,7 @@ export function PeopleView({
   toolbar,
   children,
 }) {
-  const copy = { ...peopleLabels, ...(labels || {}) };
+  const copy = { ...translateLabels(peopleLabels), ...(labels || {}) };
   const colors = palette || {};
   const showHero = part === 'full' || part === 'hero';
   const showCredits = part === 'full';
@@ -188,7 +194,7 @@ export function PeopleView({
       renderGrid={renderCreditGrid}
       renderItem={entry => <CreditCard entry={entry} labels={labels} palette={colors} onOpen={onOpenCredit} />}
       title={watchedHeading}
-      summary={countLabel(watchedTotal ?? watched.length, 'title', 'titles')}
+      summary={titleCount(watchedTotal ?? watched.length)}
       moreLabel={copy.showMore}
       loadingMore={loadingMore === 'watched'}
       onLoadMore={onLoadMoreWatched}
@@ -199,7 +205,7 @@ export function PeopleView({
       renderGrid={renderCreditGrid}
       renderItem={entry => <CreditCard entry={entry} labels={labels} palette={colors} onOpen={onOpenCredit} />}
       title={creditsHeading}
-      summary={creditsSummary || countLabel(filmographyTotal ?? filmography.length, 'title', 'titles')}
+      summary={creditsSummary || titleCount(filmographyTotal ?? filmography.length)}
       moreLabel={copy.showMore}
       loadingMore={loadingMore === 'filmography'}
       onLoadMore={onLoadMoreFilmography}
@@ -208,14 +214,14 @@ export function PeopleView({
     {!loading && showCredits && cast.length ? <Rail items={cast}
       renderItem={member => <PersonCard person={member} labels={labels} palette={colors} onOpen={onOpenPerson} />}
       title={`${copy.cast}${title ? ` · ${title}` : ''}`}
-      summary={countLabel(cast.length, 'person', 'people')}
+      summary={peopleCount(cast.length)}
       itemWidth={castWidth}
       emptyLabel={copy.noCast}
       palette={railPalette} /> : null}
     {!loading && showCredits && crew.length ? <Rail items={crew}
       renderItem={member => <PersonCard person={member} labels={labels} palette={colors} onOpen={onOpenPerson} />}
       title={`${copy.crew}${title ? ` · ${title}` : ''}`}
-      summary={countLabel(crew.length, 'person', 'people')}
+      summary={peopleCount(crew.length)}
       itemWidth={castWidth}
       emptyLabel={copy.noCrew}
       palette={railPalette} /> : null}

@@ -168,10 +168,17 @@ def _score(value, user):
     return str(score_display(value, user))
 
 
-def _status(value):
-    from app.templatetags.app_tags import media_status_readable
+def _status(value, media_type=None):
+    from app.media_verbs import status_label
 
-    return str(media_status_readable(value))
+    return str(status_label(value, media_type))
+
+
+def _status_media_type(key, item):
+    """Return the media type whose verb words a status cell."""
+    if key in {"album_status", "artist_status"}:
+        return MediaTypes.MUSIC.value
+    return getattr(item, "media_type", None)
 
 
 def _media_type(media_type):
@@ -308,20 +315,20 @@ def cell_for_column(
             "kind": "score",
             "rated": raw is not None,
             "text": _score(raw, user),
-            "note": _repeat_suffix(tracker, item, user, "Latest"),
+            "note": _repeat_suffix(tracker, item, user, gettext("Latest")),
         }
 
     if key in {"status", "album_status", "artist_status"}:
         aggregated = _attr(tracker, row, name="aggregated_status")
         raw = aggregated or _attr(tracker, row, name="status")
         if not raw and getattr(tracker, "is_statusless", False):
-            return {"kind": "status", "text": "No Status", "muted": True}
+            return {"kind": "status", "text": gettext("No Status"), "muted": True}
         if not raw:
             return {"kind": "status", "text": "-", "muted": True}
         return {
             "kind": "status",
-            "text": _status(raw),
-            "note": _repeat_suffix(tracker, item, user, "Latest"),
+            "text": _status(raw, _status_media_type(key, item)),
+            "note": _repeat_suffix(tracker, item, user, gettext("Latest")),
         }
 
     if key == "progress":
@@ -338,7 +345,7 @@ def cell_for_column(
             "kind": "progress",
             "text": str(text if text is not None else progress),
             "maxText": max_text,
-            "note": _repeat_suffix(tracker, item, user, "Total"),
+            "note": _repeat_suffix(tracker, item, user, gettext("Total")),
         }
 
     if key in {"episodes_left", "time_left"}:
@@ -346,7 +353,7 @@ def cell_for_column(
         return {
             "kind": "progress",
             "text": str(value or "-"),
-            "note": _repeat_suffix(tracker, item, user, "Remaining" if key == "episodes_left" else "Total"),
+            "note": _repeat_suffix(tracker, item, user, gettext("Remaining") if key == "episodes_left" else gettext("Total")),
         }
 
     if key == "time_to_beat":

@@ -3,6 +3,7 @@ import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'r
 import { MediaCard } from './MediaCard';
 import { dlcCardModel } from './cardModels';
 import { RatingStars } from './RatingStars';
+import { translateLabels } from './labelText';
 
 const DEFAULT_LABELS = {
   showMore: 'Show more',
@@ -43,7 +44,7 @@ function resolvePalette(palette) {
 }
 
 function resolveLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
 }
 
 function webColumns(width) {

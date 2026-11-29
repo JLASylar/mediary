@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { translateLabels } from './labelText';
 
 const defaultLabels = {
   yourProgress: 'Your Progress',
@@ -22,7 +23,7 @@ function clamp(percent) {
  * native implementation.
  */
 export function ProgressCard({ model, labels, onOpen }) {
-  const text = { ...defaultLabels, ...labels };
+  const text = { ...translateLabels(defaultLabels), ...labels };
   const [infoOpen, setInfoOpen] = useState(false);
   const [tipStyle, setTipStyle] = useState(null);
   const triggerRef = useRef(null);

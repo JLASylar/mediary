@@ -2,6 +2,7 @@
 // never touch the DOM, so this adapter owns POSTs, redirects, clipboard access
 // and confirmations. Native screens supply their own transport instead.
 
+import { t } from '../ui/i18n';
 import { rootStyle } from '../ui/rootStyle.web';
 
 function appendValues(form, values) {
@@ -92,7 +93,7 @@ export async function savePreferenceValues({ url, csrf, values }) {
     headers: { 'X-CSRFToken': csrf || '', Accept: 'application/json' },
     body,
   });
-  if (response.status !== 204 && !response.ok) throw new Error('Could not save preferences. Try again.');
+  if (response.status !== 204 && !response.ok) throw new Error(t('Could not save preferences. Try again.'));
 }
 
 export async function copyText(text) {
@@ -171,7 +172,7 @@ export async function linkRequest({ url, method = 'POST', csrf }) {
   });
   let body = {};
   try { body = await response.json(); } catch { /* an empty reply is handled below */ }
-  if (!response.ok) throw new Error(body.detail || body.error || 'Something went wrong. Try again.');
+  if (!response.ok) throw new Error(body.detail || body.error || t('Something went wrong. Try again.'));
   return body;
 }
 

@@ -9,7 +9,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { SettingsCard } from './SettingsCard';
 import { Icon } from '../ui/Icon';
 import { actionIcons } from '../ui/actionIcons';
-import { t } from '../ui/i18n';
+import { t, tf } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -44,50 +44,50 @@ const defaultButtonPalette = {
 
 const defaultLabels = {
   accountTokenTitle: 'API Token',
-  accountTokenBadge: 'Full access',
-  accountTokenDescription: 'This token authenticates webhook requests from your media servers. It has full access to your account, so for apps and API clients create an app token below instead, those can be limited and revoked one at a time.',
-  copy: 'Copy',
-  regenerate: 'Regenerate',
-  regenerateTitle: 'Regenerate the API token?',
-  regenerateCopy: 'The previous token stops working immediately. Webhooks and RSS feed links that use it will fail until they are updated.',
-  appTokensTitle: 'App tokens',
-  appTokensDescription: 'Give each app its own token with only the permissions it needs. Revoking one leaves your other apps connected.',
-  appTokenCreated: 'Token created',
-  appTokenCopy: 'Copy it now. Floppy stores only a hash, so this is the only time it can be shown.',
-  copySecret: 'Copy secret',
-  noAppTokens: 'No app tokens yet.',
-  name: 'Name',
-  namePlaceholder: 'Nuvio living room',
-  expires: 'Expires',
-  permissions: 'Permissions',
-  presetHint: 'Pre-selected for a tracking client: scrobbling, resume progress and saved items.',
-  createToken: 'Create token',
-  creatingToken: 'Creating token…',
-  revoke: 'Revoke',
-  revokeTitle: 'Revoke this token?',
-  revokeCopy: 'The token stops working immediately. Your other apps are unaffected.',
-  expired: 'Expired',
-  created: 'Created',
-  lastUsed: 'Last used',
-  neverUsed: 'Never used',
-  expiresOn: 'Expires',
-  catalogTitle: 'Install credentials',
-  catalogDescription: 'Create one credential per install. Revoking it breaks only that install, not your account token.',
-  noGrants: 'No install credentials yet. The add-on URL uses your account token.',
-  installName: 'Install name',
-  installPlaceholder: 'Living room TV',
-  allowPlayback: 'Mark items in progress on playback',
-  createInstall: 'Create install',
-  creatingInstall: 'Creating install…',
-  catalogsOnly: 'Catalogs only',
-  oauthTitle: 'Connected applications',
-  oauthDescription: 'Applications authorised through the OAuth device flow. Revoke access when it is no longer needed.',
-  noApplications: 'No applications currently have OAuth access to your account.',
-  clientRevoked: 'Client revoked',
-  connected: 'Connected',
-  oauthRevoke: 'Revoke access',
-  oauthRevokeTitle: 'Revoke application access?',
-  oauthRevokeCopy: 'Every OAuth token issued to this application for your account is revoked immediately.',
+  accountTokenBadge: t('Full access'),
+  accountTokenDescription: t('This token authenticates webhook requests from your media servers. It has full access to your account, so for apps and API clients create an app token below instead, those can be limited and revoked one at a time.'),
+  copy: t('Copy'),
+  regenerate: t('Regenerate'),
+  regenerateTitle: t('Regenerate the API token?'),
+  regenerateCopy: t('The previous token stops working immediately. Webhooks and RSS feed links that use it will fail until they are updated.'),
+  appTokensTitle: t('App tokens'),
+  appTokensDescription: t('Give each app its own token with only the permissions it needs. Revoking one leaves your other apps connected.'),
+  appTokenCreated: t('Token created'),
+  appTokenCopy: t('Copy it now. Floppy stores only a hash, so this is the only time it can be shown.'),
+  copySecret: t('Copy secret'),
+  noAppTokens: t('No app tokens yet.'),
+  name: t('Name'),
+  namePlaceholder: t('Nuvio living room'),
+  expires: t('Expires'),
+  permissions: t('Permissions'),
+  presetHint: t('Pre-selected for a tracking client: scrobbling, resume progress and saved items.'),
+  createToken: t('Create token'),
+  creatingToken: t('Creating token…'),
+  revoke: t('Revoke'),
+  revokeTitle: t('Revoke this token?'),
+  revokeCopy: t('The token stops working immediately. Your other apps are unaffected.'),
+  expired: t('Expired'),
+  created: t('Created'),
+  lastUsed: t('Last used'),
+  neverUsed: t('Never used'),
+  expiresOn: t('Expires'),
+  catalogTitle: t('Install credentials'),
+  catalogDescription: t('Create one credential per install. Revoking it breaks only that install, not your account token.'),
+  noGrants: t('No install credentials yet. The add-on URL uses your account token.'),
+  installName: t('Install name'),
+  installPlaceholder: t('Living room TV'),
+  allowPlayback: t('Mark items in progress on playback'),
+  createInstall: t('Create install'),
+  creatingInstall: t('Creating install…'),
+  catalogsOnly: t('Catalogs only'),
+  oauthTitle: t('Connected applications'),
+  oauthDescription: t('Applications authorised through the OAuth device flow. Revoke access when it is no longer needed.'),
+  noApplications: t('No applications currently have OAuth access to your account.'),
+  clientRevoked: t('Client revoked'),
+  connected: t('Connected'),
+  oauthRevoke: t('Revoke access'),
+  oauthRevokeTitle: t('Revoke application access?'),
+  oauthRevokeCopy: t('Every OAuth token issued to this application for your account is revoked immediately.'),
 };
 
 const expiryOptions = [
@@ -101,7 +101,7 @@ function StatusLine({ busy, error, success, palette }) {
   if (!busy && !error && !success) return null;
   const color = error ? palette.danger : success ? palette.success : palette.textMuted;
   return <Text accessibilityRole={error ? 'alert' : undefined} accessibilityLiveRegion="polite"
-    style={[styles.status, { color }]}>{error || success || (typeof busy === 'string' ? busy : 'Working…')}</Text>;
+    style={[styles.status, { color }]}>{error || success || (typeof busy === 'string' ? busy : t('Working…'))}</Text>;
 }
 
 function ScopeChips({ scopes = [], palette }) {
@@ -142,7 +142,7 @@ export function AccessTokenCard({
       await onRegenerate?.();
       setConfirming(false);
     } catch (failure) {
-      setConfirmError(failure?.message || 'Could not regenerate the token.');
+      setConfirmError(failure?.message || t('Could not regenerate the token.'));
     }
   }
 
@@ -153,12 +153,12 @@ export function AccessTokenCard({
       {tokenSlot || <Text style={[styles.secret, { color: colors.textSecondary }]}>{maskedToken}</Text>}
       <Button label={labels.copy} tone="surface" onPress={onCopy} palette={buttons} />
     </View>
-    <Text style={[styles.warning, { color: colors.warning }]}>{colors.pageCards ? 'Regenerating will invalidate the previous token' : 'Regenerating invalidates the previous token and every feed link that uses it.'}</Text>
+    <Text style={[styles.warning, { color: colors.warning }]}>{colors.pageCards ? t('Regenerating will invalidate the previous token') : t('Regenerating invalidates the previous token and every feed link that uses it.')}</Text>
     <StatusLine busy={busy} error={error} success={success} palette={colors} />
     <Button label={labels.regenerate} tone={colors.pageCards ? 'primary' : 'danger-solid'} busy={busy} disabled={busy}
       onPress={() => { setConfirmError(''); setConfirming(true); }} palette={buttons} />
     <ConfirmDialog visible={confirming} title={labels.regenerateTitle} message={labels.regenerateCopy}
-      warning="This cannot be undone." confirmLabel={labels.regenerate} busy={busy}
+      warning={t('This cannot be undone.')} confirmLabel={labels.regenerate} busy={busy}
       error={confirmError} palette={colors} buttonPalette={buttons}
       onCancel={() => setConfirming(false)} onConfirm={regenerate} />
     </>}
@@ -200,11 +200,11 @@ export function AppTokensCard({
   async function create() {
     setFormError('');
     if (!name.trim()) {
-      setFormError('Give the token a name.');
+      setFormError(t('Give the token a name.'));
       return;
     }
     if (!selectedScopes.length) {
-      setFormError('Choose at least one permission.');
+      setFormError(t('Choose at least one permission.'));
       return;
     }
     setCreating(true);
@@ -214,7 +214,7 @@ export function AppTokensCard({
       setExpiresInDays('');
       setFormOpen(false);
     } catch (failure) {
-      setFormError(failure?.message || 'Could not create the token.');
+      setFormError(failure?.message || t('Could not create the token.'));
     } finally {
       setCreating(false);
     }
@@ -226,7 +226,7 @@ export function AppTokensCard({
       await onRevoke?.(pending);
       setPending(null);
     } catch (failure) {
-      setConfirmError(failure?.message || 'Could not revoke the token.');
+      setConfirmError(failure?.message || t('Could not revoke the token.'));
     }
   }
 
@@ -276,7 +276,7 @@ export function AppTokensCard({
       <Text style={[styles.copy, { color: colors.textMuted }]}>{labels.presetHint}</Text>
       <View style={styles.toggleList}>{scopes.map(scope => <View key={scope.value} style={styles.scopeRow}>
         <ToggleChip label={scope.value} help={scope.description} value={selectedScopes.includes(scope.value)}
-          checkbox={Boolean(colors.pageCards)} offLabel="Off" onLabel="On" palette={{ ...colors, fontFamily: colors.pageCards ? 'monospace' : colors.fontFamily }}
+          checkbox={Boolean(colors.pageCards)} offLabel={t('Off')} onLabel={t('On')} palette={{ ...colors, fontFamily: colors.pageCards ? 'monospace' : colors.fontFamily }}
           onChange={active => toggleScope(scope.value, active)} />
       </View>)}</View>
       {formError ? <Text accessibilityRole="alert" style={[styles.error, { color: colors.danger }]}>{formError}</Text> : null}
@@ -285,7 +285,7 @@ export function AppTokensCard({
       </View> : null}
     </View>}
     <ConfirmDialog visible={Boolean(pending)} title={labels.revokeTitle} message={labels.revokeCopy}
-      warning={pending ? `${pending.name} stops working immediately.` : undefined}
+      warning={pending ? tf('%(name)s stops working immediately.', { name: pending.name }) : undefined}
       confirmLabel={labels.revoke} busy={Boolean(busy)} error={confirmError}
       palette={colors} buttonPalette={buttons}
       onCancel={() => setPending(null)} onConfirm={revoke} />
@@ -319,7 +319,7 @@ export function CatalogGrantsCard({
   async function create() {
     setFormError('');
     if (!name.trim()) {
-      setFormError('Give the install a name.');
+      setFormError(t('Give the install a name.'));
       return;
     }
     setCreating(true);
@@ -328,7 +328,7 @@ export function CatalogGrantsCard({
       setName('');
       setAllowPlaybackStart(true);
     } catch (failure) {
-      setFormError(failure?.message || 'Could not create the install credential.');
+      setFormError(failure?.message || t('Could not create the install credential.'));
     } finally {
       setCreating(false);
     }
@@ -340,14 +340,14 @@ export function CatalogGrantsCard({
       await onRevoke?.(pending);
       setPending(null);
     } catch (failure) {
-      setConfirmError(failure?.message || 'Could not revoke the install credential.');
+      setConfirmError(failure?.message || t('Could not revoke the install credential.'));
     }
   }
 
   return <SettingsCard title={labels.catalogTitle} palette={colors}>
     <Text style={[styles.copy, { color: colors.textMuted }]}>{labels.catalogDescription}</Text>
     {oneTimeSecret ? <View style={[styles.oneTime, { backgroundColor: colors.surfaceDim || colors.surfaceStrong, borderColor: colors.accent }]}>
-      <Text style={[styles.rowTitle, { color: colors.text }]}>Install credential created: {oneTimeSecret.name}</Text>
+      <Text style={[styles.rowTitle, { color: colors.text }]}>{t('Install credential created:')}{' '}{oneTimeSecret.name}</Text>
       <Text style={[styles.copy, { color: colors.textMuted }]}>{t("Copy this credential before leaving this page.")}</Text>
       <View style={styles.secretRow}>
         {secretSlot}
@@ -359,7 +359,7 @@ export function CatalogGrantsCard({
       <View style={styles.rowHeading}>
         <View style={styles.rowBody}>
           <Text style={[styles.rowTitle, { color: colors.text }]}>{grant.name}</Text>
-          <Text style={[styles.meta, { color: colors.textMuted }]}>{labels.created} {grant.createdAt} · {grant.lastUsedAt ? `${labels.lastUsed} ${grant.lastUsedAt}` : labels.neverUsed} · {grant.allowPlaybackStart ? 'Playback allowed' : labels.catalogsOnly}</Text>
+          <Text style={[styles.meta, { color: colors.textMuted }]}>{labels.created} {grant.createdAt} · {grant.lastUsedAt ? `${labels.lastUsed} ${grant.lastUsedAt}` : labels.neverUsed} · {grant.allowPlaybackStart ? t('Playback allowed') : labels.catalogsOnly}</Text>
         </View>
         <Button label={labels.revoke} tone="ghost-danger" disabled={busy}
           onPress={() => { setConfirmError(''); setPending(grant); }} palette={buttons} />
@@ -371,14 +371,14 @@ export function CatalogGrantsCard({
     <View style={[styles.form, { backgroundColor: colors.surfaceStrong, borderColor: colors.border }]}>
       <TextField label={labels.installName} name="grant_name" value={name} placeholder={labels.installPlaceholder}
         maxLength={255} palette={colors} onChangeText={setName} />
-      <ToggleChip label={labels.allowPlayback} value={allowPlaybackStart} offLabel="Catalogs only"
-        onLabel="Playback allowed" palette={colors} onChange={setAllowPlaybackStart} />
+      <ToggleChip label={labels.allowPlayback} value={allowPlaybackStart} offLabel={t('Catalogs only')}
+        onLabel={t('Playback allowed')} palette={colors} onChange={setAllowPlaybackStart} />
       {formError ? <Text accessibilityRole="alert" style={[styles.error, { color: colors.danger }]}>{formError}</Text> : null}
       <Button label={creating ? labels.creatingInstall : labels.createInstall} busy={creating}
         disabled={creating || Boolean(busy)} onPress={create} palette={buttons} />
     </View>}
     <ConfirmDialog visible={Boolean(pending)} title={labels.revokeTitle} message={labels.revokeCopy}
-      warning={pending ? `${pending.name} stops working immediately.` : undefined}
+      warning={pending ? tf('%(name)s stops working immediately.', { name: pending.name }) : undefined}
       confirmLabel={labels.revoke} busy={Boolean(busy)} error={confirmError}
       palette={colors} buttonPalette={buttons}
       onCancel={() => setPending(null)} onConfirm={revoke} />
@@ -408,7 +408,7 @@ export function AuthorizedApplicationsCard({
       await onRevoke?.(pending);
       setPending(null);
     } catch (failure) {
-      setConfirmError(failure?.message || 'Could not revoke access.');
+      setConfirmError(failure?.message || t('Could not revoke access.'));
     }
   }
 
@@ -437,7 +437,7 @@ export function AuthorizedApplicationsCard({
       <Text style={[styles.copy, { color: colors.textMuted }, separateHeader && { fontSize: 14, lineHeight: 20 }]}>{labels.noApplications}</Text>
     </View>}
     <ConfirmDialog visible={Boolean(pending)} title={labels.oauthRevokeTitle} message={labels.oauthRevokeCopy}
-      warning={pending ? `${pending.name} loses access immediately.` : undefined}
+      warning={pending ? tf('%(name)s loses access immediately.', { name: pending.name }) : undefined}
       confirmLabel={labels.oauthRevoke} busy={busy} error={confirmError}
       palette={colors} buttonPalette={buttons}
       onCancel={() => setPending(null)} onConfirm={revoke} />

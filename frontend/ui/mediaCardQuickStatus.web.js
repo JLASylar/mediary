@@ -1,4 +1,5 @@
 import { withBasePath } from './basePath.web.js';
+import { t } from './i18n.web.js';
 
 // Browser transport for the quick status control. A state read prevents adding
 // a new consumption when the card's initial tracking state has gone stale.
@@ -9,15 +10,15 @@ export async function saveQuickStatus(quick, status, csrfToken, fetcher = fetch)
   const base = `/api/v1/media/${segment(coordinated ? 'tv' : mediaType)}/${segment(source)}/${segment(mediaId)}`
     + (coordinated ? `/${segment(seasonNumber)}` : '');
   const stateResponse = await fetcher(withBasePath(`${base}/state/`), { credentials: 'same-origin', headers: { Accept: 'application/json' } });
-  if (!stateResponse.ok) throw new Error('Could not check tracking status. Please try again.');
+  if (!stateResponse.ok) throw new Error(t('Could not check tracking status. Please try again.'));
   const state = await stateResponse.json();
   const tracked = Boolean(state.tracked);
-  if (!tracked && source === 'manual') throw new Error('Use the tracking dialog to add this manual item.');
+  if (!tracked && source === 'manual') throw new Error(t('Use the tracking dialog to add this manual item.'));
   const path = tracked
     ? `${base}/${instanceId != null ? `history/${segment(instanceId)}/` : ''}`
     : `/api/v1/media/${segment(mediaType)}/`;
   const body = tracked ? { status } : { source, media_id: mediaId, ...(coordinated ? { season_number: seasonNumber } : {}), status };
   const response = await fetcher(withBasePath(path), { method: tracked ? 'PATCH' : 'POST', credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken || '' }, body: JSON.stringify(body) });
-  if (!response.ok) throw new Error('Could not change status. Please try again.');
+  if (!response.ok) throw new Error(t('Could not change status. Please try again.'));
 }

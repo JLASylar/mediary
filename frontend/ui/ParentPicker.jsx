@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Spinner } from './Spinner';
 import { SearchIcon } from './Icon';
+import { translateLabels } from './labelText';
 
 const defaultPalette = {
   text: '#fafafa',
@@ -44,7 +45,7 @@ export function ParentPicker({
   testID,
 }) {
   const palette = { ...defaultPalette, ...paletteOverrides };
-  const copy = { ...defaultLabels, ...labels };
+  const copy = { ...translateLabels(defaultLabels), ...labels };
   const input = <TextInput
       accessibilityLabel={title || copy.placeholder}
       value={query}

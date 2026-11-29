@@ -72,7 +72,7 @@ export function DeviceApprovalCard({
     <View>
       <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{t("Authorise Application")}</Text>
       <Text style={[styles.lede, { color: colors.textMuted }]}>
-        Enter the code shown on your device, then review the permissions before allowing access.
+        {t('Enter the code shown on your device, then review the permissions before allowing access.')}
       </Text>
     </View>
 
@@ -107,7 +107,7 @@ export function DeviceApprovalCard({
       </Notice> : null}
 
       {success ? <Notice tone="success" colors={colors}>
-        <Text style={[styles.noticeText, { color: colors.text }]}>{success} You can return to your device.</Text>
+        <Text style={[styles.noticeText, { color: colors.text }]}>{success} {t('You can return to your device.')}</Text>
       </Notice> : null}
 
       {pending && authorization.state === 'approved' ? <Notice tone="success" colors={colors}>
@@ -127,14 +127,14 @@ export function DeviceApprovalCard({
         {authorization.fullAccount ? <Notice tone="warning" colors={colors}>
           <Text style={[styles.noticeText, { color: colors.text }]}>
             <Text style={styles.bold}>{t("Approving signs the Floppy app into your account with full access.")}</Text>
-            {' '}It can do everything you can do when signed in, including changing your account, connections and tokens.
+            {' '}{t('It can do everything you can do when signed in, including changing your account, connections and tokens.')}
           </Text>
           <Text style={[styles.noticeText, styles.noticeGap, { color: colors.text }]}>{t("Only approve if you started this sign-in from the Floppy app yourself.")}</Text>
         </Notice> : <>
           <Notice tone="warning" colors={colors}>
             <Text style={[styles.noticeText, { color: colors.text }]}>
               <Text style={styles.bold}>{t("Unverified application.")}</Text>
-              {' '}Floppy cannot check who made it. The name above is whatever the app chose for itself.
+              {' '}{t('Floppy cannot check who made it. The name above is whatever the app chose for itself.')}
             </Text>
           </Notice>
           <View>
@@ -156,7 +156,7 @@ export function DeviceApprovalCard({
     </View>
 
     <Text style={[styles.footer, { color: colors.textMuted }]}>
-      Only approve a code you requested from a device or application you recognise. Floppy never gives the application your password.
+      {t('Only approve a code you requested from a device or application you recognise. Floppy never gives the application your password.')}
     </Text>
   </View>;
 }

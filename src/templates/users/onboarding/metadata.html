@@ -30,7 +30,7 @@
           {% for field in suggestion.fields %}
             <div class="text-left {% if suggestion.fields|length == 1 %}sm:col-span-2{% endif %}">
               <label for="{{ suggestion.spec.slug }}-{{ field.name }}"
-                     class="block text-xs text-[var(--color-text-muted)] mb-1">{{ field.label }}</label>
+                     class="block text-xs text-[var(--color-text-muted)] mb-1">{% translate field.label %}</label>
               <input id="{{ suggestion.spec.slug }}-{{ field.name }}"
                      type="{% if field.secret %}password{% else %}text{% endif %}"
                      name="{{ suggestion.spec.slug }}-{{ field.name }}"

@@ -24,6 +24,8 @@ import { formatTrackDuration, parseTrackDurationMinutes } from './trackDuration'
 import { valueFromDate } from './dateTime';
 import { RatingCriteriaSheet, RatingScaleButton } from './RatingCriteriaSheet';
 import { overallSummary } from './ratingScaleModel';
+import { translateLabels } from './labelText';
+import { t } from './i18n';
 
 const MOBILE_WEB_MAX_WIDTH = 1024;
 
@@ -111,8 +113,8 @@ function NumberStepper({ field, value, onChange, error, palette, labels }) {
       style={[styles.numberInput, { backgroundColor: palette.surfaceStrong,
         borderColor: error ? palette.danger : (palette.inputBorder || palette.border), color: palette.text }]} />
     <View style={styles.stepper}>
-      {button(1, CHEVRON_UP, labels.increase || 'Increase')}
-      {button(-1, CHEVRON_DOWN, labels.decrease || 'Decrease')}
+      {button(1, CHEVRON_UP, labels.increase || t('Increase'))}
+      {button(-1, CHEVRON_DOWN, labels.decrease || t('Decrease'))}
     </View>
   </View>;
 }
@@ -202,7 +204,7 @@ export function TrackForm({
   renderTimeWheels,
   renderNumberWheel,
 }) {
-  const labels = { ...DEFAULT_LABELS, ...(suppliedLabels || {}) };
+  const labels = { ...translateLabels(DEFAULT_LABELS), ...(suppliedLabels || {}) };
   const palette = { ...DEFAULT_PALETTE, ...(suppliedPalette || {}) };
   const ratingPalette = { ...DEFAULT_PALETTE.rating, ...(palette.rating || {}) };
   const { height, width } = useWindowDimensions();
@@ -302,13 +304,13 @@ export function TrackForm({
   const activePreset = appliedPreset && appliedPreset.start === (values.start_date ?? '')
     && appliedPreset.end === (values.end_date ?? '') ? appliedPreset.id : '';
   const presets = {
-    label: labels.presets || 'Presets', placeholder: labels.choosePreset || 'Choose', value: activePreset,
+    label: labels.presets || t('Presets'), placeholder: labels.choosePreset || t('Choose'), value: activePreset,
     onSelect: applyPreset,
     options: [
-      { value: 'start-now', label: labels.startNow || 'Start Now' },
-      ...(presetSource.suggestionDate ? [{ value: 'release-date', label: labels.releaseDate || 'Release Date' }] : []),
-      { value: 'just-finished', label: labels.justFinished || 'Just Finished' },
-      { value: 'ended', label: labels.ended || 'Ended' },
+      { value: 'start-now', label: labels.startNow || t('Start Now') },
+      ...(presetSource.suggestionDate ? [{ value: 'release-date', label: labels.releaseDate || t('Release Date') }] : []),
+      { value: 'just-finished', label: labels.justFinished || t('Just Finished') },
+      { value: 'ended', label: labels.ended || t('Ended') },
     ],
   };
 
@@ -361,7 +363,7 @@ export function TrackForm({
   // The grouped rows speak Expo's plain copy: a form that comes from the server carries its own wording
   // ("Progress (Time Played)", "e.g. Plex, Jellyfin...") that the native sheet never shows.
   const plainField = source => ({ ...source, placeholder: '',
-    label: source.name === 'progress' ? (labels.progress || 'Progress') : source.label });
+    label: source.name === 'progress' ? (labels.progress || t('Progress')) : source.label });
   const rowFor = source => {
     const field = plainField(source);
     const type = fieldType(field);
@@ -373,7 +375,7 @@ export function TrackForm({
     if (field.name === 'score' && field.ratingScale) {
       const summary = overallSummary(field.ratingScale, values);
       return <RatingScaleButton key={field.name} grouped icon={icon} label={field.label} error={error} palette={palette}
-        placeholder={labels.addRating || 'Add Rating'} value={summary.shown}
+        placeholder={labels.addRating || t('Add Rating')} value={summary.shown}
         onPress={openRating} />;
     }
     if (type === 'select') {
@@ -383,7 +385,7 @@ export function TrackForm({
     }
     if (type === 'date') {
       // Short labels keep the date and time buttons on one line.
-      const dateLabel = field.name === 'start_date' ? (labels.start || 'Start') : field.name === 'end_date' ? (labels.end || 'End') : field.label;
+      const dateLabel = field.name === 'start_date' ? (labels.start || t('Start')) : field.name === 'end_date' ? (labels.end || t('End')) : field.label;
       return <TrackDateRow key={field.name} label={dateLabel} icon={datesOpen ? undefined : icon}
         mode={openPicker?.name === field.name ? openPicker.mode : null}
         onModeChange={mode => setOpenPicker(mode ? { name: field.name, mode } : null)} value={value} error={error}
@@ -400,7 +402,7 @@ export function TrackForm({
     // Score: a picker of 1 to the viewer's scale (5 or 10); the value stays on the stored 0-10 scale.
     if (field.name === 'score' && type === 'number' && field.scaleMax) {
       const picked = scoreToScale(value, field.scaleMax);
-      const options = [{ value: '', label: 'No Rating', displayLabel: labels.addRating || 'Add Rating' },
+      const options = [{ value: '', label: 'No Rating', displayLabel: labels.addRating || t('Add Rating') },
         ...Array.from({ length: field.scaleMax }, (_, index) => ({ value: String(index + 1), label: String(index + 1) }))];
       // A stored decimal (7.5 on the 10 scale) is not a whole step; keep it selectable until it changes.
       if (picked && !options.some(option => option.value === picked)) options.push({ value: picked, label: picked });
@@ -411,7 +413,7 @@ export function TrackForm({
     // Without a known scale the score is a numeric input whose placeholder invites a rating.
     if (field.name === 'score' && type === 'number') {
       return <CollectionTextRow key={field.name} icon={icon} label={field.label} value={value}
-        error={error} placeholder={labels.addRating || 'Add Rating'} palette={palette}
+        error={error} placeholder={labels.addRating || t('Add Rating')} palette={palette}
         keyboardType="decimal-pad" onChangeText={next => change(field.name, next)} />;
     }
     // Number and text fields are one inline input; the stepper buttons are a web control.
@@ -443,7 +445,7 @@ export function TrackForm({
       const summary = overallSummary(field.ratingScale, values);
       control = <FormField label={field.label} required={field.required} help={field.help}
         error={fieldErrors[field.name]} palette={palette}>
-        <RatingScaleButton label={field.label} palette={inputPalette} placeholder={labels.addRating || 'Add Rating'}
+        <RatingScaleButton label={field.label} palette={inputPalette} placeholder={labels.addRating || t('Add Rating')}
           value={summary.shown} error={fieldErrors[field.name]}
           onPress={openRating} />
       </FormField>;
@@ -502,7 +504,7 @@ export function TrackForm({
   const notes = (model?.fields || []).filter(field => field.name === 'notes').map(field => <MarkdownNotes
     key={field.name} label={field.label} value={values[field.name] == null ? '' : values[field.name]}
     onChangeText={next => change(field.name, next)} hint={field.help}
-    placeholder={labels.notesPlaceholder || 'Add any notes or comments...'}
+    placeholder={labels.notesPlaceholder || t('Add any notes or comments...')}
     grouped={groupedRows}
     error={fieldErrors[field.name]} palette={groupedRows ? palette : inputPalette} />);
   const deleteButton = model?.deleteAction && onDelete
@@ -512,10 +514,10 @@ export function TrackForm({
     <Button label={action.label} tone={action.tone || 'surface'} disabled={busy || action.disabled}
       palette={palette} onPress={() => runSecondary(action)} />
     {action.needsSince ? <View style={styles.since}>
-      <Text style={[styles.sinceLabel, { color: palette.textSecondary }]}>{labels.since || 'Since'}</Text>
+      <Text style={[styles.sinceLabel, { color: palette.textSecondary }]}>{labels.since || t('Since')}</Text>
       <View style={styles.sinceField}>
         <DateTimePicker value={since} onChange={setSince} trackTime={false}
-          labels={{ ...(labels.dateTime || {}), field: labels.since || 'Since' }}
+          labels={{ ...(labels.dateTime || {}), field: labels.since || t('Since') }}
           palette={palette.dateTime || {}} />
       </View>
     </View> : null}
@@ -538,7 +540,7 @@ export function TrackForm({
 
   // The Collection modal's footer: Cancel and the primary action, at the end of the scrolling form (not pinned, so it takes no space).
   const groupedFooter = groupedRows ? <View style={styles.groupedFooter}>
-    <View style={styles.footerButton}><Button label={labels.cancel || 'Cancel'} tone="ghost" size="lg" width="full"
+    <View style={styles.footerButton}><Button label={labels.cancel || t('Cancel')} tone="ghost" size="lg" width="full"
       onPress={onClose} palette={{ ...palette, ghost: {
         background: 'transparent', pressed: palette.surfaceStrong, hovered: palette.surfaceStrong,
         text: palette.textSecondary, border: palette.border,
@@ -557,8 +559,8 @@ export function TrackForm({
     {ratingSheet}
     {generalPrefix}
     {groupedRows ? <View style={styles.generalSide}>
-      {groupedMain.length ? <CollectionGroup title={labels.details || 'Details'} palette={palette}>{groupedMain}</CollectionGroup> : null}
-      {groupedDates.length ? <CollectionGroup title={labels.dates || 'Dates'} palette={palette}>{groupedDates}</CollectionGroup> : null}
+      {groupedMain.length ? <CollectionGroup title={labels.details || t('Details')} palette={palette}>{groupedMain}</CollectionGroup> : null}
+      {groupedDates.length ? <CollectionGroup title={labels.dates || t('Dates')} palette={palette}>{groupedDates}</CollectionGroup> : null}
     </View>
       : sidebar ? <View style={styles.grid}>{cells}</View> : cells}
     {notes}
@@ -609,7 +611,7 @@ export function TrackForm({
       {serverError ? <FormError message={serverError} palette={palette} /> : null}
       {grouped && tabs.length && !railTabs ? <View style={styles.sectionPicker}>
         <CollectionGroup palette={palette}>
-          <CollectionSelectRow label={labels.section || 'Section'} icon={actionIcons.list} palette={palette}
+          <CollectionSelectRow label={labels.section || t('Section')} icon={actionIcons.list} palette={palette}
             filter popover renderPicker={renderSelectPicker} value={selectedTab}
             options={trackTabItems(tabs, labels)} onChange={event => selectTab(event.target.value)} />
         </CollectionGroup>

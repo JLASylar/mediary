@@ -5,6 +5,7 @@ import logging
 from django.core.cache import cache
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import render
+from django.utils.translation import gettext
 from django.views.decorators.http import require_POST
 
 from app import checkin, checkin_session, helpers, live_playback
@@ -52,7 +53,7 @@ def checkin_action(request, source, media_type, media_id):
             request.POST.get("checkin_token"),
         )
         if found is None:
-            return HttpResponseBadRequest("This check-in is no longer active.")
+            return HttpResponseBadRequest(gettext("This check-in is no longer active."))
         record, card_action = found
         allowed_actions = {card_action, "cancel"}
         if card_action == "pause":
@@ -63,7 +64,7 @@ def checkin_action(request, source, media_type, media_id):
             or str(record["media_id"]) != str(media_id)
             or name not in allowed_actions
         ):
-            return HttpResponseBadRequest("This check-in is no longer active.")
+            return HttpResponseBadRequest(gettext("This check-in is no longer active."))
     if checkin_session.supports(media_type):
         action = SESSION_ACTIONS.get(name)
         arguments, kwargs = (request.user, source, media_type, media_id), {}
@@ -71,7 +72,7 @@ def checkin_action(request, source, media_type, media_id):
         action = ACTIONS.get(name) if checkin.supports(media_type, source) else None
         arguments, kwargs = (request.user, media_type, media_id), {"source": source}
     if action is None:
-        return HttpResponseBadRequest("Unsupported check-in")
+        return HttpResponseBadRequest(gettext("Unsupported check-in"))
 
     try:
         action(*arguments, **kwargs)
@@ -79,7 +80,7 @@ def checkin_action(request, source, media_type, media_id):
         return HttpResponseBadRequest(error.message)
     except Exception:
         logger.exception("Check-in action failed")
-        return HttpResponse("Check-in failed. Try again.", status=502)
+        return HttpResponse(gettext("Check-in failed. Try again."), status=502)
 
     if from_card:
         cards = live_playback.build_home_playback_cards(request.user)
@@ -109,7 +110,7 @@ def _render_checkin_state(request, source, media_type, media_id):
     )
     current = select_preferred_activity_entry(queryset)
     if current is None:
-        return HttpResponseBadRequest("Track this before checking in.")
+        return HttpResponseBadRequest(gettext("Track this before checking in."))
     entries = sorted(queryset, key=helpers.entry_activity_key, reverse=True)
     metadata = cache.get(f"{source}_{media_type}_{media_id}") or current.item
     play_stats, subtitle = _build_detail_activity_state(

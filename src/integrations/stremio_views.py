@@ -357,6 +357,10 @@ def stremio_addon_configure(request, token, config=None):
             "noneSelected": gettext(
                 "Nothing selected. The default catalogs will be used."
             ),
+            # {name} is filled in by the page with the catalog's label.
+            "publish": gettext("Publish {name}"),
+            "moveUp": gettext("Move {name} up"),
+            "moveDown": gettext("Move {name} down"),
         },
     }
     return render(

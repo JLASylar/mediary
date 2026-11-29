@@ -19,6 +19,7 @@ from django.http import HttpResponseRedirect, JsonResponse, QueryDict
 from django.http.request import HttpHeaders
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import views as drf_views
@@ -32,14 +33,14 @@ _DEMO_DETAIL = "This section is view-only for demo accounts."
 
 def _demo_denied(user):
     if getattr(user, "is_demo", False):
-        return Response({"detail": _DEMO_DETAIL}, status=HTTP.FORBIDDEN)
+        return Response({"detail": gettext(_DEMO_DETAIL)}, status=HTTP.FORBIDDEN)
     return None
 
 
 def _superuser_denied(user):
     if not user.is_superuser:
         return Response(
-            {"detail": "Superuser access is required."}, status=HTTP.FORBIDDEN
+            {"detail": gettext("Superuser access is required.")}, status=HTTP.FORBIDDEN
         )
     return None
 
@@ -101,7 +102,7 @@ def _delegate(request, view, *args, post=None, method="POST"):
             payload["detail"] = texts[-1]
         return Response(payload, status=HTTP.BAD_REQUEST if failed else HTTP.OK)
     if response.status_code == HTTP.FORBIDDEN:
-        return Response({"detail": "Permission denied."}, status=HTTP.FORBIDDEN)
+        return Response({"detail": gettext("Permission denied.")}, status=HTTP.FORBIDDEN)
     return response
 
 
@@ -165,7 +166,7 @@ class UserAppearanceView(drf_views.APIView):
         body = _json_body(request)
         theme = body.get("theme")
         if theme not in ThemeChoices.values:
-            return Response({"detail": "Unsupported theme."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Unsupported theme.")}, status=HTTP.BAD_REQUEST)
         try:
             custom_theme = config.parse_custom_theme(
                 json.dumps(body.get("custom_theme", body.get("palette", {})))
@@ -408,7 +409,7 @@ class UserHomeScreenFilterFieldsView(drf_views.APIView):
 
         media_type = request.GET.get("media_type", "")
         if media_type not in get_home_configurable_media_types(request.user):
-            return Response({"detail": "Unknown media type."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Unknown media type.")}, status=HTTP.NOT_FOUND)
         return Response(
             {
                 "filter_fields": serialize_settings_filter_fields(
@@ -463,14 +464,14 @@ class UserAccountView(drf_views.APIView):
         if request.method == "POST" and not credential_session:
             data = request.data
             if not isinstance(data, (dict, QueryDict)):
-                return Response({"detail": "An object is required."}, status=HTTP.BAD_REQUEST)
+                return Response({"detail": gettext("An object is required.")}, status=HTTP.BAD_REQUEST)
             profile_only = isinstance(data, (dict, QueryDict)) and set(data) == {"username"}
             delete_account = data.get("action") == "delete_account" and not any(
                 key in data for key in ("old_password", "new_password1", "new_password2")
             )
             if not profile_only and not delete_account:
                 return Response(
-                    {"detail": "Sign in with your username and password to manage this."},
+                    {"detail": gettext("Sign in with your username and password to manage this.")},
                     status=HTTP.FORBIDDEN,
                 )
         django_request = request._request
@@ -488,7 +489,7 @@ class UserAccountView(drf_views.APIView):
             django_request.POST = data
         response = account(django_request)
         if not isinstance(response, JsonResponse):
-            return Response({"detail": "Request failed."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Request failed.")}, status=HTTP.BAD_REQUEST)
         payload = json.loads(response.content or b"{}")
         if not credential_session:
             payload["credentialSessionRequired"] = True
@@ -555,7 +556,7 @@ class UserIntegrationTokensView(drf_views.APIView):
         name = str(body.get("name") or "").strip()[:MAX_TOKEN_NAME_LENGTH]
         if not name:
             return Response(
-                {"detail": "Give the token a name so you can recognise it later."},
+                {"detail": gettext("Give the token a name so you can recognise it later.")},
                 status=HTTP.BAD_REQUEST,
             )
         requested = body.get("scopes")
@@ -566,7 +567,7 @@ class UserIntegrationTokensView(drf_views.APIView):
         ]
         if not scopes:
             return Response(
-                {"detail": "Select at least one permission for the token."},
+                {"detail": gettext("Select at least one permission for the token.")},
                 status=HTTP.BAD_REQUEST,
             )
         expires_at = None
@@ -578,12 +579,12 @@ class UserIntegrationTokensView(drf_views.APIView):
                 days = int(raw_expiry)
             except ValueError:
                 return Response(
-                    {"detail": "Expiry must be a number of days."},
+                    {"detail": gettext("Expiry must be a number of days.")},
                     status=HTTP.BAD_REQUEST,
                 )
             if days < 1:
                 return Response(
-                    {"detail": "Expiry must be at least one day."},
+                    {"detail": gettext("Expiry must be at least one day.")},
                     status=HTTP.BAD_REQUEST,
                 )
             expires_at = timezone.now() + timedelta(days=days)
@@ -613,7 +614,7 @@ class UserIntegrationTokenDetailView(drf_views.APIView):
             revoked_at__isnull=True,
         ).first()
         if token is None:
-            return Response({"detail": "Token not found."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Token not found.")}, status=HTTP.NOT_FOUND)
         token.revoked_at = timezone.now()
         token.save(update_fields=["revoked_at"])
         return Response({"id": token.id, "revoked": True}, status=HTTP.OK)
@@ -658,7 +659,7 @@ class UserCatalogGrantsView(drf_views.APIView):
         name = str(body.get("name") or "").strip()[:MAX_TOKEN_NAME_LENGTH]
         if not name:
             return Response(
-                {"detail": "Give the install a name so you can recognise it."},
+                {"detail": gettext("Give the install a name so you can recognise it.")},
                 status=HTTP.BAD_REQUEST,
             )
         grant, token = CatalogGrant.generate(
@@ -686,7 +687,7 @@ class UserCatalogGrantDetailView(drf_views.APIView):
             pk=grant_id, user=request.user, revoked_at__isnull=True
         ).first()
         if grant is None:
-            return Response({"detail": "Grant not found."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Grant not found.")}, status=HTTP.NOT_FOUND)
         grant.revoked_at = timezone.now()
         grant.save(update_fields=["revoked_at"])
         return Response({"id": grant.id, "revoked": True}, status=HTTP.OK)
@@ -760,7 +761,7 @@ class UserOAuthApplicationDetailView(drf_views.APIView):
 
         client = OAuthClient.objects.filter(client_id=client_id).first()
         if client is None:
-            return Response({"detail": "Application not found."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Application not found.")}, status=HTTP.NOT_FOUND)
         revoke_user_client_tokens(user=request.user, client=client)
         return Response({"client_id": client_id, "revoked": True}, status=HTTP.OK)
 
@@ -950,7 +951,7 @@ class CacheClearView(drf_views.APIView):
         }
         handler = handlers.get(kind)
         if handler is None:
-            return Response({"detail": "Unknown cache."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Unknown cache.")}, status=HTTP.NOT_FOUND)
         return _delegate(request, handler, post={})
 
 
@@ -1134,8 +1135,10 @@ class ExportSchedulesView(drf_views.APIView):
         ):
             return Response(
                 {
-                    "detail": "Select at least one media type, Custom Lists, or "
-                    "Collection to export.",
+                    "detail": gettext(
+                        "Select at least one media type, Custom Lists, or "
+                        "Collection to export."
+                    ),
                 },
                 status=HTTP.BAD_REQUEST,
             )
@@ -1144,11 +1147,11 @@ class ExportSchedulesView(drf_views.APIView):
                 body.get("time", "03:00"), "%H:%M"
             ).time()
         except (TypeError, ValueError):
-            return Response({"detail": "Invalid export time."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Invalid export time.")}, status=HTTP.BAD_REQUEST)
         day_of_week = {"daily": "*", "2days": "*/2", "weekly": "0"}.get(frequency)
         if day_of_week is None:
             return Response(
-                {"detail": "Invalid export frequency."}, status=HTTP.BAD_REQUEST
+                {"detail": gettext("Invalid export frequency.")}, status=HTTP.BAD_REQUEST
             )
         crontab, _ = CrontabSchedule.objects.get_or_create(
             hour=parsed_time.hour,
@@ -1169,7 +1172,7 @@ class ExportSchedulesView(drf_views.APIView):
                 and kwargs.get("include_collection") == include_collection
             ):
                 return Response(
-                    {"detail": "An identical backup schedule already exists."},
+                    {"detail": gettext("An identical backup schedule already exists.")},
                     status=HTTP.CONFLICT,
                 )
         task = PeriodicTask.objects.create(
@@ -1284,19 +1287,19 @@ class UserImportSettingsView(drf_views.APIView):
         fields = []
         if "frequency" in body:
             if body["frequency"] not in ImportFrequencyChoices.values:
-                return Response({"detail": "Invalid frequency."}, status=HTTP.BAD_REQUEST)
+                return Response({"detail": gettext("Invalid frequency.")}, status=HTTP.BAD_REQUEST)
             user.import_frequency = body["frequency"]
             fields.append("import_frequency")
         if "time" in body:
             try:
                 dt.datetime.strptime(body["time"], "%H:%M")  # noqa: DTZ007
             except (TypeError, ValueError):
-                return Response({"detail": "Invalid import time."}, status=HTTP.BAD_REQUEST)
+                return Response({"detail": gettext("Invalid import time.")}, status=HTTP.BAD_REQUEST)
             user.import_time = body["time"]
             fields.append("import_time")
         if "mode" in body:
             if body["mode"] not in ImportModeChoices.values:
-                return Response({"detail": "Invalid mode."}, status=HTTP.BAD_REQUEST)
+                return Response({"detail": gettext("Invalid mode.")}, status=HTTP.BAD_REQUEST)
             user.import_mode = body["mode"]
             fields.append("import_mode")
         from app.models import Status
@@ -1307,7 +1310,7 @@ class UserImportSettingsView(drf_views.APIView):
         ):
             if key in body:
                 if body[key] not in Status.values:
-                    return Response({"detail": "Invalid status."}, status=HTTP.BAD_REQUEST)
+                    return Response({"detail": gettext("Invalid status.")}, status=HTTP.BAD_REQUEST)
                 setattr(user, field, body[key])
                 fields.append(field)
         if fields:
@@ -1358,11 +1361,11 @@ class RestoreBackupView(drf_views.APIView):
             return denied
         mode = _resolve_mode(request)
         if mode is None:
-            return Response({"detail": "Invalid mode."}, status=HTTP.BAD_REQUEST)
+            return Response({"detail": gettext("Invalid mode.")}, status=HTTP.BAD_REQUEST)
         content = _json_body(request).get("content")
         if not isinstance(content, str) or not content.strip():
             return Response(
-                {"detail": "Choose a backup file to restore."}, status=HTTP.BAD_REQUEST
+                {"detail": gettext("Choose a backup file to restore.")}, status=HTTP.BAD_REQUEST
             )
         upload = SimpleUploadedFile(
             "floppy-backup.csv", content.encode("utf-8"), content_type="text/csv"
@@ -1454,7 +1457,7 @@ class UserRssPreviewView(drf_views.APIView):
         if not any(
             row.key == row_key for row in get_external_row_definitions(media_type)
         ):
-            return Response({"detail": "Unknown feed row."}, status=HTTP.NOT_FOUND)
+            return Response({"detail": gettext("Unknown feed row.")}, status=HTTP.NOT_FOUND)
         row = get_feed_row(
             request.user,
             media_type,
@@ -1536,4 +1539,4 @@ class LibraryMaintenanceView(drf_views.APIView):
                     "delete_metadata": bool(body.get("delete_metadata")),
                 },
             )
-        return Response({"detail": "Unknown action."}, status=HTTP.BAD_REQUEST)
+        return Response({"detail": gettext("Unknown action.")}, status=HTTP.BAD_REQUEST)

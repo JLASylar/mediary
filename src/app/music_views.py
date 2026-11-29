@@ -1768,7 +1768,7 @@ def artist_save(request):
             htmx_trigger = {
                 "closeModal": {},
                 "showToast": {
-                    "message": f"Saved {artist.name}.",
+                    "message": gettext("Saved %(title)s.") % {"title": artist.name},
                     "type": "success",
                 },
             }

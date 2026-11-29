@@ -115,7 +115,7 @@ def add_list_item_search(request, list_id):
             {
                 "results": [],
                 "custom_list": custom_list,
-                "error": "Smart lists update from their rules and do not support manual additions.",
+                "error": gettext("Smart lists update from their rules and do not support manual additions."),
             },
             status=200,
         )
@@ -144,7 +144,7 @@ def add_list_item_search(request, list_id):
                 exc_info=exc,
             )
             return JsonResponse(
-                {"error": "Unable to load details right now. Please try again."},
+                {"error": gettext("Unable to load details right now. Please try again.")},
                 status=502,
             )
 
@@ -232,7 +232,7 @@ def add_list_item_search(request, list_id):
             "media_type": media_type,
             "page": page,
             "total_pages": 1,
-            "error": "Search is temporarily unavailable. Please try again.",
+            "error": gettext("Search is temporarily unavailable. Please try again."),
         }
         return render(
             request,

@@ -6,6 +6,7 @@ import { UsersManagement } from '../users/UsersManagement';
 import { Chip as SharedChip } from './Chip';
 import { Tooltip } from '../ui/controls/Tooltip';
 
+import { t } from '../ui/i18n';
 const tooltipPalette = {
   triggerText: 'var(--color-text-muted)',
   bubbleBackground: 'var(--color-surface-strong)',
@@ -52,7 +53,7 @@ function managedUserRequest(url, body, csrfToken) {
     body: JSON.stringify(body || {}),
   }).then(async response => {
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || 'Request failed');
+    if (!response.ok) throw new Error(data.error || t('Request failed'));
     return data;
   });
 }

@@ -1,10 +1,10 @@
-{% load static app_tags %}<!DOCTYPE html>
+{% load i18n static app_tags %}<!DOCTYPE html>
 <html lang="en"
       class="{% if user.is_authenticated and user.theme == 'light' %}light{% elif user.is_authenticated and user.theme == 'dark' %}dark{% endif %}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Configure Floppy for Stremio</title>
+  <title>{% translate "Configure Floppy for Stremio" %}</title>
   <link rel="icon" href="{% static 'favicon/favicon-32x32.png' %}">
   <link rel="stylesheet" href="{% static 'css/main.css' %}{% get_static_file_mtime 'css/main.css' %}">
   <link rel="stylesheet" href="{% static 'ui/settings-islands.css' %}{% get_static_file_mtime 'ui/settings-islands.css' %}">
@@ -86,8 +86,8 @@
            alt="Floppy">
     {% endif %}
   </div>
-  <h1>Configure Floppy for Stremio</h1>
-  <p class="lede">Choose which catalogs this addon publishes and the order they appear in. Reinstall the addon in Stremio for changes to take effect.</p>
+  <h1>{% translate "Configure Floppy for Stremio" %}</h1>
+  <p class="lede">{% translate "Choose which catalogs this addon publishes and the order they appear in. Reinstall the addon in Stremio for changes to take effect." %}</p>
 
   {{ catalog_options|json_script:"catalog-options" }}
   {{ selected_ids|json_script:"selected-ids" }}
@@ -95,17 +95,17 @@
   <div data-stremio-config-root data-props-id="stremio-config-props">
     <div data-stremio-config-fallback>
       <fieldset>
-        <legend>Catalogs</legend>
+        <legend>{% translate "Catalogs" %}</legend>
         <ul id="catalog-list"></ul>
       </fieldset>
 
-      <p class="hint">Use the URL below &mdash; not the address of this page. It works in Stremio directly, or in an addon manager such as AIOStreams or AIOMetadata.</p>
+      <p class="hint">{{ stremio_config_props.labels.hint }}</p>
 
       <textarea class="url" id="install-url" rows="3" readonly></textarea>
 
       <div class="actions">
-        <a class="btn" id="install" href="#">Install in Stremio</a>
-        <button class="btn secondary" id="copy" type="button">Copy URL</button>
+        <a class="btn" id="install" href="#">{% translate "Install in Stremio" %}</a>
+        <button class="btn secondary" id="copy" type="button">{% translate "Copy URL" %}</button>
       </div>
       <p class="warn" id="warn"></p>
     </div>
@@ -120,6 +120,9 @@
     var urlField = document.getElementById("install-url");
     var installLink = document.getElementById("install");
     var warn = document.getElementById("warn");
+    // Same translated copy the React island receives.
+    var labels = JSON.parse(document.getElementById("stremio-config-props").textContent).labels || {};
+    function fill(template, name) { return String(template || "").replace("{name}", name); }
 
     var byId = {};
     options.forEach(function (option) { byId[option.id] = option; });
@@ -158,7 +161,7 @@
       var box = document.createElement("input");
       box.type = "checkbox";
       box.checked = checked[id];
-      box.setAttribute("aria-label", "Publish " + option.label);
+      box.setAttribute("aria-label", fill(labels.publish, option.label));
       box.addEventListener("change", function () {
         checked[id] = box.checked;
         render();
@@ -176,7 +179,7 @@
       up.type = "button";
       up.className = "move";
       up.textContent = "\u2191";
-      up.setAttribute("aria-label", "Move " + option.label + " up");
+      up.setAttribute("aria-label", fill(labels.moveUp, option.label));
       up.disabled = index === 0;
       up.addEventListener("click", function () { move(index, -1); });
 
@@ -184,7 +187,7 @@
       down.type = "button";
       down.className = "move";
       down.textContent = "\u2193";
-      down.setAttribute("aria-label", "Move " + option.label + " down");
+      down.setAttribute("aria-label", fill(labels.moveDown, option.label));
       down.disabled = index === order.length - 1;
       down.addEventListener("click", function () { move(index, 1); });
 
@@ -208,13 +211,13 @@
       installLink.href = url.replace(/^https?:/, "stremio:");
       warn.textContent = chosen.length
         ? ""
-        : "Nothing selected \u2014 the default catalogs will be used.";
+        : labels.noneSelected;
     }
 
     document.getElementById("copy").addEventListener("click", function () {
       urlField.select();
       navigator.clipboard.writeText(urlField.value).then(function () {
-        warn.textContent = "Copied.";
+        warn.textContent = labels.copied;
       });
     });
 

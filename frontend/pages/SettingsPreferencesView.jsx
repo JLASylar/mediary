@@ -3,8 +3,9 @@ import { View } from 'react-native';
 import { PreferencesForm } from '../ui/PreferencesForm';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const settingsPreferencesCopy = {
-  title: 'Preferences',
+  title: t('Preferences'),
   copy: '',
 };
 

@@ -6,6 +6,7 @@ import { ConfirmDialog } from '../settings/ConfirmDialog';
 import { TextField } from '../ui/TextField';
 import { ToggleChip } from '../ui/ToggleChip';
 
+import { t, tf, tn } from '../ui/i18n';
 const defaultPalette = {
   background: '#18181b',
   surface: '#27272a',
@@ -39,54 +40,54 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  profileTitle: 'Profile Information',
-  username: 'Username',
-  saveChanges: 'Save Changes',
-  saving: 'Saving…',
-  accountTypeTitle: 'Account Type',
-  superuserCopy: 'You are a Superuser. You have full administrative access to this Floppy instance.',
-  regularCopy: 'You are a regular user. Superuser access grants full administrative control over this Floppy instance.',
-  promoteTitle: 'Upgrading to Superuser',
-  promoteCopy: 'Floppy never grants superuser access automatically. If you have access to the host or container running this instance, promote this account from a terminal:',
-  promoteHelp: 'This must be run from a terminal with access to the Floppy container. It cannot be done from this UI.',
-  passwordTitle: 'Change Password',
-  currentPassword: 'Current Password',
-  newPassword: 'New Password',
-  confirmNewPassword: 'Confirm New Password',
-  updatePassword: 'Update Password',
-  authenticatorTitle: 'Account Recovery & Authenticator',
-  authenticatorIntro: 'Floppy cannot send password reset emails or text messages. Authenticator codes, recovery codes, or an admin password reset in the container terminal are the only recovery options.',
-  authenticatorEnabled: 'Authenticator app is enabled.',
-  authenticatorEnabledCopy: 'Add a new authenticator app to replace the active one, or deactivate authenticator access for this account.',
-  scanQr: 'Scan this QR code with your authenticator app. If scanning is unavailable, enter the secret manually.',
-  manualSecret: 'Manual entry secret',
-  verifyIntro: 'Verify with a 6-digit code to activate authenticator login recovery.',
-  authenticatorCode: 'Authenticator Code',
-  verifyAuthenticator: 'Verify Authenticator',
-  addAuthenticator: 'Add New Authenticator App',
-  deactivateAuthenticator: 'Deactivate Authenticator',
-  recoveryTitle: 'Recovery Codes',
-  unusedCodes: 'Unused recovery codes:',
-  freshCodesWarning: 'Save these recovery codes now. They are shown only once.',
-  regenerate: 'Regenerate Recovery Codes',
-  connectionsTitle: 'Third-Party Connections',
-  connectionsCopy: 'Manage your connected third-party accounts for easier sign-in.',
-  manageConnections: 'Manage Account Connections',
-  approveDevice: 'Approve a Device Sign-in',
-  deleteTitle: 'Delete Account',
-  deleteCopy: 'This permanently removes your account, tracking history, lists, tags, integrations, API tokens and scheduled syncs. It cannot be undone. Other users are not affected.',
-  deletePassword: 'Current Password',
-  deleteUsername: 'Type your username to confirm',
-  deleteConfirm: 'I understand this cannot be undone',
-  deleteButton: 'Delete My Account',
-  lastSuperuser: 'You are the only superuser. Promote another account before deleting this one.',
-  demoViewOnly: 'This section is view-only for demo accounts.',
-  dialogTitle: 'Delete account permanently?',
-  dialogMessage: 'Your account and all of its data will be removed. This cannot be undone.',
-  dialogConfirm: 'Delete My Account',
-  cancel: 'Cancel',
-  codeHint: 'Recovery codes are shown once after they are generated. Store them somewhere safe.',
-  sessionRequired: 'Sign in with your username and password to manage this.',
+  profileTitle: t('Profile Information'),
+  username: t('Username'),
+  saveChanges: t('Save Changes'),
+  saving: t('Saving…'),
+  accountTypeTitle: t('Account Type'),
+  superuserCopy: t('You are a Superuser. You have full administrative access to this Floppy instance.'),
+  regularCopy: t('You are a regular user. Superuser access grants full administrative control over this Floppy instance.'),
+  promoteTitle: t('Upgrading to Superuser'),
+  promoteCopy: t('Floppy never grants superuser access automatically. If you have access to the host or container running this instance, promote this account from a terminal:'),
+  promoteHelp: t('This must be run from a terminal with access to the Floppy container. It cannot be done from this UI.'),
+  passwordTitle: t('Change Password'),
+  currentPassword: t('Current Password'),
+  newPassword: t('New Password'),
+  confirmNewPassword: t('Confirm New Password'),
+  updatePassword: t('Update Password'),
+  authenticatorTitle: t('Account Recovery & Authenticator'),
+  authenticatorIntro: t('Floppy cannot send password reset emails or text messages. Authenticator codes, recovery codes, or an admin password reset in the container terminal are the only recovery options.'),
+  authenticatorEnabled: t('Authenticator app is enabled.'),
+  authenticatorEnabledCopy: t('Add a new authenticator app to replace the active one, or deactivate authenticator access for this account.'),
+  scanQr: t('Scan this QR code with your authenticator app. If scanning is unavailable, enter the secret manually.'),
+  manualSecret: t('Manual entry secret'),
+  verifyIntro: t('Verify with a 6-digit code to activate authenticator login recovery.'),
+  authenticatorCode: t('Authenticator Code'),
+  verifyAuthenticator: t('Verify Authenticator'),
+  addAuthenticator: t('Add New Authenticator App'),
+  deactivateAuthenticator: t('Deactivate Authenticator'),
+  recoveryTitle: t('Recovery Codes'),
+  unusedCodes: t('Unused recovery codes:'),
+  freshCodesWarning: t('Save these recovery codes now. They are shown only once.'),
+  regenerate: t('Regenerate Recovery Codes'),
+  connectionsTitle: t('Third-Party Connections'),
+  connectionsCopy: t('Manage your connected third-party accounts for easier sign-in.'),
+  manageConnections: t('Manage Account Connections'),
+  approveDevice: t('Approve a Device Sign-in'),
+  deleteTitle: t('Delete Account'),
+  deleteCopy: t('This permanently removes your account, tracking history, lists, tags, integrations, API tokens and scheduled syncs. It cannot be undone. Other users are not affected.'),
+  deletePassword: t('Current Password'),
+  deleteUsername: t('Type your username to confirm'),
+  deleteConfirm: t('I understand this cannot be undone'),
+  deleteButton: t('Delete My Account'),
+  lastSuperuser: t('You are the only superuser. Promote another account before deleting this one.'),
+  demoViewOnly: t('This section is view-only for demo accounts.'),
+  dialogTitle: t('Delete account permanently?'),
+  dialogMessage: t('Your account and all of its data will be removed. This cannot be undone.'),
+  dialogConfirm: t('Delete My Account'),
+  cancel: t('Cancel'),
+  codeHint: t('Recovery codes are shown once after they are generated. Store them somewhere safe.'),
+  sessionRequired: t('Sign in with your username and password to manage this.'),
 };
 
 function StateMessage({ tone = 'error', palette, children }) {
@@ -220,7 +221,7 @@ export function AuthenticatorCard({
         <View style={styles.setupCopy}>
           <Text style={[styles.copy, { color: colors.textSecondary }]}>{copy.scanQr}</Text>
           <Text style={[styles.help, { color: colors.textMuted }]}>{copy.manualSecret}</Text>
-          {secretSlot || <Text style={[styles.code, { color: colors.textSecondary, backgroundColor: colors.surfaceStrong }]}>Shown only in the secure setup adapter</Text>}
+          {secretSlot || <Text style={[styles.code, { color: colors.textSecondary, backgroundColor: colors.surfaceStrong }]}>{t('Shown only in the secure setup adapter')}</Text>}
         </View>
       </View>
       <Text style={[styles.copy, { color: colors.textSecondary }]}>{copy.verifyIntro}</Text>
@@ -327,7 +328,7 @@ export function ConnectionsCard({
         onPress={onApproveDevice} palette={buttons} />
     </View>
     <Text style={[styles.help, { color: colors.textMuted }]}>
-      {`${providerCount} connected provider${providerCount === 1 ? '' : 's'} available.`}
+      {tn('%(count)s connected provider available.', '%(count)s connected providers available.', providerCount, { count: providerCount })}
     </Text>
   </SettingsCard>;
 }
@@ -375,7 +376,7 @@ export function DeleteAccountCard({
         : <TextField id="delete-account-username" name="confirmUsername"
           label={`${copy.deleteUsername} (${account.username})`} value={confirmUsername}
           autoComplete="off" disabled={busy} palette={colors} onChangeText={setConfirmUsername} />}
-      <ToggleChip label={copy.deleteConfirm} value={confirmDelete} offLabel="Not confirmed"
+      <ToggleChip label={copy.deleteConfirm} value={confirmDelete} offLabel={t('Not confirmed')}
         onLabel={copy.deleteConfirm} palette={colors} disabled={busy}
         onChange={setConfirmDelete} />
       {error ? <StateMessage palette={colors}>{error}</StateMessage> : null}
@@ -383,7 +384,7 @@ export function DeleteAccountCard({
         disabled={busy || !ready} onPress={() => setDialogOpen(true)} palette={buttons} />
     </View>}
     <ConfirmDialog visible={dialogOpen} title={copy.dialogTitle} message={copy.dialogMessage}
-      warning={account.username ? `Deleting ${account.username}` : undefined}
+      warning={account.username ? tf('Deleting %(username)s', { username: account.username }) : undefined}
       confirmLabel={copy.dialogConfirm} cancelLabel={copy.cancel}
       busy={busy} palette={colors} buttonPalette={buttons}
       onCancel={() => setDialogOpen(false)} onConfirm={submit} />

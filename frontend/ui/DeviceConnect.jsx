@@ -4,6 +4,7 @@ import { Button } from './Button';
 import { Title } from './Title';
 import { Spinner } from './Spinner';
 
+import { t } from './i18n';
 const DEFAULT_PALETTE = {
   surface: '#27272a',
   codeBackground: '#18181b',
@@ -23,15 +24,15 @@ const DEFAULT_PALETTE = {
 };
 
 const DEFAULT_LABELS = {
-  copy: 'Copy code',
-  copied: 'Copied!',
-  open: 'Open activation page',
-  waiting: 'Waiting for you to authorize Floppy…',
-  approved: 'Authorized. Returning to Floppy…',
-  expired: 'The authorization code expired. Start again.',
-  error: 'The authorization could not be completed. Try again.',
-  cancel: 'Cancel',
-  retry: 'Start again',
+  copy: t('Copy code'),
+  copied: t('Copied!'),
+  open: t('Open activation page'),
+  waiting: t('Waiting for you to authorize Floppy…'),
+  approved: t('Authorized. Returning to Floppy…'),
+  expired: t('The authorization code expired. Start again.'),
+  error: t('The authorization could not be completed. Try again.'),
+  cancel: t('Cancel'),
+  retry: t('Start again'),
 };
 
 function mergePalette(palette) {
@@ -67,7 +68,7 @@ export function DeviceConnectCard({
   code = '',
   state = 'waiting',
   error = '',
-  title = 'Connect Trakt',
+  title = t('Connect Trakt'),
   description = '',
   labels = {},
   palette = {},

@@ -6,41 +6,42 @@ import { TextField } from '../ui/TextField';
 import { ConfirmDialog } from '../settings/ConfirmDialog';
 import { SettingsCard } from '../settings/SettingsCard';
 
+import { t } from '../ui/i18n';
 const USERNAME_LABELS = {
-  mal: 'MyAnimeList Username',
-  anilist: 'AniList Username',
-  kitsu: 'Kitsu User ID',
-  steam: 'Steam ID',
+  mal: t('MyAnimeList Username'),
+  anilist: t('AniList Username'),
+  kitsu: t('Kitsu User ID'),
+  steam: t('Steam ID'),
 };
 
 const DEFAULT_LABELS = {
-  importTitle: 'Import options',
-  syncTitle: 'Sync now',
-  syncCopy: 'Import the latest data from your connected account.',
-  syncAction: 'Sync now',
-  syncing: 'Syncing…',
-  frequency: 'Import Frequency',
-  time: 'Import Time',
-  mode: 'Import Mode',
-  once: 'One Time Import',
-  daily: 'Every Day',
-  twoDays: 'Every 2 Days',
-  modeNew: 'New Items Only',
-  modeOverwrite: 'Overwrite Existing',
-  start: 'Import',
-  starting: 'Starting…',
-  scheduleTitle: 'Import schedules',
-  noSchedules: 'No recurring imports are scheduled.',
-  nextRun: 'Next import',
-  lastRun: 'Last run',
-  deleteSchedule: 'Delete schedule',
-  keep: 'Keep schedule',
-  deleteTitle: 'Delete schedule',
-  deleteMessage: 'Recurring imports from this schedule will stop.',
-  unavailable: 'Imports for this provider are started from the web app.',
-  activityTitle: 'Recent activity',
-  noActivity: 'No import activity in the last seven days.',
-  queued: 'Request sent.',
+  importTitle: t('Import options'),
+  syncTitle: t('Sync now'),
+  syncCopy: t('Import the latest data from your connected account.'),
+  syncAction: t('Sync now'),
+  syncing: t('Syncing…'),
+  frequency: t('Import Frequency'),
+  time: t('Import Time'),
+  mode: t('Import Mode'),
+  once: t('One Time Import'),
+  daily: t('Every Day'),
+  twoDays: t('Every 2 Days'),
+  modeNew: t('New Items Only'),
+  modeOverwrite: t('Overwrite Existing'),
+  start: t('Import'),
+  starting: t('Starting…'),
+  scheduleTitle: t('Import schedules'),
+  noSchedules: t('No recurring imports are scheduled.'),
+  nextRun: t('Next import'),
+  lastRun: t('Last run'),
+  deleteSchedule: t('Delete schedule'),
+  keep: t('Keep schedule'),
+  deleteTitle: t('Delete schedule'),
+  deleteMessage: t('Recurring imports from this schedule will stop.'),
+  unavailable: t('Imports for this provider are started from the web app.'),
+  activityTitle: t('Recent activity'),
+  noActivity: t('No import activity in the last seven days.'),
+  queued: t('Request sent.'),
 };
 
 function formatWhen(value) {
@@ -89,7 +90,7 @@ export function ProviderImportPanel({
       const result = await action();
       setNotice(result?.messages?.[result.messages.length - 1] || copy.queued);
     } catch (reason) {
-      setError(reason?.message || 'The request failed. Try again.');
+      setError(reason?.message || t('The request failed. Try again.'));
     } finally {
       setPending('');
     }
@@ -108,7 +109,7 @@ export function ProviderImportPanel({
   if (connection.canSchedule) {
     const recurring = form.frequency !== 'once';
     sections.push(<SettingsCard key="import" title={copy.importTitle} palette={card}>
-      <TextField id="import-username" name="user" label={USERNAME_LABELS[slug] || 'Username'}
+      <TextField id="import-username" name="user" label={USERNAME_LABELS[slug] || t('Username')}
         value={form.username} onChangeText={username => setForm(current => ({ ...current, username }))} palette={palette} />
       <SelectField id="import-mode" name="mode" label={copy.mode} value={form.mode} palette={palette}
         options={[{ value: 'new', label: copy.modeNew }, { value: 'overwrite', label: copy.modeOverwrite }]}

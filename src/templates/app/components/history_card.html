@@ -1,5 +1,6 @@
 
 {% load i18n %}
+{% load verb_tags %}
 {% load app_tags %}
 {% load user_tags %}
 
@@ -31,7 +32,7 @@
     {# Status chip (top-left) #}
     {% if entry.status or entry.media_type == MediaTypes.EPISODE.value and history_mode != "release" %}
       {% with status_value=entry.status|default:"Completed" %}
-        {% translate status_value as status_label %}
+        {% with status_label=status_value|media_status_for:entry.media_type %}
         <div class="media-status-chip absolute top-2 left-2 bg-gray-900/90 text-white text-xs px-2 py-1 rounded-md flex items-center gap-1.5 shadow-md">
           <span class="sr-only">{% blocktranslate trimmed with value_1=status_label %}Status: {{ value_1 }}{% endblocktranslate %}</span>
           <div class="w-4 h-4 {{ status_value|status_color }}" aria-hidden="true">
@@ -48,13 +49,14 @@
             {% endif %}
           </div>
         </div>
+        {% endwith %}
       {% endwith %}
     {% endif %}
 
     {# Runtime chip (top-right) #}
     {% if entry.runtime_display %}
       <div class="absolute top-2 right-2 bg-gray-900/90 text-white text-xs px-2 py-1 rounded-md shadow-md">
-        {{ entry.runtime_display }}
+        {{ entry.runtime_display|durations_local }}
       </div>
     {% endif %}
 
@@ -205,7 +207,7 @@
         <span class="ml-1">{{ entry.played_at_local|user_date_format:user }}</span>
       {% else %}
         {% if entry.progress_display and entry.media_type == MediaTypes.GAME.value or entry.progress_display and entry.media_type == MediaTypes.BOARDGAME.value %}
-          <span class="text-[var(--color-link)] font-medium">{{ entry.progress_display }}</span>
+          <span class="text-[var(--color-link)] font-medium">{{ entry.progress_display|durations_local }}</span>
           <span class="ml-1">{{ entry.date_range_display }}</span>
         {% elif entry.media_type == MediaTypes.MOVIE.value %}
           <span class="text-[var(--color-link)] font-medium">{% blocktranslate trimmed with value_1=entry.play_count|default:1 count count=entry.play_count|default:1 %}{{ value_1 }} play{% plural %}{{ value_1 }} plays{% endblocktranslate %}</span>

@@ -94,8 +94,12 @@ function Adapter({ props }) {
     busyAction={busy} />;
 }
 
-export function PlaybackCardTheme({ props }) {
-  return <Adapter props={props} />;
+export function PlaybackCardTheme({ host, props }) {
+  // The server words the heading for a check-in's media type (watching a film,
+  // playing a game, reading a book) and hands it over on the host element.
+  const heading = host?.dataset?.playbackHeading;
+  const worded = heading ? { ...props, labels: { ...(props.labels || {}), nowPlaying: heading } } : props;
+  return <Adapter props={worded} />;
 }
 
 function CheckInAdapter({ host, props }) {

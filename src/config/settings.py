@@ -2322,6 +2322,10 @@ if MEDIARY_DOUBAN:
         "kwargs": {"batch_size": 15},
     }
 
+# Mediary fork: the product name shown in page titles ("Home - Mediary"). The one
+# place it is defined; templates read it as {{ SITE_NAME }}.
+SITE_NAME = config("MEDIARY_SITE_NAME", default="Mediary")
+
 # Mediary fork: where the "源代码" (source code) links point (AGPL-3.0 section 13).
 MEDIARY_SOURCE_URL = config("MEDIARY_SOURCE_URL", default="https://github.com/JLASylar/mediary")
 

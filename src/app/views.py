@@ -36,7 +36,7 @@ from django.utils.dateparse import parse_date
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.text import slugify
 from django.utils.timezone import datetime
-from django.utils.translation import gettext
+from django.utils.translation import gettext, ngettext
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
@@ -1340,13 +1340,16 @@ def music_bulk_save(request):
     )
 
     if request.headers.get("HX-Request"):
-        plural = "s" if track_count != 1 else ""
         response = HttpResponse(status=204)
         response["HX-Trigger"] = json.dumps(
             {
                 "closeModal": {},
                 "showToast": {
-                    "message": f"Adding plays to {track_count} track{plural}.",
+                    "message": ngettext(
+                        "Adding plays to %(count)s track.",
+                        "Adding plays to %(count)s tracks.",
+                        track_count,
+                    ) % {"count": track_count},
                     "type": "info",
                 },
             }

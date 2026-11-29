@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { translateLabels } from './labelText';
 
 const DEFAULT_PALETTE = {
   placeholder: '#3f3f46',
@@ -53,7 +54,7 @@ export function ArtworkImage({
   children,
 }) {
   const colors = { ...DEFAULT_PALETTE, ...palette };
-  const copy = { ...DEFAULT_LABELS, ...labels };
+  const copy = { ...translateLabels(DEFAULT_LABELS), ...labels };
   const sources = artworkSources(src, fallback);
   const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState(sources.length ? 'loading' : 'unavailable');

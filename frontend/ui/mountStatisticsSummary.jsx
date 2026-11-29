@@ -3,7 +3,9 @@ import { mountRoot } from '../settings/root';
 import { StatisticsView } from '../pages/StatisticsView';
 import { StatisticsActivityOverview } from './StatisticsSummary';
 import { rootStyle } from './rootStyle.web';
+import { t } from './i18n';
 
+// English on purpose: the summary cards localize the weekday when they render.
 const WEEKDAY_NAMES = [
   'Monday',
   'Tuesday',
@@ -164,8 +166,8 @@ function mergeSummary(rows) {
     longestStreak: streaks.longest,
     longestStreakStart: start,
     longestStreakDates: start && start !== end ? `${start} – ${end}` : start,
-    typeLabel: 'titles',
-    typeFlavor: 'stories, ideas, and worlds',
+    typeLabel: t('titles'),
+    typeFlavor: t('stories, ideas, and worlds'),
   };
 }
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { mountRoot } from '../settings/root';
 import { ProviderSettingsFormView } from './ProviderSettingsFormView';
+import { t } from '../ui/i18n';
 import { confirmAction, readThemePalette, submitNativeForm } from './transport.web';
 
 function preferencesFrom(host, form) {
@@ -24,7 +25,7 @@ function SettingsFormHost({ host, form }) {
     palette={readThemePalette()}
     onSubmit={submitNativeForm}
     onConfirm={confirmAction}
-    onSubmitError={error => window.alert(error?.message || 'Could not save these settings.')}
+    onSubmitError={error => window.alert(error?.message || t('Could not save these settings.'))}
   />;
 }
 

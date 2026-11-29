@@ -11,18 +11,19 @@ import {
 } from '../auth/AccountSecurity';
 import { AuthEntrance } from '../auth/AuthEntrance';
 
+import { t } from '../ui/i18n';
 const authModes = {
   login: {
-    title: 'Sign In',
-    copy: 'Credentials go straight to your Floppy server. This device keeps only the server session in secure storage.',
+    title: t('Sign In'),
+    copy: t('Credentials go straight to your Floppy server. This device keeps only the server session in secure storage.'),
   },
   signup: {
-    title: 'Create Account',
-    copy: 'Create an account on this Floppy server. Your tracking data stays on the server.',
+    title: t('Create Account'),
+    copy: t('Create an account on this Floppy server. Your tracking data stays on the server.'),
   },
   recovery: {
-    title: 'Recover Password',
-    copy: 'Enter your username to start password recovery for this server.',
+    title: t('Recover Password'),
+    copy: t('Enter your username to start password recovery for this server.'),
   },
 };
 

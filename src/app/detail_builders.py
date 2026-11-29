@@ -3,8 +3,10 @@ from decimal import ROUND_DOWN, Decimal, InvalidOperation
 
 from django.templatetags.static import static
 from django.utils.text import slugify
+from django.utils.translation import gettext
 
 from app import helpers
+from app.detail_i18n import localize_format
 from app.models import Item, MediaTypes, Sources
 from app.services import game_lengths as game_length_services
 from app.services import trakt_popularity as trakt_popularity_service
@@ -1328,7 +1330,7 @@ def _build_detail_person_rows(media_metadata, item=None):
     view_all_text = None
     if total_cast and total_cast > len(cast) and source_url:
         view_all_url = source_url
-        view_all_text = f"Full cast ({total_cast})"
+        view_all_text = gettext("Full cast (%(count)s)") % {"count": total_cast}
 
     return {
         "cast_row": _build_static_row(
@@ -1435,9 +1437,10 @@ def build_book_formats(user, item):
     audiobook_count = sum(_book_format_label(book) == "Audiobook" for book in items)
     formats = []
     for book in items:
-        label = _book_format_label(book)
+        format_label = _book_format_label(book)
+        label = localize_format(format_label)
         narrators = ", ".join(book.narrators or [])
-        if label == "Audiobook" and audiobook_count > 1 and narrators:
+        if format_label == "Audiobook" and audiobook_count > 1 and narrators:
             label = f"{label} ({narrators})"
         formats.append(
             {

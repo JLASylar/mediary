@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
 
+import { t } from './i18n';
 const DEFAULT_PALETTE = {
   panel: '#27272a',
   surfaceDim: '#18181b',
@@ -19,18 +20,17 @@ const DEFAULT_PALETTE = {
 };
 
 const DEFAULT_LABELS = {
-  catalogs: 'Catalogs',
-  hint: 'Use the URL below, not the address of this page. It works in Stremio directly, or in an addon manager such as AIOStreams or AIOMetadata.',
-  copy: 'Copy URL',
-  copied: 'Copied.',
-  install: 'Install in Stremio',
-  noneSelected: 'Nothing selected. The default catalogs will be used.',
-  copyFailed: 'Could not copy the URL. Select it and copy it manually.',
-  publishPrefix: 'Publish ',
-  moveUpPrefix: 'Move ',
-  moveUpSuffix: ' up',
-  moveDownPrefix: 'Move ',
-  moveDownSuffix: ' down',
+  catalogs: t('Catalogs'),
+  hint: t('Use the URL below, not the address of this page. It works in Stremio directly, or in an addon manager such as AIOStreams or AIOMetadata.'),
+  copy: t('Copy URL'),
+  copied: t('Copied.'),
+  install: t('Install in Stremio'),
+  noneSelected: t('Nothing selected. The default catalogs will be used.'),
+  copyFailed: t('Could not copy the URL. Select it and copy it manually.'),
+  // {name} is replaced with the catalog's label.
+  publish: t('Publish {name}'),
+  moveUp: t('Move {name} up'),
+  moveDown: t('Move {name} down'),
 };
 
 function mergePalette(palette) {
@@ -93,7 +93,7 @@ function CatalogRow({
 }) {
   return <View style={[styles.row, { borderColor: colors.border, borderBottomWidth: last ? 0 : 1 }]}>
     <Pressable accessibilityRole="checkbox" accessibilityState={{ checked }}
-      accessibilityLabel={`${copy.publishPrefix}${option.label}`}
+      accessibilityLabel={copy.publish.replace('{name}', option.label)}
       onPress={onToggle} style={styles.checkTarget}>
       <View style={[styles.checkbox, {
         borderColor: checked ? colors.accent : colors.border,
@@ -107,7 +107,7 @@ function CatalogRow({
     </Text>
     <Text style={[styles.type, { color: colors.textMuted }]}>{option.stremio_type}</Text>
     <Pressable accessibilityRole="button"
-      accessibilityLabel={`${copy.moveUpPrefix}${option.label}${copy.moveUpSuffix}`}
+      accessibilityLabel={copy.moveUp.replace('{name}', option.label)}
       accessibilityState={{ disabled: index === 0 }}
       disabled={index === 0}
       onPress={() => onMove(index, -1)}
@@ -115,7 +115,7 @@ function CatalogRow({
       <Text style={[styles.moveText, { color: colors.textSecondary }]}>↑</Text>
     </Pressable>
     <Pressable accessibilityRole="button"
-      accessibilityLabel={`${copy.moveDownPrefix}${option.label}${copy.moveDownSuffix}`}
+      accessibilityLabel={copy.moveDown.replace('{name}', option.label)}
       accessibilityState={{ disabled: last }}
       disabled={last}
       onPress={() => onMove(index, 1)}

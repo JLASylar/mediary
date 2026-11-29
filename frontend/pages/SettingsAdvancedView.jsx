@@ -8,8 +8,9 @@ import {
 } from '../settings/AdvancedSettings';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const settingsAdvancedCopy = {
-  title: 'Advanced',
+  title: t('Advanced'),
   copy: '',
 };
 

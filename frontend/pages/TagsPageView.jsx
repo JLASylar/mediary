@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { TagIndex } from '../ui/TagManagement';
 import { PageHeading, PageState } from './PageChrome';
+import { translateLabels } from '../ui/labelText';
 
 const defaultLabels = {
   name: 'Name',
@@ -32,7 +33,7 @@ export function TagsPageView({
   onRetry,
   testID,
 }) {
-  const copy = { ...defaultLabels, ...(labels || {}) };
+  const copy = { ...translateLabels(defaultLabels), ...(labels || {}) };
   const sorts = [
     { value: 'name', label: copy.name },
     { value: 'count', label: copy.mostUsed },

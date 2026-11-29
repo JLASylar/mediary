@@ -3,9 +3,10 @@ import { View } from 'react-native';
 import { AccountSecurityView } from './AuthView';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const settingsAccountCopy = {
-  title: 'Account',
-  copy: 'Manage your profile, password, recovery and connected accounts.',
+  title: t('Account'),
+  copy: t('Manage your profile, password, recovery and connected accounts.'),
 };
 
 // Settings > Account. The card stack is the same account-security composition

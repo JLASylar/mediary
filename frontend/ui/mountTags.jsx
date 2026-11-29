@@ -7,6 +7,7 @@ import {
   TagMediaFilter,
   TagPreview,
 } from './TagManagement';
+import { t, tf } from './i18n';
 
 const palette = {
   background: 'var(--color-page-bg)',
@@ -120,7 +121,7 @@ function TagIndexAdapter({ props }) {
       if (!response.ok) throw new Error('Delete failed');
       setTags((current) => current.filter((entry) => entry.id !== tag.id));
     }).catch(() => {
-      window.alert('The tag could not be deleted. Try again.');
+      window.alert(t('The tag could not be deleted. Try again.'));
     });
   }
 
@@ -170,13 +171,13 @@ function TagAssignmentAdapter({ host, props }) {
         ? { ...entry, hasTag: !entry.hasTag }
         : entry));
     }).catch(() => {
-      setError('The tag could not be updated. Try again.');
+      setError(t('The tag could not be updated. Try again.'));
     }).finally(() => setBusy(false));
   }
 
   function create(name) {
     if (tags.some((tag) => tag.name.toLowerCase() === name.toLowerCase())) {
-      setError(`Tag "${name}" already exists.`);
+      setError(tf('Tag "%(name)s" already exists.', { name }));
       return false;
     }
     setBusy(true);
@@ -184,12 +185,12 @@ function TagAssignmentAdapter({ host, props }) {
     post(props.urls.create, { name }).then((parsed) => {
       const next = readTags(parsed);
       if (!next.some((tag) => tag.name.toLowerCase() === name.toLowerCase())) {
-        setError(`Tag "${name}" already exists.`);
+        setError(tf('Tag "%(name)s" already exists.', { name }));
         return;
       }
       setTags(next);
     }).catch(() => {
-      setError('The tag could not be created. Try again.');
+      setError(t('The tag could not be created. Try again.'));
     }).finally(() => setBusy(false));
     return true;
   }
@@ -201,7 +202,7 @@ function TagAssignmentAdapter({ host, props }) {
     post(props.urls.delete, { tag_id: tag.id }).then((parsed) => {
       setTags(readTags(parsed));
     }).catch(() => {
-      setError('The tag could not be deleted. Try again.');
+      setError(t('The tag could not be deleted. Try again.'));
     }).finally(() => setBusy(false));
   }
 

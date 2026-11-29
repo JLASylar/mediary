@@ -3,6 +3,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { Button } from './Button';
 import { SelectField } from './SelectField';
 import { TextField } from './TextField';
+import { translateLabels } from './labelText';
 
 const FALLBACK_PALETTE = {
   background: '#18181b',
@@ -92,7 +93,7 @@ function mergePalette(palette) {
 }
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
 }
 
 function statusTone(key, palette) {

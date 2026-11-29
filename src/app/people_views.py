@@ -83,12 +83,14 @@ def _people_credit_contract(entry, source, user):
     """Shape one filmography entry for the shared native credit card."""
     from django.urls import reverse
     from django.utils.text import slugify
+    from django.utils.translation import gettext
 
+    from app.detail_i18n import localize_credit_role, localize_duration
     from app.templatetags.app_tags import image_url, media_type_readable, media_url
 
     media_type = entry.get("media_type")
     media_id = str(entry.get("media_id") or "")
-    title = entry.get("title") or "Unknown Title"
+    title = entry.get("title") or gettext("Unknown Title")
     tracked_item = entry.get("tracked_item")
     href = media_url(tracked_item) if tracked_item else ""
     if not href:
@@ -101,13 +103,24 @@ def _people_credit_contract(entry, source, user):
                 "title": slugify(title) or media_id or "item",
             },
         )
-    departments = entry.get("all_departments") or []
+    # Job and department names are shown in the active language; a character
+    # name is not in the vocabulary and stays as the provider wrote it.
+    departments = [
+        localize_credit_role(department)
+        for department in entry.get("all_departments") or []
+        if department
+    ]
     role = (
-        entry.get("role")
-        or ", ".join(department for department in departments if department)
-        or entry.get("department")
+        localize_credit_role(entry.get("role") or "")
+        or ", ".join(departments)
+        or localize_credit_role(entry.get("department") or "")
         or ""
     )
+    shown_credit = {
+        **entry,
+        "role": localize_credit_role(entry.get("role") or ""),
+        "department": localize_credit_role(entry.get("department") or ""),
+    }
     from app.card_surfaces import card_context
     from app.icon_specs import file_icon
 
@@ -115,7 +128,7 @@ def _people_credit_contract(entry, source, user):
         {"user": user},
         "credit",
         {"item": entry.get("card_item"), "media": entry.get("media"),
-         "title": title, "card_media_type": media_type, "credit": entry},
+         "title": title, "card_media_type": media_type, "credit": shown_credit},
     )
     card = card_ctx["react_props"]["model"]
     card["hoverMetadata"] = card_ctx["card_display"] != "always"
@@ -138,7 +151,9 @@ def _people_credit_contract(entry, source, user):
         "imageUrl": image_url(entry.get("image") or ""),
         "href": href,
         "watched": bool(entry.get("is_watched")),
-        "watchedRuntimeLabel": entry.get("watched_person_runtime_display") or "",
+        "watchedRuntimeLabel": localize_duration(
+            entry.get("watched_person_runtime_display") or "",
+        ),
         "voteAverage": entry.get("vote_average"),
         "card": card,
     }

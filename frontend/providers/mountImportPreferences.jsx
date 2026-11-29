@@ -3,6 +3,7 @@ import { mountRoot } from '../settings/root';
 import { ImportPreferencesCard } from './ImportSettings';
 import { readThemePalette, savePreferenceValues } from './transport.web';
 
+import { t as translateMessage } from '../ui/i18n';
 const modeOptions = [
   { value: 'history', label: 'History' },
   { value: 'watchlist', label: 'Watchlist' },
@@ -42,7 +43,7 @@ function preferencesModel(initial, t) {
 }
 
 function ImportPreferencesHost({ host, initial }) {
-  const t = text => initial.labels?.[text] ?? text;
+  const t = text => initial.labels?.[text] ?? translateMessage(text);
   const saveUrl = initial.saveUrl;
   const csrf = initial.csrf;
   const parent = host.closest('[x-data]');

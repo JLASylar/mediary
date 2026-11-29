@@ -3,8 +3,9 @@ import { View } from 'react-native';
 import { AppearanceEditor } from '../settings/AppearanceEditor';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const settingsAppearanceCopy = {
-  title: 'Appearance',
+  title: t('Appearance'),
   copy: '',
 };
 

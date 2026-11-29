@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
 import { SettingsCard } from '../settings/SettingsCard';
 
+import { t } from './i18n';
 const defaultPalette = {
   text: '#fafafa',
   textSecondary: '#d4d4d8',
@@ -30,34 +31,34 @@ const defaultButtonPalette = {
 };
 
 const defaultCopy = {
-  title: 'Install Floppy',
-  description: 'Floppy is an installable PWA. Add it to your Home Screen to launch it like an app directly from your browser.',
-  installLabel: 'Install Floppy',
-  guideLabel: 'Installation guide',
-  installedBadge: 'Installed',
-  webBadge: 'Web install',
-  accepted: 'Installing Floppy. Look for it alongside your other apps.',
-  dismissed: 'Installation dismissed. You can still add Floppy using the steps below.',
-  failed: 'Your browser could not open the install prompt. Use the steps below instead.',
-  unavailable: 'The install prompt is not available right now. Use the steps below instead.',
-  nativeStatus: 'Floppy is installed on this device. Open it from the Home Screen or the app switcher.',
-  noControl: 'No install control anywhere? Serve the instance over HTTPS and open it in a full browser rather than an in-app one. Tracking still needs a connection to your Floppy server.',
+  title: t('Install Floppy'),
+  description: t('Floppy is an installable PWA. Add it to your Home Screen to launch it like an app directly from your browser.'),
+  installLabel: t('Install Floppy'),
+  guideLabel: t('Installation guide'),
+  installedBadge: t('Installed'),
+  webBadge: t('Web install'),
+  accepted: t('Installing Floppy. Look for it alongside your other apps.'),
+  dismissed: t('Installation dismissed. You can still add Floppy using the steps below.'),
+  failed: t('Your browser could not open the install prompt. Use the steps below instead.'),
+  unavailable: t('The install prompt is not available right now. Use the steps below instead.'),
+  nativeStatus: t('Floppy is installed on this device. Open it from the Home Screen or the app switcher.'),
+  noControl: t('No install control anywhere? Serve the instance over HTTPS and open it in a full browser rather than an in-app one. Tracking still needs a connection to your Floppy server.'),
   steps: {
     ios: {
-      title: 'iOS and iPadOS',
-      items: ['Open this instance in Safari.', 'Tap the Share button.', 'Choose Add to Home Screen.', 'Turn on Open as Web App if it is shown, then tap Add.'],
+      title: t('iOS and iPadOS'),
+      items: [t('Open this instance in Safari.'), t('Tap the Share button.'), t('Choose Add to Home Screen.'), t('Turn on Open as Web App if it is shown, then tap Add.')],
     },
     android: {
-      title: 'Android',
-      items: ['Open this instance in Chrome.', 'Open the browser menu.', 'Choose Add to Home screen.', "Confirm with Install, following your browser's wording."],
+      title: t('Android'),
+      items: [t('Open this instance in Chrome.'), t('Open the browser menu.'), t('Choose Add to Home screen.'), t('Confirm with Install, following your browser\'s wording.')],
     },
     desktop: {
-      title: 'Desktop',
-      items: ['Open this instance in a full browser rather than an in-app one.', 'Use the browser install control in the address bar or menu.', 'Open the installation guide for the iOS and Android steps.'],
+      title: t('Desktop'),
+      items: [t('Open this instance in a full browser rather than an in-app one.'), t('Use the browser install control in the address bar or menu.'), t('Open the installation guide for the iOS and Android steps.')],
     },
     native: {
-      title: 'Native app',
-      items: ['This app is already installed.', 'Updates arrive through the app distribution channel.', 'Use the guide for the browser app on another device.'],
+      title: t('Native app'),
+      items: [t('This app is already installed.'), t('Updates arrive through the app distribution channel.'), t('Use the guide for the browser app on another device.')],
     },
   },
 };

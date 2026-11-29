@@ -2,6 +2,7 @@ import calendar as _calendar
 import logging
 import re
 from datetime import date, timedelta
+from functools import lru_cache
 from urllib.parse import quote
 
 from dateutil.relativedelta import relativedelta
@@ -11,7 +12,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.dateparse import parse_date
 from django.utils.timesince import timesince
 from django.utils.timezone import datetime
@@ -175,7 +176,7 @@ def _statistics_day_boundary(day_value: date | None, *, end_of_day: bool = False
 
 def _format_statistics_range_label(user, start_date, end_date):
     if not start_date or not end_date:
-        return "All Time"
+        return gettext("All Time")
 
     local_start = timezone.localdate(start_date)
     local_end = timezone.localdate(end_date)
@@ -205,13 +206,19 @@ def _get_statistics_card_comparison_suffix(
     if compare_mode == STATISTICS_COMPARE_LAST_YEAR:
         card_label = STATISTICS_CARD_LAST_YEAR_LABELS.get(selected_range_name)
         if card_label:
-            return card_label
+            return gettext(card_label)
 
-    return f"in {_format_statistics_range_label(user, comparison_start_date, comparison_end_date)}"
+    return gettext("in %(range)s") % {
+        "range": _format_statistics_range_label(
+            user, comparison_start_date, comparison_end_date
+        ),
+    }
 
 
 def _get_statistics_card_tooltip_labels(selected_range_name, compare_mode):
-    current_label = (selected_range_name or "Current period").title()
+    current_label = _statistics_period_label(
+        selected_range_name or gettext_noop("Current period"), title=True
+    )
 
     if compare_mode == STATISTICS_COMPARE_LAST_YEAR:
         comparison_label = STATISTICS_CARD_LAST_YEAR_LABELS.get(
@@ -221,7 +228,25 @@ def _get_statistics_card_tooltip_labels(selected_range_name, compare_mode):
     else:
         comparison_label = STATISTICS_COMPARE_LABELS.get(compare_mode, "")
 
-    return current_label, comparison_label.title()
+    return current_label, _statistics_period_label(comparison_label, title=True)
+
+
+def _statistics_period_label(label, *, title=False):
+    """Translate a period name such as "last 12 months" for display.
+
+    Period names reach here in lower case ("last 12 months"), sentence case
+    ("Previous period") or title case ("Last 12 Months"); the catalog holds
+    the range names in title case and the compare modes in sentence case.
+    Untranslated names keep the casing English used before.
+    """
+    text = str(label or "")
+    if not text:
+        return ""
+    for candidate in (text, text.title(), text.capitalize(), text.lower()):
+        translated = gettext(candidate)
+        if translated != candidate:
+            return translated
+    return text.title() if title else text
 
 
 def _normalize_statistics_compare_mode(compare_mode, *, finite_range: bool):
@@ -327,13 +352,50 @@ def _get_statistics_minutes_by_type(statistics_data):
     }
 
 
+_DURATION_TOKEN_RE = re.compile(r"^(\d+)(mo|d|h|min|m)$")
+_DURATION_UNIT_MESSAGES = {
+    "mo": gettext_noop("%(count)smo"),
+    "d": gettext_noop("%(count)sd"),
+    "h": gettext_noop("%(count)sh"),
+    "min": gettext_noop("%(count)smin"),
+    "m": gettext_noop("%(count)sm"),
+}
+
+
+def _localized_duration(value):
+    """Translate a cached duration such as "435h 15min" or "2d 4h".
+
+    Statistics are cached with English unit suffixes, so the units are
+    translated here, per request. Anything that is not a plain duration is
+    returned unchanged.
+    """
+    text = str(value or "")
+    matches = [_DURATION_TOKEN_RE.match(token) for token in text.split()]
+    if not matches or not all(matches):
+        return text
+    units = [match.group(2) for match in matches]
+    if units == ["h", "min"]:
+        return gettext("%(hours)sh %(minutes)smin") % {
+            "hours": matches[0].group(1),
+            "minutes": matches[1].group(1),
+        }
+    return " ".join(
+        gettext(_DURATION_UNIT_MESSAGES[match.group(2)]) % {"count": match.group(1)}
+        for match in matches
+    )
+
+
 def _format_statistics_total_for_media_type(
     media_type, total, duration_format="hours_minutes"
 ):
     if media_type == MediaTypes.BOARDGAME.value:
         rounded_total = round(total or 0)
-        return f"{rounded_total} play{'s' if rounded_total != 1 else ''}"
-    return stats._format_hours_minutes(total or 0, duration_format)
+        return ngettext("%(count)s play", "%(count)s plays", rounded_total) % {
+            "count": rounded_total,
+        }
+    return _localized_duration(
+        stats._format_hours_minutes(total or 0, duration_format)
+    )
 
 
 def _format_statistics_percent_change(delta_percent):
@@ -357,7 +419,7 @@ def _build_hours_per_media_type_comparison(
                 "badge_state": "none",
                 "badge_short": "",
                 "badge_classes": "",
-                "details": "No comparison selected",
+                "details": gettext("No comparison selected"),
                 "details_classes": "text-[var(--color-text-muted)]",
                 "tooltip": None,
             }
@@ -394,7 +456,9 @@ def _build_hours_per_media_type_comparison(
                 "badge_state": "new",
                 "badge_short": "New",
                 "badge_classes": "stats-metric-delta-badge stats-metric-delta-badge-positive",
-                "details": f"No activity {comparison_suffix}".strip(),
+                "details": (
+                    gettext("No activity %(period)s") % {"period": comparison_suffix}
+                ).strip(),
                 "details_classes": "text-gray-400",
                 "tooltip": tooltip,
             }
@@ -408,7 +472,10 @@ def _build_hours_per_media_type_comparison(
                 "badge_state": "neutral",
                 "badge_short": "No change",
                 "badge_classes": "stats-metric-delta-badge stats-metric-delta-badge-neutral",
-                "details": f"vs {previous_display} {comparison_suffix}".strip(),
+                "details": (
+                    gettext("vs %(total)s %(period)s")
+                    % {"total": previous_display, "period": comparison_suffix}
+                ).strip(),
                 "details_classes": "text-gray-400",
                 "tooltip": tooltip,
             }
@@ -426,7 +493,10 @@ def _build_hours_per_media_type_comparison(
             "badge_state": direction.lower(),
             "badge_short": f"{_format_statistics_percent_change(delta_percent)}%",
             "badge_classes": tone_class,
-            "details": f"vs {previous_display} {comparison_suffix}".strip(),
+            "details": (
+                gettext("vs %(total)s %(period)s")
+                % {"total": previous_display, "period": comparison_suffix}
+            ).strip(),
             "details_classes": "text-gray-400",
             "tooltip": tooltip,
         }
@@ -434,35 +504,91 @@ def _build_hours_per_media_type_comparison(
     return comparisons
 
 
+# Nouns and themes for the summary sentence ("with 171 titles.", "days of
+# stories, ideas, and worlds"). Translated when the page is built.
 STATISTICS_TYPE_LABELS = {
-    "all": "titles",
-    MediaTypes.MOVIE.value: "films",
-    MediaTypes.TV.value: "shows",
-    MediaTypes.GAME.value: "games",
-    MediaTypes.BOOK.value: "books",
-    MediaTypes.ANIME.value: "titles",
-    MediaTypes.MUSIC.value: "albums",
-    MediaTypes.PODCAST.value: "podcasts",
-    MediaTypes.COMIC.value: "comics",
-    MediaTypes.MANGA.value: "manga",
-    MediaTypes.BOARDGAME.value: "board games",
-    MediaTypes.VIDEO.value: "videos",
+    "all": gettext_noop("titles"),
+    MediaTypes.MOVIE.value: gettext_noop("films"),
+    MediaTypes.TV.value: gettext_noop("shows"),
+    MediaTypes.GAME.value: gettext_noop("games"),
+    MediaTypes.BOOK.value: gettext_noop("books"),
+    MediaTypes.ANIME.value: gettext_noop("titles"),
+    MediaTypes.MUSIC.value: gettext_noop("albums"),
+    MediaTypes.PODCAST.value: gettext_noop("podcasts"),
+    MediaTypes.COMIC.value: gettext_noop("comics"),
+    MediaTypes.MANGA.value: gettext_noop("manga"),
+    MediaTypes.BOARDGAME.value: gettext_noop("board games"),
+    MediaTypes.VIDEO.value: gettext_noop("videos"),
 }
 
 STATISTICS_TYPE_FLAVORS = {
-    "all": "stories, ideas, and worlds",
-    MediaTypes.MOVIE.value: "film and storytelling",
-    MediaTypes.TV.value: "episodes and seasons",
-    MediaTypes.GAME.value: "play and adventure",
-    MediaTypes.BOOK.value: "reading and discovery",
-    MediaTypes.ANIME.value: "anime and storytelling",
-    MediaTypes.MUSIC.value: "music and discovery",
-    MediaTypes.PODCAST.value: "listening and learning",
-    MediaTypes.COMIC.value: "comics and art",
-    MediaTypes.MANGA.value: "manga and art",
-    MediaTypes.BOARDGAME.value: "tabletop and strategy",
-    MediaTypes.VIDEO.value: "video and motion",
+    "all": gettext_noop("stories, ideas, and worlds"),
+    MediaTypes.MOVIE.value: gettext_noop("film and storytelling"),
+    MediaTypes.TV.value: gettext_noop("episodes and seasons"),
+    MediaTypes.GAME.value: gettext_noop("play and adventure"),
+    MediaTypes.BOOK.value: gettext_noop("reading and discovery"),
+    MediaTypes.ANIME.value: gettext_noop("anime and storytelling"),
+    MediaTypes.MUSIC.value: gettext_noop("music and discovery"),
+    MediaTypes.PODCAST.value: gettext_noop("listening and learning"),
+    MediaTypes.COMIC.value: gettext_noop("comics and art"),
+    MediaTypes.MANGA.value: gettext_noop("manga and art"),
+    MediaTypes.BOARDGAME.value: gettext_noop("tabletop and strategy"),
+    MediaTypes.VIDEO.value: gettext_noop("video and motion"),
 }
+
+
+@lru_cache(maxsize=1)
+def _statistics_media_type_label_lookup():
+    """Map a media-type label in any interface language to its media type.
+
+    Cached statistics carry the label in whichever language was active when
+    they were built (English in the worker, the viewer's language when built
+    during a request), so a cached label cannot be compared with the current
+    language's label directly.
+    """
+    lookup = {}
+    codes = [settings.LANGUAGE_CODE, *(code for code, _name in settings.LANGUAGES)]
+    for code in codes:
+        with translation.override(code):
+            for media_type in MediaTypes.values:
+                lookup.setdefault(app_tags.media_type_readable(media_type), media_type)
+    return lookup
+
+
+def _statistics_type_label(label):
+    """Return a cached media-type label in the current language."""
+    media_type = _statistics_media_type_label_lookup().get(label)
+    return app_tags.media_type_readable(media_type) if media_type else label
+
+
+def _statistics_status_label(status):
+    """Return a cached status value ("In progress") in the current language."""
+    return app_tags.media_status_readable(status) if status else ""
+
+
+def _statistics_localized_labels(chart):
+    """Return a cached per-type chart with its type labels in the current language."""
+    if not isinstance(chart, dict):
+        return chart
+    localized = dict(chart)
+    if "labels" in chart:
+        localized["labels"] = [
+            _statistics_type_label(label) for label in chart.get("labels") or []
+        ]
+    return localized
+
+
+def _statistics_localized_datasets(chart):
+    """Return a cached chart whose datasets are named after media types, localized."""
+    if not isinstance(chart, dict):
+        return chart
+    return {
+        **chart,
+        "datasets": [
+            {**dataset, "label": _statistics_type_label(dataset.get("label"))}
+            for dataset in chart.get("datasets") or []
+        ],
+    }
 
 
 def _statistics_level(count):
@@ -477,10 +603,15 @@ def _statistics_comparison(badge_data, period_label):
     if not badge_data:
         return {}
     state = badge_data.get("badge_state") or "none"
+    label = badge_data.get("badge_short") or badge_data.get("badge") or ""
+    if state == "new":
+        label = gettext("New")
+    elif state == "neutral":
+        label = gettext("No change")
     return {
-        "label": badge_data.get("badge_short") or badge_data.get("badge") or "",
+        "label": label,
         "state": state,
-        "periodLabel": period_label or "",
+        "periodLabel": _statistics_period_label(period_label),
         "details": badge_data.get("details") or "",
     }
 
@@ -518,8 +649,10 @@ def _statistics_summary_model(media_type, row, comparison, period_label):
         "longestStreak": row.get("longest_streak", 0),
         "longestStreakStart": start or "",
         "longestStreakDates": streak_dates,
-        "typeLabel": STATISTICS_TYPE_LABELS.get(media_type, "titles"),
-        "typeFlavor": STATISTICS_TYPE_FLAVORS.get(media_type, "stories, ideas, and worlds"),
+        "typeLabel": gettext(STATISTICS_TYPE_LABELS.get(media_type, "titles")),
+        "typeFlavor": gettext(
+            STATISTICS_TYPE_FLAVORS.get(media_type, "stories, ideas, and worlds")
+        ),
         "comparison": _statistics_comparison(comparison, period_label),
     }
 
@@ -642,7 +775,7 @@ def _statistics_status_composition(status_distribution, media_type=None):
         values = dataset.get("data") or []
         value = values[index] if index is not None and index < len(values) else sum(values)
         if value > 0:
-            labels.append(dataset.get("label") or "")
+            labels.append(_statistics_status_label(dataset.get("label")))
             data.append(value)
             colors.append(dataset.get("background_color") or "")
     return {"labels": labels, "data": data, "colors": colors}
@@ -678,7 +811,7 @@ def _statistics_status_breakdown(
         statuses = {}
         for dataset in status_distribution.get("datasets") or []:
             values = dataset.get("data") or []
-            statuses[dataset.get("label") or ""] = (
+            statuses[_statistics_status_label(dataset.get("label"))] = (
                 values[index] if index < len(values) else 0
             )
         rows.append({
@@ -689,7 +822,7 @@ def _statistics_status_breakdown(
         })
     columns = [
         {
-            "label": dataset.get("label") or "",
+            "label": _statistics_status_label(dataset.get("label")),
             "color": dataset.get("background_color") or "",
             "completed": dataset.get("label") == Status.COMPLETED.value,
         }
@@ -715,9 +848,16 @@ def _build_statistics_react_props(user, context, statistics_data):
     """Build the shared Statistics models from the server's own values."""
     summary_stats_by_type = context.get("summary_stats_by_type") or {}
     media_count = context.get("media_count") or {}
-    status_distribution = context.get("status_distribution") or {}
-    score_distribution = context.get("score_distribution") or {}
-    media_type_distribution = context.get("media_type_distribution") or {}
+    # Cached charts name media types in the language they were built in.
+    status_distribution = _statistics_localized_labels(
+        context.get("status_distribution") or {}
+    )
+    score_distribution = _statistics_localized_datasets(
+        context.get("score_distribution") or {}
+    )
+    media_type_distribution = _statistics_localized_labels(
+        context.get("media_type_distribution") or {}
+    )
     activity_data = context.get("activity_data") or {}
     weekday_hour_chart_data = context.get("weekday_hour_chart_data") or {}
     combined_plays_charts = context.get("combined_plays_charts") or {}
@@ -861,7 +1001,9 @@ def _build_statistics_react_props(user, context, statistics_data):
                 context,
                 statistics_data,
                 user,
-                context.get("selected_range_dates_label") or "",
+                _statistics_period_label(
+                    context.get("selected_range_dates_label") or ""
+                ),
             ),
         },
     }
@@ -953,7 +1095,7 @@ def _statistics_top_played_panel(media_type, context, user):
         item = getattr(media_entry, "item", None)
         if item is None:
             continue
-        duration = entry.get("formatted_duration") or ""
+        duration = _localized_duration(entry.get("formatted_duration"))
         if media_type in (MediaTypes.TV.value, MediaTypes.ANIME.value):
             count = entry.get("episode_count") or 0
             subtitle = f"{duration} · {_statistics_plural(count, '%(count)s episode', '%(count)s episodes')}"
@@ -1010,7 +1152,7 @@ def _statistics_music_overview(consumption, context, user):
         items = []
         for row in rows or []:
             count = row.get("plays") or 0
-            subtitle = row.get("formatted_duration") or ""
+            subtitle = _localized_duration(row.get("formatted_duration"))
             if subtitle and count:
                 subtitle = f"{subtitle} · {_statistics_plural(count, '%(count)s play', '%(count)s plays')}"
             elif count:
@@ -1102,7 +1244,7 @@ def _statistics_podcast_overview(consumption, context):
         items = []
         for row in rows or []:
             count = row.get("plays") or 0
-            duration = row.get("formatted_duration") or ""
+            duration = _localized_duration(row.get("formatted_duration"))
             if key == "podcast-longest":
                 subtitle = duration
             elif duration and count:
@@ -1159,7 +1301,7 @@ def _statistics_game_overview(consumption, context, user):
         platform_items.append(_statistics_overview_item(
             platform.get("name") or "",
             subtitle=(
-                f"{platform.get('formatted_hours') or ''} · "
+                f"{_localized_duration(platform.get('formatted_hours'))} · "
                 f"{_statistics_plural(count, '%(count)s game', '%(count)s games')}"
             ),
             value="",
@@ -1189,7 +1331,7 @@ def _statistics_reading_overview(media_type, consumption, context, user):
         facts.append({
             "key": f"{media_type}-listening",
             "label": gettext("Listening Time"),
-            "value": listening.get("formatted") or "",
+            "value": _localized_duration(listening.get("formatted")),
             "copy": gettext("Audiobook sessions in this range"),
         })
     charts = []
@@ -1434,6 +1576,123 @@ def _statistics_comparison_section(user, context, statistics_data):
     }
 
 
+_PLAY_COUNT_RE = re.compile(r"^(\d+) plays?$")
+
+
+def _localized_featured_person(person):
+    """Return the featured person with the "Known for" pills translated."""
+    if not isinstance(person, dict) or not person.get("known_for_pills"):
+        return person
+    return {
+        **person,
+        "known_for_pills": [
+            {**pill, "label": gettext(pill["label"]) if pill.get("label") else ""}
+            for pill in person["known_for_pills"]
+        ],
+    }
+
+
+def _localized_role_leaders(role_leaders):
+    """Return the role leaderboard with its watched-time metrics translated."""
+    if not isinstance(role_leaders, dict):
+        return role_leaders
+    return {
+        **role_leaders,
+        "columns": [
+            {
+                **column,
+                "entries": [
+                    {
+                        **entry,
+                        "display_metric": (
+                            _localized_duration(entry["display_metric"])
+                            if isinstance(entry.get("display_metric"), str)
+                            else entry.get("display_metric")
+                        ),
+                    }
+                    for entry in column.get("entries") or []
+                ],
+            }
+            for column in role_leaders.get("columns") or []
+        ],
+    }
+
+
+def _localized_strip_role(role):
+    """Translate a media-strip card line: "12 plays", "In library" or a duration."""
+    text = str(role or "")
+    match = _PLAY_COUNT_RE.match(text)
+    if match:
+        return _statistics_plural(
+            int(match.group(1)), "%(count)s play", "%(count)s plays"
+        )
+    if text == "In library":
+        return gettext("In library")
+    return _localized_duration(text)
+
+
+def _localized_media_strip_row(row):
+    """Return the featured person's title strip worded in the viewer's language."""
+    if not isinstance(row, dict):
+        return row
+    localized = {
+        **row,
+        "items": [
+            {**item, "role": _localized_strip_role(item.get("role"))}
+            if isinstance(item, dict) else item
+            for item in row.get("items") or []
+        ],
+    }
+    if "title_count" not in row:
+        # Cached before the row kept its parts: leave the English wording.
+        return localized
+    localized["title"] = (
+        gettext("%(name)s's Titles") % {"name": row["person_name"]}
+        if row.get("person_name")
+        else gettext("Titles")
+    )
+    count = int(row.get("title_count") or 0)
+    sort_by = row.get("sort_by")
+    if sort_by == "time":
+        summary = ngettext(
+            "%(count)s title · sorted by time watched",
+            "%(count)s titles · sorted by time watched",
+            count,
+        )
+    elif sort_by == "titles":
+        summary = ngettext(
+            "%(count)s title · sorted by title",
+            "%(count)s titles · sorted by title",
+            count,
+        )
+    else:
+        summary = ngettext(
+            "%(count)s title · sorted by plays",
+            "%(count)s titles · sorted by plays",
+            count,
+        )
+    localized["summary"] = summary % {"count": count}
+    return localized
+
+
+def _localized_talent_context(context, user):
+    """Return the talent section context with its display strings translated.
+
+    The section is cached, and may have been built by the worker (English) or
+    for a viewer using another language, so everything worded for display is
+    translated when the section is rendered.
+    """
+    return {
+        **context,
+        "featured_person": _localized_featured_person(context.get("featured_person")),
+        "role_leaders": _localized_role_leaders(context.get("role_leaders")),
+        "person_media_strip_row": _localized_media_strip_row(
+            context.get("person_media_strip_row")
+        ),
+        "statistics_talent_props": _statistics_talent_react_props(context, user),
+    }
+
+
 def _statistics_talent_react_props(context, user):
     role_leaders = context.get("role_leaders") or {}
     role_sort = role_leaders.get("sort_by") or getattr(
@@ -1450,14 +1709,16 @@ def _statistics_talent_react_props(context, user):
                 "rank": index + 1,
                 "plays": entry.get("plays") or 0,
                 "titles": entry.get("unique_titles") or 0,
-                "time": entry.get("watched_time") or "",
-                "displayMetric": str(entry.get("display_metric") or ""),
+                "time": _localized_duration(entry.get("watched_time")),
+                "displayMetric": _localized_duration(entry.get("display_metric")),
                 "selected": bool(entry.get("selected")),
             })
         if entries:
             columns.append({
                 "bucket": column.get("bucket") or "",
-                "label": column.get("label") or "",
+                "label": (
+                    gettext(column["label"]) if column.get("label") else ""
+                ),
                 "entries": entries,
             })
     role_model = {
@@ -1482,9 +1743,9 @@ def _statistics_talent_react_props(context, user):
             "name": studio.get("name") or "",
             "pct": studio.get("pct") or 0,
             "plays": studio.get("plays") or 0,
-            "time": studio.get("watched_time") or "",
+            "time": _localized_duration(studio.get("watched_time")),
             "metricLabel": (
-                studio.get("watched_time") or ""
+                _localized_duration(studio.get("watched_time"))
                 if studio_sort == "time"
                 else _statistics_plural(
                     studio.get("plays") or 0, "%(count)s play", "%(count)s plays",
@@ -1519,7 +1780,7 @@ def _statistics_talent_react_props(context, user):
             "name": genre.get("name") or "",
             "pct": genre.get("pct") or 0,
             "plays": genre.get("plays") or 0,
-            "formattedDuration": genre.get("formatted_duration") or "",
+            "formattedDuration": _localized_duration(genre.get("formatted_duration")),
             "color": genre.get("color") or "",
         }
         for genre in context.get("top_genres_combined") or []
@@ -1529,7 +1790,7 @@ def _statistics_talent_react_props(context, user):
             "label": era.get("label") or "",
             "pct": era.get("pct") or 0,
             "plays": era.get("plays") or 0,
-            "formattedDuration": era.get("formatted_duration") or "",
+            "formattedDuration": _localized_duration(era.get("formatted_duration")),
         }
         for era in context.get("era_spotlight") or []
     ]
@@ -2261,6 +2522,8 @@ def statistics_talent_fragment(request):
             compare_mode_param,
         )
 
+    context = _localized_talent_context(context, request.user)
+
     if request.GET.get("format") == "json":
         return JsonResponse({
             "talent": context.get("statistics_talent_props") or {},
@@ -2380,6 +2643,7 @@ def select_featured_person(request):
     )
     if not featured_person:
         return JsonResponse({"error": "Person not found"}, status=404)
+    featured_person = _localized_featured_person(featured_person)
 
     featured_html = render_to_string(
         "app/components/featured_repeat_player_content.html",
@@ -2399,11 +2663,13 @@ def select_featured_person(request):
     strip_html = render_to_string(
         "app/components/person_media_strip_row.html",
         {
-            "person_media_strip_row": stats_cast_crew.build_media_strip_row(
-                person_media_strip,
-                person_name=featured_person.get("name"),
-                total_titles=featured_person.get("unique_titles"),
-                sort_by=sort_by,
+            "person_media_strip_row": _localized_media_strip_row(
+                stats_cast_crew.build_media_strip_row(
+                    person_media_strip,
+                    person_name=featured_person.get("name"),
+                    total_titles=featured_person.get("unique_titles"),
+                    sort_by=sort_by,
+                )
             ),
         },
         request=request,
@@ -2523,10 +2789,11 @@ def update_top_talent_sort(request):
         media_type=media_type,
     )
 
+    featured_person = _localized_featured_person(featured_person)
     role_leaders_html = render_to_string(
         "app/components/role_leaders_grid.html",
         {
-            "role_leaders": role_leaders,
+            "role_leaders": _localized_role_leaders(role_leaders),
         },
         request=request,
     )
@@ -2564,11 +2831,13 @@ def update_top_talent_sort(request):
         strip_html = render_to_string(
             "app/components/person_media_strip_row.html",
             {
-                "person_media_strip_row": stats_cast_crew.build_media_strip_row(
-                    person_media_strip,
-                    person_name=featured_person.get("name"),
-                    total_titles=featured_person.get("unique_titles"),
-                    sort_by=sort_by,
+                "person_media_strip_row": _localized_media_strip_row(
+                    stats_cast_crew.build_media_strip_row(
+                        person_media_strip,
+                        person_name=featured_person.get("name"),
+                        total_titles=featured_person.get("unique_titles"),
+                        sort_by=sort_by,
+                    )
                 ),
             },
             request=request,

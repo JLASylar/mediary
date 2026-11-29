@@ -23,8 +23,10 @@ const tabSections = {
   tracking: ['guides'],
 };
 
+// Server labels win; a missing one falls back to the message catalog. Callers
+// that pass no fallback keep getting undefined, so card defaults still apply.
 function translated(labels, key, fallback) {
-  return labels?.[key] || fallback;
+  return labels?.[key] || (fallback ? t(fallback) : fallback);
 }
 
 function combinedLabels(source, pageLabels) {

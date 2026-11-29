@@ -5,6 +5,8 @@ import { Button } from './Button';
 import { MediaCardActionHost } from './MediaCardActionHost';
 import { MediaCard } from './MediaCard';
 import { ProgressBar } from './ProgressBar';
+import { translateLabels } from './labelText';
+import { localizeDuration } from './durationText';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -170,7 +172,7 @@ function metaLine(item, labels) {
   const parts = [];
   if (item.code) parts.push({ text: item.code });
   if (item.dateLabel) parts.push({ text: item.dateLabel, muted: true });
-  if (item.runtime) parts.push({ text: item.runtime, muted: true });
+  if (item.runtime) parts.push({ text: localizeDuration(item.runtime), muted: true });
   if (item.unreleased) parts.push({ text: labels.notAired, muted: true });
   return parts.length ? { join: 'dot', parts } : null;
 }
@@ -399,7 +401,7 @@ export function DetailIssueRow(props) {
 }
 
 export function DetailSeasonRow({ season, labels, palette, onOpen, onAction }) {
-  const copy = { ...DEFAULT_LABELS, ...(labels || {}) };
+  const copy = { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
   const colors = mergePalette(palette);
   const percent = season.percent == null ? null : Math.max(0, Math.min(100, season.percent));
   return <View style={[styles.season, { backgroundColor: colors.surface, borderColor: colors.surfaceBorder }]}>
@@ -434,7 +436,7 @@ export function DetailSeasonRow({ season, labels, palette, onOpen, onAction }) {
 }
 
 export function DetailSeasonList({ seasons = [], order, labels, palette, onOpenSeason, onAction }) {
-  const copy = { ...DEFAULT_LABELS, ...(labels || {}) };
+  const copy = { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
   const colors = mergePalette(palette);
   if (!seasons.length) return null;
   return <View style={styles.section}>
@@ -462,7 +464,7 @@ export function DetailChildren({
   onLoadMore,
   loadMoreLabel,
 }) {
-  const copy = { ...DEFAULT_LABELS, ...(labels || {}) };
+  const copy = { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
   const colors = mergePalette(palette);
   const [revealed, setRevealed] = useState({});
   const episodes = sortedRows(model?.episodes, order);
@@ -515,7 +517,7 @@ export function DetailChildren({
 }
 
 export function DetailHistoryDialog({ open = false, title, rows = [], labels, palette, onClose }) {
-  const copy = { ...DEFAULT_LABELS, ...(labels || {}) };
+  const copy = { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
   const colors = mergePalette(palette);
   return <MediaCardActionHost open={open} action={{ title: title || copy.history }}
     labels={{ close: copy.close }} onClose={onClose}

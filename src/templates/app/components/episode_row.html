@@ -2,6 +2,7 @@
 {% load i18n %}
 {% load app_tags %}
 {% load user_tags %}
+{% load detail_i18n_tags %}
 {% with unreleased=episode.air_date|is_future_date %}
 <div class="episode-card {% if unreleased %}bg-[color-mix(in_srgb,var(--color-surface)_90%,black)]{% else %}bg-[var(--color-surface)]{% endif %} rounded-lg overflow-hidden shadow-lg"
      x-show="!$store.epLayout || $store.epLayout !== 'list'">
@@ -163,7 +164,7 @@
       {% endif %}
     </p>
     <p class="text-xs text-[var(--color-text-muted)] truncate mt-0.5">
-      {{ episode.air_date|user_date_format:user|default_if_none:"" }}{% if episode.runtime %} · {{ episode.runtime }}{% endif %}{% if not public_view|default:False and episode.all_history %}{% with wc=episode.all_history|watched_count %}{% if wc %} · {% blocktranslate trimmed with value_1=wc %}{{ value_1 }}× watched{% endblocktranslate %}{% endif %}{% endwith %}{% endif %}
+      {{ episode.air_date|user_date_format:user|default_if_none:"" }}{% if episode.runtime %} · {{ episode.runtime|localize_duration }}{% endif %}{% if not public_view|default:False and episode.all_history %}{% with wc=episode.all_history|watched_count %}{% if wc %} · {% blocktranslate trimmed with value_1=wc %}{{ value_1 }}× watched{% endblocktranslate %}{% endif %}{% endwith %}{% endif %}
     </p>
     {% card_lines 'episode' episode episode %}
     {% if ep_detail_url %}</a>{% endif %}

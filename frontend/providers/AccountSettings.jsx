@@ -7,6 +7,7 @@ import { SelectField } from '../ui/SelectField';
 import { SettingsCard } from '../settings/SettingsCard';
 import { TextField } from '../ui/TextField';
 
+import { t } from '../ui/i18n';
 const defaultPalette = {
   background: '#18181b',
   surface: '#27272a',
@@ -36,27 +37,27 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  connect: 'Connect',
-  reconnect: 'Reconnect',
-  addInstance: 'Add instance',
-  saving: 'Connecting…',
-  saved: 'Connection saved',
-  saveError: 'Could not save the connection. Try again.',
-  disconnect: 'Disconnect',
-  disconnecting: 'Disconnecting…',
-  disconnected: 'Connection removed',
-  disconnectError: 'Could not disconnect. Try again.',
-  edit: 'Edit connection',
-  editInstance: 'Edit',
-  saveConnection: 'Save connection',
-  cancel: 'Cancel',
-  connected: 'Connected',
-  disconnectedStatus: 'Not connected',
-  attention: 'Needs attention',
-  connectedMessage: 'This account is connected.',
-  disconnectedMessage: 'Connect an account to start syncing.',
-  attentionMessage: 'The saved connection needs attention. Reconnect to continue.',
-  close: 'Close',
+  connect: t('Connect'),
+  reconnect: t('Reconnect'),
+  addInstance: t('Add instance'),
+  saving: t('Connecting…'),
+  saved: t('Connection saved'),
+  saveError: t('Could not save the connection. Try again.'),
+  disconnect: t('Disconnect'),
+  disconnecting: t('Disconnecting…'),
+  disconnected: t('Connection removed'),
+  disconnectError: t('Could not disconnect. Try again.'),
+  edit: t('Edit connection'),
+  editInstance: t('Edit'),
+  saveConnection: t('Save connection'),
+  cancel: t('Cancel'),
+  connected: t('Connected'),
+  disconnectedStatus: t('Not connected'),
+  attention: t('Needs attention'),
+  connectedMessage: t('This account is connected.'),
+  disconnectedMessage: t('Connect an account to start syncing.'),
+  attentionMessage: t('The saved connection needs attention. Reconnect to continue.'),
+  close: t('Close'),
 };
 
 function statusPalette(colors, tone) {
@@ -184,7 +185,7 @@ export function AccountSettings({
   }
 
   const cards = { ...colors, background: colors.surfaceStrong };
-  return <><SettingsCard title={model.title || 'Account connection'} badge={status}
+  return <><SettingsCard title={model.title || t('Account connection')} badge={status}
     palette={statusPalette(cards, tone)}>
     {model.description ? <Text style={[styles.copy, { color: colors.textSecondary }]}>{model.description}</Text> : null}
     {model.badges?.length ? <View style={styles.badges}>{model.badges.map(badge =>

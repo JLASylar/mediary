@@ -5,6 +5,7 @@ import { Button } from '../ui/Button';
 import { TextField } from '../ui/TextField';
 import { SearchIcon } from '../ui/Icon';
 
+import { t, tf } from '../ui/i18n';
 const defaultPalette = {
   background: '#18181b',
   surface: '#27272a',
@@ -36,68 +37,68 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  loginTitle: 'Sign in to your account',
-  firstRunLoginTitle: 'Welcome to Floppy: set up your account to get started',
-  signupTitle: 'Create your account',
-  firstRunSignupTitle: 'Welcome to Floppy: create your first account',
-  recoveryTitle: 'Recover your password',
-  username: 'Username',
-  login: 'Username',
-  password: 'Password',
-  confirmPassword: 'Confirm Password',
-  currentPassword: 'Current Password',
-  authenticatorCode: 'Authenticator Code',
-  recoveryCode: 'Recovery Code',
-  newPassword: 'New Password',
-  confirmNewPassword: 'Confirm New Password',
-  signIn: 'Sign In',
-  createAccount: 'Create Account',
-  createAccountWithAuthenticator: 'Create Account + Set Up Authenticator',
-  resetPassword: 'Reset Password',
-  forgotPassword: 'Forgot Password',
-  registerNow: 'Register now',
-  createAccountLink: 'Create your account',
-  signInLink: 'Sign in',
-  noAccount: 'Need an account?',
-  alreadyAccount: 'Already have an account?',
-  signupsDisabled: 'Sign-ups are disabled.',
-  hostYourOwn: 'Host your own',
-  noAccountFirstRun: 'No account exists yet.',
-  socialTitle: 'Or continue with a connected account',
-  useRecoveryCode: 'I do not have an authenticator code',
-  useAuthenticatorCode: 'Use authenticator code instead',
-  recoveryHelp: 'No authenticator code and no recovery code? Ask an admin to run a password reset command in the container.',
-  authenticatorWarning: 'Set up an authenticator app right after sign up. Without authenticator or recovery details, account recovery may be impossible.',
-  recoveryNotice: 'Use your authenticator app code first for self-service recovery. If you do not have an authenticator code, use a recovery code instead.',
-  errorsTitle: 'Check the details below',
-  busySignIn: 'Signing in…',
-  busySignUp: 'Creating account…',
-  busyRecovery: 'Resetting password…',
-  redirecting: 'Signed in. Continue to Floppy.',
-  continue: 'Continue',
-  serverAddress: 'Server address',
-  serverStepTitle: 'Connect to your Floppy server',
-  continueToSignIn: 'Continue',
-  changeServer: 'Change',
+  loginTitle: t('Sign in to your account'),
+  firstRunLoginTitle: t('Welcome to Floppy: set up your account to get started'),
+  signupTitle: t('Create your account'),
+  firstRunSignupTitle: t('Welcome to Floppy: create your first account'),
+  recoveryTitle: t('Recover your password'),
+  username: t('Username'),
+  login: t('Username'),
+  password: t('Password'),
+  confirmPassword: t('Confirm Password'),
+  currentPassword: t('Current Password'),
+  authenticatorCode: t('Authenticator Code'),
+  recoveryCode: t('Recovery Code'),
+  newPassword: t('New Password'),
+  confirmNewPassword: t('Confirm New Password'),
+  signIn: t('Sign In'),
+  createAccount: t('Create Account'),
+  createAccountWithAuthenticator: t('Create Account + Set Up Authenticator'),
+  resetPassword: t('Reset Password'),
+  forgotPassword: t('Forgot Password'),
+  registerNow: t('Register now'),
+  createAccountLink: t('Create your account'),
+  signInLink: t('Sign in'),
+  noAccount: t('Need an account?'),
+  alreadyAccount: t('Already have an account?'),
+  signupsDisabled: t('Sign-ups are disabled.'),
+  hostYourOwn: t('Host your own'),
+  noAccountFirstRun: t('No account exists yet.'),
+  socialTitle: t('Or continue with a connected account'),
+  useRecoveryCode: t('I do not have an authenticator code'),
+  useAuthenticatorCode: t('Use authenticator code instead'),
+  recoveryHelp: t('No authenticator code and no recovery code? Ask an admin to run a password reset command in the container.'),
+  authenticatorWarning: t('Set up an authenticator app right after sign up. Without authenticator or recovery details, account recovery may be impossible.'),
+  recoveryNotice: t('Use your authenticator app code first for self-service recovery. If you do not have an authenticator code, use a recovery code instead.'),
+  errorsTitle: t('Check the details below'),
+  busySignIn: t('Signing in…'),
+  busySignUp: t('Creating account…'),
+  busyRecovery: t('Resetting password…'),
+  redirecting: t('Signed in. Continue to Floppy.'),
+  continue: t('Continue'),
+  serverAddress: t('Server address'),
+  serverStepTitle: t('Connect to your Floppy server'),
+  continueToSignIn: t('Continue'),
+  changeServer: t('Change'),
   localServerPlaceholder: 'http://floppy.local:8000',
   serverPlaceholder: 'floppy.example.com',
-  checkServer: 'Check server',
-  checkingServer: 'Checking server…',
-  serverReady: 'Server found. Choose a sign-in method below.',
-  serverOk: 'Server reachable. Check again',
-  local: 'Local',
-  remote: 'Remote',
-  localServerMode: 'Local server mode',
-  remoteServerMode: 'Remote server mode',
-  remoteServerInfo: 'To reach Floppy away from your home network, configure a secure externally reachable address with a Cloudflare Tunnel, VPN, or another method, then enter that address here.',
-  discoverServers: 'Find Floppy servers on this network',
-  discoveringServers: 'Searching for Floppy servers…',
-  discoverySearching: 'Searching your local network for Floppy servers…',
-  discoveryUnavailable: 'Server discovery is unavailable in Expo Go.',
-  discoveryPermissionDenied: 'Allow local network access in your device settings to find Floppy servers.',
-  discoveryEmpty: 'Couldn’t find an advertised Floppy server on this network. Enable the server’s discovery advertiser, or enter its address manually.',
-  discoveredServers: 'Floppy servers found',
-  clearServerAddress: 'Clear server address',
+  checkServer: t('Check server'),
+  checkingServer: t('Checking server…'),
+  serverReady: t('Server found. Choose a sign-in method below.'),
+  serverOk: t('Server reachable. Check again'),
+  local: t('Local'),
+  remote: t('Remote'),
+  localServerMode: t('Local server mode'),
+  remoteServerMode: t('Remote server mode'),
+  remoteServerInfo: t('To reach Floppy away from your home network, configure a secure externally reachable address with a Cloudflare Tunnel, VPN, or another method, then enter that address here.'),
+  discoverServers: t('Find Floppy servers on this network'),
+  discoveringServers: t('Searching for Floppy servers…'),
+  discoverySearching: t('Searching your local network for Floppy servers…'),
+  discoveryUnavailable: t('Server discovery is unavailable in Expo Go.'),
+  discoveryPermissionDenied: t('Allow local network access in your device settings to find Floppy servers.'),
+  discoveryEmpty: t('Couldn’t find an advertised Floppy server on this network. Enable the server’s discovery advertiser, or enter its address manually.'),
+  discoveredServers: t('Floppy servers found'),
+  clearServerAddress: t('Clear server address'),
 };
 
 // The same mark the web login button renders (account/login.html).
@@ -144,17 +145,17 @@ export function SocialProviders({
     <View style={styles.providerList}>
       {providers.map(provider => <Button
         key={provider.id}
-        label={busyProvider === provider.id ? `Connecting to ${provider.label}…` : `Continue with ${provider.label}`}
+        label={busyProvider === provider.id ? tf('Connecting to %(name)s…', { name: provider.label }) : tf('Continue with %(name)s', { name: provider.label })}
         tone="surface"
         width="full"
         busy={busyProvider === provider.id}
         disabled={Boolean(busyProvider)}
-        accessibilityLabel={provider.accessibilityLabel || `Continue with ${provider.label}`}
+        accessibilityLabel={provider.accessibilityLabel || tf('Continue with %(name)s', { name: provider.label })}
         onPress={() => onProvider?.(provider)}
         palette={buttons}
       />)}
     </View>
-    <Text style={[styles.help, { color: colors.textMuted }]}>Provider sign-in opens the secure browser session. Floppy never receives the provider password.</Text>
+    <Text style={[styles.help, { color: colors.textMuted }]}>{t('Provider sign-in opens the secure browser session. Floppy never receives the provider password.')}</Text>
   </View>;
 }
 
@@ -265,7 +266,7 @@ export function AuthEntrance({
       <View style={styles.serverLabelRow}>
         <View style={styles.serverLabelGroup}>
           <Text style={[styles.serverLabel, { color: colors.textMuted }]}>{copy.serverAddress}</Text>
-          {serverMode === 'remote' ? <Pressable accessibilityRole="button" accessibilityLabel="Remote server information"
+          {serverMode === 'remote' ? <Pressable accessibilityRole="button" accessibilityLabel={t('Remote server information')}
             accessibilityState={{ expanded: serverHelpVisible }} onPress={onToggleServerHelp}
             style={({ pressed, focused }) => [styles.serverInfoButton, pressed && { backgroundColor: colors.surfaceMuted },
               focused && colors.focusStyle]}>
@@ -275,7 +276,7 @@ export function AuthEntrance({
         <View style={styles.serverModeRow}>
           <Chip label={serverMode === 'local' ? copy.local : copy.remote} palette={colors}
             accessibilityLabel={serverMode === 'local' ? copy.localServerMode : copy.remoteServerMode}
-            accessibilityHint="Switch server address mode" pressed={serverMode === 'local'}
+            accessibilityHint={t('Switch server address mode')} pressed={serverMode === 'local'}
             onPress={() => onServerModeChange?.(serverMode === 'local' ? 'remote' : 'local')} />
         </View>
       </View>
@@ -338,10 +339,10 @@ export function AuthEntrance({
 
     {!socialOnly && mode === 'login' ? <View style={styles.fields}>
       <TextField size="lg" id="auth-login" name="login" label={copy.login} value={values.login}
-        placeholder="Enter your username" autoComplete="username" required disabled={busy}
+        placeholder={t('Enter your username')} autoComplete="username" required disabled={busy}
         error={errors.login} palette={colors} onChangeText={value => update('login', value)} />
       <TextField size="lg" id="auth-password" name="password" label={copy.password} type="password"
-        value={values.password} placeholder="Enter your password" autoComplete="current-password"
+        value={values.password} placeholder={t('Enter your password')} autoComplete="current-password"
         required disabled={busy} error={errors.password} palette={colors}
         onChangeText={value => update('password', value)}
         onSubmitEditing={() => { if (!busy) submit(); }} />
@@ -363,14 +364,14 @@ export function AuthEntrance({
 
     {!socialOnly && mode === 'signup' ? <View style={styles.fields}>
       <TextField size="lg" id="auth-username" name="username" label={copy.username} value={values.username}
-        placeholder="Choose a username" autoComplete="username" required disabled={busy}
+        placeholder={t('Choose a username')} autoComplete="username" required disabled={busy}
         error={errors.username} palette={colors} onChangeText={value => update('username', value)} />
       <TextField size="lg" id="auth-password1" name="password1" label={copy.password} type="password"
-        value={values.password1} placeholder="Choose a password" autoComplete="new-password"
+        value={values.password1} placeholder={t('Choose a password')} autoComplete="new-password"
         required disabled={busy} error={errors.password1} palette={colors}
         onChangeText={value => update('password1', value)} />
       <TextField size="lg" id="auth-password2" name="password2" label={copy.confirmPassword} type="password"
-        value={values.password2} placeholder="Confirm your password" autoComplete="new-password"
+        value={values.password2} placeholder={t('Confirm your password')} autoComplete="new-password"
         required disabled={busy} error={errors.password2} palette={colors}
         onChangeText={value => update('password2', value)} />
       <View style={styles.actions}>
@@ -387,14 +388,14 @@ export function AuthEntrance({
 
     {!socialOnly && mode === 'recovery' ? <View style={styles.fields}>
       <TextField size="lg" id="recover-username" name="username" label={copy.username} value={values.username}
-        placeholder="Your username" autoComplete="username" required disabled={busy}
+        placeholder={t('Your username')} autoComplete="username" required disabled={busy}
         error={errors.username} palette={colors} onChangeText={value => update('username', value)} />
       {useRecoveryCode
         ? <TextField size="lg" id="recover-recovery-code" name="recoveryCode" label={copy.recoveryCode}
-          value={values.recoveryCode} placeholder="Enter a recovery code" required disabled={busy}
+          value={values.recoveryCode} placeholder={t('Enter a recovery code')} required disabled={busy}
           error={errors.recoveryCode} palette={colors} onChangeText={value => update('recoveryCode', value)} />
         : <TextField size="lg" id="recover-authenticator-code" name="authenticatorCode" label={copy.authenticatorCode}
-          value={values.authenticatorCode} placeholder="6-digit code" maxLength={6}
+          value={values.authenticatorCode} placeholder={t('6-digit code')} maxLength={6}
           required disabled={busy} error={errors.authenticatorCode} palette={colors}
           onChangeText={value => update('authenticatorCode', value)} />}
       <View style={styles.methodRow}>
@@ -402,11 +403,11 @@ export function AuthEntrance({
           palette={colors} onPress={() => setUseRecoveryCode(current => !current)} />
       </View>
       <TextField size="lg" id="recover-new-password1" name="newPassword1" label={copy.newPassword} type="password"
-        value={values.newPassword1} placeholder="Choose a new password" autoComplete="new-password"
+        value={values.newPassword1} placeholder={t('Choose a new password')} autoComplete="new-password"
         required disabled={busy} error={errors.newPassword1} palette={colors}
         onChangeText={value => update('newPassword1', value)} />
       <TextField size="lg" id="recover-new-password2" name="newPassword2" label={copy.confirmNewPassword} type="password"
-        value={values.newPassword2} placeholder="Confirm the new password" autoComplete="new-password"
+        value={values.newPassword2} placeholder={t('Confirm the new password')} autoComplete="new-password"
         required disabled={busy} error={errors.newPassword2} palette={colors}
         onChangeText={value => update('newPassword2', value)} />
       {useRecoveryCode ? <Text style={[styles.help, { color: colors.textMuted }]}>{copy.recoveryHelp}</Text> : null}

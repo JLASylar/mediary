@@ -11,6 +11,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { translateLabels } from './labelText';
 
 const defaultPalette = {
   background: '#18181b',
@@ -76,7 +77,7 @@ const defaultLabels = {
 };
 
 function mergeLabels(labels) {
-  return { ...defaultLabels, ...(labels || {}) };
+  return { ...translateLabels(defaultLabels), ...(labels || {}) };
 }
 
 function typeSummary(filters, options, copy = defaultLabels) {

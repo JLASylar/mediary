@@ -9,6 +9,7 @@ from django.apps import apps
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.utils.translation import gettext
 from django.views.decorators.http import require_GET, require_POST
 
 from app import discover
@@ -93,7 +94,7 @@ def _discover_media_options(user):
     if not enabled_media_types:
         enabled_media_types = sorted(DISCOVER_ALLOWED_MEDIA_TYPES)
     return [
-        {"value": "all", "label": "All Media"},
+        {"value": "all", "label": gettext("All Media")},
         *[
             {
                 "value": media_type,
@@ -101,7 +102,7 @@ def _discover_media_options(user):
             }
             for media_type in enabled_media_types
         ],
-        {"value": DISCOVER_HIDDEN_SECTION, "label": "Hidden"},
+        {"value": DISCOVER_HIDDEN_SECTION, "label": gettext("Hidden")},
     ]
 
 
@@ -630,7 +631,7 @@ def discover_action(request):
             {
                 "discoverActionComplete": {
                     "action": "undo",
-                    "message": "Discover action undone.",
+                    "message": gettext("Discover action undone."),
                 },
             },
         )

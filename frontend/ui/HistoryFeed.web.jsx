@@ -7,6 +7,7 @@ import {
   HistoryEditDialog,
   HistoryDeleteDialog,
 } from './HistoryFeed.jsx';
+import { translateLabels } from './labelText';
 
 // The browser History feed renders the card grid the release page shipped. The
 // month navigation, filtered pagination and filter sheet stay server-owned page
@@ -29,7 +30,7 @@ const FALLBACK_LABELS = {
 };
 
 function copyLabels(labels) {
-  return { ...FALLBACK_LABELS, ...(labels || {}) };
+  return { ...translateLabels(FALLBACK_LABELS), ...(labels || {}) };
 }
 
 function fallbackCard(entry) {

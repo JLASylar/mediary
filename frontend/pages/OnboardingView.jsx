@@ -2,8 +2,9 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { OnboardingWizard } from '../onboarding/OnboardingWizard';
 
+import { t } from '../ui/i18n';
 export const onboardingLabels = {
-  loading: 'Loading setup…',
+  loading: t('Loading setup…'),
 };
 
 // Resumable onboarding page. The wizard owns step order, progress and actions;

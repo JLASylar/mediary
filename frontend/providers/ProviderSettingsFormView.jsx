@@ -6,6 +6,7 @@ import { SelectField } from '../ui/SelectField';
 import { TextField } from '../ui/TextField';
 import { SettingsCard } from '../settings/SettingsCard';
 
+import { t } from '../ui/i18n';
 const defaultPalette = {
   background: '#18181b',
   surface: '#27272a',
@@ -31,8 +32,8 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  submit: 'Save Changes',
-  blocked: 'This import mode is not supported by this provider.',
+  submit: t('Save Changes'),
+  blocked: t('This import mode is not supported by this provider.'),
 };
 
 const BLOCKED_MODES = ['update_collection', 'watchlist'];

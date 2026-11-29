@@ -12,8 +12,9 @@ import {
 } from '../settings/DataSettings';
 import { SettingsPage } from './SettingsView';
 
+import { t } from '../ui/i18n';
 export const settingsDataCopy = {
-  title: 'Data Management',
+  title: t('Data Management'),
   copy: '',
 };
 
@@ -46,10 +47,10 @@ export function SettingsDataView({
     <RestoreBackupCard {...restore} palette={palette} buttonPalette={buttonPalette} />
     {importSettings ? <ImportSettingsCard {...importSettings} palette={palette} /> : null}
     {onOpenRss ? <Pressable accessibilityRole="link" onPress={onOpenRss}>
-      <Text style={{ color: palette.link, fontSize: 16, lineHeight: 24, textDecorationLine: 'underline' }}>RSS feeds</Text>
+      <Text style={{ color: palette.link, fontSize: 16, lineHeight: 24, textDecorationLine: 'underline' }}>{t('RSS feeds')}</Text>
     </Pressable> : <RssFeedCard {...rss} palette={palette} buttonPalette={buttonPalette} />}
     {onDownloadTemplate ? <Pressable accessibilityRole="link" onPress={onDownloadTemplate}>
-      <Text style={{ color: palette.link, fontSize: 16, lineHeight: 24, textDecorationLine: 'underline' }}>Download an import template</Text>
+      <Text style={{ color: palette.link, fontSize: 16, lineHeight: 24, textDecorationLine: 'underline' }}>{t('Download an import template')}</Text>
     </Pressable> : null}
     {maintenance ? <LibraryMaintenanceCard {...maintenance} palette={palette} buttonPalette={buttonPalette} /> : null}
     </>}

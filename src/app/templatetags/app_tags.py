@@ -2811,12 +2811,17 @@ def mediary_people_map_react(context, media_type, source, media_id):
     return mediary_people_map_props(media_type, source, media_id)
 
 
-@register.simple_tag
-def mediary_home_react(home_props):
+@register.simple_tag(takes_context=True)
+def mediary_home_react(context, home_props):
     """Return the Home props extended with the Mediary island's labels and links."""
     from app.mediary_home_model import mediary_home_props
 
-    return mediary_home_props(home_props)
+    props = mediary_home_props(home_props)
+    request = context.get("request")
+    # Namespaces the browser-side snapshot of Home, so two accounts on one
+    # browser never see each other's last stage.
+    props["mediary"]["cacheKey"] = str(getattr(getattr(request, "user", None), "pk", "") or "")
+    return props
 
 
 @register.simple_tag

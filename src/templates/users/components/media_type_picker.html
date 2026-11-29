@@ -35,7 +35,7 @@ and `user` in context; renders into a form that also submits
       <div class="flex items-center text-[var(--color-text-muted)]">
         <button type="button"
                 class="sidebar-drag-handle cursor-grab touch-none mr-2 text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]"
-                aria-label="Reorder {{ media_type|media_type_readable_plural }}">
+                aria-label="{% blocktranslate trimmed with name=media_type|media_type_readable_plural %}Reorder {{ name }}{% endblocktranslate %}">
           {% include "app/icons/drag-handle.svg" with classes="w-4 h-4" %}
         </button>
         {% icon media_type is_active=False %}

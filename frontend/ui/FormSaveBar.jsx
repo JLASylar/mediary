@@ -2,6 +2,8 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
 
+import { t } from './i18n';
+import { translateLabels } from './labelText';
 const defaultButtonPalette = {
   primary: { background: '#4f46e5', pressed: '#4338ca', hovered: '#4338ca', text: '#ffffff', border: 'transparent' },
   surface: { background: '#3f3f46', pressed: '#52525b', hovered: '#52525b', text: '#fafafa', border: '#3f3f46' },
@@ -20,15 +22,15 @@ const defaultPalette = {
 };
 
 const defaultLabels = {
-  savedTitle: 'All changes saved',
-  savedCopy: 'Your preferences are up to date.',
-  dirtyTitle: 'Unsaved changes',
-  dirtyCopy: 'Save your preferences to keep your changes.',
-  savingTitle: 'Saving changes',
-  savingCopy: 'Applying your preferences…',
-  errorTitle: 'Could not save changes',
-  save: 'Save Preferences',
-  saving: 'Saving…',
+  savedTitle: t('All changes saved'),
+  savedCopy: t('Your preferences are up to date.'),
+  dirtyTitle: t('Unsaved changes'),
+  dirtyCopy: t('Save your preferences to keep your changes.'),
+  savingTitle: t('Saving changes'),
+  savingCopy: t('Applying your preferences…'),
+  errorTitle: t('Could not save changes'),
+  save: t('Save Preferences'),
+  saving: t('Saving…'),
 };
 
 /** Dirty/saving/error save bar with a polite status announcement. */
@@ -44,10 +46,10 @@ export function FormSaveBar({
   palette = {},
   buttonPalette = {},
 }) {
-  const copy = { ...defaultLabels, ...labels };
+  const copy = { ...translateLabels(defaultLabels), ...labels };
   const colors = { ...defaultPalette, ...palette };
-  const title = error ? copy.errorTitle : appearance ? 'Appearance' : saving ? copy.savingTitle : dirty ? copy.dirtyTitle : copy.savedTitle;
-  const description = error || (appearance ? 'Changes apply after saving.' : saving ? copy.savingCopy : dirty ? copy.dirtyCopy : copy.savedCopy);
+  const title = error ? copy.errorTitle : appearance ? t('Appearance') : saving ? copy.savingTitle : dirty ? copy.dirtyTitle : copy.savedTitle;
+  const description = error || (appearance ? t('Changes apply after saving.') : saving ? copy.savingCopy : dirty ? copy.dirtyCopy : copy.savedCopy);
   const dot = error ? colors.danger : dirty ? colors.warning : colors.success;
   return <View style={[styles.bar, { borderColor: colors.surfaceBorder || colors.border, backgroundColor: colors.surface }, appearance && { paddingHorizontal: 16, paddingVertical: 12.8, gap: 16, borderRadius: 8 }]}>
     <View style={styles.statusRow}>

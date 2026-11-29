@@ -17,6 +17,8 @@ import {
   DetailSection,
   DetailSynopsis,
 } from '../ui/DetailComposition';
+import { t, tf } from '../ui/i18n';
+import { translateLabels } from '../ui/labelText';
 
 // One detail content composition for web and Expo. The release detail page is
 // server-owned: the browser mounts this view in `header` and `synopsis` parts
@@ -66,13 +68,13 @@ function DetailLinks({ groups = [], palette, onOpen }) {
   const rows = groups.flatMap(group => group.entries || []);
   if (!rows.length) return null;
   return <View style={styles.contentSection}>
-    <Text accessibilityRole="header" style={[styles.contentTitle, { color: palette.text }]}>Links</Text>
+    <Text accessibilityRole="header" style={[styles.contentTitle, { color: palette.text }]}>{t('Links')}</Text>
     <View style={styles.linkGrid}>
       {rows.map((entry, index) => <Pressable key={`${entry.url}-${index}`} accessibilityRole="link"
         accessibilityLabel={entry.label} onPress={() => onOpen?.(entry.url)}
         style={[styles.linkChip, { borderColor: palette.border, backgroundColor: palette.surface }]}>
         {entry.logo_src ? <Image source={{ uri: entry.logo_src }} resizeMode="contain" style={styles.linkLogo}
-          accessibilityLabel={`${entry.label} logo`} /> : null}
+          accessibilityLabel={tf('%(title)s logo', { title: entry.label })} /> : null}
         <Text style={{ color: palette.text }}>{entry.label}</Text>
       </Pressable>)}
     </View>
@@ -84,7 +86,7 @@ function orderedSections(model) {
   const merged = detailSectionPlan.map(plan => {
     const section = supplied.get(plan.id);
     supplied.delete(plan.id);
-    return section ? { ...plan, ...section } : null;
+    return section ? { ...plan, title: t(plan.title), ...section } : null;
   }).filter(Boolean);
   return [...merged, ...supplied.values()];
 }
@@ -127,7 +129,7 @@ export function DetailView({
   shelfCardWidth,
   railComponent: RailComponent = Rail,
 }) {
-  const copy = { ...detailLabels, ...(labels || {}) };
+  const copy = { ...translateLabels(detailLabels), ...(labels || {}) };
   const { width } = useWindowDimensions();
 
   if (part === 'header') {
@@ -158,13 +160,13 @@ export function DetailView({
     ...sectionSlots,
     ...childSlots,
     ...(childContent && !childSlots?.[childSection] ? { [childSection]: childContent } : {}),
-    cast: model.people?.cast?.length ? <PeopleSection title="Cast" people={model.people.cast} palette={palette} onOpen={onOpenPerson} cardWidth={shelfCardWidth} RailComponent={RailComponent} /> : null,
-    crew: model.people?.crew?.length ? <PeopleSection title="Crew" people={model.people.crew} palette={palette} onOpen={onOpenPerson} cardWidth={shelfCardWidth} RailComponent={RailComponent} /> : null,
+    cast: model.people?.cast?.length ? <PeopleSection title={t('Cast')} people={model.people.cast} palette={palette} onOpen={onOpenPerson} cardWidth={shelfCardWidth} RailComponent={RailComponent} /> : null,
+    crew: model.people?.crew?.length ? <PeopleSection title={t('Crew')} people={model.people.crew} palette={palette} onOpen={onOpenPerson} cardWidth={shelfCardWidth} RailComponent={RailComponent} /> : null,
     related: related.length || model.steamDlcs?.length ? <DetailRelated
       model={{ sections: related, steamDlcs: model.steamDlcs || [] }} labels={model.relatedLabels || labels}
       palette={palette.mediaCard || palette} onOpen={onOpenItem} onOpenLink={onOpenExternal}
       onOpenExternal={onOpenExternal} onRate={onRate} /> : null,
-    recommendations: recommendations?.items?.length ? <RailComponent title={recommendations.label || 'Recommendations'}
+    recommendations: recommendations?.items?.length ? <RailComponent title={recommendations.label || t('Recommendations')}
       items={recommendations.items} itemWidth={shelfCardWidth || 144} itemGap={16} windowCards palette={palette}
       renderItem={item => <MediaCard model={{ ...(item.model || item), altTitle: null }} width={shelfCardWidth || 144} palette={palette.mediaCard || palette}
         onOpen={() => onOpenItem?.(item.model || item)} onOpenLink={onOpenExternal}
@@ -195,9 +197,9 @@ export function DetailView({
           ? renderSynopsis({ model, labels, palette })
           : <DetailSynopsis model={model} labels={labels} palette={palette} />}
         {!ratingInScoreRow && model.viewerRating?.editable ? <View style={[styles.contentSection, styles.viewerRating, { backgroundColor: palette.surface, borderColor: palette.border }]}>
-          <Text accessibilityRole="header" style={[styles.contentTitle, { color: palette.text }]}>Your rating</Text>
+          <Text accessibilityRole="header" style={[styles.contentTitle, { color: palette.text }]}>{t('Your rating')}</Text>
           <RatingStars scaleMax={model.viewerRating.scaleMax || 10} value={model.viewerRating.value}
-            label="Your rating" palette={{ lit: '#facc15', unlit: palette.surfaceStrong, muted: palette.textMuted, focusStyle: {} }}
+            label={t('Your rating')} palette={{ lit: '#facc15', unlit: palette.surfaceStrong, muted: palette.textMuted, focusStyle: {} }}
             renderStar={lit => <Text style={{ color: lit ? '#facc15' : palette.surfaceStrong, fontSize: 22 }}>★</Text>}
             onSelect={onRateMain} />
         </View> : null}

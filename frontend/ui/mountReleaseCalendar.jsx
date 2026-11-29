@@ -3,6 +3,7 @@ import { mountRoot } from '../settings/root';
 import { CalendarView } from '../pages/CalendarView';
 import { ReleaseCalendar } from './ReleaseCalendar';
 import { rootStyle } from './rootStyle.web';
+import { t } from './i18n';
 
 function post(url, csrf, fields) {
   return fetch(url, {
@@ -126,7 +127,7 @@ function Adapter({ props }) {
     } catch (error) {
       if (!controller.signal.aborted) {
         if (!push) window.history.replaceState(null, '', displayedUrl.current);
-        setMonthError('Calendar could not be loaded. Please try again.');
+        setMonthError(t('Calendar could not be loaded. Please try again.'));
       }
     } finally {
       if (request.current === controller) setMonthLoading(false);

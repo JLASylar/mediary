@@ -9,7 +9,7 @@ import { Spinner } from '../ui/Spinner';
 import { TextField } from '../ui/TextField';
 import { ToggleChip } from '../ui/ToggleChip';
 import { SettingsCard } from './SettingsCard';
-import { t } from '../ui/i18n';
+import { t, tf } from '../ui/i18n';
 
 const defaultPalette = {
   background: '#18181b',
@@ -43,42 +43,42 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  title: 'Notifications',
-  description: 'Configure how Floppy notifies you about your media.',
-  apprise: 'Apprise URLs',
-  appriseHelp: 'Enter one URL per line. Discord, Notifiarr, Telegram, Slack, email, Pushover, ntfy and many more are supported.',
+  title: t('Notifications'),
+  description: t('Configure how Floppy notifies you about your media.'),
+  apprise: t('Apprise URLs'),
+  appriseHelp: t('Enter one URL per line. Discord, Notifiarr, Telegram, Slack, email, Pushover, ntfy and many more are supported.'),
   apprisePlaceholder: 'discord://webhook_id/webhook_token',
-  storedUrls: 'saved URLs',
-  playbackWebhook: 'Playback webhook',
-  playbackWebhookUrl: 'Webhook URL',
-  playbackWebhookSecret: 'Shared secret',
-  playbackWebhookHelp: 'POSTs live playback state whenever it changes. Leave the URL blank to turn the webhook off.',
-  secretHelp: 'When set, each request carries an HMAC signature so the receiver can verify it. Leave blank to keep the current secret.',
-  settings: 'Notification settings',
-  dailyDigest: 'Enable Daily Digest',
-  dailyDigestHelp: 'One notification each day with media scheduled to release that day.',
-  releaseNotifications: 'Recently released media',
-  releaseNotificationsHelp: 'Get notified when new episodes, chapters or other media are released.',
-  premiereNotifications: 'Enable Premiere Digest',
-  premiereNotificationsHelp: 'A weekly digest of new show and season premieres.',
-  test: 'Test notifications',
-  testing: 'Sending test…',
-  save: 'Save settings',
-  savedTitle: 'Notification settings saved',
-  dirtyTitle: 'Unsaved notification changes',
-  dirtyCopy: 'Save to apply your notification choices.',
-  savingCopy: 'Applying your notification choices…',
-  errorTitle: 'Could not save notifications',
-  excludedTitle: 'Excluded media items',
-  excludedDescription: 'Exclude specific media items from notifications.',
-  searchPlaceholder: 'Search for media to exclude…',
-  search: 'Search',
-  searching: 'Searching…',
-  noResults: 'No matching items found.',
-  noExcluded: 'No media items excluded yet.',
-  exclude: 'Exclude',
-  remove: 'Remove',
-  emptySearch: 'Type at least two characters to search.',
+  storedUrls: t('saved URLs'),
+  playbackWebhook: t('Playback webhook'),
+  playbackWebhookUrl: t('Webhook URL'),
+  playbackWebhookSecret: t('Shared secret'),
+  playbackWebhookHelp: t('POSTs live playback state whenever it changes. Leave the URL blank to turn the webhook off.'),
+  secretHelp: t('When set, each request carries an HMAC signature so the receiver can verify it. Leave blank to keep the current secret.'),
+  settings: t('Notification settings'),
+  dailyDigest: t('Enable Daily Digest'),
+  dailyDigestHelp: t('One notification each day with media scheduled to release that day.'),
+  releaseNotifications: t('Recently released media'),
+  releaseNotificationsHelp: t('Get notified when new episodes, chapters or other media are released.'),
+  premiereNotifications: t('Enable Premiere Digest'),
+  premiereNotificationsHelp: t('A weekly digest of new show and season premieres.'),
+  test: t('Test notifications'),
+  testing: t('Sending test…'),
+  save: t('Save settings'),
+  savedTitle: t('Notification settings saved'),
+  dirtyTitle: t('Unsaved notification changes'),
+  dirtyCopy: t('Save to apply your notification choices.'),
+  savingCopy: t('Applying your notification choices…'),
+  errorTitle: t('Could not save notifications'),
+  excludedTitle: t('Excluded media items'),
+  excludedDescription: t('Exclude specific media items from notifications.'),
+  searchPlaceholder: t('Search for media to exclude…'),
+  search: t('Search'),
+  searching: t('Searching…'),
+  noResults: t('No matching items found.'),
+  noExcluded: t('No media items excluded yet.'),
+  exclude: t('Exclude'),
+  remove: t('Remove'),
+  emptySearch: t('Type at least two characters to search.'),
 };
 
 function MultiLineField({ id, label, labelHidden, help, value, placeholder, disabled, palette, onChangeText }) {
@@ -142,7 +142,7 @@ export function NotificationPreferencesCard({
   }
 
   const savedDescription = stored.notificationUrls
-    ? `Leave blank to keep the ${stored.notificationUrlCount || 1} ${labels.storedUrls}.`
+    ? tf('Leave blank to keep the %(count)s %(label)s.', { count: stored.notificationUrlCount || 1, label: labels.storedUrls })
     : labels.appriseHelp;
 
   return <SettingsCard title={labels.title} icon={icon} palette={colors}>
@@ -158,12 +158,12 @@ export function NotificationPreferencesCard({
       {showInfo ? <View style={{ padding: 12, borderRadius: 6, backgroundColor: colors.surfaceStrong, gap: 8 }}>
         <Text style={{ color: colors.textSecondary, fontSize: 14, lineHeight: 20 }}>
           <Text accessibilityRole="link" onPress={() => onOpenLink?.('https://github.com/caronc/apprise')} style={{ color: colors.link }}>Apprise</Text>
-          {' is a notification service that supports '}
+          {t(' is a notification service that supports ')}
           <Text accessibilityRole="link" onPress={() => onOpenLink?.('https://github.com/caronc/apprise/wiki')} style={{ color: colors.link }}>many platforms</Text>
           {' including:'}
         </Text>
-        {['Discord', 'Notifiarr', 'Telegram', 'Slack', 'Email', 'Pushover', 'ntfy', 'And many more...'].map(platform => <Text key={platform} style={{ color: colors.textMuted, fontSize: 14, lineHeight: 20 }}>{`• ${platform}`}</Text>)}
-        <Text style={{ color: colors.textSecondary, fontSize: 14, lineHeight: 20 }}>Enter one URL per line. Examples: discord://webhook_id/webhook_token or notifiarr://api_key/#channel_id</Text>
+        {['Discord', 'Notifiarr', 'Telegram', 'Slack', t('Email'), 'Pushover', 'ntfy', t('And many more...')].map(platform => <Text key={platform} style={{ color: colors.textMuted, fontSize: 14, lineHeight: 20 }}>{`• ${platform}`}</Text>)}
+        <Text style={{ color: colors.textSecondary, fontSize: 14, lineHeight: 20 }}>{t('Enter one URL per line. Examples: discord://webhook_id/webhook_token or notifiarr://api_key/#channel_id')}</Text>
       </View> : null}
     </View> : null}
     <MultiLineField id="notification-urls" label={labels.apprise} labelHidden={colors.pageCards} help={savedDescription}
@@ -177,12 +177,12 @@ export function NotificationPreferencesCard({
       </> : null}
       <TextField label={labels.playbackWebhookUrl} name="playback_webhook_url" type="url"
         labelHidden={colors.pageCards} help={colors.pageCards ? labels.playbackWebhookHelp : undefined} helpAfter={colors.pageCards}
-        value={values.playbackWebhookUrl} placeholder={stored.playbackWebhookUrl ? 'Leave blank to keep the saved URL' : 'https://example.com/playback'}
+        value={values.playbackWebhookUrl} placeholder={stored.playbackWebhookUrl ? t('Leave blank to keep the saved URL') : 'https://example.com/playback'}
         disabled={busy} palette={colors} onChangeText={value => update({ playbackWebhookUrl: value })} />
       <TextField label={labels.playbackWebhookSecret} name="playback_webhook_secret" type="password"
         labelHidden={colors.pageCards} helpAfter={colors.pageCards}
         value={values.playbackWebhookSecret} maskedPreview={stored.playbackWebhookSecret ? '••••••••' : undefined}
-        placeholder={stored.playbackWebhookSecret || colors.pageCards ? 'Leave blank to keep the current secret' : 'Optional shared secret'}
+        placeholder={stored.playbackWebhookSecret || colors.pageCards ? t('Leave blank to keep the current secret') : t('Optional shared secret')}
         help={labels.secretHelp} disabled={busy} palette={colors}
         onChangeText={value => update({ playbackWebhookSecret: value })} />
     </View>
@@ -191,15 +191,15 @@ export function NotificationPreferencesCard({
       {!colors.pageCards ? <Text style={[styles.sectionTitle, { color: colors.text }]}>{labels.settings}</Text> : null}
       <ToggleChip label={labels.dailyDigest} help={labels.dailyDigestHelp} value={Boolean(values.dailyDigestEnabled)}
         icon={model.icons?.dailyDigest}
-        offLabel="Off" onLabel="On" palette={colors} disabled={busy}
+        offLabel={t('Off')} onLabel={t('On')} palette={colors} disabled={busy}
         onChange={value => update({ dailyDigestEnabled: value })} />
       <ToggleChip label={labels.releaseNotifications} help={labels.releaseNotificationsHelp}
         icon={model.icons?.releaseNotifications}
-        value={Boolean(values.releaseNotificationsEnabled)} offLabel="Off" onLabel="On"
+        value={Boolean(values.releaseNotificationsEnabled)} offLabel={t('Off')} onLabel={t('On')}
         palette={colors} disabled={busy} onChange={value => update({ releaseNotificationsEnabled: value })} />
       <ToggleChip label={labels.premiereNotifications} help={labels.premiereNotificationsHelp}
         icon={model.icons?.premiereNotifications}
-        value={Boolean(values.premiereNotificationsEnabled)} offLabel="Off" onLabel="On"
+        value={Boolean(values.premiereNotificationsEnabled)} offLabel={t('Off')} onLabel={t('On')}
         palette={colors} disabled={busy} onChange={value => update({ premiereNotificationsEnabled: value })} />
     </View>
     {success ? <Text accessibilityLiveRegion="polite" style={[styles.status, { color: colors.success }]}>{success}</Text> : null}
@@ -217,7 +217,7 @@ export function NotificationPreferencesCard({
         savingCopy: labels.savingCopy,
         errorTitle: labels.errorTitle,
         save: labels.save,
-        saving: 'Saving…',
+        saving: t('Saving…'),
       }}
       palette={colors} buttonPalette={buttons} /> : null}
   </SettingsCard>;
@@ -260,7 +260,7 @@ export function ExcludedMediaCard({
             disabled={Boolean(busyId)} onPress={() => onExclude?.(item)} palette={buttons} />
         </View>) : <Text style={[styles.copy, { color: colors.textMuted }]}>{query ? labels.noResults : labels.emptySearch}</Text>}
     </View> : null}
-    <Text style={[styles.sectionTitle, { color: colors.text }]}>{colors.pageCards ? 'Currently Excluded:' : 'Currently excluded'}</Text>
+    <Text style={[styles.sectionTitle, { color: colors.text }]}>{colors.pageCards ? t('Currently Excluded:') : t('Currently excluded')}</Text>
     {excluded.length ? excluded.map(item => <View key={item.id} style={[styles.itemRow, { borderColor: colors.border }, colors.pageCards && { backgroundColor: colors.surfaceStrong, borderBottomWidth: 0, borderRadius: 6, padding: 8, gap: 8 }]}>
       {colors.pageCards ? <ArtworkImage src={item.image} title={item.title} style={{ width: 32, height: 40, borderRadius: 4 }} /> : null}
       <View style={[styles.itemBody, colors.pageCards && { flex: 1 }]}>

@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
 import { Dialog } from './controls/Dialog';
 import { FormError, FormStatus, FormTextField } from './MediaCardFormControls';
+import { translateLabels } from './labelText';
 
 const DEFAULT_LABELS = {
   trigger: 'Manage episodes',
@@ -133,7 +134,7 @@ export function PodcastEpisodeManager({
   onSave,
   onDelete,
 }) {
-  const labels = { ...DEFAULT_LABELS, ...(suppliedLabels || {}) };
+  const labels = { ...translateLabels(DEFAULT_LABELS), ...(suppliedLabels || {}) };
   const palette = { ...DEFAULT_PALETTE, ...(suppliedPalette || {}) };
   const [view, setView] = useState('list');
   const [editing, setEditing] = useState(null);

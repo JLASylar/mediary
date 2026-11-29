@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button } from './Button';
 import { FormError, FormField, FormSelect, FormTextField } from './MediaCardFormControls';
+import { translateLabels } from './labelText';
 
 const DEFAULT_PALETTE = {
   text: '#fafafa',
@@ -66,7 +67,7 @@ function mergePalette(palette) {
 }
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
 }
 
 function fieldKey(field) {

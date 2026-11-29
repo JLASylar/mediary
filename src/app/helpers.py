@@ -13,6 +13,7 @@ from django.utils.dateparse import parse_date, parse_datetime
 from django.utils.encoding import iri_to_uri
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.timezone import is_naive, make_aware
+from django.utils.translation import gettext
 
 from app.models import (
     TV,
@@ -266,10 +267,10 @@ def form_error_messages(form, request):
     """Display form errors as messages."""
     for field, errors in form.errors.items():
         for error in errors:
-            messages.error(
-                request,
-                f"{field.replace('_', ' ').title()}: {error}",
-            )
+            # The field name is shown as a label ("End Date: …"); look it up in
+            # the catalog so the toast is not half English.
+            label = gettext(field.replace("_", " ").title())
+            messages.error(request, f"{label}: {error}")
 
 
 def format_search_response(page, per_page, total_results, results):

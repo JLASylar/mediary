@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-na
 import { HomeShelves } from './HomeShelves';
 import { Spinner } from './Spinner';
 import { mergeSearchRowPage, useStreamedRows } from './searchRows';
+import { translateLabels } from './labelText';
+import { t } from './i18n';
 
 const defaultPalette = {
   text: '#fafafa',
@@ -59,7 +61,7 @@ function RowGrid({ row, renderCard, itemWidth, onLoadMore, palette, labels }) {
     {canLoadMore ? <Pressable accessibilityRole="button" onPress={loadMore} disabled={loading}
       style={[styles.retry, styles.loadMore, { backgroundColor: palette.surfaceStrong || palette.surface }]}>
       {loading ? <Spinner size={16} color={palette.accent} />
-        : <Text style={[styles.retryText, { color: palette.text }]}>{labels.loadMore || 'Load more'}</Text>}
+        : <Text style={[styles.retryText, { color: palette.text }]}>{labels.loadMore || t('Load more')}</Text>}
     </Pressable> : null}
   </View>;
 }
@@ -106,7 +108,7 @@ export function SearchResults({
   testID,
 }) {
   const palette = { ...defaultPalette, ...paletteOverrides };
-  const copy = { ...defaultLabels, ...labels };
+  const copy = { ...translateLabels(defaultLabels), ...labels };
   const { width } = useWindowDimensions();
   // The same heading size as a Home row's title.
   const compact = width < 640;

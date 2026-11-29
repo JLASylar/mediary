@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from './i18n';
 
 const SAFE_PROTOCOLS = ['http:', 'https:', 'mailto:'];
 
@@ -68,7 +69,7 @@ export function renderMarkdownHtml(input) {
 export function MarkdownPreview({ markdown, labels = {}, palette: _palette }) {
   const source = String(markdown ?? '');
   if (!source.trim()) {
-    return <div className="text-sm text-gray-400">{labels.emptyPreview || 'Nothing to preview yet.'}</div>;
+    return <div className="text-sm text-gray-400">{labels.emptyPreview || t('Nothing to preview yet.')}</div>;
   }
   return <div
     className="text-sm text-[var(--color-text-secondary)]"

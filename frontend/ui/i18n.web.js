@@ -18,3 +18,10 @@ export function tn(singular, plural, count, values = {}) {
     : (count === 1 ? singular : plural);
   return message.replace(/%\((\w+)\)s/g, (match, key) => (key in values ? String(values[key]) : match));
 }
+
+/** Translate with a message context (Django's pgettext): the same English
+ * text can read differently per context, e.g. a status for a game or a book.
+ */
+export function tp(context, message) {
+  return typeof globalThis.pgettext === 'function' ? globalThis.pgettext(context, message) : message;
+}

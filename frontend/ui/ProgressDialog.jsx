@@ -3,6 +3,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { progressFallbackPalette } from './ProgressBar';
 import { ProgressBreakdown } from './ProgressBreakdown';
+import { translateLabels } from './labelText';
 
 const defaultLabels = {
   cancelRewatch: 'Cancel rewatch',
@@ -30,7 +31,7 @@ export function ProgressDialog({
   onOpenEpisode,
 }) {
   const colors = { ...progressFallbackPalette, ...palette };
-  const text = { ...defaultLabels, ...labels };
+  const text = { ...translateLabels(defaultLabels), ...labels };
   const canCancel = Boolean(model?.runKey && onCancelRewatch);
   return <Modal visible={visible} transparent animationType="fade" onRequestClose={() => onClose?.()}>
     <View style={styles.root}>

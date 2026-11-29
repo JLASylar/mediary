@@ -4,6 +4,7 @@ import { Button } from './Button';
 import { Icon } from './Icon';
 import { SettingsCard } from '../settings/SettingsCard';
 
+import { t } from './i18n';
 const defaultPalette = {
   text: '#fafafa',
   textSecondary: '#d4d4d8',
@@ -31,29 +32,29 @@ const defaultButtonPalette = {
 };
 
 const defaultCopy = {
-  title: 'Static cache',
-  badge: 'Web only',
-  description: 'Service workers and the static cache belong to the browser app. They keep static assets available when the network is slow; tracking data still needs your Floppy server.',
-  unavailable: 'The service worker status could not be read in this browser.',
-  unsupportedBrowser: 'This browser does not support service workers.',
-  unsupportedNative: 'Not available in the native app. Native builds update through the app distribution channel.',
-  refreshLabel: 'Check status',
+  title: t('Static cache'),
+  badge: t('Web only'),
+  description: t('Service workers and the static cache belong to the browser app. They keep static assets available when the network is slow; tracking data still needs your Floppy server.'),
+  unavailable: t('The service worker status could not be read in this browser.'),
+  unsupportedBrowser: t('This browser does not support service workers.'),
+  unsupportedNative: t('Not available in the native app. Native builds update through the app distribution channel.'),
+  refreshLabel: t('Check status'),
   labels: {
-    registration: 'Service worker',
-    active: 'Active worker',
-    controlled: 'Page controlled',
-    scope: 'Scope',
-    caches: 'Static caches',
+    registration: t('Service worker'),
+    active: t('Active worker'),
+    controlled: t('Page controlled'),
+    scope: t('Scope'),
+    caches: t('Static caches'),
   },
   values: {
-    registered: 'Registered',
-    notRegistered: 'Not registered',
-    active: 'Running',
-    inactive: 'Not running',
-    controlled: 'Yes',
-    uncontrolled: 'No',
-    unsupported: 'Unsupported',
-    none: 'None',
+    registered: t('Registered'),
+    notRegistered: t('Not registered'),
+    active: t('Running'),
+    inactive: t('Not running'),
+    controlled: t('Yes'),
+    uncontrolled: t('No'),
+    unsupported: t('Unsupported'),
+    none: t('None'),
   },
 };
 

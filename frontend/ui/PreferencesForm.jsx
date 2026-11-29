@@ -7,6 +7,7 @@ import { FormSaveBar } from './FormSaveBar';
 import { SelectField } from './SelectField';
 import { ToggleChip } from './ToggleChip';
 
+import { t } from './i18n';
 const defaultPalette = {
   background: '#18181b',
   surface: '#27272a',
@@ -32,25 +33,25 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  save: 'Save Preferences',
-  saving: 'Saving…',
-  savedTitle: 'All changes saved',
-  savedCopy: 'Your preferences are up to date.',
-  dirtyTitle: 'Unsaved changes',
-  dirtyCopy: 'Save your preferences to keep your changes.',
-  savingTitle: 'Saving changes',
-  savingCopy: 'Applying your preferences…',
-  errorTitle: 'Could not save changes',
-  saveError: 'Check the highlighted fields and try again.',
-  validationError: 'Some preferences still need attention.',
-  addRule: 'Add auto-pause rule',
-  addAnotherRule: 'Enabled. Click to add additional rule.',
-  removeRule: 'Remove',
-  noRules: 'No auto-pause rules yet. Add one to get started.',
+  save: t('Save Preferences'),
+  saving: t('Saving…'),
+  savedTitle: t('All changes saved'),
+  savedCopy: t('Your preferences are up to date.'),
+  dirtyTitle: t('Unsaved changes'),
+  dirtyCopy: t('Save your preferences to keep your changes.'),
+  savingTitle: t('Saving changes'),
+  savingCopy: t('Applying your preferences…'),
+  errorTitle: t('Could not save changes'),
+  saveError: t('Check the highlighted fields and try again.'),
+  validationError: t('Some preferences still need attention.'),
+  addRule: t('Add auto-pause rule'),
+  addAnotherRule: t('Enabled. Click to add additional rule.'),
+  removeRule: t('Remove'),
+  noRules: t('No auto-pause rules yet. Add one to get started.'),
   weeks: 'weeks',
-  allLibraries: 'All Libraries',
-  library: 'Library',
-  closeOptions: 'Close options',
+  allLibraries: t('All Libraries'),
+  library: t('Library'),
+  closeOptions: t('Close options'),
 };
 
 function sameValues(left, right) {
@@ -195,7 +196,7 @@ export function PreferencesForm({
     if (field.type === 'toggle') {
       if (colors.preferenceCards) return <SelectField key={field.name}
         label={field.label} help={field.help} value={String(Boolean(values[field.name]))}
-        options={[{ value: 'false', label: field.offLabel || 'Disabled' }, { value: 'true', label: field.onLabel || 'Enabled' }]}
+        options={[{ value: 'false', label: field.offLabel || t('Disabled') }, { value: 'true', label: field.onLabel || t('Enabled') }]}
         disabled={fieldDisabled} palette={colors} iconChevron
         onChange={event => onChange?.(field.name, event.target.value === 'true')} />;
       return <ToggleChip

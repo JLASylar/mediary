@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { mountRoot } from '../settings/root';
 import { ProviderFileImportView } from './ProviderFileImportView';
+import { t } from '../ui/i18n';
 import { confirmAction, pickBrowserFiles, readThemePalette, submitNativeForm } from './transport.web';
 
 function parentPreferences(host, model) {
@@ -34,8 +35,8 @@ function FileImportHost({ host, model }) {
     pickFiles={pickBrowserFiles}
     onOpenUrl={url => { if (url) window.open(url, '_blank', 'noopener'); }}
     onConfirm={confirmAction}
-    onPickError={error => window.alert(error?.message || 'Could not read the selected file.')}
-    onSubmitError={error => window.alert(error?.message || 'Could not start the import.')}
+    onPickError={error => window.alert(error?.message || t('Could not read the selected file.'))}
+    onSubmitError={error => window.alert(error?.message || t('Could not start the import.'))}
   />;
 }
 

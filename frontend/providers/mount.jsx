@@ -12,6 +12,7 @@ import {
   submitNativeForm,
 } from './transport.web';
 
+import { t as translateMessage } from '../ui/i18n';
 const palette = {
   background: 'var(--color-surface)',
   surface: 'var(--color-surface)',
@@ -90,7 +91,7 @@ function importValues(preferences = {}) {
 export function mountProvider(host, model) {
   const draft = draftFromFallback(host, model);
   const colors = providerPalette();
-  const t = text => model.labels?.[text] ?? text;
+  const t = text => model.labels?.[text] ?? translateMessage(text);
   const onOpenUrl = url => { if (url) window.location.assign(url); };
   const onNavigate = url => { if (url) window.location.assign(url); };
   const credentials = model.credentials;

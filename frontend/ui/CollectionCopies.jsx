@@ -13,6 +13,7 @@ import { SelectField } from './SelectField';
 import { systemSeparatorColor } from './separatorColor';
 import { FormError, FormHeader, FormSelect } from './MediaCardFormControls';
 import { t } from './i18n';
+import { translateLabels } from './labelText';
 
 const DEFAULT_PALETTE = {
   text: '#fafafa',
@@ -75,7 +76,7 @@ function mergePalette(palette) {
 }
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
 }
 
 function qualityLine(copy) {

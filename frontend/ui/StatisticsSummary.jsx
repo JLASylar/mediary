@@ -16,7 +16,8 @@ import { MediaCard } from './MediaCard';
 import { highlightCardModel } from './cardModels';
 import { DateTimePicker } from './DateTimePicker';
 import { SortMenu } from './StatisticsSections';
-import { tf } from './i18n';
+import { t, tf, tn } from './i18n';
+import { localizeWeekdayLong } from './statisticsLocale';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -43,56 +44,58 @@ const DEFAULT_PALETTE = {
   streak: '#fb7185',
 };
 
-const DEFAULT_LABELS = {
-  range: 'Range',
-  mediaType: 'Media type',
-  compareTo: 'Compare to:',
-  refresh: 'Refresh statistics',
-  refreshing: 'Refreshing statistics',
-  close: 'Close',
-  apply: 'Apply range',
-  customRange: 'Custom range',
-  startDate: 'Start date',
-  endDate: 'End date',
-  predefinedRanges: 'Predefined ranges',
-  allMedia: 'All media',
-  spent: "You've spent",
-  hours: 'hours',
-  with: 'with',
-  titles: 'titles',
-  daysOf: "That's",
-  days: 'days of',
-  keepExploring: '. Keep exploring.',
-  completed: 'Completed Items',
-  averageRating: 'Average Rating',
-  mostActiveDay: 'Most Active Day',
-  currentStreak: 'Current Streak',
-  activity: 'Activity',
-  ofActivity: '% of activity',
-  day: 'day',
-  daysLabel: 'days',
-  longest: 'Longest: ',
-  showStreakDates: 'Show information',
-  showComparisonTotals: 'Show comparison totals',
-  vs: 'vs',
-  loading: 'Loading statistics...',
-  loadingCopy: 'Calculated on the server from your tracked history.',
-  loadError: 'Statistics could not be loaded.',
-  loadErrorCopy: 'Check the server connection and try again.',
-  retry: 'Try again',
-  empty: 'Nothing tracked in this range',
-  emptyCopy: 'Choose a wider range or add something to your library.',
-  updated: 'Updated',
-  firstPlay: 'First Play',
-  lastPlay: 'Last Play',
-  today: 'Today',
-  notAvailable: '--',
-  selectedTypes: 'types selected',
-  rangeSelected: 'range selected',
-};
+const NOT_AVAILABLE = '--';
+
+// Default copy, translated when a component renders (the message catalog is
+// loaded by then). Adapters may still override any key through `labels`.
+// Sentences with numbers in them are whole messages with %(name)s
+// placeholders, so each language can order the words its own way.
+function defaultLabels() {
+  return {
+    range: t('Range'),
+    mediaType: t('Media type'),
+    compareTo: t('Compare to:'),
+    refresh: t('Refresh statistics'),
+    refreshing: t('Refreshing statistics'),
+    close: t('Close'),
+    apply: t('Apply range'),
+    customRange: t('Custom range'),
+    startDate: t('Start date'),
+    endDate: t('End date'),
+    predefinedRanges: t('Predefined ranges'),
+    allMedia: t('All media'),
+    titles: t('titles'),
+    completed: t('Completed Items'),
+    averageRating: t('Average Rating'),
+    mostActiveDay: t('Most Active Day'),
+    currentStreak: t('Current Streak'),
+    activity: t('Activity'),
+    showStreakDates: t('Show information'),
+    showComparisonTotals: t('Show comparison totals'),
+    loading: t('Loading statistics...'),
+    loadingCopy: t('Calculated on the server from your tracked history.'),
+    loadError: t('Statistics could not be loaded.'),
+    loadErrorCopy: t('Check the server connection and try again.'),
+    retry: t('Try again'),
+    empty: t('Nothing tracked in this range'),
+    emptyCopy: t('Choose a wider range or add something to your library.'),
+    updated: t('Updated'),
+    firstPlay: t('First Play'),
+    lastPlay: t('Last Play'),
+    today: t('Today'),
+    notAvailable: NOT_AVAILABLE,
+    heroHours: t("You've spent %(hours)s hours"),
+    heroCount: t('with %(count)s %(type)s.'),
+    heroDays: t("That's %(days)s days of %(flavor)s. Keep exploring."),
+    ofActivity: t('%(percent)s of activity'),
+    longest: t('Longest: %(streak)s'),
+    vs: t('vs %(period)s'),
+    selectedTypes: t('%(count)s types selected'),
+  };
+}
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...defaultLabels(), ...(labels || {}) };
 }
 
 function mergePalette(palette) {
@@ -107,8 +110,27 @@ function formatNumber(value) {
   return numberValue(value).toLocaleString();
 }
 
-function plural(count, one, many) {
-  return count === 1 ? one : many;
+function fill(template, values) {
+  return String(template).replace(/%\((\w+)\)s/g, (match, key) => (
+    key in values ? String(values[key]) : match
+  ));
+}
+
+// Split a message on its %(name)s placeholders and put a node in each slot,
+// so a translated sentence can still colour its numbers.
+function fillNodes(template, nodes) {
+  return String(template).split(/(%\(\w+\)s)/).map((part, index) => {
+    const match = /^%\((\w+)\)s$/.exec(part);
+    if (!match) return part;
+    const node = nodes[match[1]];
+    return node === undefined
+      ? part
+      : <React.Fragment key={index}>{node}</React.Fragment>;
+  });
+}
+
+function dayCount(count) {
+  return tn('%(count)s day', '%(count)s days', count, { count });
 }
 
 function todayLabel(iso) {
@@ -301,22 +323,29 @@ export function StatisticsHero({ model, labels, palette }) {
       lineHeight: titleSize * 1.1,
       color: colors.text,
     }]}>
-      {copy.spent} <Text style={{ color: colors.link }}>{formatNumber(totalHours)}</Text> {copy.hours}
+      {fillNodes(copy.heroHours, {
+        hours: <Text style={{ color: colors.link }}>{formatNumber(totalHours)}</Text>,
+      })}
     </Text>
     <Text testID="stats-hero-count" numberOfLines={1} style={[styles.heroLine, {
       fontSize: titleSize,
       lineHeight: titleSize * 1.1,
       color: colors.text,
     }]}>
-      {copy.with} <Text style={{ color: colors.link }}>{formatNumber(total)}</Text> {typeLabel}.
+      {fillNodes(copy.heroCount, {
+        count: <Text style={{ color: colors.link }}>{formatNumber(total)}</Text>,
+        type: typeLabel,
+      })}
     </Text>
     <View style={styles.heroCaptionRow}>
       <View style={[styles.heroSpark, { backgroundColor: colors.surface }]}>
         <Text style={[styles.heroSparkText, { color: colors.link }]}>{'\u2726'}</Text>
       </View>
       <Text style={[styles.heroCaption, { color: colors.textMuted }]}>
-        {copy.daysOf} <Text style={{ color: colors.textSecondary }}>{formatNumber(totalDays)}</Text> {copy.days}{' '}
-        {summary.typeFlavor || copy.titles}{copy.keepExploring}
+        {fillNodes(copy.heroDays, {
+          days: <Text style={{ color: colors.textSecondary }}>{formatNumber(totalDays)}</Text>,
+          flavor: summary.typeFlavor || copy.titles,
+        })}
       </Text>
     </View>
   </View>;
@@ -324,7 +353,7 @@ export function StatisticsHero({ model, labels, palette }) {
 
 function HighlightCard({ item, palette, onSelectHighlight, style }) {
   const pressable = Boolean(item.href && onSelectHighlight);
-  const card = <MediaCard variant="grid" model={highlightCardModel(item, DEFAULT_LABELS.notAvailable)} width="100%"
+  const card = <MediaCard variant="grid" model={highlightCardModel(item, NOT_AVAILABLE)} width="100%"
     palette={{ ...palette, card: palette.surface }}
     onOpen={pressable ? () => onSelectHighlight?.(item) : undefined} />;
   return <View style={style ? { flex: 1 } : undefined}>{card}</View>;
@@ -411,21 +440,24 @@ export function StatisticsSummaryCards({ model, labels, palette }) {
   const completedSuffix = hasTotal ? formatNumber(summary.total) : '';
   const ratingValue = summary.hasScore ? String(summary.averageScore) : copy.notAvailable;
   const ratingSuffix = summary.hasScore ? String(scaleMax) : '';
-  const mostActiveValue = summary.mostActiveDayLabel || summary.mostActiveDay || copy.notAvailable;
+  const mostActiveValue = localizeWeekdayLong(summary.mostActiveDayLabel || summary.mostActiveDay || '')
+    || copy.notAvailable;
   const mostActiveCaption = summary.mostActiveDay
-    ? `${numberValue(summary.mostActiveDayPercentage)}${copy.ofActivity}`
+    ? fill(copy.ofActivity, { percent: `${numberValue(summary.mostActiveDayPercentage)}%` })
     : '';
   const currentStreak = numberValue(summary.currentStreak);
   const longestStreak = numberValue(summary.longestStreak);
   const streakValue = hasTotal
-    ? `${currentStreak} ${plural(currentStreak, copy.day, copy.daysLabel)}`
+    ? dayCount(currentStreak)
     : copy.notAvailable;
   const streakCaption = hasTotal
-    ? `${copy.longest}${longestStreak} ${plural(longestStreak, copy.day, copy.daysLabel)}`
+    ? fill(copy.longest, { streak: dayCount(longestStreak) })
     : '';
   const comparison = summary.comparison || {};
   const activityValue = comparison.label || copy.notAvailable;
-  const activityCaption = comparison.periodLabel ? `${copy.vs} ${comparison.periodLabel}` : '';
+  const activityCaption = comparison.periodLabel
+    ? fill(copy.vs, { period: comparison.periodLabel })
+    : '';
   const comparisonColor = comparison.state === 'up' ? colors.success
     : comparison.state === 'down' ? colors.danger
       : colors.textMuted;
@@ -537,7 +569,7 @@ export function StatisticsToolbar({
     ? copy.allMedia
     : selectedCount === 1
       ? (mediaOptions.find(option => option.value === selectedTypes[0])?.label || selectedTypes[0])
-      : `${selectedCount} ${copy.selectedTypes}`;
+      : fill(copy.selectedTypes, { count: selectedCount });
   const rangeLabel = model.range?.label || copy.range;
   const refreshing = Boolean(model.refreshing || model.loading);
   const close = () => {

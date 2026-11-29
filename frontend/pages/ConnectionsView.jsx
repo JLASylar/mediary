@@ -6,40 +6,41 @@ import { Button } from '../ui/Button';
 import { SelectField } from '../ui/SelectField';
 import { TextField } from '../ui/TextField';
 
+import { t, tf, tn } from '../ui/i18n';
 export const connectionsCopy = {
-  title: 'Connections',
-  copy: 'Linked services, watched-state sync and applications waiting for approval.',
-  accountsTitle: 'Connected services',
-  noAccounts: 'No services are connected yet. Open Providers to connect one.',
-  syncTitle: 'Watched-state sync',
-  syncCopy: 'Keep completion state in step with your media servers. History imports are configured separately, per connection.',
-  noSync: 'No connections yet. Connect a media server above and it will appear here.',
-  direction: 'Direction',
-  pause: 'Pause',
-  resume: 'Resume',
-  paused: 'Paused',
-  lastChecked: 'Last checked',
-  notChecked: 'Not checked yet',
-  active: 'Active',
-  save: 'Save',
-  saved: 'Saved.',
-  pending: 'Pending',
-  failed: 'Failed',
-  unavailable: 'Unavailable until its adapter is verified',
-  conflictsTitle: 'Needs your decision',
-  conflictsCopy: 'Both sides changed while they were out of contact. Sync is paused for these items only. Everything else keeps flowing.',
-  watched: 'Watched',
-  unwatched: 'Unwatched',
-  deviceTitle: 'Approve a device',
-  deviceCopy: 'Enter the code shown on the device or application you want to allow.',
-  deviceCode: 'Device code',
-  deviceLookup: 'Look up code',
-  approve: 'Approve',
-  deny: 'Deny',
-  deviceAllowed: 'Application authorised.',
-  deviceDenied: 'Application denied.',
-  loading: 'Loading connections…',
-  retry: 'Retry',
+  title: t('Connections'),
+  copy: t('Linked services, watched-state sync and applications waiting for approval.'),
+  accountsTitle: t('Connected services'),
+  noAccounts: t('No services are connected yet. Open Providers to connect one.'),
+  syncTitle: t('Watched-state sync'),
+  syncCopy: t('Keep completion state in step with your media servers. History imports are configured separately, per connection.'),
+  noSync: t('No connections yet. Connect a media server above and it will appear here.'),
+  direction: t('Direction'),
+  pause: t('Pause'),
+  resume: t('Resume'),
+  paused: t('Paused'),
+  lastChecked: t('Last checked'),
+  notChecked: t('Not checked yet'),
+  active: t('Active'),
+  save: t('Save'),
+  saved: t('Saved.'),
+  pending: t('Pending'),
+  failed: t('Failed'),
+  unavailable: t('Unavailable until its adapter is verified'),
+  conflictsTitle: t('Needs your decision'),
+  conflictsCopy: t('Both sides changed while they were out of contact. Sync is paused for these items only. Everything else keeps flowing.'),
+  watched: t('Watched'),
+  unwatched: t('Unwatched'),
+  deviceTitle: t('Approve a device'),
+  deviceCopy: t('Enter the code shown on the device or application you want to allow.'),
+  deviceCode: t('Device code'),
+  deviceLookup: t('Look up code'),
+  approve: t('Approve'),
+  deny: t('Deny'),
+  deviceAllowed: t('Application authorised.'),
+  deviceDenied: t('Application denied.'),
+  loading: t('Loading connections…'),
+  retry: t('Retry'),
 };
 
 function Notice({ error, children, palette }) {
@@ -60,12 +61,12 @@ function DeviceApproval({ device, copy, palette, buttonPalette }) {
       const result = await action();
       setState({ busy: '', error: '', done: result?.done || '' });
     } catch (reason) {
-      setState({ busy: '', error: reason?.message || 'The request failed. Try again.', done: '' });
+      setState({ busy: '', error: reason?.message || t('The request failed. Try again.'), done: '' });
     }
   }
 
   if (device.sessionRequired) return <SettingsCard title={copy.deviceTitle} palette={{ ...palette, background: palette.surface ?? palette.background }}>
-    <Text style={[styles.copy, { color: palette.textMuted }]}>Sign in with your username and password to manage this.</Text>
+    <Text style={[styles.copy, { color: palette.textMuted }]}>{t('Sign in with your username and password to manage this.')}</Text>
   </SettingsCard>;
 
   return <SettingsCard title={copy.deviceTitle} palette={{ ...palette, background: palette.surface ?? palette.background }}>
@@ -104,16 +105,16 @@ function SyncRow({ row, copy, palette, buttonPalette, onDirection, onPause }) {
     setError('');
     setSaved(false);
     setBusy(true);
-    try { await action(); setSaved(true); } catch (reason) { setError(reason?.message || 'The request failed. Try again.'); }
+    try { await action(); setSaved(true); } catch (reason) { setError(reason?.message || t('The request failed. Try again.')); }
     finally { setBusy(false); }
   }
   const card = { ...palette, background: palette.surface ?? palette.background };
   return <SettingsCard title={row.label} badge={row.kill_switch ? copy.paused : row.is_operational ? copy.active : row.status} palette={card}>
     <Text style={[styles.copy, { color: palette.textMuted }]}>
       {row.last_reconciled_label ? `${copy.lastChecked} ${row.last_reconciled_label}` : copy.notChecked}
-      {row.pending_deliveries ? ` · ${row.pending_deliveries} pending` : ''}
-      {row.failed_deliveries ? ` · ${row.failed_deliveries} failed` : ''}
-      {row.open_conflicts ? ` · ${row.open_conflicts} to decide` : ''}
+      {row.pending_deliveries ? ` · ${tf('%(count)s pending', { count: row.pending_deliveries })}` : ''}
+      {row.failed_deliveries ? ` · ${tf('%(count)s failed', { count: row.failed_deliveries })}` : ''}
+      {row.open_conflicts ? ` · ${tf('%(count)s to decide', { count: row.open_conflicts })}` : ''}
     </Text>
     {row.last_error_message ? <Text style={[styles.copy, { color: palette.danger }]}>{row.last_error_message}</Text> : null}
     <SelectField id={`direction-${row.id}`} name="direction" label={copy.direction} palette={palette}
@@ -128,8 +129,8 @@ function SyncRow({ row, copy, palette, buttonPalette, onDirection, onPause }) {
       {row.capabilities.map(capability => <Text key={capability.code} style={[styles.copy, {
         color: capability.unavailable ? palette.warning : capability.approved ? palette.success : palette.textMuted,
       }]}>
-        {capability.unavailable ? 'Unavailable' : capability.approved ? 'On' : capability.supported ? 'Off' : 'Not supported'}
-        {` · ${capability.label}${capability.unavailable ? ' (not verified for this provider yet)' : ''}`}
+        {capability.unavailable ? t('Unavailable') : capability.approved ? t('On') : capability.supported ? t('Off') : t('Not supported')}
+        {` · ${capability.label}${capability.unavailable ? ` ${t('(not verified for this provider yet)')}` : ''}`}
       </Text>)}
     </View>
     <Notice error palette={palette}>{error}</Notice>
@@ -175,19 +176,19 @@ export function ConnectionsView({
   const { accounts = [], sync = [], conflicts = [] } = data || {};
   return <View style={styles.page} testID="connections-view">
     {head}
-    {conflicts.length ? <SettingsCard title={`${conflicts.length} ${conflicts.length === 1 ? 'item needs' : 'items need'} your decision`} palette={card}>
+    {conflicts.length ? <SettingsCard title={tn('%(count)s item needs your decision', '%(count)s items need your decision', conflicts.length, { count: conflicts.length })} palette={card}>
       <Text style={[styles.copy, { color: palette.textMuted }]}>{copy.conflictsCopy}</Text>
       {conflicts.map(conflict => <View key={conflict.id} style={styles.stack}>
         <Text style={[styles.title, { color: palette.text }]} numberOfLines={2}>{conflict.title}</Text>
         <Text style={[styles.copy, { color: palette.textSecondary }]}>
-          {conflict.client_label || conflict.client_kind} says {conflict.remote?.watched ? 'watched' : 'unwatched'}; Floppy says {conflict.local?.watched ? 'watched' : 'unwatched'}.
+          {tf(conflict.remote?.watched ? '%(name)s says watched' : '%(name)s says unwatched', { name: conflict.client_label || conflict.client_kind })}; {conflict.local?.watched ? t('Floppy says watched') : t('Floppy says unwatched')}.
         </Text>
         <View style={styles.row}>
           {[true, false].map(watched => <Button key={String(watched)} tone="surface" label={watched ? copy.watched : copy.unwatched}
             palette={buttonPalette}
             onPress={async () => {
               setConflictError('');
-              try { await onResolve(conflict, watched); } catch (reason) { setConflictError(reason?.message || 'The request failed. Try again.'); }
+              try { await onResolve(conflict, watched); } catch (reason) { setConflictError(reason?.message || t('The request failed. Try again.')); }
             }} />)}
         </View>
       </View>)}

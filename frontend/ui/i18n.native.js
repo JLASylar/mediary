@@ -15,3 +15,8 @@ export function tn(singular, plural, count, values = {}) {
   return (count === 1 ? singular : plural)
     .replace(/%\((\w+)\)s/g, (match, key) => (key in values ? String(values[key]) : match));
 }
+
+/** Same API as the web adapter's contextual translate; English stays as it is. */
+export function tp(context, message) {
+  return message;
+}

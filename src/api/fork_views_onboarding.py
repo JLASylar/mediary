@@ -7,6 +7,7 @@ from http import HTTPStatus as HTTP  # noqa: N814
 
 from django.templatetags.static import static
 from django.urls import reverse
+from django.utils.translation import gettext
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import views as drf_views
@@ -104,7 +105,7 @@ def _state(user, index=0):
         "heroUrl": static("img/floppy-hero.png"),
     }
     if user.is_demo:
-        return {**base, "step": "done", "message": DEMO_MESSAGE}
+        return {**base, "step": "done", "message": gettext(DEMO_MESSAGE)}
     if user.onboarding_status == "completed":
         step = "done"
     else:
@@ -127,11 +128,11 @@ def _state(user, index=0):
                 {
                     "slug": item["slug"],
                     "label": item["spec"].label,
-                    "badge": item["badge"],
-                    "why": item["why"],
+                    "badge": gettext(item["badge"]),
+                    "why": gettext(item["why"]),
                     "docsUrl": item["spec"].docs_url,
                     "fields": [
-                        {"name": f.name, "label": f.label, "secret": bool(f.secret)}
+                        {"name": f.name, "label": gettext(f.label), "secret": bool(f.secret)}
                         for f in item["fields"]
                     ],
                 }
@@ -251,12 +252,12 @@ class UserOnboardingView(drf_views.APIView):
         """
         user = request.user
         if user.is_demo:
-            return _bad(DEMO_MESSAGE)
+            return _bad(gettext(DEMO_MESSAGE))
         data = dict(request.data) if isinstance(request.data, dict) else {}
         action = str(data.get("action") or "")
         handler = _ACTIONS.get(action)
         if handler is None:
-            return _bad("Unknown setup action.")
+            return _bad(gettext("Unknown setup action."))
         try:
             data["nextIndex"] = int(data.get("nextIndex") or 0)
         except (TypeError, ValueError):
@@ -271,7 +272,7 @@ class UserOnboardingView(drf_views.APIView):
 def _act_media_types(request, user, data):
     selected = [m for m in (data.get("mediaTypes") or []) if m in wizard.ONBOARDING_MEDIA_TYPES]
     if not selected:
-        return _bad("Choose at least one media type to continue.")
+        return _bad(gettext("Choose at least one media type to continue."))
     order = [m for m in (data.get("order") or selected) if isinstance(m, str)]
     fields = apply_media_type_preferences(user, selected, order, media_types=wizard.ONBOARDING_MEDIA_TYPES)
     _advance(user, "metadata", fields)
@@ -284,7 +285,7 @@ def _act_finish(request, user, data):
 
 def _act_metadata(request, user, data):
     if hasattr(request.auth, "has_scope") and not has_full_account_access(request.auth):
-        return Response({"detail": TOKEN_KEYS_MESSAGE}, status=HTTP.FORBIDDEN)
+        return Response({"detail": gettext(TOKEN_KEYS_MESSAGE)}, status=HTTP.FORBIDDEN)
     submitted = data.get("values") if isinstance(data.get("values"), dict) else {}
     errors = {}
     for suggestion in wizard._metadata_suggestions(user):
@@ -296,7 +297,7 @@ def _act_metadata(request, user, data):
         if not any(values.values()):
             continue
         missing = any(f.required and not values[f.name] for f in suggestion["fields"])
-        error = "fill in every field" if missing else (spec.validator(values) if spec.validator else None)
+        error = gettext("fill in every field") if missing else (spec.validator(values) if spec.validator else None)
         if error:
             errors[spec.slug] = f"{spec.label}: {error}"
             continue
@@ -345,12 +346,12 @@ def _act_connect_service(request, user, data):
     from api.fork_views_providers import ProviderFileImportView, _call, _view_for
 
     if hasattr(request.auth, "has_scope") and not has_full_account_access(request.auth):
-        return Response({"detail": TOKEN_KEYS_MESSAGE}, status=HTTP.FORBIDDEN)
+        return Response({"detail": gettext(TOKEN_KEYS_MESSAGE)}, status=HTTP.FORBIDDEN)
     source = get_source(str(data.get("slug") or ""))
     if user.onboarding_step != "service_setup" or source not in wizard._remaining_sources(user):
-        return _bad("Choose a service from the current setup queue.")
+        return _bad(gettext("Choose a service from the current setup queue."))
     if not source.inline_supported:
-        return _bad("Connect this service from its provider page.")
+        return _bad(gettext("Connect this service from its provider page."))
     if source.upload_field_name or (source.slug == "trakt" and data.get("profile") == "csv"):
         # File bounds, type checks, staging and queue failure handling stay owned
         # by the existing provider upload API. Only record successful queueing.
@@ -358,12 +359,12 @@ def _act_connect_service(request, user, data):
         response = ProviderFileImportView().post(request, source.slug)
     else:
         if source.is_oauth and source.slug != "trakt":
-            return _bad("Finish connecting through the provider sign-in flow.")
+            return _bad(gettext("Finish connecting through the provider sign-in flow."))
         if source.slug == "trakt" and data.get("profile") != "public":
-            return _bad("Finish connecting through the provider sign-in flow.")
+            return _bad(gettext("Finish connecting through the provider sign-in flow."))
         view = _view_for("import_trakt_public" if source.slug == "trakt" else source.connect_url_name)
         if view is None:
-            return _bad("This service cannot be connected inline.")
+            return _bad(gettext("This service cannot be connected inline."))
         values = data.get("values") if isinstance(data.get("values"), dict) else {}
         names = {name for name, _label, _kind in source.connect_fields}
         if source.slug == "trakt":

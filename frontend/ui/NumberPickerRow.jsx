@@ -5,6 +5,7 @@ import { Icon } from './Icon';
 import { actionIcons } from './actionIcons';
 import { systemFillColor } from './separatorColor';
 import { clampValue, formatScore, isFilled } from './ratingScaleModel';
+import { t } from './i18n';
 
 // A number row in the Tracking date picker's style: at rest one pill shows the value; pressing it opens a
 // panel beneath the row. The panel is a native wheel where a platform supplies one (`renderWheel`, iOS) and
@@ -49,7 +50,7 @@ export function NumberStepper({ value, min, max, step, label, onChange, palette 
 
 export function NumberPickerRow({
   label, icon, value, min, max, step = 1, open = false, onOpenChange, onChange, onClear,
-  placeholder = 'Not set', error, palette, renderWheel, startAt, inline = false, decimal = false, display,
+  placeholder = t('Not set'), error, palette, renderWheel, startAt, inline = false, decimal = false, display,
 }) {
   const filled = isFilled(value);
   const shown = display ?? (filled ? formatScore(value) : '');

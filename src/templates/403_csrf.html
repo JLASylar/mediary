@@ -5,7 +5,7 @@
 {% load app_tags %}
 
 {% block title %}
-  {% blocktranslate with value1=error_page_title|default:"Forbidden" %}{{ value1 }} - Floppy{% endblocktranslate %}
+  {% translate error_page_title|default:"Forbidden" %} - {{ SITE_NAME }}
 {% endblock title %}
 
 {% block extra_head %}

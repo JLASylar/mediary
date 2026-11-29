@@ -198,15 +198,15 @@
           <p x-show="platform === 'desktop'"
              style="display: none;"
              class="text-[var(--color-text-muted)] text-sm leading-relaxed">
-            Installing on a phone instead? The
+            {% blocktranslate trimmed %}Installing on a phone instead? The{% endblocktranslate %}
             <a href="https://github.com/dannyvfilms/Floppy/wiki/2.-User-Guide#installing-floppy-on-your-phone"
                target="_blank"
                rel="noopener noreferrer"
                class="text-[var(--color-link)] hover:text-[var(--color-link-hover)] underline">
-              installation guide
-              <span class="sr-only">(opens in a new tab)</span>
+              {% translate "installation guide" %}
+              <span class="sr-only">{% translate "(opens in a new tab)" %}</span>
             </a>
-            has the iOS and Android steps.
+            {% translate "has the iOS and Android steps." %}
           </p>
 
           <p class="text-[var(--color-text-muted)] text-sm leading-relaxed">

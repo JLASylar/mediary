@@ -746,7 +746,7 @@ def podcast_show_save(request):
             htmx_trigger = {
                 "closeModal": {},
                 "showToast": {
-                    "message": f"Saved {show.title}.",
+                    "message": gettext("Saved %(title)s.") % {"title": show.title},
                     "type": "success",
                 },
             }

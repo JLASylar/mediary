@@ -6,6 +6,7 @@ import { DropdownMenu } from './DropdownMenu';
 import { toggleDropdownSelection } from './dropdownMetrics';
 import React, { useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { t } from './i18n';
 
 const defaultPalette = {
   surface: '#27272a',
@@ -52,7 +53,7 @@ export function SelectField({
   disabled = false,
   help,
   error,
-  placeholder = defaultLabels.placeholder,
+  placeholder = t(defaultLabels.placeholder),
   accessibilityLabel,
   palette = {},
   filter = false,
@@ -129,18 +130,18 @@ export function SelectField({
           : <Text style={[styles.chevron, { color: colors.textMuted }]}>▾</Text>)}
     </Pressable>
     {error ? <Text accessibilityRole="alert" style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
-    {popover ? <DropdownMenu open={open} anchor={anchor} palette={colors} closeLabel={defaultLabels.close}
+    {popover ? <DropdownMenu open={open} anchor={anchor} palette={colors} closeLabel={t(defaultLabels.close)}
       estimatedHeight={Math.min(420, options.length * 40 + 8)} onClose={() => setOpen(false)}>
       <ScrollView keyboardShouldPersistTaps="handled">{choices}</ScrollView>
     </DropdownMenu> : <Modal transparent visible={open} animationType="fade" onRequestClose={() => setOpen(false)}>
       <View style={styles.overlay}>
-        <Pressable accessibilityRole="button" accessibilityLabel={defaultLabels.close} onPress={() => setOpen(false)} style={styles.backdrop} />
+        <Pressable accessibilityRole="button" accessibilityLabel={t(defaultLabels.close)} onPress={() => setOpen(false)} style={styles.backdrop} />
         <View accessibilityViewIsModal style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <View style={styles.dialogHeader}>
             <Title size="compact" color={colors.text} style={styles.dialogTitle}>{label}</Title>
-            <Pressable accessibilityRole="button" accessibilityLabel={`${defaultLabels.closeAction}: ${label}`}
+            <Pressable accessibilityRole="button" accessibilityLabel={`${t(defaultLabels.closeAction)}: ${label}`}
               onPress={() => setOpen(false)} style={({ pressed }) => [styles.close, pressed && { opacity: 0.7 }]}>
-              <Text style={[styles.closeText, { color: colors.accent }]}>{defaultLabels.closeAction}</Text>
+              <Text style={[styles.closeText, { color: colors.accent }]}>{t(defaultLabels.closeAction)}</Text>
             </Pressable>
           </View>
           <ScrollView style={styles.options} keyboardShouldPersistTaps="handled">

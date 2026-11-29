@@ -4,6 +4,7 @@ import { Badge } from '../ui/Badge';
 import { ListCard } from '../ui/ListCard';
 import { TextField } from '../ui/TextField';
 import { PageHeading, PageState } from './PageChrome';
+import { t } from '../ui/i18n';
 
 // One Lists hub composition for web and native. The heading and list actions,
 // search, tag filter, list-card grid and the empty/loading/error states keep one
@@ -54,10 +55,10 @@ export function ListsPageView({
   return <View style={[styles.root, style]} testID={testID}>
     {heading || <PageHeading title={title} subtitle={subtitle} actions={actions} palette={palette} />}
     {search || (onSearchChange ? <TextField
-      label={labels.search || 'Search lists'}
+      label={labels.search || t('Search lists')}
       labelHidden
       value={searchValue}
-      placeholder={searchPlaceholder || labels.searchPlaceholder || 'Search lists...'}
+      placeholder={searchPlaceholder || labels.searchPlaceholder || t('Search lists...')}
       onChangeText={onSearchChange}
       palette={palette} /> : null)}
     {tags.length ? <View style={styles.tags}>

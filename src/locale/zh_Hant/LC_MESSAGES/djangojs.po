@@ -178,7 +178,7 @@ msgid "Suggested date"
 msgstr "建議日期"
 
 msgid "Choose the first and last item to log a bulk play range."
-msgstr "請選擇第一項和最後一項，以批次記錄播放範圍。"
+msgstr "請選擇第一項和最後一項，以批次記錄範圍。"
 
 msgid "episode"
 msgstr "集"
@@ -190,7 +190,7 @@ msgid "air date"
 msgstr "播出日期"
 
 msgid "Choose a valid ordered range to log plays."
-msgstr "請選擇有效的有序範圍來記錄播放。"
+msgstr "請選擇有效的有序範圍來記錄。"
 
 msgid "the target dates within the selected date range"
 msgstr "所選日期範圍內的目標日期"
@@ -200,11 +200,11 @@ msgstr "在日期範圍內平均分配"
 
 msgid "This will replace plays for %(count)s ordered item using %(distribution)s."
 msgid_plural "This will replace plays for %(count)s ordered items using %(distribution)s."
-msgstr[0] "將按%(distribution)s，替換 %(count)s 個有序條目的播放記錄。"
+msgstr[0] "將按%(distribution)s，替換 %(count)s 個有序條目的記錄。"
 
 msgid "This will add plays for %(count)s ordered item using %(distribution)s."
 msgid_plural "This will add plays for %(count)s ordered items using %(distribution)s."
-msgstr[0] "將按%(distribution)s，為 %(count)s 個有序條目添加播放記錄。"
+msgstr[0] "將按%(distribution)s，為 %(count)s 個有序條目添加記錄。"
 
 msgid "%(count)s selected item has no target date."
 msgid_plural "%(count)s selected items have no target date."
@@ -215,14 +215,14 @@ msgstr "儲存時將改為平均分配。"
 
 msgid "This will delete %(count)s existing play in the selected range before adding the new ordered pass."
 msgid_plural "This will delete %(count)s existing plays in the selected range before adding the new ordered pass."
-msgstr[0] "將先刪除所選範圍內已有的 %(count)s 條播放記錄，再添加新的有序記錄。"
+msgstr[0] "將先刪除所選範圍內已有的 %(count)s 條記錄，再添加新的有序記錄。"
 
 msgid "No existing plays are currently logged in the selected range."
-msgstr "所選範圍內目前沒有已記錄的播放。"
+msgstr "所選範圍內目前沒有已有的記錄。"
 
 msgid "This range already has %(count)s logged play. New plays will be appended in order."
 msgid_plural "This range already has %(count)s logged plays. New plays will be appended in order."
-msgstr[0] "此範圍已有 %(count)s 條播放記錄。新的播放將按順序追加。"
+msgstr[0] "此範圍已有 %(count)s 條記錄。新的記錄將按順序追加。"
 
 msgid "All"
 msgstr "全部"
@@ -378,7 +378,7 @@ msgid "Items"
 msgstr "條目"
 
 msgid "Plays"
-msgstr "播放次數"
+msgstr "次數"
 
 msgid "Episodes"
 msgstr "集數"
@@ -393,13 +393,13 @@ msgid "Minutes"
 msgstr "分鐘"
 
 msgid "Movie Plays"
-msgstr "電影播放次數"
+msgstr "電影觀看次數"
 
 msgid "Episode Plays"
-msgstr "單集播放次數"
+msgstr "單集觀看次數"
 
 msgid "Anime Plays"
-msgstr "動畫播放次數"
+msgstr "動畫觀看次數"
 
 msgid "Music Plays"
 msgstr "音樂播放次數"
@@ -980,7 +980,7 @@ msgid "Pin to promote out of More"
 msgstr "固定後從“更多”中移出"
 
 msgid "Play times"
-msgstr "播放時間"
+msgstr "記錄時間"
 
 msgid "Please try again."
 msgstr "請重試。"
@@ -1001,10 +1001,10 @@ msgid "Range"
 msgstr "範圍"
 
 msgid "Recently Played"
-msgstr "最近播放"
+msgstr "最近記錄"
 
 msgid "Recently Played - Not Rated"
-msgstr "最近播放 - 未評分"
+msgstr "最近記錄 - 未評分"
 
 msgid "Recommendations"
 msgstr "推薦"
@@ -1205,7 +1205,7 @@ msgid " across %(shows)s."
 msgstr "，涉及 %(shows)s。"
 
 msgid "%(episodes)s skipped (already have a play)"
-msgstr "跳過 %(episodes)s（已有播放記錄）"
+msgstr "跳過 %(episodes)s（已有觀看記錄）"
 
 msgid "%(episodes)s skipped (no air date)"
 msgstr "跳過 %(episodes)s（無播出日期）"
@@ -1250,10 +1250,10 @@ msgid "Add %(plays)s"
 msgstr "添加 %(plays)s"
 
 msgid "Add Plays to History"
-msgstr "添加播放到歷史記錄"
+msgstr "添加到歷史記錄"
 
 msgid "Add another play anyway"
-msgstr "仍然再添加一次播放"
+msgstr "仍然再記一次"
 
 msgid "Add tag"
 msgstr "添加標籤"
@@ -1265,7 +1265,7 @@ msgid "Add to List"
 msgstr "添加到清單"
 
 msgid "Adding plays"
-msgstr "正在添加播放記錄"
+msgstr "正在添加記錄"
 
 msgid "Adds viewing records for %(items)s. They show in History and count in activity, Statistics and streaks."
 msgstr "為 %(items)s添加觀看記錄。這些記錄會顯示在歷史記錄中，並計入動態、統計和連續天數。"
@@ -1337,7 +1337,7 @@ msgid "Change status: %(status)s"
 msgstr "更改狀態：%(status)s"
 
 msgid "Changes status only. Completed on a show also adds plays dated today."
-msgstr "僅更改狀態。將劇集設為已完成時，還會添加日期為今天的播放記錄。"
+msgstr "僅更改狀態。將劇集設為已完成時，還會添加日期為今天的觀看記錄。"
 
 msgid "Channel"
 msgstr "頻道"
@@ -1370,7 +1370,7 @@ msgid "Collected items"
 msgstr "已收藏條目"
 
 msgid "Completed also adds a play for every episode not yet played, dated today. To choose the dates, use Add Plays to History first."
-msgstr "設為已完成還會為每個尚未播放的集添加一條日期為今天的播放記錄。如需自選日期，請先使用“添加播放到歷史記錄”。"
+msgstr "設為已完成還會為每個尚未觀看的集添加一條日期為今天的觀看記錄。如需自選日期，請先使用“添加觀看到歷史記錄”。"
 
 msgid "Completed shows get every aired episode. Other shows get only their completed seasons."
 msgstr "已完成的劇集添加所有已播出的集；其他劇集只添加已完成的季。"
@@ -1463,7 +1463,7 @@ msgid "Download Calendar"
 msgstr "下載日曆"
 
 msgid "Each play is dated when the episode first aired. This is an estimate of when you watched, not a real watch time."
-msgstr "每條播放記錄的日期為該集首播日期。這只是對觀看時間的估計，並非真實觀看時間。"
+msgstr "每條觀看記錄的日期為該集首播日期。這只是對觀看時間的估計，並非真實觀看時間。"
 
 msgid "End Date"
 msgstr "結束日期"
@@ -1478,7 +1478,7 @@ msgid "Episodes Left"
 msgstr "剩餘集數"
 
 msgid "Episodes already played"
-msgstr "已播放過的集"
+msgstr "已看過的集"
 
 msgid "Episodes my status says I watched"
 msgstr "按我的狀態視為已看的集"
@@ -1487,7 +1487,7 @@ msgid "Every episode that has aired. Specials are left out."
 msgstr "所有已播出的集，不含特別篇。"
 
 msgid "Every play lands on one day. Many plays on one day can distort activity, streaks and Statistics."
-msgstr "所有播放記錄都在同一天。同一天的大量播放可能使動態、連續天數和統計失真。"
+msgstr "所有記錄都在同一天。同一天的大量記錄可能使動態、連續天數和統計失真。"
 
 msgid "Existing entries on another provider or format"
 msgstr "使用其他數據源或格式的已有條目"
@@ -1613,7 +1613,7 @@ msgid "Nothing to add with these choices."
 msgstr "按這些選項沒有可添加的內容。"
 
 msgid "One date for every play"
-msgstr "所有播放使用同一日期"
+msgstr "所有記錄使用同一日期"
 
 msgid "Only approve if you started this sign-in from the Floppy app yourself."
 msgstr "僅當你本人在 Floppy 應用中發起此登入時才批准。"
@@ -1631,13 +1631,13 @@ msgid "Platform"
 msgstr "平臺"
 
 msgid "Play dates"
-msgstr "播放日期"
+msgstr "記錄日期"
 
 msgid "Play trailer"
 msgstr "播放預告片"
 
 msgid "Plays are spread evenly in order across the dates. Still an estimate."
-msgstr "播放記錄按順序平均分佈在這些日期中。仍為估計值。"
+msgstr "記錄按順序平均分佈在這些日期中。仍為估計值。"
 
 msgid "Popularity"
 msgstr "熱度"
@@ -1664,7 +1664,7 @@ msgid "Ratings and detail tags"
 msgstr "評分和詳情標籤"
 
 msgid "Recent unrated plays"
-msgstr "最近未評分的播放"
+msgstr "最近未評分的記錄"
 
 msgid "Release Date"
 msgstr "發行日期"
@@ -1751,7 +1751,7 @@ msgid "Sign in with your username and password to manage this."
 msgstr "請使用用戶名稱和密碼登入後管理此項。"
 
 msgid "Skip episodes that already have a play"
-msgstr "跳過已有播放記錄的集"
+msgstr "跳過已有觀看記錄的集"
 
 msgid "Something went wrong."
 msgstr "出了點問題。"
@@ -1811,7 +1811,7 @@ msgid "This application request has already been denied."
 msgstr "此應用請求已被拒絕。"
 
 msgid "This changes status only. Nothing is added to History, Statistics or streaks. To record viewing activity, use Add Plays to History."
-msgstr "這隻會更改狀態，不會向歷史記錄、統計或連續天數添加任何內容。如需記錄觀看動態，請使用“添加播放到歷史記錄”。"
+msgstr "這隻會更改狀態，不會向歷史記錄、統計或連續天數添加任何內容。如需記錄觀看動態，請使用“添加到歷史記錄”。"
 
 msgid "This provider has no additional settings."
 msgstr "此數據源沒有其他設定。"
@@ -1870,7 +1870,7 @@ msgstr[0] "%(count)s 集"
 
 msgid "%(count)s play"
 msgid_plural "%(count)s plays"
-msgstr[0] "%(count)s 次播放"
+msgstr[0] "%(count)s 次"
 
 msgid "%(count)s selected item"
 msgid_plural "%(count)s selected items"
@@ -1951,3 +1951,5274 @@ msgstr "未安排"
 msgid "%(count)s season"
 msgid_plural "%(count)s seasons"
 msgstr[0] "%(count)s 季"
+
+msgid "Show alternative title"
+msgstr "顯示其他標題"
+
+msgid "Jump to next episode"
+msgstr "跳到下一集"
+
+msgid "No Status"
+msgstr "無狀態"
+
+msgid "Rate"
+msgstr "評分"
+
+msgid "Loading more"
+msgstr "正在載入更多"
+
+msgid "Toggle section"
+msgstr "展開/收起分區"
+
+msgid "Scroll left"
+msgstr "向左滾動"
+
+msgid "Scroll right"
+msgstr "向右滾動"
+
+msgid "Show more"
+msgstr "顯示更多"
+
+msgid "Show less"
+msgstr "收起"
+
+msgid "View Reads in History"
+msgstr "在歷史記錄中查看閱讀"
+
+msgid "View Plays in History"
+msgstr "在歷史記錄中查看"
+
+msgid "Add to lists"
+msgstr "添加到清單"
+
+msgid "Visit Website"
+msgstr "訪問網站"
+
+msgid "Born"
+msgstr "出生"
+
+msgid "Died"
+msgstr "逝世"
+
+msgid "Place of Birth"
+msgstr "出生地"
+
+msgid "Founded"
+msgstr "成立於"
+
+msgid "Developed"
+msgstr "開發作品"
+
+msgid "Published"
+msgstr "發行作品"
+
+msgid "Overview"
+msgstr "概覽"
+
+msgid "View full size"
+msgstr "查看原圖"
+
+msgid "Fit image"
+msgstr "完整顯示"
+
+msgid "Fill frame"
+msgstr "填滿畫面"
+
+msgid "Previous"
+msgstr "上一張"
+
+msgid "Next"
+msgstr "下一張"
+
+msgid "submissions"
+msgstr "次提交"
+
+msgid "Fetching"
+msgstr "獲取中"
+
+msgid "Not available"
+msgstr "不可用"
+
+msgid "Unavailable"
+msgstr "不可用"
+
+msgid "Calculating"
+msgstr "計算中"
+
+msgid "Watch time is unavailable for some videos."
+msgstr "部分影片的觀看時長不可用。"
+
+msgid "Time Played"
+msgstr "遊玩時長"
+
+msgid "Uses playback progress or the full runtime of completed videos."
+msgstr "使用播放進度，已完成的影片則按完整時長計算。"
+
+msgid "Reading Activity"
+msgstr "閱讀動態"
+
+msgid "Listening Time"
+msgstr "收聽時長"
+
+msgid "Most Read"
+msgstr "閱讀最多"
+
+msgid "Top Authors"
+msgstr "熱門作者"
+
+msgid "No reading data available."
+msgstr "暫無閱讀數據。"
+
+msgid "No biography available."
+msgstr "暫無簡介。"
+
+msgid "No titles available."
+msgstr "暫無作品。"
+
+msgid "Watched Content"
+msgstr "看過的作品"
+
+msgid "Read Content"
+msgstr "讀過的作品"
+
+msgid "Bibliography"
+msgstr "著作清單"
+
+msgid "No filmography available."
+msgstr "暫無作品年表。"
+
+msgid "No bibliography available."
+msgstr "暫無著作清單。"
+
+msgid "No watched titles yet."
+msgstr "還沒有看過的作品。"
+
+msgid "No read titles yet."
+msgstr "還沒有讀過的作品。"
+
+msgid "Series Graph"
+msgstr "分集評分圖"
+
+msgid "No rating"
+msgstr "暫無評分"
+
+msgid "Track Episode"
+msgstr "記錄單集"
+
+msgid "Watched"
+msgstr "已看"
+
+msgid "Unwatched"
+msgstr "未看"
+
+msgid "Read more"
+msgstr "展開全文"
+
+msgid "Uncollected"
+msgstr "未收藏"
+
+msgid "Card view"
+msgstr "卡片視圖"
+
+msgid "List view"
+msgstr "清單視圖"
+
+msgid "Loading…"
+msgstr "載入中…"
+
+#, python-format
+msgid "Show %(label)s"
+msgstr "顯示 %(label)s"
+
+msgid "Lists"
+msgstr "清單"
+
+msgid "No details available"
+msgstr "暫無詳細資訊"
+
+msgid "Streaming"
+msgstr "線上觀看"
+
+msgid "No watch providers"
+msgstr "暫無觀看平臺"
+
+msgid "Unknown Studio"
+msgstr "未知工作室"
+
+msgid "Your History"
+msgstr "你的歷史記錄"
+
+msgid "Show Repeats"
+msgstr "顯示重複記錄"
+
+msgid "Not rated"
+msgstr "未評分"
+
+msgid "Edit tracking entry"
+msgstr "編輯追蹤記錄"
+
+#, python-format
+msgid "%(title)s artwork"
+msgstr "%(title)s 的圖片"
+
+msgid "Detail artwork"
+msgstr "作品圖片"
+
+#, python-format
+msgid "%(title)s logo"
+msgstr "%(title)s 標誌"
+
+msgid "Media"
+msgstr "作品"
+
+msgid "Public view"
+msgstr "公開視圖"
+
+msgid "No synopsis available."
+msgstr "暫無簡介。"
+
+msgid "Season"
+msgstr "季"
+
+msgid "Read"
+msgstr "已讀"
+
+msgid "Unread"
+msgstr "未讀"
+
+msgid "Not aired yet"
+msgstr "尚未播出"
+
+msgid "History"
+msgstr "歷史記錄"
+
+msgid "No activity recorded yet."
+msgstr "暫無動態記錄。"
+
+msgid "Nothing to show yet."
+msgstr "暫無內容。"
+
+msgid "Toggle row order"
+msgstr "切換排列順序"
+
+msgid "Oldest first"
+msgstr "最早優先"
+
+msgid "Newest first"
+msgstr "最新優先"
+
+msgid "Show all thumbnails"
+msgstr "顯示所有縮略圖"
+
+msgid "Hide unseen thumbnails"
+msgstr "隱藏未看的縮略圖"
+
+msgid "Reveal thumbnail"
+msgstr "顯示縮略圖"
+
+msgid "Thumbnail hidden"
+msgstr "縮略圖已隱藏"
+
+msgid "DLCs"
+msgstr "DLC"
+
+msgid "No related media available."
+msgstr "暫無相關作品。"
+
+msgid "Loading related media…"
+msgstr "正在載入相關作品…"
+
+msgid "Links"
+msgstr "連結"
+
+msgid "Your rating"
+msgstr "你的評分"
+
+msgid "Loading detail…"
+msgstr "正在載入詳情…"
+
+msgid "Try again"
+msgstr "重試"
+
+msgid "The detail could not be loaded."
+msgstr "無法載入詳情。"
+
+msgid "Where to watch"
+msgstr "觀看平臺"
+
+msgid "Your score"
+msgstr "你的評分"
+
+msgid "Your progress"
+msgstr "你的進度"
+
+msgid "Check-in"
+msgstr "簽到"
+
+msgid "Tracking"
+msgstr "追蹤"
+
+msgid "Your notes"
+msgstr "你的備註"
+
+msgid "Artwork and editions"
+msgstr "圖片與版本"
+
+msgid "Seasons, episodes and issues"
+msgstr "季、集與期"
+
+msgid "Related media"
+msgstr "相關作品"
+
+msgid "Your activity"
+msgstr "你的動態"
+
+msgid "Recent history"
+msgstr "最近記錄"
+
+msgid "Loading profile…"
+msgstr "正在載入資料…"
+
+msgid "The profile could not be loaded."
+msgstr "無法載入資料。"
+
+msgid "Trailers and photos"
+msgstr "預告片與照片"
+
+msgid "Medium extras"
+msgstr "更多資訊"
+
+msgid "No cast available."
+msgstr "暫無演員資訊。"
+
+msgid "No crew available."
+msgstr "暫無製作人員資訊。"
+
+#, python-format
+msgctxt "duration"
+msgid "%(count)smo"
+msgstr "%(count)s 個月"
+
+#, python-format
+msgctxt "duration"
+msgid "%(count)sd"
+msgstr "%(count)s 天"
+
+#, python-format
+msgctxt "duration"
+msgid "%(count)sh"
+msgstr "%(count)s 小時"
+
+#, python-format
+msgctxt "duration"
+msgid "%(count)smin"
+msgstr "%(count)s 分"
+
+#, python-format
+msgctxt "duration"
+msgid "%(count)sm"
+msgstr "%(count)s 分"
+
+#, python-format
+msgctxt "duration"
+msgid "%(count)ss"
+msgstr "%(count)s 秒"
+
+#, python-format
+msgid "%(count)s title"
+msgid_plural "%(count)s titles"
+msgstr[0] "%(count)s 部作品"
+
+#, python-format
+msgid "%(count)s person"
+msgid_plural "%(count)s people"
+msgstr[0] "%(count)s 人"
+
+msgid "Just Finished"
+msgstr "剛剛完成"
+
+msgid "Upcoming Releases"
+msgstr "即將發行"
+
+msgid "Upcoming"
+msgstr "即將推出"
+
+msgid "Watch History"
+msgstr "觀看歷史"
+
+msgid "Open"
+msgstr "打開"
+
+msgid "Open copies"
+msgstr "查看副本"
+
+msgid "Saving changes"
+msgstr "正在儲存更改"
+
+msgid "Applying your preferences…"
+msgstr "正在應用你的偏好設定…"
+
+msgid "Could not save changes"
+msgstr "無法儲存更改"
+
+msgid "Save Preferences"
+msgstr "儲存偏好設定"
+
+msgid "Saving…"
+msgstr "儲存中…"
+
+msgid "Appearance"
+msgstr "外觀"
+
+msgid "Changes apply after saving."
+msgstr "儲存後生效。"
+
+msgid "Toggle sort direction for"
+msgstr "切換排序方向："
+
+msgid "Nothing here yet."
+msgstr "這裡還沒有內容。"
+
+msgid "Loading row"
+msgstr "正在載入此行"
+
+msgid "Preferences"
+msgstr "偏好設定"
+
+msgid "Load more"
+msgstr "載入更多"
+
+msgid "Increase"
+msgstr "增加"
+
+msgid "Decrease"
+msgstr "減少"
+
+msgid "Presets"
+msgstr "快捷選項"
+
+msgid "Choose"
+msgstr "選擇"
+
+msgid "Start Now"
+msgstr "現在開始"
+
+msgid "Ended"
+msgstr "已完結"
+
+msgid "Add Rating"
+msgstr "添加評分"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "End"
+msgstr "結束"
+
+msgid "Add any notes or comments..."
+msgstr "添加備註或評論…"
+
+msgid "Since"
+msgstr "開始於"
+
+msgid "Dates"
+msgstr "日期"
+
+msgid "Section"
+msgstr "分區"
+
+msgid "Visible"
+msgstr "可見"
+
+msgid "Hidden"
+msgstr "已隱藏"
+
+msgid "Search lists"
+msgstr "搜尋清單"
+
+msgid "Search lists..."
+msgstr "搜尋清單…"
+
+msgid "This page could not load"
+msgstr "此頁面無法載入"
+
+msgid "Nothing here yet"
+msgstr "這裡還沒有內容"
+
+msgid "Could not save that cover."
+msgstr "無法儲存該封面。"
+
+msgid "Nothing to preview yet."
+msgstr "暫無可預覽的內容。"
+
+msgid "Not set"
+msgstr "未設定"
+
+msgid "Enter a number."
+msgstr "請輸入數字。"
+
+msgid "Must be at least %s."
+msgstr "不能小於 %s。"
+
+msgid "Must be at most %s."
+msgstr "不能大於 %s。"
+
+msgid "End date must be on or after the start date."
+msgstr "結束日期不能早於開始日期。"
+
+msgid "No tags yet. Add tags to items from their detail page to see them here."
+msgstr "暫無標籤。在條目詳情頁添加標籤後，就會顯示在這裡。"
+
+msgid "Search tags..."
+msgstr "搜尋標籤…"
+
+msgid "Move up"
+msgstr "上移"
+
+msgid "Move down"
+msgstr "下移"
+
+msgid "Could not copy automatically."
+msgstr "無法自動複製。"
+
+msgid "How to copy manually"
+msgstr "如何手動複製"
+
+msgid "Copy manually"
+msgstr "手動複製"
+
+msgid "Select the value above and copy it with your usual shortcut, or tap and hold the value and choose Copy."
+msgstr "選中上方內容後用常用快捷鍵複製，或長按內容並選擇“複製”。"
+
+msgid "The tag could not be deleted. Try again."
+msgstr "無法刪除該標籤，請重試。"
+
+msgid "The tag could not be updated. Try again."
+msgstr "無法更新該標籤，請重試。"
+
+#, python-format
+msgid "Tag \"%(name)s\" already exists."
+msgstr "標籤“%(name)s”已存在。"
+
+msgid "The tag could not be created. Try again."
+msgstr "無法建立該標籤，請重試。"
+
+msgid "Calendar could not be loaded. Please try again."
+msgstr "無法載入日曆，請重試。"
+
+msgid "Add to tracker"
+msgstr "加入追蹤"
+
+msgid "Could not check tracking status. Please try again."
+msgstr "無法確認追蹤狀態，請重試。"
+
+msgid "Use the tracking dialog to add this manual item."
+msgstr "請用追蹤對話框添加這個手動條目。"
+
+msgid "Could not change status. Please try again."
+msgstr "無法更改狀態，請重試。"
+
+msgid "Media type"
+msgstr "作品類型"
+
+msgid "Show More Rows"
+msgstr "顯示更多行"
+
+msgid "Show Fewer Rows"
+msgstr "顯示更少行"
+
+msgid "Refresh recommendations"
+msgstr "刷新推薦"
+
+msgid "Refreshing…"
+msgstr "刷新中…"
+
+msgid "Refreshing recommendations in background..."
+msgstr "正在後臺刷新推薦…"
+
+msgid "Recommendations refreshed."
+msgstr "推薦已刷新。"
+
+msgid "Undo"
+msgstr "撤銷"
+
+msgid "Dismiss"
+msgstr "忽略"
+
+msgid "Hidden From Discover"
+msgstr "已從發現中隱藏"
+
+msgid "Most recently changed first, so forgotten hides are easy to find again."
+msgstr "最近更改的排在最前，方便找回忘記的隱藏項。"
+
+msgid "item"
+msgstr "項"
+
+msgid "items"
+msgstr "項"
+
+msgid "Nothing hidden right now"
+msgstr "當前沒有隱藏的內容"
+
+msgid "Items you hide from Discover will show up here."
+msgstr "你從發現中隱藏的條目會顯示在這裡。"
+
+msgid "No Discover rows available"
+msgstr "暫無可用的發現內容"
+
+msgid "Try another media type or start tracking more items."
+msgstr "試試其他作品類型，或開始追蹤更多條目。"
+
+msgid "Building Discover rows"
+msgstr "正在生成發現內容"
+
+msgid "Recommendations are refreshing in the background and will appear automatically."
+msgstr "推薦正在後臺刷新，完成後會自動顯示。"
+
+msgid "Nothing to continue yet. Track something as in progress and it will appear here."
+msgstr "還沒有可繼續的內容。把條目標記為進行中，它就會出現在這裡。"
+
+msgid "No items matched this row right now."
+msgstr "目前沒有符合這一行的條目。"
+
+msgid "Loading Home…"
+msgstr "正在載入首頁…"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Most used"
+msgstr "最常用"
+
+msgid "Loading tags…"
+msgstr "正在載入標籤…"
+
+msgid "Tags could not load"
+msgstr "無法載入標籤"
+
+msgid "Loading artwork"
+msgstr "正在載入圖片"
+
+msgid "Artwork unavailable"
+msgstr "圖片不可用"
+
+msgid "Artwork may be out of date"
+msgstr "圖片可能不是最新的"
+
+msgid "Choose an image"
+msgstr "選擇圖片"
+
+msgid "drag and drop"
+msgstr "拖放"
+
+msgid "Enter a URL"
+msgstr "輸入 URL"
+
+msgid "Link to an image, or to a book or comic page"
+msgstr "圖片連結，或書籍、漫畫頁面連結"
+
+msgid "Image or page link"
+msgstr "圖片或頁面連結"
+
+msgid "Current"
+msgstr "當前"
+
+msgid "New"
+msgstr "新"
+
+msgid "Save Changes"
+msgstr "儲存更改"
+
+msgid "Saving"
+msgstr "正在儲存"
+
+msgid "Looking for other covers…"
+msgstr "正在查找其他封面…"
+
+msgid "Other covers could not load."
+msgstr "無法載入其他封面。"
+
+msgid "No other covers found."
+msgstr "未找到其他封面。"
+
+msgid "JPEG, PNG or WebP, up to 10 MB"
+msgstr "JPEG、PNG 或 WebP，最大 10 MB"
+
+msgid "Take a photo"
+msgstr "拍照"
+
+msgid "Selected"
+msgstr "已選"
+
+msgid "Looking for editions…"
+msgstr "正在查找版本…"
+
+msgid "Editions could not load."
+msgstr "無法載入版本。"
+
+msgid "No editions found."
+msgstr "未找到版本。"
+
+msgid "No editions match this search."
+msgstr "沒有符合此搜尋的版本。"
+
+msgid "selected"
+msgstr "已選"
+
+msgid "play"
+msgstr "遊玩"
+
+msgid "show"
+msgstr "劇集"
+
+msgid "plays added"
+msgstr "條記錄已添加"
+
+msgid "more"
+msgstr "更多"
+
+msgid "could not be used"
+msgstr "無法使用"
+
+msgid "Start date"
+msgstr "開始日期"
+
+msgid "End date"
+msgstr "結束日期"
+
+msgid "Play handling"
+msgstr "已有記錄的處理方式"
+
+msgid "Distribution"
+msgstr "分佈方式"
+
+msgid "Save plays"
+msgstr "儲存記錄"
+
+msgid "This range is locked to one mapped season."
+msgstr "此範圍僅限於一個已映射的季。"
+
+#, python-format
+msgid "%(count)s selected items have no target date."
+msgstr "所選的 %(count)s 個條目沒有目標日期。"
+
+#, python-format
+msgid "This will add plays for %(count)s ordered items using %(distribution)s."
+msgstr "將按%(distribution)s，為 %(count)s 個有序條目添加記錄。"
+
+#, python-format
+msgid "This will replace plays for %(count)s ordered items using %(distribution)s."
+msgstr "將按%(distribution)s，替換 %(count)s 個有序條目的記錄。"
+
+#, python-format
+msgid "This will delete %(count)s existing plays in the selected range before adding the new ordered pass."
+msgstr "將先刪除所選範圍內已有的 %(count)s 條記錄，再添加新的有序記錄。"
+
+#, python-format
+msgid "This range already has %(count)s logged plays. New plays will be appended in order."
+msgstr "此範圍已有 %(count)s 條記錄。新的記錄將按順序追加。"
+
+msgid "Episode"
+msgstr "集"
+
+msgid "First Play"
+msgstr "首次記錄"
+
+msgid "Last Play"
+msgstr "最近記錄"
+
+msgid "Calendar links"
+msgstr "日曆連結"
+
+msgid "Add this link to any calendar app to see upcoming releases there."
+msgstr "將此連結添加到任意日曆 App，即可在其中查看即將發行的作品。"
+
+msgid "Add this link to any calendar app to see what you watched, read and played, on the day you logged it."
+msgstr "將此連結添加到任意日曆 App，即可按記錄日期查看你看過、讀過和玩過的內容。"
+
+msgid "Upcoming releases"
+msgstr "即將發行"
+
+msgid "Watch history"
+msgstr "觀看歷史"
+
+msgid "Movie Release Dates"
+msgstr "電影上映日期"
+
+msgid "Choose which media types to include in this calendar URL."
+msgstr "選擇此日曆 URL 要包含的作品類型。"
+
+msgid "Music, podcasts and videos start off because they add many entries."
+msgstr "音樂、播客和影片預設關閉，因為它們會產生大量條目。"
+
+msgid "Choose which statuses to include in this calendar URL."
+msgstr "選擇此日曆 URL 要包含的狀態。"
+
+msgid "Choose which digital and physical release dates to include in this calendar URL."
+msgstr "選擇此日曆 URL 要包含的數字版和實體版發行日期。"
+
+msgid "Subscription link"
+msgstr "訂閱連結"
+
+msgid "ICS"
+msgstr "ICS"
+
+msgid "Copy link"
+msgstr "複製連結"
+
+msgid "Download calendar"
+msgstr "下載日曆"
+
+msgid "No calendar link is available."
+msgstr "暫無可用的日曆連結。"
+
+msgid "Search your collection"
+msgstr "搜尋你的收藏"
+
+msgid "Search your collection..."
+msgstr "搜尋你的收藏…"
+
+msgid "Filters"
+msgstr "篩選"
+
+msgid "Completeness"
+msgstr "完整度"
+
+msgid "View"
+msgstr "視圖"
+
+msgid "Any completeness"
+msgstr "不限完整度"
+
+msgid "Clear all filters"
+msgstr "清除所有篩選"
+
+msgid "Type"
+msgstr "類型"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Resolution"
+msgstr "解析度"
+
+msgid "Partial"
+msgstr "部分"
+
+msgid "Full"
+msgstr "完整"
+
+msgid "Grid"
+msgstr "網格"
+
+msgid "Rows"
+msgstr "行"
+
+msgid "Table"
+msgstr "表格"
+
+msgid "No copies match these filters."
+msgstr "沒有符合篩選條件的副本。"
+
+msgid "Try adjusting the collection filters."
+msgstr "試試調整收藏的篩選條件。"
+
+msgid "copy"
+msgstr "份"
+
+msgid "copies"
+msgstr "份"
+
+msgid "Custom field"
+msgstr "自定義字段"
+
+msgid "Rating"
+msgstr "評分"
+
+msgid "Location"
+msgstr "位置"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "Active"
+msgstr "當前篩選"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Any Format"
+msgstr "任意格式"
+
+msgid "Any Resolution"
+msgstr "任意解析度"
+
+msgid "Any HDR"
+msgstr "任意 HDR"
+
+msgid "Any Location"
+msgstr "不限位置"
+
+msgid "Any Rating"
+msgstr "任意評分"
+
+msgid "Partially Collected"
+msgstr "部分收藏"
+
+msgid "Fully Collected"
+msgstr "全部收藏"
+
+msgid "Ascending"
+msgstr "升序"
+
+msgid "Descending"
+msgstr "降序"
+
+msgid "Collection Entry"
+msgstr "收藏記錄"
+
+msgid "Existing Entries"
+msgstr "現有記錄"
+
+msgid "Add Copy"
+msgstr "添加副本"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "Add Another Copy"
+msgstr "再添加一份副本"
+
+msgid "Edit Copy"
+msgstr "編輯副本"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Edit"
+msgstr "編輯"
+
+msgid "No copies yet."
+msgstr "還沒有副本。"
+
+msgid "Apply collection to"
+msgstr "收藏應用於"
+
+msgid "This item only"
+msgstr "僅此條目"
+
+msgid "A season"
+msgstr "一季"
+
+msgid "Every episode"
+msgstr "每一集"
+
+msgid "Saving creates one copy for every episode in the selected scope."
+msgstr "儲存後會為所選範圍內的每一集各建立一份副本。"
+
+msgid "Saving adds a copy for this item only."
+msgstr "儲存後只為此條目添加一份副本。"
+
+msgid "Saving adds one copy for every episode in this season."
+msgstr "儲存後會為本季的每一集各添加一份副本。"
+
+msgid "Saving adds one copy for every episode in the show."
+msgstr "儲存後會為這部劇集的每一集各添加一份副本。"
+
+msgid "This field is required."
+msgstr "此項為必填。"
+
+msgid "Must be at least zero."
+msgstr "不能小於 0。"
+
+msgid "Only the collection owner can edit copies."
+msgstr "只有收藏的所有者可以編輯副本。"
+
+msgid "Copy saved."
+msgstr "副本已儲存。"
+
+msgid "Custom Fields"
+msgstr "自定義字段"
+
+msgid "Manage custom fields"
+msgstr "管理自定義字段"
+
+msgid "No custom fields for this media type yet."
+msgstr "該作品類型尚無自定義字段。"
+
+msgid "Group name"
+msgstr "分組名稱"
+
+msgid "Field name"
+msgstr "字段名稱"
+
+msgid "Add group"
+msgstr "添加分組"
+
+msgid "Add field"
+msgstr "添加字段"
+
+msgid "Options"
+msgstr "選項"
+
+msgid "One option per line"
+msgstr "每行一個選項"
+
+msgid "Save Fields"
+msgstr "儲存字段"
+
+msgid "Only the collection owner can manage custom fields."
+msgstr "只有收藏的所有者可以管理自定義字段。"
+
+msgid "needs at least one media type."
+msgstr "至少需要選擇一種作品類型。"
+
+msgid "Edit custom field values"
+msgstr "編輯自定義字段的值"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Select"
+msgstr "請選擇"
+
+msgid "Open date picker"
+msgstr "打開日期選擇器"
+
+msgid "Date picker"
+msgstr "日期選擇器"
+
+msgid "Quick actions"
+msgstr "快捷操作"
+
+msgid "Clear date"
+msgstr "清除日期"
+
+msgid "Close date picker"
+msgstr "關閉日期選擇器"
+
+msgid "Previous month"
+msgstr "上個月"
+
+msgid "Next month"
+msgstr "下個月"
+
+msgid "Select month"
+msgstr "選擇月份"
+
+msgid "Previous year"
+msgstr "上一年"
+
+msgid "Next year"
+msgstr "下一年"
+
+msgid "Select year"
+msgstr "選擇年份"
+
+msgid "Previous years"
+msgstr "往前幾年"
+
+msgid "Next years"
+msgstr "往後幾年"
+
+msgid "Year"
+msgstr "年份"
+
+msgid "Now"
+msgstr "現在"
+
+msgid "Copy from"
+msgstr "複製自"
+
+msgid "Hour"
+msgstr "小時"
+
+msgid "Minute"
+msgstr "分鐘"
+
+msgid "Second"
+msgstr "秒"
+
+msgid "Earlier hour"
+msgstr "前一小時"
+
+msgid "Later hour"
+msgstr "後一小時"
+
+msgid "Earlier minute"
+msgstr "前一分鐘"
+
+msgid "Later minute"
+msgstr "後一分鐘"
+
+msgid "Earlier second"
+msgstr "前一秒"
+
+msgid "Later second"
+msgstr "後一秒"
+
+msgid "View activity for"
+msgstr "查看動態："
+
+msgid "{activity} {date}, {level} {dots}, {value} {measure}"
+msgstr "{activity} {date}，{level} {dots}，{value} {measure}"
+
+msgid "dot"
+msgstr "個點"
+
+msgid "dots"
+msgstr "個點"
+
+msgid "minutes"
+msgstr "分鐘"
+
+msgid "entries"
+msgstr "條"
+
+msgid "All types"
+msgstr "全部類型"
+
+msgid "types"
+msgstr "種類型"
+
+msgid "All statuses"
+msgstr "全部狀態"
+
+msgid "statuses"
+msgstr "個狀態"
+
+msgid "Saved views"
+msgstr "已儲存的視圖"
+
+msgid "Clear status filter"
+msgstr "清除狀態篩選"
+
+msgid "Direction"
+msgstr "方向"
+
+msgid "Added date"
+msgstr "添加日期"
+
+msgid "Completed date"
+msgstr "完成日期"
+
+msgid "Release date"
+msgstr "發行日期"
+
+msgid "Release status"
+msgstr "發行狀態"
+
+msgid "Air date"
+msgstr "播出日期"
+
+msgid "ascending"
+msgstr "升序"
+
+msgid "descending"
+msgstr "降序"
+
+msgid "Updating results"
+msgstr "正在更新結果"
+
+msgid "In the last"
+msgstr "最近"
+
+msgid "Last {count} {unit}"
+msgstr "最近 {count} {unit}"
+
+msgid "From {date}"
+msgstr "從 {date} 起"
+
+msgid "To {date}"
+msgstr "到 {date} 為止"
+
+msgid "Change"
+msgstr "更改"
+
+msgid "Search options"
+msgstr "搜尋選項"
+
+msgid "No options found"
+msgstr "未找到選項"
+
+msgid "Go back one year"
+msgstr "後退一年"
+
+msgid "Go to previous month"
+msgstr "轉到上個月"
+
+msgid "Go to next month"
+msgstr "轉到下個月"
+
+msgid "Go to current month"
+msgstr "轉到本月"
+
+msgid "Filter history"
+msgstr "篩選歷史記錄"
+
+msgid "Filter History"
+msgstr "篩選歷史記錄"
+
+msgid "Hide filters"
+msgstr "隱藏篩選"
+
+msgid "Clear filters"
+msgstr "清除篩選"
+
+msgid "Save view"
+msgstr "儲存視圖"
+
+msgid "Name this view"
+msgstr "為此視圖命名"
+
+msgid "Edit tracking"
+msgstr "編輯追蹤記錄"
+
+msgid "Add to custom lists"
+msgstr "加入自定義清單"
+
+msgid "View your activity history"
+msgstr "查看你的動態歷史"
+
+msgid "View mode"
+msgstr "顯示方式"
+
+msgid "Activity (watched)"
+msgstr "動態（已看）"
+
+msgid "Release dates"
+msgstr "發行日期"
+
+msgid "release"
+msgstr "項發行"
+
+msgid "All genres"
+msgstr "全部類型"
+
+msgid "Implied genre"
+msgstr "推斷類型"
+
+msgid "All implied genres"
+msgstr "全部推斷類型"
+
+msgid "Date range"
+msgstr "日期範圍"
+
+msgid "Refreshing history in background..."
+msgstr "正在後臺刷新歷史記錄…"
+
+msgid "Dismiss refresh notice"
+msgstr "關閉刷新提示"
+
+msgid "History could not be refreshed. Showing saved activity."
+msgstr "歷史記錄刷新失敗，當前顯示的是已儲存的動態。"
+
+msgid "Load this day"
+msgstr "載入這一天"
+
+msgid "Loading this day..."
+msgstr "正在載入這一天…"
+
+msgid "This day could not be loaded."
+msgstr "這一天載入失敗。"
+
+msgid "Retry day"
+msgstr "重新載入這一天"
+
+msgid "No watch history yet"
+msgstr "還沒有觀看記錄"
+
+msgid "Start tracking movies and episodes to see them here."
+msgstr "開始記錄電影和劇集，它們就會顯示在這裡。"
+
+msgid "History could not be loaded."
+msgstr "歷史記錄載入失敗。"
+
+msgid "Loading history..."
+msgstr "正在載入歷史記錄…"
+
+msgid "Activity"
+msgstr "動態"
+
+msgid "Activity history"
+msgstr "動態歷史"
+
+msgid "Every session and repeat for this item."
+msgstr "此條目的每一次記錄和重複記錄。"
+
+msgid "Jump to a session day"
+msgstr "跳到某個記錄日"
+
+msgid "All days"
+msgstr "全部日期"
+
+msgid "No sessions recorded for this entry."
+msgstr "該條目沒有記錄任何時段。"
+
+msgid "Sessions"
+msgstr "時段"
+
+msgid "First session"
+msgstr "首次時段"
+
+msgid "Last session"
+msgstr "最近時段"
+
+msgid "Average session"
+msgstr "平均每次時長"
+
+msgid "Edit history entry"
+msgstr "編輯歷史記錄"
+
+msgid "Change the date, score or status for this entry."
+msgstr "更改此記錄的日期、評分或狀態。"
+
+msgid "Delete history entry"
+msgstr "刪除歷史記錄"
+
+msgid "Delete this entry from your history? This cannot be undone."
+msgstr "要從歷史記錄中刪除此條嗎？此操作無法撤銷。"
+
+msgid "Show all days"
+msgstr "顯示全部日期"
+
+msgid "releases"
+msgstr "項發行"
+
+msgid "Active days"
+msgstr "活躍天數"
+
+msgid "Activity entries"
+msgstr "動態條數"
+
+msgid "Tracked time"
+msgstr "記錄時長"
+
+msgid "Average per active day"
+msgstr "活躍日平均"
+
+msgid "Average gap"
+msgstr "平均間隔"
+
+msgid "Longest streak"
+msgstr "最長連續天數"
+
+msgid "Most active weekday"
+msgstr "最活躍的星期"
+
+msgid "Previous page"
+msgstr "上一頁"
+
+msgid "Next page"
+msgstr "下一頁"
+
+msgid "Refreshing artwork..."
+msgstr "正在刷新封面圖…"
+
+msgid "Unable to load this row."
+msgstr "無法載入此行。"
+
+msgid "Nothing is configured for Home yet"
+msgstr "首頁還沒有任何配置"
+
+msgid "Add or enable rows from the Home Screen settings page to populate this view."
+msgstr "請在首頁設定中添加或啟用內容行，填充此頁面。"
+
+msgid "Open Home Screen Settings"
+msgstr "打開首頁設定"
+
+msgid "Loading"
+msgstr "載入中"
+
+msgid "Couldn't load your lists."
+msgstr "無法載入你的清單。"
+
+msgid "Filter by tag"
+msgstr "按標籤篩選"
+
+msgid "All lists"
+msgstr "全部清單"
+
+msgid "On %s list"
+msgstr "已在 %s 個清單中"
+
+msgid "On %s lists"
+msgstr "已在 %s 個清單中"
+
+msgid "Add item to %s"
+msgstr "將條目添加到 %s"
+
+msgid "Remove item from %s"
+msgstr "將條目從 %s 中移除"
+
+msgid "No lists with this tag."
+msgstr "沒有帶此標籤的清單。"
+
+msgid "You haven't created any lists yet."
+msgstr "你還沒有建立任何清單。"
+
+msgid "Create list"
+msgstr "建立清單"
+
+msgid "Movie night"
+msgstr "電影之夜"
+
+msgid "Create"
+msgstr "建立"
+
+msgid "Couldn't create this list. Please try again."
+msgstr "無法建立此清單，請重試。"
+
+msgid "Write"
+msgstr "編寫"
+
+msgid "Preview"
+msgstr "預覽"
+
+msgid "Markdown supported"
+msgstr "支援 Markdown"
+
+msgid "Heading"
+msgstr "標題"
+
+msgid "Bold"
+msgstr "粗體"
+
+msgid "Italic"
+msgstr "斜體"
+
+msgid "Code"
+msgstr "代碼"
+
+msgid "Link"
+msgstr "連結"
+
+msgid "Quote"
+msgstr "引用"
+
+msgid "Bulleted list"
+msgstr "無序清單"
+
+msgid "Numbered list"
+msgstr "有序清單"
+
+msgid "link text"
+msgstr "連結文字"
+
+msgid "Episode ordering"
+msgstr "劇集排序"
+
+msgid "Choose how this series is numbered in your library. Your viewing history is reviewed before anything changes."
+msgstr "選擇此劇集在媒體庫中的編號方式。做出任何更改前，都會先檢查你的觀看歷史。"
+
+msgid "Current order:"
+msgstr "當前排序："
+
+msgid "Original numbering"
+msgstr "原始編號"
+
+msgid "Matched"
+msgstr "已匹配"
+
+msgid "Suggested"
+msgstr "建議"
+
+msgid "Needs choice"
+msgstr "需要選擇"
+
+msgid "Chosen"
+msgstr "已選擇"
+
+msgid "Archived"
+msgstr "已歸檔"
+
+msgid "Combined"
+msgstr "已合併"
+
+msgid "Review changes"
+msgstr "檢查更改"
+
+msgid "Undo ordering change"
+msgstr "撤銷排序更改"
+
+msgid "The order before the latest change."
+msgstr "最近一次更改之前的排序。"
+
+msgid "Can't be restored automatically because viewings were added or edited after the change."
+msgstr "無法自動恢復，因為更改後有觀看記錄被添加或編輯。"
+
+msgid "No episode orders are available. Configure a provider credential and a verified series provider identity in metadata settings."
+msgstr "沒有可用的劇集排序。請在元數據設定中配置數據源憑據，併為劇集設定已驗證的數據源身份。"
+
+msgid "All viewings"
+msgstr "全部觀看記錄"
+
+msgid "Accept all suggestions"
+msgstr "接受全部建議"
+
+msgid "Some suggestions only share a season and episode number with the old episode. Split or merged episodes shift later numbers, so check them before accepting."
+msgstr "部分建議只是與舊集的季號和集號相同。拆分或合併的集會讓後面的編號整體偏移，所以接受前請先檢查。"
+
+msgid "Moving to the selected order"
+msgstr "正在遷移到所選排序"
+
+msgid "Pick the episode each viewing belongs to under the new numbering. Matches by identity, air date and title are filled in for you; check anything marked Suggested or Needs choice."
+msgstr "為每條觀看記錄選擇它在新編號下對應的集。按身份、播出日期和標題匹配到的已自動填好；標為“建議”或“需要選擇”的請逐一檢查。"
+
+msgid "No date"
+msgstr "無日期"
+
+msgid "This series has no viewings to move."
+msgstr "該劇集沒有需要遷移的觀看記錄。"
+
+msgid "Score:"
+msgstr "評分："
+
+msgid "Remove episode"
+msgstr "移除集"
+
+msgid "Choose episode"
+msgstr "選擇集"
+
+msgid "Add or change"
+msgstr "添加或更改"
+
+msgid "Use suggestion:"
+msgstr "使用建議："
+
+msgid "Archive under the original order, excluding it from active progress"
+msgstr "按原始排序歸檔，不計入當前進度"
+
+msgid "Combine with another viewing and use its episode, dates, score, notes and status"
+msgstr "與另一條觀看記錄合併，沿用其集數、日期、評分、備註和狀態"
+
+msgid "Keep as a separate viewing"
+msgstr "保留為單獨的觀看記錄"
+
+msgid "Search by number, title or air date"
+msgstr "按編號、標題或播出日期搜尋"
+
+msgid "Apply episode ordering"
+msgstr "應用劇集排序"
+
+msgid "viewings still need an episode, or can be archived."
+msgstr "條觀看記錄仍需指定集，或可以歸檔。"
+
+msgid "Uses the episode, dates, score and status of"
+msgstr "沿用以下記錄的集數、日期、評分和狀態："
+
+msgid "Kept under the original order and left out of active progress."
+msgstr "按原始排序保留，不計入當前進度。"
+
+msgid "Move tracking"
+msgstr "遷移追蹤記錄"
+
+msgid "Confirm the move"
+msgstr "確認遷移"
+
+msgid "Moving keeps your status, ratings, notes and every watched episode, and only changes which provider supplies its seasons and episodes."
+msgstr "遷移會保留你的狀態、評分、備註和每一集的觀看記錄，只更換提供季和集資訊的數據源。"
+
+msgid "Matched on"
+msgstr "匹配依據"
+
+msgid "Tracked seasons"
+msgstr "已追蹤的季"
+
+msgid "Watched episodes"
+msgstr "已看的集"
+
+msgid "The destination is missing some of what you track, so this show cannot be moved yet."
+msgstr "目標數據源缺少你追蹤的部分內容，這部劇集暫時無法遷移。"
+
+msgid "Missing:"
+msgstr "缺少："
+
+msgid "Move"
+msgstr "遷移"
+
+msgid "Use this match"
+msgstr "使用此匹配"
+
+msgid "No matches found. Try a different search."
+msgstr "未找到匹配項，請換個關鍵詞搜尋。"
+
+msgid "Confirm the exact title before moving your tracking identity."
+msgstr "遷移追蹤記錄前，請確認作品完全一致。"
+
+msgid "Moving..."
+msgstr "遷移中…"
+
+msgid "Saving..."
+msgstr "儲存中…"
+
+msgid "Reading the match results..."
+msgstr "正在讀取匹配結果…"
+
+msgid "The change could not be completed."
+msgstr "無法完成此更改。"
+
+msgid "track"
+msgstr "曲目"
+
+msgid "tracks"
+msgstr "首曲目"
+
+msgid "plays"
+msgstr "次"
+
+msgid "Former"
+msgstr "曾用"
+
+msgid "Search for a parent…"
+msgstr "搜尋所屬作品…"
+
+msgid "Loading matches…"
+msgstr "正在載入匹配項…"
+
+msgid "No matches found."
+msgstr "未找到匹配項。"
+
+msgid "Parent search could not load"
+msgstr "上級條目搜尋載入失敗"
+
+msgid "Now Playing"
+msgstr "正在播放"
+
+msgid "Playing"
+msgstr "播放中"
+
+msgid "Last updated"
+msgstr "最後更新"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Stop"
+msgstr "結束"
+
+msgid "Cancel check-in"
+msgstr "取消簽到"
+
+msgid "Open details"
+msgstr "打開詳情"
+
+msgid "Check-in running"
+msgstr "簽到進行中"
+
+msgid "Ready to finish"
+msgstr "可以完成了"
+
+msgid "Check-in paused"
+msgstr "簽到已暫停"
+
+msgid "elapsed"
+msgstr "已用時"
+
+msgid "Manage episodes"
+msgstr "管理單集"
+
+msgid "Add episode"
+msgstr "添加單集"
+
+msgid "Back to episodes"
+msgstr "返回單集清單"
+
+msgid "Loading episodes…"
+msgstr "正在載入單集…"
+
+msgid "Could not load episodes."
+msgstr "無法載入單集。"
+
+msgid "No episodes yet."
+msgstr "暫無單集。"
+
+msgid "Delete this episode?"
+msgstr "刪除這一集？"
+
+msgid "Its play history stays in your account."
+msgstr "它的記錄仍會保留在你的帳戶中。"
+
+msgid "Episode title"
+msgstr "單集標題"
+
+msgid "Episode number"
+msgstr "集號"
+
+msgid "Season number"
+msgstr "季號"
+
+msgid "Publication date"
+msgstr "發佈日期"
+
+msgid "Duration"
+msgstr "時長"
+
+msgid "Minutes, mm:ss or h:mm:ss."
+msgstr "分鐘數、mm:ss 或 h:mm:ss。"
+
+msgid "Audio URL"
+msgstr "音頻 URL"
+
+msgid "Website URL"
+msgstr "網站 URL"
+
+msgid "Artwork URL"
+msgstr "封面圖 URL"
+
+msgid "Could not save the episode."
+msgstr "無法儲存該單集。"
+
+msgid "Could not delete the episode."
+msgstr "無法刪除該單集。"
+
+msgid "of"
+msgstr "/"
+
+msgid "left"
+msgstr "剩餘"
+
+msgid "Expand all"
+msgstr "全部展開"
+
+msgid "Collapse all"
+msgstr "全部收起"
+
+msgid "Toggle"
+msgstr "切換"
+
+msgid "episode watched"
+msgstr "集已看"
+
+msgid "episodes watched"
+msgstr "集已看"
+
+msgid "Rewatched"
+msgstr "已重看"
+
+msgid "Rewatching"
+msgstr "重看中"
+
+msgid "Watched again"
+msgstr "再看一遍"
+
+msgid "Not watched"
+msgstr "未看"
+
+msgid "No episodes to show yet."
+msgstr "暫無可顯示的單集。"
+
+msgid "The episode list could not be loaded, so only the episodes you have watched are shown."
+msgstr "無法載入單集清單，因此只顯示你看過的單集。"
+
+msgid "Cancel rewatch"
+msgstr "取消重看"
+
+msgid "Cancelling…"
+msgstr "正在取消…"
+
+msgid "Your progress could not be loaded. Close this and try again."
+msgstr "無法載入你的進度。請關閉後重試。"
+
+msgid "Your Progress"
+msgstr "你的進度"
+
+msgid "About your progress"
+msgstr "關於你的進度"
+
+msgid "Your progress is how much of the show you have watched at least once. While you rewatch, a glowing line shows how far along the rewatch is."
+msgstr "進度表示這部劇集中你至少看過一遍的部分。重看期間，會有一條發光的線顯示重看進行到哪裡。"
+
+msgid "Open the season and episode breakdown"
+msgstr "打開分季分集詳情"
+
+msgid "watched"
+msgstr "看過"
+
+msgid "Show seasons"
+msgstr "顯示各季"
+
+msgid "Loading seasons…"
+msgstr "正在載入各季…"
+
+msgid "Seasons could not be loaded."
+msgstr "無法載入各季。"
+
+msgid "Caught up"
+msgstr "已追平"
+
+msgid "Derived rating"
+msgstr "推算評分"
+
+msgid "Edit rating"
+msgstr "編輯評分"
+
+msgid "Add rating"
+msgstr "添加評分"
+
+msgid "Derived"
+msgstr "推算"
+
+msgid "Rate this item"
+msgstr "為此條目評分"
+
+msgid "Weight"
+msgstr "權重"
+
+msgid "Refreshing in the background..."
+msgstr "正在後臺刷新…"
+
+msgid "Showing saved data while it refreshes."
+msgstr "刷新期間先顯示已儲存的數據。"
+
+msgid "Refresh failed. Showing saved data."
+msgstr "刷新失敗，顯示的是已儲存的數據。"
+
+msgid "Refresh complete."
+msgstr "刷新完成。"
+
+msgid "Waiting for a connection."
+msgstr "正在等待網絡連接。"
+
+msgid "Retrying shortly."
+msgstr "稍後將重試。"
+
+msgid "Agenda"
+msgstr "日程"
+
+msgid "Close day details"
+msgstr "關閉當日詳情"
+
+msgid "No releases scheduled for this day."
+msgstr "這一天沒有發行安排。"
+
+msgid "No releases for selected media types."
+msgstr "所選作品類型沒有發行安排。"
+
+msgid "Month"
+msgstr "月"
+
+msgid "List"
+msgstr "清單"
+
+msgid "Filter calendar by media type"
+msgstr "按作品類型篩選日曆"
+
+msgid "Calendar Actions"
+msgstr "日曆操作"
+
+msgid "Go to Today"
+msgstr "回到今天"
+
+msgid "Fetch New Releases"
+msgstr "獲取新發行"
+
+msgid "Week starts on"
+msgstr "每週起始日"
+
+msgid "Search results"
+msgstr "搜尋結果"
+
+msgid "No results found"
+msgstr "未找到結果"
+
+msgid "Try checking your spelling or using different keywords."
+msgstr "請檢查拼寫，或換用其他關鍵詞。"
+
+msgid "Loading results…"
+msgstr "正在載入結果…"
+
+msgid "Searching online…"
+msgstr "正在線上搜尋…"
+
+msgid "is currently unavailable. Please try again shortly."
+msgstr "暫時不可用，請稍後重試。"
+
+msgid "Search could not load"
+msgstr "搜尋載入失敗"
+
+msgid "Toggle navigation menu"
+msgstr "展開/收起導航選單"
+
+msgid "Close navigation menu"
+msgstr "關閉導航選單"
+
+msgid "Navigation"
+msgstr "導航"
+
+msgid "Toggle theme"
+msgstr "切換主題"
+
+msgid "Sign In"
+msgstr "登入"
+
+msgid "Explore"
+msgstr "探索"
+
+msgid "Logout"
+msgstr "登出"
+
+msgid "Pinned lists"
+msgstr "置頂清單"
+
+msgid "Navigation options"
+msgstr "導航選項"
+
+msgid "Pin to sidebar"
+msgstr "固定到側邊欄"
+
+msgid "Unpin from sidebar"
+msgstr "從側邊欄取消固定"
+
+msgid "List options"
+msgstr "清單選項"
+
+msgid "Reorder"
+msgstr "調整順序"
+
+msgid "Close menu"
+msgstr "關閉選單"
+
+#, python-format
+msgid "Saved %(name)s views"
+msgstr "已儲存的%(name)s視圖"
+
+#, python-format
+msgid "Options for %(name)s"
+msgstr "%(name)s 的選項"
+
+#, python-format
+msgid "Delete the saved view “%(name)s”?"
+msgstr "要刪除已儲存的視圖“%(name)s”嗎？"
+
+msgid "Couldn't load this form."
+msgstr "無法載入此表單。"
+
+msgid "%s is required."
+msgstr "%s為必填項。"
+
+msgid "General"
+msgstr "常規"
+
+msgid "Couldn't load this tab."
+msgstr "無法載入此標籤頁。"
+
+msgid "Couldn't update this tag."
+msgstr "無法更新此標籤。"
+
+msgid "Metadata"
+msgstr "元數據"
+
+msgid "Save artwork"
+msgstr "儲存封面"
+
+msgid "Couldn't save the artwork."
+msgstr "無法儲存封面。"
+
+msgid "Save this item before changing its artwork."
+msgstr "請先儲存此條目，再更改封面。"
+
+msgid "No plays recorded yet."
+msgstr "暫無記錄。"
+
+msgid "Status history"
+msgstr "狀態歷史"
+
+msgid "No status changes recorded yet."
+msgstr "暫無狀態變更記錄。"
+
+msgid "source not recorded"
+msgstr "來源未記錄"
+
+msgid "Discover"
+msgstr "發現"
+
+msgid "Hidden from Discover"
+msgstr "已從發現頁隱藏"
+
+msgid "Shown in Discover"
+msgstr "在發現頁中顯示"
+
+msgid "Hide from Discover"
+msgstr "從發現中隱藏"
+
+msgid "Show in Discover"
+msgstr "在發現頁中顯示"
+
+msgid "Couldn't update Discover."
+msgstr "無法更新發現頁設定。"
+
+msgid "Loading activity…"
+msgstr "正在載入動態…"
+
+msgid "No activity yet."
+msgstr "暫無動態。"
+
+msgid "Loading your shows…"
+msgstr "正在載入你的劇集…"
+
+msgid "Nothing left to watch"
+msgstr "沒有待看的內容了"
+
+msgid "Shows you are watching, with episodes left, appear here."
+msgstr "正在看且還有未看集數的劇集會顯示在這裡。"
+
+msgid "Progress could not be loaded"
+msgstr "無法載入進度"
+
+msgctxt "watch status"
+msgid "In progress"
+msgstr "在看"
+
+msgctxt "watch status"
+msgid "Planning"
+msgstr "想看"
+
+msgctxt "watch status"
+msgid "Completed"
+msgstr "看過"
+
+msgctxt "watch status"
+msgid "Paused"
+msgstr "已暫停"
+
+msgctxt "watch status"
+msgid "Dropped"
+msgstr "已棄"
+
+msgctxt "play status"
+msgid "In progress"
+msgstr "在玩"
+
+msgctxt "play status"
+msgid "Planning"
+msgstr "想玩"
+
+msgctxt "play status"
+msgid "Completed"
+msgstr "玩過"
+
+msgctxt "play status"
+msgid "Paused"
+msgstr "已暫停"
+
+msgctxt "play status"
+msgid "Dropped"
+msgstr "已棄"
+
+msgctxt "read status"
+msgid "In progress"
+msgstr "在讀"
+
+msgctxt "read status"
+msgid "Planning"
+msgstr "想讀"
+
+msgctxt "read status"
+msgid "Completed"
+msgstr "讀過"
+
+msgctxt "read status"
+msgid "Paused"
+msgstr "已暫停"
+
+msgctxt "read status"
+msgid "Dropped"
+msgstr "已棄"
+
+msgctxt "listen status"
+msgid "In progress"
+msgstr "在聽"
+
+msgctxt "listen status"
+msgid "Planning"
+msgstr "想聽"
+
+msgctxt "listen status"
+msgid "Completed"
+msgstr "聽過"
+
+msgctxt "listen status"
+msgid "Paused"
+msgstr "已暫停"
+
+msgctxt "listen status"
+msgid "Dropped"
+msgstr "已棄"
+
+msgid " is a notification service that supports "
+msgstr " 是一個通知服務，支援 "
+
+#, python-format
+msgid "%(count)s Statuses"
+msgstr "%(count)s 種狀態"
+
+#, python-format
+msgid "%(count)s failed"
+msgstr "%(count)s 項失敗"
+
+#, python-format
+msgid "%(count)s pending"
+msgstr "%(count)s 項待處理"
+
+#, python-format
+msgid "%(count)s to decide"
+msgstr "%(count)s 項待你決定"
+
+#, python-format
+msgid "%(name)s color"
+msgstr "%(name)s顏色"
+
+#, python-format
+msgid "%(name)s display level"
+msgstr "%(name)s的顯示層級"
+
+#, python-format
+msgid "%(name)s is out of range."
+msgstr "%(name)s超出範圍。"
+
+#, python-format
+msgid "%(name)s loses access immediately."
+msgstr "%(name)s 將立即失去訪問權限。"
+
+#, python-format
+msgid "%(name)s says unwatched"
+msgstr "%(name)s 顯示未看"
+
+#, python-format
+msgid "%(name)s says watched"
+msgstr "%(name)s 顯示已看"
+
+#, python-format
+msgid "%(name)s stops running immediately."
+msgstr "%(name)s 將立即停止運行。"
+
+#, python-format
+msgid "%(name)s stops working immediately."
+msgstr "%(name)s 將立即失效。"
+
+msgid "(not verified for this provider yet)"
+msgstr "（尚未在此數據源上驗證）"
+
+msgid "(opens in a new tab)"
+msgstr "（在新標籤頁中打開）"
+
+msgid "(optional)"
+msgstr "（可選）"
+
+msgid "6-digit code"
+msgstr "6 位驗證碼"
+
+msgid "A weekly digest of new show and season premieres."
+msgstr "每週彙總一次新劇和新季的首播。"
+
+msgid "About"
+msgstr "關於"
+
+msgid "About Floppy"
+msgstr "關於 Floppy"
+
+#, python-format
+msgid "Accepted file: %(types)s"
+msgstr "支援的檔案：%(types)s"
+
+msgid "Accepted files: .zip, .json, .csv"
+msgstr "支援的檔案：.zip、.json、.csv"
+
+msgid "Access & Tokens"
+msgstr "訪問與令牌"
+
+msgid "Account"
+msgstr "帳戶"
+
+msgid "Account Recovery & Authenticator"
+msgstr "帳戶恢復與身份驗證器"
+
+msgid "Account Type"
+msgstr "帳戶類型"
+
+msgid "Account connection"
+msgstr "帳戶連接"
+
+msgid "Accounts"
+msgstr "帳戶"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Activate"
+msgstr "啟用"
+
+msgid "Active Periodic Imports"
+msgstr "進行中的定期匯入"
+
+msgid "Active Scheduled Exports"
+msgstr "進行中的定期匯出"
+
+msgid "Active worker"
+msgstr "活動的 Worker"
+
+msgid "Add Instance"
+msgstr "添加實例"
+
+msgid "Add List"
+msgstr "添加清單"
+
+msgid "Add New Authenticator App"
+msgstr "添加新的身份驗證器 App"
+
+msgid "Add Row"
+msgstr "添加行"
+
+msgid "Add a line"
+msgstr "添加一行"
+
+msgid "Add a new authenticator app to replace the active one, or deactivate authenticator access for this account."
+msgstr "添加新的身份驗證器 App 來替換當前使用的，或停用此帳戶的身份驗證器。"
+
+msgid "Add a user"
+msgstr "添加用戶"
+
+msgid "Add auto-pause rule"
+msgstr "添加自動暫停規則"
+
+msgid "Add instance"
+msgstr "添加實例"
+
+msgid "Add to this line"
+msgstr "添加到此行"
+
+msgid "Advanced"
+msgstr "高級"
+
+msgid "All items"
+msgstr "全部條目"
+
+msgid "All lines"
+msgstr "全部行"
+
+msgid "All releases on GitHub"
+msgstr "GitHub 上的所有版本"
+
+msgid "All roles"
+msgstr "全部角色"
+
+msgid "Allow local network access in your device settings to find Floppy servers."
+msgstr "請在設備設定中允許訪問本地網絡，以便查找 Floppy 伺服器。"
+
+msgid "Already have an account?"
+msgstr "已有帳戶？"
+
+msgid "Also remove metadata no one else uses"
+msgstr "同時移除沒有其他人使用的元數據"
+
+msgid "Always show"
+msgstr "始終顯示"
+
+msgid "Always show all lines"
+msgstr "始終顯示所有行"
+
+msgid "And many more..."
+msgstr "以及更多…"
+
+msgid "Android"
+msgstr "Android"
+
+msgid "AniList Username"
+msgstr "AniList 用戶名稱"
+
+msgid "Anime with mapping issues"
+msgstr "存在匹配問題的動畫"
+
+msgid "App tokens"
+msgstr "應用令牌"
+
+msgid "Application authorised."
+msgstr "已授權該應用。"
+
+msgid "Application denied."
+msgstr "已拒絕該應用。"
+
+msgid "Applications authorised through the OAuth device flow. Revoke access when it is no longer needed."
+msgstr "透過 OAuth 設備授權流程獲得授權的應用。不再需要時請撤銷訪問權限。"
+
+msgid "Applies to every media type. Desktop hover actions stay available."
+msgstr "適用於所有作品類型。桌面端的懸停操作仍然可用。"
+
+msgid "Applying your Home rows…"
+msgstr "正在應用首頁內容行…"
+
+msgid "Applying your appearance…"
+msgstr "正在應用外觀…"
+
+msgid "Applying your card layouts…"
+msgstr "正在應用卡片佈局…"
+
+msgid "Applying your notification choices…"
+msgstr "正在應用通知設定…"
+
+msgid "Apprise URLs"
+msgstr "Apprise URL"
+
+msgid "Approve"
+msgstr "批准"
+
+msgid "Approve a Device Sign-in"
+msgstr "批准設備登入"
+
+msgid "Approve a device"
+msgstr "批准設備"
+
+msgid "Are you sure?"
+msgstr "確定嗎？"
+
+msgid "Artwork may briefly reload the next time it is requested."
+msgstr "下次請求時，圖片可能會短暫重新載入。"
+
+msgid "Attribution Link"
+msgstr "署名連結"
+
+msgid "Authenticator Code"
+msgstr "身份驗證器驗證碼"
+
+msgid "Authenticator app is enabled."
+msgstr "身份驗證器 App 已啟用。"
+
+msgid "Authorized applications"
+msgstr "已授權的應用"
+
+msgid "Authorized. Returning to Floppy…"
+msgstr "已授權，正在返回 Floppy…"
+
+msgid "Automated exports that run on a schedule. These will continue until disabled."
+msgstr "按計劃自動運行的匯出，在停用前會一直執行。"
+
+msgid "Automated imports that run on a schedule. These will continue to sync your media until disabled."
+msgstr "按計劃自動運行的匯入，在停用前會持續同步你的作品。"
+
+msgid "Blocked"
+msgstr "不可用"
+
+msgid "Both sides changed while they were out of contact. Sync is paused for these items only. Everything else keeps flowing."
+msgstr "兩邊在失聯期間都有改動。只有這些條目暫停同步，其他內容照常同步。"
+
+msgid "Bundled default"
+msgstr "內置預設值"
+
+msgid "CLZ imports owned copies and wishlist entries. It does not import reading or viewing history."
+msgstr "CLZ 會匯入你擁有的副本和願望單條目，但不會匯入閱讀或觀看歷史。"
+
+msgid "Cache Management"
+msgstr "快取管理"
+
+msgid "Cached images"
+msgstr "已快取圖片"
+
+msgid "Cancel import"
+msgstr "取消匯入"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Card actions"
+msgstr "卡片操作"
+
+msgid "Catalogs"
+msgstr "目錄"
+
+msgid "Catalogs only"
+msgstr "僅目錄"
+
+msgid "Change Password"
+msgstr "修改密碼"
+
+msgid "Change the public HTTP port only when another process in the same network namespace already uses port 8000. A normal Docker host-port change does not need this setting."
+msgstr "僅當同一網絡命名空間中的其他進程已佔用 8000 端口時，才需要修改公開的 HTTP 端口。普通的 Docker 主機端口更改不需要此設定。"
+
+msgid "Check again"
+msgstr "再次檢查"
+
+msgid "Check connection"
+msgstr "檢查連接"
+
+msgid "Check server"
+msgstr "檢查伺服器"
+
+msgid "Check status"
+msgstr "檢查狀態"
+
+msgid "Check that the saved server still accepts the connection."
+msgstr "檢查已儲存的伺服器是否仍能連接。"
+
+msgid "Check the details below"
+msgstr "請檢查下面的資訊"
+
+msgid "Check the highlighted fields and try again."
+msgstr "請檢查標出的字段後重試。"
+
+msgid "Check the highlighted rows and try again."
+msgstr "請檢查標出的內容行後重試。"
+
+msgid "Check the highlighted settings and try again."
+msgstr "請檢查標出的設定後重試。"
+
+msgid "Checking server…"
+msgstr "正在檢查伺服器…"
+
+msgid "Choose Add to Home Screen."
+msgstr "選擇“添加到主螢幕”。"
+
+msgid "Choose Add to Home screen."
+msgstr "選擇“添加到主螢幕”。"
+
+msgid "Choose a list for each List row."
+msgstr "請為每個清單行選擇一個清單。"
+
+msgid "Choose a media type"
+msgstr "選擇作品類型"
+
+msgid "Choose a media type and row."
+msgstr "請選擇作品類型和內容行。"
+
+msgid "Choose a new password"
+msgstr "設定新密碼"
+
+msgid "Choose a password"
+msgstr "設定密碼"
+
+msgid "Choose a property"
+msgstr "選擇屬性"
+
+msgid "Choose a starting point, then make it yours."
+msgstr "選一個起點，再按你的喜好調整。"
+
+msgid "Choose a username"
+msgstr "設定用戶名稱"
+
+msgid "Choose an action"
+msgstr "選擇操作"
+
+msgid "Choose at least one media type, Custom Lists, or Collection."
+msgstr "請至少選擇一種作品類型、自定義清單或收藏。"
+
+msgid "Choose at least one permission."
+msgstr "請至少選擇一項權限。"
+
+msgid "Choose backup file"
+msgstr "選擇備份檔案"
+
+msgid "Choose whether the import adds history, a watchlist, or updates your collection."
+msgstr "選擇這次匯入是添加歷史記錄、想看清單，還是更新你的收藏。"
+
+msgid "Choose which media types appear and how they are ordered."
+msgstr "選擇顯示哪些作品類型及其排列順序。"
+
+#, python-format
+msgid "Clear %(name)s Cache"
+msgstr "清除 %(name)s 快取"
+
+msgid "Clear All Caches"
+msgstr "清除全部快取"
+
+msgid "Clear All Caches?"
+msgstr "清除全部快取？"
+
+msgid "Clear Discover Cache?"
+msgstr "清除發現快取？"
+
+msgid "Clear History Cache?"
+msgstr "清除歷史記錄快取？"
+
+msgid "Clear Image Cache"
+msgstr "清除圖片快取"
+
+msgid "Clear Image Cache?"
+msgstr "清除圖片快取？"
+
+msgid "Clear Search Cache?"
+msgstr "清除搜尋快取？"
+
+msgid "Clear Statistics Cache?"
+msgstr "清除統計快取？"
+
+msgid "Clear server address"
+msgstr "清除伺服器地址"
+
+msgid "Client revoked"
+msgstr "客戶端已撤銷"
+
+msgid "Clip at the edge"
+msgstr "在邊緣裁切"
+
+msgid "Close options"
+msgstr "關閉選項"
+
+msgid "Collection and wishlist"
+msgstr "收藏與願望單"
+
+msgid "Commit:"
+msgstr "提交："
+
+msgid "Configure"
+msgstr "配置"
+
+msgid "Configure Connection"
+msgstr "配置連接"
+
+msgid "Configure how Floppy notifies you about your media."
+msgstr "設定 Floppy 如何向你發送作品相關的通知。"
+
+msgid "Configure how you want to receive notifications about your media."
+msgstr "設定你希望如何接收作品相關的通知。"
+
+msgid "Configure your account and preferences"
+msgstr "配置你的帳戶和偏好設定"
+
+msgid "Configured"
+msgstr "已配置"
+
+msgid "Configured port"
+msgstr "已配置端口"
+
+msgid "Confirm New Password"
+msgstr "確認新密碼"
+
+msgid "Confirm Password"
+msgstr "確認密碼"
+
+msgid "Confirm the new password"
+msgstr "確認新密碼"
+
+msgid "Confirm with Install, following your browser's wording."
+msgstr "按瀏覽器的提示點“安裝”確認。"
+
+msgid "Confirm your password"
+msgstr "再次輸入密碼"
+
+#, python-format
+msgid "Connect %(name)s"
+msgstr "連接 %(name)s"
+
+msgid "Connect & Import"
+msgstr "連接並匯入"
+
+msgid "Connect Trakt"
+msgstr "連接 Trakt"
+
+msgid "Connect an account to start syncing."
+msgstr "連接帳戶後即可開始同步。"
+
+msgid "Connect in your browser"
+msgstr "在瀏覽器中連接"
+
+msgid "Connect to your Floppy server"
+msgstr "連接到你的 Floppy 伺服器"
+
+msgid "Connect with Trakt"
+msgstr "使用 Trakt 連接"
+
+msgid "Connect your account"
+msgstr "連接你的帳戶"
+
+msgid "Connected applications"
+msgstr "已連接的應用"
+
+msgid "Connected services"
+msgstr "已連接的服務"
+
+#, python-format
+msgid "Connecting to %(name)s…"
+msgstr "正在連接 %(name)s…"
+
+msgid "Connecting..."
+msgstr "連接中…"
+
+msgid "Connection removed"
+msgstr "連接已移除"
+
+msgid "Connection saved"
+msgstr "連接已儲存"
+
+msgid "Connection status"
+msgstr "連接狀態"
+
+msgid "Connections"
+msgstr "連接"
+
+#, python-format
+msgid "Continue with %(name)s"
+msgstr "透過 %(name)s 繼續"
+
+msgid "Control which media types are visible throughout the app (sidebar, search, calendar, notifications). Use the arrows to set their sidebar order."
+msgstr "設定哪些作品類型會在整個應用中顯示（側邊欄、搜尋、日曆、通知）。用箭頭調整它們在側邊欄中的順序。"
+
+msgid "Copied."
+msgstr "已複製。"
+
+msgid "Copy URL"
+msgstr "複製 URL"
+
+msgid "Copy it now. Floppy stores only a hash, so this is the only time it can be shown."
+msgstr "請立即複製。Floppy 只儲存它的哈希值，所以這是唯一一次顯示。"
+
+msgid "Copy secret"
+msgstr "複製密鑰"
+
+msgid "Copy settings from"
+msgstr "從以下類型複製設定"
+
+msgid "Correct the active configuration before restart."
+msgstr "請在重啟前修正當前生效的配置。"
+
+msgid "Correct the environment value before evaluating fallbacks."
+msgstr "請先修正環境變量的值，再評估備用值。"
+
+msgid "Correct {name} before you restart Floppy."
+msgstr "請在重啟 Floppy 之前修正 {name}。"
+
+msgid "Could not clear that cache."
+msgstr "無法清除該快取。"
+
+msgid "Could not clear the image cache."
+msgstr "無法清除圖片快取。"
+
+msgid "Could not continue"
+msgstr "無法繼續"
+
+msgid "Could not copy"
+msgstr "無法複製"
+
+msgid "Could not copy details."
+msgstr "無法複製詳情。"
+
+msgid "Could not copy the URL. Select it and copy it manually."
+msgstr "無法複製 URL，請選中後手動複製。"
+
+msgid "Could not create the install credential."
+msgstr "無法建立安裝憑據。"
+
+msgid "Could not create the token."
+msgstr "無法建立令牌。"
+
+msgid "Could not delete the library."
+msgstr "無法刪除媒體庫。"
+
+msgid "Could not delete the schedule."
+msgstr "無法刪除計劃。"
+
+msgid "Could not disconnect. Try again."
+msgstr "無法斷開連接，請重試。"
+
+msgid "Could not load import activity."
+msgstr "無法載入匯入動態。"
+
+msgid "Could not load providers. Try again."
+msgstr "無法載入數據源，請重試。"
+
+msgid "Could not read the selected file."
+msgstr "無法讀取所選檔案。"
+
+msgid "Could not regenerate the token."
+msgstr "無法重新生成令牌。"
+
+msgid "Could not restore the backup."
+msgstr "無法恢復備份。"
+
+msgid "Could not revoke access."
+msgstr "無法撤銷訪問權限。"
+
+msgid "Could not revoke the install credential."
+msgstr "無法撤銷安裝憑據。"
+
+msgid "Could not revoke the token."
+msgstr "無法撤銷令牌。"
+
+msgid "Could not save Home screen"
+msgstr "無法儲存首頁"
+
+msgid "Could not save appearance"
+msgstr "無法儲存外觀"
+
+msgid "Could not save card layouts"
+msgstr "無法儲存卡片佈局"
+
+msgid "Could not save credentials. Try again."
+msgstr "無法儲存憑據，請重試。"
+
+msgid "Could not save notifications"
+msgstr "無法儲存通知設定"
+
+msgid "Could not save preferences. Try again."
+msgstr "無法儲存偏好設定，請重試。"
+
+msgid "Could not save the connection. Try again."
+msgstr "無法儲存連接，請重試。"
+
+msgid "Could not save the personal key. Try again."
+msgstr "無法儲存個人密鑰，請重試。"
+
+msgid "Could not save these settings."
+msgstr "無法儲存這些設定。"
+
+msgid "Could not start the connection. Try again."
+msgstr "無法開始連接，請重試。"
+
+msgid "Could not start the import."
+msgstr "無法開始匯入。"
+
+msgid "Could not start the import. Try again."
+msgstr "無法開始匯入，請重試。"
+
+msgid "Could not update image caching."
+msgstr "無法更新圖片快取設定。"
+
+msgid "Could not update the pinned provider. Try again."
+msgstr "無法更新置頂的數據源，請重試。"
+
+msgid "Couldn’t find an advertised Floppy server on this network. Enable the server’s discovery advertiser, or enter its address manually."
+msgstr "在此網絡中沒有發現 Floppy 伺服器。請開啟伺服器的發現廣播，或手動輸入地址。"
+
+msgid "Counts and undo options for supported imports."
+msgstr "支援的匯入會顯示計數和撤銷選項。"
+
+msgid "Covers {when} onward."
+msgstr "涵蓋 {when} 起的數據。"
+
+msgid "Create Account"
+msgstr "建立帳戶"
+
+msgid "Create Account + Set Up Authenticator"
+msgstr "建立帳戶 + 設定身份驗證器"
+
+msgid "Create an account for someone else on this instance."
+msgstr "為其他人在此實例上建立帳戶。"
+
+msgid "Create an account on this Floppy server. Your tracking data stays on the server."
+msgstr "在這臺 Floppy 伺服器上建立帳戶。你的記錄數據儲存在伺服器上。"
+
+msgid "Create install"
+msgstr "建立安裝"
+
+msgid "Create one credential per install. Revoking it breaks only that install, not your account token."
+msgstr "為每次安裝單獨建立一個憑據。撤銷它隻影響那一次安裝，不影響你的帳戶令牌。"
+
+msgid "Create tag \"{name}\""
+msgstr "建立標籤“{name}”"
+
+msgid "Create token"
+msgstr "建立令牌"
+
+msgid "Create user"
+msgstr "建立用戶"
+
+msgid "Create your account"
+msgstr "建立你的帳戶"
+
+msgid "Created"
+msgstr "已建立"
+
+msgid "Creating account…"
+msgstr "正在建立帳戶…"
+
+msgid "Creating install…"
+msgstr "正在建立安裝…"
+
+msgid "Creating token…"
+msgstr "正在建立令牌…"
+
+msgid "Credentials go straight to your Floppy server. This device keeps only the server session in secure storage."
+msgstr "憑據會直接發送到你的 Floppy 伺服器。此設備只在安全存儲中保留伺服器會話。"
+
+msgid "Credentials saved"
+msgstr "憑據已儲存"
+
+msgid "Current Password"
+msgstr "當前密碼"
+
+msgid "Current page"
+msgstr "當前頁面"
+
+msgid "Currently Excluded:"
+msgstr "當前已排除："
+
+msgid "Currently excluded"
+msgstr "當前已排除"
+
+msgid "Custom Lists"
+msgstr "自定義清單"
+
+msgid "Custom schedule"
+msgstr "自定義計劃"
+
+msgid "Danger Zone"
+msgstr "危險操作"
+
+msgid "Data Management"
+msgstr "數據管理"
+
+msgid "Data export file"
+msgstr "數據匯出檔案"
+
+msgid "Deactivate"
+msgstr "停用"
+
+msgid "Deactivate Authenticator"
+msgstr "停用身份驗證器"
+
+msgid "Delete Account"
+msgstr "刪除帳戶"
+
+msgid "Delete My Account"
+msgstr "刪除我的帳戶"
+
+msgid "Delete Selected Type"
+msgstr "刪除所選類型"
+
+msgid "Delete account permanently?"
+msgstr "永久刪除帳戶？"
+
+msgid "Delete all"
+msgstr "全部刪除"
+
+msgid "Delete export schedule?"
+msgstr "刪除匯出計劃？"
+
+msgid "Delete row"
+msgstr "刪除行"
+
+msgid "Delete schedule"
+msgstr "刪除計劃"
+
+msgid "Delete user"
+msgstr "刪除用戶"
+
+msgid "Delete user?"
+msgstr "刪除用戶？"
+
+#, python-format
+msgid "Deleting %(username)s"
+msgstr "正在刪除 %(username)s"
+
+msgid "Deployment notes"
+msgstr "部署說明"
+
+msgid "Desktop"
+msgstr "桌面端"
+
+msgid "Destination"
+msgstr "連結"
+
+msgid "Detail pages"
+msgstr "詳情頁"
+
+msgid "Detailed configuration errors and recovery controls are hidden for this account."
+msgstr "此帳戶無法查看詳細的配置錯誤和恢復選項。"
+
+msgid "Developer & API Specifications"
+msgstr "開發者與 API 規範"
+
+msgid "Disconnect"
+msgstr "斷開連接"
+
+msgid "Disconnecting…"
+msgstr "正在斷開連接…"
+
+msgid "Discover Cache"
+msgstr "發現快取"
+
+msgid "Disk usage"
+msgstr "磁盤佔用"
+
+msgid "Dismiss update notice"
+msgstr "關閉更新提示"
+
+msgid "Display"
+msgstr "顯示"
+
+msgid "Download Diagnostic Report"
+msgstr "下載診斷報告"
+
+msgid "Download Sanitized Logs"
+msgstr "下載脫敏日誌"
+
+msgid "Download a CSV template for importing your own data."
+msgstr "下載 CSV 模板，用來匯入你自己的數據。"
+
+msgid "Download an import template"
+msgstr "下載匯入模板"
+
+msgid "Download {label}"
+msgstr "下載 {label}"
+
+#, python-format
+msgid "E%(episode)s Fix mapping"
+msgstr "E%(episode)s 修正映射"
+
+msgid "Each line needs one to three properties."
+msgstr "每行需要一到三個屬性。"
+
+msgid "Edit connection"
+msgstr "編輯連接"
+
+msgid "Edit import frequency"
+msgstr "編輯匯入頻率"
+
+msgid "Edit schedule"
+msgstr "編輯計劃"
+
+msgid "Editable"
+msgstr "可編輯"
+
+msgid "Email"
+msgstr "電郵"
+
+msgid "Enable Daily Digest"
+msgstr "啟用每日彙總"
+
+msgid "Enable Premiere Digest"
+msgstr "啟用首播彙總"
+
+msgid "Enable a recurring import or Plex watchlist sync to see it here"
+msgstr "啟用定期匯入或 Plex 想看清單同步後，會顯示在這裡"
+
+msgid "Enable external image caching"
+msgstr "啟用外部圖片快取"
+
+msgid "Enabled"
+msgstr "已啟用"
+
+msgid "Enter a color like #10141f."
+msgstr "請輸入類似 #10141f 的顏色值。"
+
+msgid "Enter a recovery code"
+msgstr "輸入恢復碼"
+
+msgid "Enter a six-digit hex color."
+msgstr "請輸入六位十六進制顏色值。"
+
+msgid "Enter one URL per line. Discord, Notifiarr, Telegram, Slack, email, Pushover, ntfy and many more are supported."
+msgstr "每行輸入一個 URL。支援 Discord、Notifiarr、Telegram、Slack、電郵、Pushover、ntfy 等多種服務。"
+
+msgid "Enter one URL per line. Examples: discord://webhook_id/webhook_token or notifiarr://api_key/#channel_id"
+msgstr "每行輸入一個 URL。例如：discord://webhook_id/webhook_token 或 notifiarr://api_key/#channel_id"
+
+msgid "Enter the code shown on the device or application you want to allow."
+msgstr "輸入你想允許的設備或應用上顯示的代碼。"
+
+msgid "Enter the code shown on your device, then review the permissions before allowing access."
+msgstr "輸入設備上顯示的代碼，確認權限後再允許訪問。"
+
+msgid "Enter this code on the service to approve Floppy."
+msgstr "在該服務上輸入此代碼以授權 Floppy。"
+
+msgid "Enter this code on your server:"
+msgstr "在你的伺服器上輸入此代碼："
+
+msgid "Enter your password"
+msgstr "輸入密碼"
+
+msgid "Enter your username"
+msgstr "輸入用戶名稱"
+
+msgid "Enter your username to start password recovery for this server."
+msgstr "輸入用戶名稱，開始找回此伺服器上的密碼。"
+
+msgid "Environment"
+msgstr "環境變量"
+
+msgid "Environment override is active"
+msgstr "環境變量覆蓋已生效"
+
+msgid "Environment server port is invalid"
+msgstr "環境變量中的伺服器端口無效"
+
+#, python-format
+msgid "Episode %(number)s"
+msgstr "第 %(number)s 集"
+
+msgid "Episodes are mapped sequentially from the selected first MAL episode."
+msgstr "從所選的 MAL 起始集開始，按順序依次映射各集。"
+
+msgid "Every OAuth token issued to this application for your account is revoked immediately."
+msgstr "為你的帳戶簽發給此應用的所有 OAuth 令牌將立即撤銷。"
+
+msgid "Exclude"
+msgstr "排除"
+
+msgid "Exclude specific media items from notifications."
+msgstr "把特定作品排除在通知之外。"
+
+msgid "Excluded media items"
+msgstr "已排除的作品"
+
+msgid "Expand title"
+msgstr "展開標題"
+
+msgid "Expired"
+msgstr "已過期"
+
+msgid "Expires"
+msgstr "有效期"
+
+msgid "Export Content"
+msgstr "匯出內容"
+
+msgid "Export Data"
+msgstr "匯出數據"
+
+msgid "Export Frequency"
+msgstr "匯出頻率"
+
+msgid "Export History"
+msgstr "匯出歷史"
+
+msgid "Export Time"
+msgstr "匯出時間"
+
+msgid "Export as CSV"
+msgstr "匯出為 CSV"
+
+msgid "Export as CSV and Save Schedule"
+msgstr "匯出為 CSV 並儲存計劃"
+
+msgid "Export for Letterboxd"
+msgstr "匯出到 Letterboxd"
+
+msgid "Export your media, ratings, and lists as CSV, or create a recurring export schedule and download the initial CSV immediately. This is a data export, not a database backup. It does not restore your account, integrations, or preferences, and it cannot replace a damaged database file."
+msgstr "將你的作品、評分和清單匯出為 CSV，或建立定期匯出計劃並立即下載首份 CSV。這是數據匯出，不是數據庫備份：它無法恢復你的帳戶、整合或偏好設定，也無法替代已損壞的數據庫檔案。"
+
+msgid "External Image Caching"
+msgstr "外部圖片快取"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Feed URL"
+msgstr "訂閱源 URL"
+
+msgid "Feed preview ready."
+msgstr "訂閱源預覽已就緒。"
+
+msgid "File a Bug Report"
+msgstr "提交問題反饋"
+
+msgid "Filter by capability"
+msgstr "按功能篩選"
+
+msgid "Filter by media type"
+msgstr "按作品類型篩選"
+
+msgid "Find Floppy servers on this network"
+msgstr "在此網絡中查找 Floppy 伺服器"
+
+msgid "Find services and their available settings."
+msgstr "查找服務及其可用設定。"
+
+msgid "Finish signing in in your browser, then return to Floppy."
+msgstr "請在瀏覽器中完成登入，然後回到 Floppy。"
+
+msgid "Finished"
+msgstr "已完成"
+
+msgid "First MAL episode"
+msgstr "MAL 起始集"
+
+msgid "Fix mapping"
+msgstr "修復匹配"
+
+msgid "Fix whole season"
+msgstr "修復整季"
+
+msgid "Floppy caches computed pages (History, Statistics, Discover) and provider search results so they load fast. If one looks stale or wrong, clearing it forces a rebuild from your actual data. Nothing about your library, watch history, ratings, or lists is touched by any of these."
+msgstr "Floppy 會快取計算生成的頁面（歷史記錄、統計、發現）和數據源搜尋結果，以加快載入速度。如果某項看起來過時或有誤，清除它會強制根據你的實際數據重建。以下任何操作都不會改動你的媒體庫、觀看歷史、評分或清單。"
+
+msgid "Floppy cannot check who made it. The name above is whatever the app chose for itself."
+msgstr "Floppy 無法核實它的開發者。上面的名稱是該應用自己填寫的。"
+
+msgid "Floppy cannot send password reset emails or text messages. Authenticator codes, recovery codes, or an admin password reset in the container terminal are the only recovery options."
+msgstr "Floppy 無法發送密碼重置電郵或短信。唯一的恢復方式是身份驗證器驗證碼、恢復碼，或由管理員在容器終端中重置密碼。"
+
+msgid "Floppy is an installable PWA. Add it to your Home Screen to launch it like an app directly from your browser."
+msgstr "Floppy 是可安裝的 PWA。把它添加到主螢幕，就能像 App 一樣直接從瀏覽器啟動。"
+
+msgid "Floppy is an open-source, self-hosted media tracker and personal diary. Track, rate, and organize movies, shows, video games, books, music, podcasts, anime, comics, and more in one unified library."
+msgstr "Floppy 是一款開源、自託管的作品追蹤工具和個人日記。在一個統一的媒體庫中追蹤、評分和整理電影、劇集、電子遊戲、書籍、音樂、播客、動畫、美漫等。"
+
+msgid "Floppy is free and supported by"
+msgstr "Floppy 免費使用，支援它的是"
+
+msgid "Floppy is installed on this device. Open it from the Home Screen or the app switcher."
+msgstr "Floppy 已安裝在此設備上。可從主螢幕或應用切換器打開。"
+
+msgid "Floppy never grants superuser access automatically. If you have access to the host or container running this instance, promote this account from a terminal:"
+msgstr "Floppy 不會自動授予超級用戶權限。如果你能訪問運行此實例的主機或容器，可以在終端中提升此帳戶："
+
+msgid "Floppy says unwatched"
+msgstr "Floppy 顯示未看"
+
+msgid "Floppy says watched"
+msgstr "Floppy 顯示已看"
+
+msgid "Floppy servers found"
+msgstr "找到的 Floppy 伺服器"
+
+msgid "Floppy was updated to {tag}."
+msgstr "Floppy 已更新到 {tag}。"
+
+msgid "Fold duplicated Anime and TV tracking rows back together, or move tracked TV shows to your default TV provider. These run in the background."
+msgstr "把重複的動畫和劇集追蹤記錄合並回去，或把已追蹤的劇集遷移到你的預設劇集數據源。這些操作在後臺進行。"
+
+msgid "Forgot Password"
+msgstr "忘記密碼"
+
+msgid "Format / Standard"
+msgstr "格式 / 標準"
+
+msgid "Frequency"
+msgstr "頻率"
+
+msgid "Full access"
+msgstr "完整權限"
+
+msgid "Full sync status"
+msgstr "完整同步狀態"
+
+#, python-format
+msgid "Get a %(name)s key"
+msgstr "獲取 %(name)s 密鑰"
+
+msgid "Get a key"
+msgstr "獲取密鑰"
+
+msgid "Get a key from {name}"
+msgstr "從 {name} 獲取密鑰"
+
+msgid "Get notified when new episodes, chapters or other media are released."
+msgstr "有新劇集、新章節或其他作品發佈時收到通知。"
+
+msgid "Give each app its own token with only the permissions it needs. Revoking one leaves your other apps connected."
+msgstr "為每個應用單獨建立令牌，只授予它需要的權限。撤銷其中一個不會影響其他應用的連接。"
+
+msgid "Give the install a name."
+msgstr "請給這次安裝起個名字。"
+
+msgid "Give the token a name."
+msgstr "請給令牌起個名字。"
+
+msgid "Guided setup is not available for this account."
+msgstr "此帳戶無法使用設定向導。"
+
+msgid "Guided setup unavailable"
+msgstr "設定向導不可用"
+
+msgid "Hardcover sync"
+msgstr "Hardcover 同步"
+
+msgid "Hide actions on touch devices"
+msgstr "在觸屏設備上隱藏操作"
+
+msgid "Hide caught-up shows"
+msgstr "隱藏已追平的劇集"
+
+msgid "Hide rating"
+msgstr "隱藏評分"
+
+msgid "Hide steps"
+msgstr "隱藏步驟"
+
+msgid "Hide zero ratings"
+msgstr "隱藏零分"
+
+msgid "History Cache"
+msgstr "歷史記錄快取"
+
+msgid "Home Screen"
+msgstr "首頁"
+
+msgid "Home screen"
+msgstr "首頁"
+
+msgid "Host your own"
+msgstr "自行部署"
+
+msgid "Hover actions on mobile"
+msgstr "移動端懸停操作"
+
+msgid "I do not have an authenticator code"
+msgstr "我沒有身份驗證器驗證碼"
+
+msgid "I understand this cannot be undone"
+msgstr "我瞭解此操作無法撤銷"
+
+msgid "I'll choose later"
+msgstr "稍後再選"
+
+msgid "Ignore"
+msgstr "忽略"
+
+#, python-format
+msgid "Ignored (%(count)s)"
+msgstr "已忽略（%(count)s）"
+
+msgid "Ignored anime"
+msgstr "已忽略的動畫"
+
+msgid "Import History"
+msgstr "匯入歷史"
+
+msgid "Import and sync activity across your providers."
+msgstr "所有數據源的匯入和同步動態。"
+
+msgid "Import anime and manga from your AniList profile."
+msgstr "從你的 AniList 個人資料匯入動畫和漫畫。"
+
+msgid "Import details"
+msgstr "匯入詳情"
+
+msgid "Import frequency help"
+msgstr "匯入頻率說明"
+
+msgid "Import mode help"
+msgstr "匯入模式說明"
+
+msgid "Import options"
+msgstr "匯入選項"
+
+msgid "Import queued. Progress appears under Activity."
+msgstr "匯入已加入隊列，可在“動態”中查看進度。"
+
+msgid "Import schedules"
+msgstr "匯入計劃"
+
+msgid "Import started"
+msgstr "匯入已開始"
+
+msgid "Import the latest data from your connected account."
+msgstr "從已連接的帳戶匯入最新數據。"
+
+msgid "Import your MDBList lists as Floppy lists and keep them in sync. Get your API key from"
+msgstr "將你的 MDBList 清單匯入為 Floppy 清單並保持同步。API 密鑰可在此獲取："
+
+msgid "Import your library using the selected preferences."
+msgstr "按所選的偏好設定匯入你的媒體庫。"
+
+msgid "Import your media from any source to see the history here"
+msgstr "從任意來源匯入作品後，歷史記錄會顯示在這裡"
+
+msgid "Imported Media by Source"
+msgstr "按來源查看已匯入的作品"
+
+msgid "Importing…"
+msgstr "匯入中…"
+
+msgid "Imports for this provider are started from the web app."
+msgstr "此數據源的匯入需要在網頁版中發起。"
+
+msgid "Inactive"
+msgstr "未啟用"
+
+msgid "Include"
+msgstr "包含"
+
+msgid "Install Floppy"
+msgstr "安裝 Floppy"
+
+msgid "Install credential created:"
+msgstr "已建立安裝憑據："
+
+msgid "Install credentials"
+msgstr "安裝憑據"
+
+msgid "Install in Stremio"
+msgstr "在 Stremio 中安裝"
+
+msgid "Install name"
+msgstr "安裝名稱"
+
+msgid "Installation guide"
+msgstr "安裝指南"
+
+msgid "Installed"
+msgstr "已安裝"
+
+msgid "Installing on a phone instead? The"
+msgstr "要在手機上安裝？請參閱"
+
+msgid "Instance credential access"
+msgstr "實例憑據訪問權限"
+
+msgid "Instance credentials"
+msgstr "實例憑據"
+
+msgid "Internal listener"
+msgstr "內部監聽端口"
+
+msgid "It can do everything you can do when signed in, including changing your account, connections and tokens."
+msgstr "它能做你登入後能做的一切，包括修改你的帳戶、連接和令牌。"
+
+msgid "I’ve added the webhook"
+msgstr "我已添加 Webhook"
+
+msgid "Jellyfin Webhook Events"
+msgstr "Jellyfin Webhook 事件"
+
+msgid "Joined"
+msgstr "註冊時間"
+
+msgid "Keep"
+msgstr "保留"
+
+msgid "Keep at least one media type, Custom Lists, or Collection enabled. Keep every media type and both additional content options enabled for a full export; turn off all media types and leave Lists or Collection enabled for a subset export."
+msgstr "至少保留一種作品類型、自定義清單或收藏處於啟用狀態。完整匯出需啟用所有作品類型以及兩項附加內容；如只需部分匯出，可關閉所有作品類型，僅保留清單或收藏。"
+
+msgid "Keep completion state in step with your media servers. History imports are configured separately, per connection."
+msgstr "讓完成狀態與你的媒體伺服器保持一致。歷史匯入需在每個連接中單獨配置。"
+
+msgid "Keep schedule"
+msgstr "保留計劃"
+
+msgid "Keep title unchanged"
+msgstr "保持標題不變"
+
+msgid "Keep useful sections visible and place them where you expect them."
+msgstr "讓有用的版塊保持可見，並放在你習慣的位置。"
+
+msgid "Kitsu User ID"
+msgstr "Kitsu 用戶 ID"
+
+msgid "Label appearance"
+msgstr "標記外觀"
+
+msgid "Last Import"
+msgstr "上次匯入"
+
+msgid "Last checked"
+msgstr "上次檢查"
+
+msgid "Last login"
+msgstr "上次登入"
+
+msgid "Last run"
+msgstr "上次運行"
+
+msgid "Last sent:"
+msgstr "上次發送："
+
+msgid "Last unclean shutdown: {when}"
+msgstr "上次異常關閉：{when}"
+
+msgid "Last used"
+msgstr "上次使用"
+
+msgid "Leave a field blank to keep the current fallback."
+msgstr "留空則保留當前的備用值。"
+
+#, python-format
+msgid "Leave blank to keep the %(count)s %(label)s."
+msgstr "留空則保留已有的 %(count)s 個%(label)s。"
+
+msgid "Leave blank to keep the current secret"
+msgstr "留空則保留當前密鑰"
+
+msgid "Leave blank to keep the saved URL"
+msgstr "留空則保留已儲存的 URL"
+
+msgid "Leave out shows you have watched up to the latest episode until the next one airs."
+msgstr "不顯示已追到最新一集的劇集，直到下一集播出。"
+
+msgid "Library maintenance"
+msgstr "媒體庫維護"
+
+msgid "License & Legal"
+msgstr "許可與法律"
+
+msgid "License / Terms"
+msgstr "許可 / 條款"
+
+#, python-format
+msgid "Line %(number)s"
+msgstr "第 %(number)s 行"
+
+msgid "Line visibility"
+msgstr "行可見性"
+
+msgid "Linked services, watched-state sync and applications waiting for approval."
+msgstr "已關聯的服務、觀看狀態同步，以及等待批准的應用。"
+
+msgid "List Selection"
+msgstr "清單選擇"
+
+msgid "Listener reported by the current packaged launcher."
+msgstr "由當前打包啟動器上報的監聽端口。"
+
+msgid "Living room TV"
+msgstr "客廳電視"
+
+msgid "Loading connections…"
+msgstr "正在載入連接…"
+
+msgid "Loading import activity…"
+msgstr "正在載入匯入動態…"
+
+msgid "Loading preview…"
+msgstr "正在載入預覽…"
+
+msgid "Loading providers…"
+msgstr "正在載入數據源…"
+
+msgid "Loading release notes…"
+msgstr "正在載入更新說明…"
+
+msgid "Loading setup…"
+msgstr "正在載入設定向導…"
+
+msgid "Local"
+msgstr "本地"
+
+msgid "Local server mode"
+msgstr "本地伺服器模式"
+
+msgid "Logs & Bug Reports"
+msgstr "日誌與問題反饋"
+
+msgid "Logs may contain private activity. Administrators can download redacted logs and should review them before sharing. Everyone can download a diagnostic report with only server details and recent warnings and errors."
+msgstr "日誌可能包含私人動態。管理員可以下載脫敏日誌，分享前應先檢查。所有人都可以下載診斷報告，其中只包含伺服器資訊和最近的警告與錯誤。"
+
+msgid "Look up code"
+msgstr "查詢代碼"
+
+msgid "MAL episode"
+msgstr "MAL 集數"
+
+msgid "MDBList preferences"
+msgstr "MDBList 偏好設定"
+
+msgid "Make superuser"
+msgstr "設為超級用戶"
+
+msgid "Make this the default provider for"
+msgstr "設為以下類型的預設數據源："
+
+msgid "Manage Account Connections"
+msgstr "管理帳戶關聯"
+
+msgid "Manage credentials and applications allowed to access your Floppy account."
+msgstr "管理可訪問你 Floppy 帳戶的憑據和應用。"
+
+msgid "Manage the accounts on this Floppy instance."
+msgstr "管理此 Floppy 實例上的帳戶。"
+
+msgid "Manage your connected third-party accounts for easier sign-in."
+msgstr "管理已關聯的第三方帳戶，登入更方便。"
+
+msgid "Manage your profile, password, recovery and connected accounts."
+msgstr "管理你的個人資料、密碼、帳戶恢復和已關聯的帳戶。"
+
+#, python-format
+msgid "Manual Mappings (%(count)s)"
+msgstr "手動映射（%(count)s）"
+
+msgid "Manual entry secret"
+msgstr "手動輸入的密鑰"
+
+msgid "Manual episode mappings"
+msgstr "手動單集匹配"
+
+#, python-format
+msgid "Mapping Issues (%(count)s)"
+msgstr "映射問題（%(count)s）"
+
+msgid "Mark items in progress on playback"
+msgstr "播放時把條目標記為進行中"
+
+msgid "Matching review"
+msgstr "匹配審核"
+
+msgid "Media Cards"
+msgstr "作品卡片"
+
+msgid "Media Server Scrobbles"
+msgstr "媒體伺服器播放記錄"
+
+msgid "Media Type Headers"
+msgstr "作品類型標題"
+
+msgid "Media Type Labels"
+msgstr "作品類型標記"
+
+msgid "Media type to delete"
+msgstr "要刪除的作品類型"
+
+msgid "Mediary"
+msgstr "Mediary"
+
+msgid "Menu"
+msgstr "選單"
+
+msgid "Metadata & Attributions"
+msgstr "元數據與署名"
+
+msgid "Mode"
+msgstr "模式"
+
+#, python-format
+msgid "Move %(name)s down"
+msgstr "下移%(name)s"
+
+#, python-format
+msgid "Move %(name)s up"
+msgstr "上移%(name)s"
+
+msgid "Move TV shows to default provider"
+msgstr "把劇集遷移到預設數據源"
+
+msgid "Move back"
+msgstr "前移"
+
+msgid "Move line down"
+msgstr "下移此行"
+
+msgid "Move line up"
+msgstr "上移此行"
+
+msgid "Move property left"
+msgstr "左移屬性"
+
+msgid "Move property right"
+msgstr "右移屬性"
+
+msgid "Move {name} down"
+msgstr "下移 {name}"
+
+msgid "Move {name} up"
+msgstr "上移 {name}"
+
+msgid "MyAnimeList Username"
+msgstr "MyAnimeList 用戶名稱"
+
+msgid "MyAnimeList does not report an episode count for this title, so it cannot be selected for episode mapping."
+msgstr "MyAnimeList 未提供該作品的集數，因此無法用於集映射。"
+
+msgid "MyAnimeList sync"
+msgstr "MyAnimeList 同步"
+
+msgid "MyAnimeList sync and mapping activity"
+msgstr "MyAnimeList 同步與匹配動態"
+
+msgid "Native app"
+msgstr "原生 App"
+
+msgid "Need an account?"
+msgstr "還沒有帳戶？"
+
+msgid "Need to change the internal listener? Ask an instance administrator, or use the documented environment or CLI configuration for the host."
+msgstr "需要更改內部監聽端口？請聯繫實例管理員，或按文檔使用主機的環境變量或命令行配置。"
+
+msgid "Needs attention"
+msgstr "需要處理"
+
+msgid "Needs your decision"
+msgstr "需要你來決定"
+
+msgid "Never used"
+msgstr "從未使用"
+
+msgid "New Items Only"
+msgstr "僅新條目"
+
+msgid "New Password"
+msgstr "新密碼"
+
+msgid "New items leaves existing entries unchanged. Overwrite replaces matching imported entries."
+msgstr "“僅新條目”不改動已有記錄；“覆蓋”會替換匹配到的已匯入記錄。"
+
+msgid "New password"
+msgstr "新密碼"
+
+msgid "Newer than yours"
+msgstr "比你的版本新"
+
+msgid "Next Import"
+msgstr "下次匯入"
+
+msgid "Next import"
+msgstr "下次匯入"
+
+msgid "No"
+msgstr "否"
+
+msgid "No Home rows configured yet for this library."
+msgstr "此媒體庫還沒有配置首頁行。"
+
+msgid "No account exists yet."
+msgstr "尚未建立任何帳戶。"
+
+msgid "No anime has been ignored."
+msgstr "還沒有忽略任何動畫。"
+
+msgid "No app tokens yet."
+msgstr "還沒有應用令牌。"
+
+msgid "No applications currently have OAuth access to your account."
+msgstr "目前沒有應用透過 OAuth 訪問你的帳戶。"
+
+msgid "No authenticator code and no recovery code? Ask an admin to run a password reset command in the container."
+msgstr "既沒有身份驗證器驗證碼，也沒有恢復碼？請聯繫管理員在容器中運行重置密碼命令。"
+
+msgid "No auto-pause rules yet. Add one to get started."
+msgstr "還沒有自動暫停規則。添加一條開始使用。"
+
+msgid "No backup selected"
+msgstr "未選擇備份"
+
+msgid "No connections yet. Connect a media server above and it will appear here."
+msgstr "還沒有任何連接。在上方連接媒體伺服器後，它會出現在這裡。"
+
+msgid "No data is lost. The next search anyone makes will be a bit slower while it re-fetches from TMDB, TVDB, and the other providers."
+msgstr "不會丟失任何數據。之後任何人的下一次搜尋會稍慢一些，因為需要重新從 TMDB、TVDB 和其他數據源獲取。"
+
+#, python-format
+msgid "No dedicated services yet for %(label)s. You can always bring in existing data with a backup or CSV import later."
+msgstr "目前還沒有專門針對%(label)s的服務。你之後隨時可以透過備份或 CSV 匯入已有數據。"
+
+msgid "No exports in the last 7 days"
+msgstr "最近 7 天沒有匯出記錄"
+
+msgid "No import activity in the last seven days."
+msgstr "最近七天沒有匯入動態。"
+
+msgid "No imports in the last 7 days"
+msgstr "最近 7 天沒有匯入記錄"
+
+msgid "No install control anywhere? Serve the instance over HTTPS and open it in a full browser rather than an in-app one. Tracking still needs a connection to your Floppy server."
+msgstr "到處都找不到安裝選項？請透過 HTTPS 提供此實例，並在完整的瀏覽器（而非 App 內置瀏覽器）中打開。記錄數據仍需連接到你的 Floppy 伺服器。"
+
+msgid "No install credentials yet. The add-on URL uses your account token."
+msgstr "還沒有安裝憑據，插件 URL 使用的是你的帳戶令牌。"
+
+msgid "No manual mappings have been saved."
+msgstr "還沒有儲存任何手動匹配。"
+
+msgid "No mapping issues reported."
+msgstr "未發現匹配問題。"
+
+msgid "No matching items found."
+msgstr "沒有找到匹配的條目。"
+
+msgid "No media items excluded yet."
+msgstr "還沒有排除任何作品。"
+
+msgid "No periodic imports configured"
+msgstr "尚未設定定期匯入"
+
+msgid "No properties yet. Choose a property above to add a line."
+msgstr "還沒有屬性。在上方選擇一個屬性來添加一行。"
+
+msgid "No providers match these filters."
+msgstr "沒有符合這些篩選條件的數據源。"
+
+msgid "No recurring imports are scheduled."
+msgstr "沒有安排定期匯入。"
+
+msgid "No saved override. The default is {port}."
+msgstr "沒有已儲存的覆蓋值。預設值為 {port}。"
+
+msgid "No scheduled exports configured"
+msgstr "尚未設定定期匯出"
+
+msgid "No services are connected yet. Open Providers to connect one."
+msgstr "還沒有連接任何服務。請打開“數據源”進行連接。"
+
+msgid "No users have been created yet."
+msgstr "還沒有建立任何用戶。"
+
+msgid "No users match these filters."
+msgstr "沒有符合這些篩選條件的用戶。"
+
+msgid "Not available in the native app. Native builds update through the app distribution channel."
+msgstr "原生 App 中不可用。原生版本透過應用分發渠道更新。"
+
+msgid "Not available on this media type"
+msgstr "此作品類型不可用"
+
+msgid "Not checked yet"
+msgstr "尚未檢查"
+
+msgid "Not confirmed"
+msgstr "未確認"
+
+msgid "Not connected"
+msgstr "未連接"
+
+msgid "Not evaluated"
+msgstr "未評估"
+
+msgid "Not registered"
+msgstr "未註冊"
+
+msgid "Not reported"
+msgstr "未上報"
+
+msgid "Not running"
+msgstr "未運行"
+
+msgid "Not started"
+msgstr "未開始"
+
+msgid "Not supported"
+msgstr "不支援"
+
+#, python-format
+msgid "Not tagged %(tag)s"
+msgstr "未標記 %(tag)s"
+
+msgid "Nothing selected. The default catalogs will be used."
+msgstr "未選擇任何內容，將使用預設目錄。"
+
+msgid "Nothing to add for the media types you picked."
+msgstr "你選擇的作品類型沒有需要補充的內容。"
+
+msgid "Notification settings"
+msgstr "通知設定"
+
+msgid "Notification settings saved"
+msgstr "通知設定已儲存"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Nuvio living room"
+msgstr "客廳 Nuvio"
+
+msgid "Off"
+msgstr "關"
+
+msgid "On"
+msgstr "開"
+
+msgid "On card"
+msgstr "卡片上"
+
+msgid "One Time Import"
+msgstr "單次匯入"
+
+msgid "One notification each day with media scheduled to release that day."
+msgstr "每天發送一條通知，列出當天預定發佈的作品。"
+
+msgid "Only a superuser can change this setting or clear the cache."
+msgstr "只有超級用戶可以更改此設定或清除快取。"
+
+msgid "Only affects your own account. No underlying data is touched, only the cached charts and totals."
+msgstr "隻影響你自己的帳戶。底層數據不會被改動，只清除快取的圖表和總計。"
+
+msgid "Only affects your own account. Your recommendation rows and taste profile get recomputed from scratch."
+msgstr "隻影響你自己的帳戶。你的推薦行和口味畫像會從頭重新計算。"
+
+msgid "Only affects your own account. Your watch history itself is not touched. This only clears the cached, day-by-day rendering of it."
+msgstr "隻影響你自己的帳戶。你的觀看歷史本身不會被改動，這裡只清除按天渲染的歷史快取。"
+
+msgid "Only approve a code you requested from a device or application you recognise. Floppy never gives the application your password."
+msgstr "只批准你自己在熟悉的設備或應用上申請的代碼。Floppy 絕不會把你的密碼交給應用。"
+
+msgid "Only known provider image hosts are cached (including TMDB, TVDB, MyAnimeList, IGDB, Open Library, Hardcover, ComicVine, BoardGameGeek, MusicBrainz, Pocket Casts, iTunes, Kitsu, and AniList). Manual URLs, local services, placeholders, and unknown hosts stay unchanged."
+msgstr "只快取已知數據源的圖片主機（包括 TMDB、TVDB、MyAnimeList、IGDB、Open Library、Hardcover、ComicVine、BoardGameGeek、MusicBrainz、Pocket Casts、iTunes、Kitsu 和 AniList）。手動填寫的 URL、本地服務、佔位圖和未知主機保持不變。"
+
+msgid "Only superusers can change instance-wide credentials. Values set in the environment are read-only here and take precedence over stored credentials."
+msgstr "只有超級用戶才能修改整個實例的憑據。在環境變量中設定的值在這裡為只讀，且優先於已儲存的憑據。"
+
+msgid "Open Connections"
+msgstr "打開“連接”"
+
+msgid "Open Docs"
+msgstr "打開文檔"
+
+msgid "Open Import setup instead"
+msgstr "改為打開匯入設定"
+
+msgid "Open activation page"
+msgstr "打開激活頁面"
+
+msgid "Open in browser"
+msgstr "在瀏覽器中打開"
+
+msgid "Open the browser menu."
+msgstr "打開瀏覽器選單。"
+
+msgid "Open the installation guide for the iOS and Android steps."
+msgstr "打開安裝指南，查看 iOS 和 Android 的步驟。"
+
+msgid "Open this instance in Chrome."
+msgstr "在 Chrome 中打開此實例。"
+
+msgid "Open this instance in Safari."
+msgstr "在 Safari 中打開此實例。"
+
+msgid "Open this instance in a full browser rather than an in-app one."
+msgstr "請用完整的瀏覽器打開此實例，不要用應用內置瀏覽器。"
+
+msgid "Optional shared secret"
+msgstr "共享密鑰（可選）"
+
+msgid "Optional tag name"
+msgstr "標籤名稱（可選）"
+
+msgid "Optional. The person can set their own password later."
+msgstr "可選。對方之後可以自行設定密碼。"
+
+msgid "Or continue with a connected account"
+msgstr "或透過已關聯的帳戶繼續"
+
+msgid "Override mode"
+msgstr "覆蓋模式"
+
+msgid "Override mode help"
+msgstr "覆蓋模式說明"
+
+msgid "Overwrite Existing"
+msgstr "覆蓋已有條目"
+
+msgid "POSTs live playback state whenever it changes. Leave the URL blank to turn the webhook off."
+msgstr "即時播放狀態每次變化時發送 POST 請求。URL 留空即可關閉此 Webhook。"
+
+msgid "Page controlled"
+msgstr "頁面受控"
+
+msgid "Page type"
+msgstr "頁面類型"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Password updated."
+msgstr "密碼已更新。"
+
+msgid "Pending"
+msgstr "等待中"
+
+msgid "Permanently delete all items of this media type imported from AniList? This cannot be undone."
+msgstr "永久刪除從 AniList 匯入的所有此類作品條目？此操作無法撤銷。"
+
+msgid "Permanently delete every tracked entry for one media type in your account, including its progress, ratings, notes, and history. This cannot be undone."
+msgstr "永久刪除你帳戶中某一作品類型的所有追蹤記錄，包括其進度、評分、備註和歷史記錄。此操作無法撤銷。"
+
+msgid "Permanently delete everything of a media type imported from this source."
+msgstr "永久刪除從此來源匯入的某一作品類型的全部內容。"
+
+msgid "Permissions"
+msgstr "權限"
+
+msgid "Personal credentials"
+msgstr "個人憑據"
+
+msgid "Personal key removed"
+msgstr "個人密鑰已移除"
+
+msgid "Personal key saved"
+msgstr "個人密鑰已儲存"
+
+msgid "Pin"
+msgstr "置頂"
+
+msgid "Playback allowed"
+msgstr "允許播放"
+
+msgid "Playback webhook"
+msgstr "播放狀態 Webhook"
+
+msgid "Plex Watched Changes"
+msgstr "Plex 觀看狀態變更"
+
+msgid "Plex Webhook Filter"
+msgstr "Plex Webhook 篩選"
+
+msgid "Port"
+msgstr "端口"
+
+msgid "Pre-selected for a tracking client: scrobbling, resume progress and saved items."
+msgstr "已按追蹤客戶端的常見需求預選：播放記錄同步、續播進度和已儲存的條目。"
+
+msgid "Preferences saved"
+msgstr "偏好設定已儲存"
+
+msgid "Preparing export…"
+msgstr "正在準備匯出…"
+
+msgid "Preparing sync..."
+msgstr "正在準備同步…"
+
+msgid "Preview {label}"
+msgstr "預覽 {label}"
+
+msgid "Priority: {name}, then the saved value, then {port}."
+msgstr "優先級：先 {name}，再已儲存的值，最後 {port}。"
+
+msgid "Private"
+msgstr "私密"
+
+msgid "Private imports require provider credentials."
+msgstr "私密匯入需要數據源憑據。"
+
+msgid "Private profile (OAuth)"
+msgstr "私密個人資料（OAuth）"
+
+msgid "Profile Information"
+msgstr "個人資料資訊"
+
+msgid "Profile imports need TRAKT_API configured (VIP-only). Use a data export instead."
+msgstr "按個人資料匯入需要配置 TRAKT_API（僅限 VIP）。請改用數據匯出檔案。"
+
+msgid "Progress must be on its own line."
+msgstr "進度必須單獨佔一行。"
+
+msgid "Project Resources"
+msgstr "項目資源"
+
+msgid "Provider / Service"
+msgstr "數據源 / 服務"
+
+msgid "Provider credentials"
+msgstr "數據源憑據"
+
+msgid "Provider search results (shared instance-wide)"
+msgstr "數據源搜尋結果（全實例共享）"
+
+msgid "Provider sign-in opens the secure browser session. Floppy never receives the provider password."
+msgstr "數據源登入會在安全的瀏覽器會話中進行。Floppy 不會接觸到你在該服務的密碼。"
+
+msgid "Providers"
+msgstr "數據源"
+
+msgid "Providers & Data"
+msgstr "數據源與數據"
+
+msgid "Proxy artwork from approved metadata providers through Floppy so browsers and API clients do not need direct access to those providers. Cached images use disk space and are removed automatically after 30 days without access."
+msgstr "透過 Floppy 代理來自認可元數據源的封面圖片，這樣瀏覽器和 API 客戶端無需直接訪問這些數據源。快取的圖片會佔用磁盤空間，30 天未被訪問後會自動刪除。"
+
+msgid "Public"
+msgstr "公開"
+
+msgid "Public API"
+msgstr "公共 API"
+
+msgid "Public AniList username"
+msgstr "公開的 AniList 用戶名稱"
+
+msgid "Public Trakt username"
+msgstr "公開的 Trakt 用戶名稱"
+
+msgid "Public profile"
+msgstr "公開個人資料"
+
+msgid "Public username"
+msgstr "公開用戶名稱"
+
+msgid "Publish {name}"
+msgstr "發佈 {name}"
+
+msgid "Purpose"
+msgstr "用途"
+
+msgid "Queued"
+msgstr "排隊中"
+
+msgid "RSS feeds"
+msgstr "RSS 訂閱源"
+
+msgid "Rating display"
+msgstr "評分顯示"
+
+msgid "Read-only"
+msgstr "只讀"
+
+msgid "Read-only: explain instance credential access"
+msgstr "只讀：查看實例憑據訪問說明"
+
+msgid "Recent Import Runs"
+msgstr "最近的匯入"
+
+msgid "Recent MyAnimeList sync"
+msgstr "最近的 MyAnimeList 同步"
+
+msgid "Recent activity"
+msgstr "最近動態"
+
+msgid "Recent results"
+msgstr "最近結果"
+
+msgid "Recently Played Row"
+msgstr "最近播放行"
+
+msgid "Recently released media"
+msgstr "最近發佈的作品"
+
+msgid "Reconnect"
+msgstr "重新連接"
+
+msgid "Recover Password"
+msgstr "找回密碼"
+
+msgid "Recover your password"
+msgstr "找回你的密碼"
+
+msgid "Recovery Code"
+msgstr "恢復碼"
+
+msgid "Recovery Codes"
+msgstr "恢復碼"
+
+msgid "Recovery codes are shown once after they are generated. Store them somewhere safe."
+msgstr "恢復碼生成後只顯示一次，請妥善儲存。"
+
+msgid "Recurring imports from this schedule will stop."
+msgstr "此計劃的定期匯入將會停止。"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Refresh progress"
+msgstr "刷新進度"
+
+msgid "Regenerate"
+msgstr "重新生成"
+
+msgid "Regenerate Recovery Codes"
+msgstr "重新生成恢復碼"
+
+msgid "Regenerate the API token?"
+msgstr "重新生成 API 令牌？"
+
+msgid "Regenerating invalidates the previous token and every feed link that uses it."
+msgstr "重新生成後，原來的令牌以及使用它的所有訂閱連結都會失效。"
+
+msgid "Regenerating will invalidate the previous token"
+msgstr "重新生成後，之前的令牌將失效"
+
+msgid "Regenerating your API token from Access & Tokens invalidates old feed links."
+msgstr "在“訪問與令牌”中重新生成 API 令牌後，舊的訂閱連結會失效。"
+
+msgid "Register now"
+msgstr "立即註冊"
+
+msgid "Registered"
+msgstr "已註冊"
+
+msgid "Release notes could not be loaded from GitHub."
+msgstr "無法從 GitHub 載入更新說明。"
+
+msgid "Release page on GitHub"
+msgstr "GitHub 上的發佈頁面"
+
+msgid "Remaining"
+msgstr "剩餘"
+
+msgid "Remote"
+msgstr "遠程"
+
+msgid "Remote server information"
+msgstr "遠程伺服器說明"
+
+msgid "Remote server mode"
+msgstr "遠程伺服器模式"
+
+msgid "Remove schedule"
+msgstr "移除計劃"
+
+msgid "Remove stored credentials"
+msgstr "移除已儲存的憑據"
+
+msgid "Remove superuser"
+msgstr "取消超級用戶"
+
+msgid "Rename this row"
+msgstr "重命名此行"
+
+msgid "Reorder section"
+msgstr "調整分區順序"
+
+msgid "Repair duplicate anime libraries"
+msgstr "修復重複的動畫媒體庫"
+
+msgid "Repair or reset the saved value before it can be used."
+msgstr "需要先修復或重置已儲存的值才能使用。"
+
+msgid "Request failed"
+msgstr "請求失敗"
+
+msgid "Request sent."
+msgstr "請求已發送。"
+
+msgid "Reset Password"
+msgstr "重置密碼"
+
+msgid "Reset saved value"
+msgstr "重置已儲存的值"
+
+msgid "Reset the saved value below, or correct the file before you restart Floppy."
+msgstr "請在下方重置已儲存的值，或在重啟 Floppy 前修正該檔案。"
+
+msgid "Reset type"
+msgstr "重置此類型"
+
+msgid "Resetting password…"
+msgstr "正在重置密碼…"
+
+msgid "Resource"
+msgstr "資源"
+
+msgid "Restore a Floppy backup"
+msgstr "恢復 Floppy 備份"
+
+msgid "Restore backup"
+msgstr "恢復備份"
+
+msgid "Restore replaces tracked media, progress and history from a Floppy backup file."
+msgstr "恢復會用 Floppy 備份檔案中的內容替換已追蹤的作品、進度和歷史記錄。"
+
+msgid "Restore this backup?"
+msgstr "恢復這個備份？"
+
+msgid "Restoring is destructive. Entries created after the backup may be lost."
+msgstr "恢復操作不可逆。備份之後新增的記錄可能會丟失。"
+
+msgid "Restoring…"
+msgstr "正在恢復…"
+
+msgid "Resume"
+msgstr "繼續"
+
+msgid "Retry failed"
+msgstr "重試失敗項"
+
+msgid "Revert"
+msgstr "還原"
+
+msgid "Revoke"
+msgstr "撤銷"
+
+msgid "Revoke access"
+msgstr "撤銷訪問權限"
+
+msgid "Revoke application access?"
+msgstr "撤銷應用的訪問權限？"
+
+msgid "Revoke this token?"
+msgstr "撤銷這個令牌？"
+
+msgid "Role"
+msgstr "角色"
+
+msgid "Row"
+msgstr "行"
+
+msgid "Row name"
+msgstr "行名稱"
+
+msgid "Row names are limited to 100 characters."
+msgstr "內容行名稱最多 100 個字符。"
+
+msgid "Row settings"
+msgstr "內容行設定"
+
+msgid "Rows may look different or take a moment to repopulate. Shared provider data other users draw on is not affected."
+msgstr "各行的內容可能會有變化，或需要片刻才能重新填充。其他用戶共用的數據源數據不受影響。"
+
+msgid "Run guided setup"
+msgstr "運行設定向導"
+
+msgid "Run guided setup again"
+msgstr "重新運行設定向導"
+
+msgid "Running"
+msgstr "運行中"
+
+msgid "Running listener"
+msgstr "運行中的監聽端口"
+
+msgid "Sample title"
+msgstr "示例標題"
+
+msgid "Save & finish later"
+msgstr "儲存，稍後繼續"
+
+msgid "Save Home Screen"
+msgstr "儲存首頁佈局"
+
+msgid "Save appearance"
+msgstr "儲存外觀"
+
+msgid "Save connection"
+msgstr "儲存連接"
+
+msgid "Save mapping"
+msgstr "儲存映射"
+
+msgid "Save password"
+msgstr "儲存密碼"
+
+msgid "Save personal key"
+msgstr "儲存個人密鑰"
+
+msgid "Save port"
+msgstr "儲存端口"
+
+msgid "Save schedule"
+msgstr "儲存計劃"
+
+msgid "Save settings"
+msgstr "儲存設定"
+
+msgid "Save these recovery codes now. They are shown only once."
+msgstr "請立即儲存這些恢復碼，它們只顯示一次。"
+
+msgid "Save to apply your notification choices."
+msgstr "儲存後通知設定才會生效。"
+
+msgid "Save your Home screen to keep your changes."
+msgstr "儲存首頁以保留你的更改。"
+
+msgid "Save your card layouts to keep your changes."
+msgstr "儲存卡片佈局以保留你的更改。"
+
+msgid "Saved"
+msgstr "已儲存"
+
+msgid "Saved fallback"
+msgstr "已儲存的備用值"
+
+msgid "Saved server port cannot be read"
+msgstr "無法讀取已儲存的伺服器端口"
+
+msgid "Saved."
+msgstr "已儲存。"
+
+msgid "Saving Home screen"
+msgstr "正在儲存首頁"
+
+msgid "Saving appearance"
+msgstr "正在儲存外觀"
+
+msgid "Saving card layouts"
+msgstr "正在儲存卡片佈局"
+
+msgid "Scan this QR code with your authenticator app. If scanning is unavailable, enter the secret manually."
+msgstr "用身份驗證器 App 掃描此QR 碼。無法掃描時，請手動輸入密鑰。"
+
+msgid "Scope"
+msgstr "作用域"
+
+msgid "Scores are rounded to the nearest half-point (minimum 0.5). Your Floppy score is unchanged. Clearing a rating removes it from TMDb. TMDb may remove rated titles from its watchlist, depending on your TMDb account settings."
+msgstr "評分會四捨五入到最接近的 0.5 分（最低 0.5）。你在 Floppy 中的評分不變。清除評分會同時從 TMDb 移除。根據你的 TMDb 帳戶設定，TMDb 可能會把已評分的作品從其想看清單中移除。"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Search Cache"
+msgstr "搜尋快取"
+
+msgid "Search MyAnimeList"
+msgstr "搜尋 MyAnimeList"
+
+msgid "Search for media to exclude…"
+msgstr "搜尋要排除的作品…"
+
+msgid "Search lists and smart lists"
+msgstr "搜尋清單和智能清單"
+
+msgid "Search providers"
+msgstr "搜尋數據源"
+
+msgid "Search providers..."
+msgstr "搜尋數據源…"
+
+msgid "Search results go stale for every user until re-fetched. History and Discover rebuild as you browse, and Statistics shows placeholders until a background task finishes. No watch history, ratings, lists, or tracked media is deleted."
+msgstr "在重新獲取之前，所有用戶的搜尋結果都可能過時。歷史記錄和發現會在你瀏覽時重建，統計會顯示佔位數值，直到後臺任務完成。不會刪除任何觀看歷史、評分、清單或已追蹤的作品。"
+
+msgid "Search users"
+msgstr "搜尋用戶"
+
+msgid "Search your owned and collaborator lists. Smart lists are included here too."
+msgstr "搜尋你擁有的和參與協作的清單，也包括智能清單。"
+
+msgid "Searching for Floppy servers…"
+msgstr "正在查找 Floppy 伺服器…"
+
+msgid "Searching your local network for Floppy servers…"
+msgstr "正在本地網絡中查找 Floppy 伺服器…"
+
+msgid "See the release page for what changed."
+msgstr "查看發佈頁面瞭解更新內容。"
+
+msgid "See what's new"
+msgstr "查看更新內容"
+
+msgid "Seerr Integration"
+msgstr "Seerr 整合"
+
+msgid "Seerr Settings"
+msgstr "Seerr 設定"
+
+msgid "Select an episode"
+msgstr "選擇一集"
+
+#, python-format
+msgid "Selected %(name)s"
+msgstr "已選擇 %(name)s"
+
+#, python-format
+msgid "Selected file: %(name)s"
+msgstr "已選擇檔案：%(name)s"
+
+msgid "Selected:"
+msgstr "已選："
+
+msgid "Send the movies and episodes you watch, your statuses and your ratings to WeTrakr. Each play keeps the date you watched it. Imports are never sent on their own."
+msgstr "把你看過的電影和劇集分集、你的狀態和評分發送到 WeTrakr。每條觀看記錄都會保留你的觀看日期。匯入的記錄不會自動發送。"
+
+msgid "Send your movie, show and episode ratings to your TMDb account. Season ratings stay in Floppy."
+msgstr "把你對電影、劇集和單集的評分發送到你的 TMDb 帳戶。季評分只保留在 Floppy 中。"
+
+msgid "Sending"
+msgstr "發送中"
+
+msgid "Sending test…"
+msgstr "正在發送測試通知…"
+
+msgid "Sent"
+msgstr "已發送"
+
+msgid "Server URL"
+msgstr "伺服器 URL"
+
+msgid "Server address"
+msgstr "伺服器地址"
+
+msgid "Server discovery is unavailable in Expo Go."
+msgstr "Expo Go 中無法使用伺服器發現功能。"
+
+msgid "Server found. Choose a sign-in method below."
+msgstr "已找到伺服器，請在下面選擇登入方式。"
+
+msgid "Server only"
+msgstr "僅限伺服器"
+
+msgid "Server port"
+msgstr "伺服器端口"
+
+msgid "Server port configuration needs administrator attention"
+msgstr "伺服器端口配置需要管理員處理"
+
+msgid "Server reachable. Check again"
+msgstr "伺服器可以訪問。再次檢查"
+
+msgid "Service worker"
+msgstr "Service Worker"
+
+msgid "Service workers and the static cache belong to the browser app. They keep static assets available when the network is slow; tracking data still needs your Floppy server."
+msgstr "Service Worker 和靜態快取屬於瀏覽器端應用。網絡較慢時，它們能讓靜態資源保持可用；但記錄數據仍需連接你的 Floppy 伺服器。"
+
+msgid "Set a new password"
+msgstr "設定新密碼"
+
+msgid "Set a new password for {username}. Share it with them securely; they should change it after signing in."
+msgstr "為 {username} 設定新密碼。請透過安全的方式告知對方，對方登入後應修改密碼。"
+
+msgid "Set password"
+msgstr "設定密碼"
+
+msgid "Set up a schedule above to automatically export your data"
+msgstr "在上方設定計劃，即可自動匯出你的數據"
+
+msgid "Set up a schedule to see the history here"
+msgstr "設定計劃後，歷史記錄會顯示在這裡"
+
+msgid "Set up an authenticator app right after sign up. Without authenticator or recovery details, account recovery may be impossible."
+msgstr "註冊後請立即設定身份驗證器 App。如果沒有身份驗證器或恢復資訊，帳戶可能無法找回。"
+
+msgid "Set up later"
+msgstr "稍後設定"
+
+msgid "Set up now"
+msgstr "立即設定"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings actions"
+msgstr "設定操作"
+
+msgid "Setup status"
+msgstr "設定狀態"
+
+msgid "Shared secret"
+msgstr "共享密鑰"
+
+msgid "Shared services stay selected across media types."
+msgstr "通用服務在各作品類型間保持選中。"
+
+msgid "Shorten with ellipsis"
+msgstr "用省略號截斷"
+
+msgid "Show actions on touch devices"
+msgstr "在觸屏設備上顯示操作"
+
+msgid "Show all lines on hover"
+msgstr "懸停時顯示所有行"
+
+msgid "Show an icon and media type above each group of Home rows."
+msgstr "在每組首頁行上方顯示圖標和作品類型。"
+
+msgid "Show labels on posters in Home rows that mix media types."
+msgstr "在混合多種作品類型的首頁行中，在海報上顯示類型標記。"
+
+msgid "Show on hover"
+msgstr "懸停時顯示"
+
+msgid "Show rating"
+msgstr "顯示評分"
+
+msgid "Show steps"
+msgstr "顯示步驟"
+
+msgid "Show zero ratings"
+msgstr "顯示零分"
+
+msgid "Showing export activity from the last 7 days."
+msgstr "顯示最近 7 天的匯出記錄。"
+
+msgid "Showing import activity from the last 7 days."
+msgstr "顯示最近 7 天的匯入記錄。"
+
+msgid "Shown"
+msgstr "已顯示"
+
+msgid "Shown only in the secure setup adapter"
+msgstr "僅在安全設定流程中顯示"
+
+msgid "Sidebar"
+msgstr "側邊欄"
+
+msgid "Sign in"
+msgstr "登入"
+
+msgid "Sign in to this service from the app. You approve Floppy on the service, then return here."
+msgstr "在 App 中登入此服務。在該服務上批准 Floppy 後回到這裡。"
+
+msgid "Sign in to your account"
+msgstr "登入你的帳戶"
+
+msgid "Sign-ups are disabled."
+msgstr "註冊已關閉。"
+
+msgid "Signed in. Continue to Floppy."
+msgstr "已登入，繼續前往 Floppy。"
+
+msgid "Signing in…"
+msgstr "正在登入…"
+
+msgid "Skip Collected"
+msgstr "跳過已收藏"
+
+msgid "Skip Planning"
+msgstr "跳過計劃中"
+
+msgid "Skip for now"
+msgstr "暫時跳過"
+
+msgid "Skipped"
+msgstr "已跳過"
+
+msgid "Some Home rows need attention."
+msgstr "有首頁內容行需要處理。"
+
+msgid "Some appearance settings need attention."
+msgstr "有外觀設定需要處理。"
+
+msgid "Some card settings need attention."
+msgstr "有卡片設定需要處理。"
+
+msgid "Some preferences still need attention."
+msgstr "還有偏好設定需要處理。"
+
+msgid "Something went wrong. Try again."
+msgstr "出了點問題，請重試。"
+
+msgid "Source: {source}"
+msgstr "來源：{source}"
+
+msgid "Specification"
+msgstr "規範"
+
+msgid "Start again"
+msgstr "重新開始"
+
+msgid "Start device login"
+msgstr "開始設備登入"
+
+msgid "Started"
+msgstr "已開始"
+
+msgid "Starting…"
+msgstr "正在開始…"
+
+msgid "Static cache"
+msgstr "靜態快取"
+
+msgid "Static caches"
+msgstr "靜態快取"
+
+msgid "Statistics Cache"
+msgstr "統計快取"
+
+msgid "Statistics rebuild in the background rather than on your next page load. Expect placeholder values for a bit until that finishes."
+msgstr "統計會在後臺重建，而不是在你下次載入頁面時重建。完成之前會暫時顯示佔位數值。"
+
+msgid "Status:"
+msgstr "狀態："
+
+msgid "Steam ID"
+msgstr "Steam ID"
+
+#, python-format
+msgid "Step %(step)s of %(total)s · %(label)s"
+msgstr "第 %(step)s 步，共 %(total)s 步 · %(label)s"
+
+msgid "Stored"
+msgstr "已存儲"
+
+msgid "Stored under the Floppy data directory."
+msgstr "儲存在 Floppy 數據目錄中。"
+
+msgid "Subject"
+msgstr "項目"
+
+msgid "Success"
+msgstr "成功"
+
+msgid "Superuser"
+msgstr "超級用戶"
+
+msgid "Supported Media"
+msgstr "支援的作品"
+
+msgid "Switch server address mode"
+msgstr "切換伺服器地址模式"
+
+msgid "Sync"
+msgstr "同步"
+
+msgid "Sync Frequency"
+msgstr "同步頻率"
+
+msgid "Sync and mapping activity"
+msgstr "同步與映射動態"
+
+msgid "Sync now"
+msgstr "立即同步"
+
+msgid "Syncing…"
+msgstr "同步中…"
+
+msgid "System"
+msgstr "系統"
+
+msgid "Tag for wishlist items"
+msgstr "願望單條目的標籤"
+
+msgid "Tag mode"
+msgstr "標籤模式"
+
+msgid "Tap the Share button."
+msgstr "輕點“分享”按鈕。"
+
+msgid "Test connection"
+msgstr "測試連接"
+
+msgid "Test notifications"
+msgstr "測試通知"
+
+msgid "Testing…"
+msgstr "測試中…"
+
+msgid "The History page will rebuild itself the next time you open it, which may take a moment the first time."
+msgstr "下次打開歷史記錄頁面時會自動重建，首次可能需要稍等片刻。"
+
+msgid "The authorization code expired. Start again."
+msgstr "授權碼已過期，請重新開始。"
+
+msgid "The authorization could not be completed. Try again."
+msgstr "無法完成授權，請重試。"
+
+msgid "The check failed. Try again."
+msgstr "檢查失敗，請重試。"
+
+msgid "The install prompt is not available right now. Use the steps below instead."
+msgstr "安裝提示暫時不可用，請按下面的步驟操作。"
+
+msgid "The previous token stops working immediately. Webhooks and RSS feed links that use it will fail until they are updated."
+msgstr "原來的令牌會立即失效。使用它的 Webhook 和 RSS 訂閱連結在更新之前都無法使用。"
+
+msgid "The request failed."
+msgstr "請求失敗。"
+
+msgid "The request failed. Try again."
+msgstr "請求失敗，請重試。"
+
+msgid "The saved connection needs attention. Reconnect to continue."
+msgstr "已儲存的連接需要處理。請重新連接後繼續。"
+
+msgid "The service worker status could not be read in this browser."
+msgstr "無法在此瀏覽器中讀取 Service Worker 狀態。"
+
+msgid "The token stops working immediately. Your other apps are unaffected."
+msgstr "該令牌會立即失效，你的其他應用不受影響。"
+
+msgid "Theme"
+msgstr "主題"
+
+msgid "These credentials are shared across the instance."
+msgstr "這些憑據由整個實例共享。"
+
+msgid "These groups are the rows on the home screen. Expand a group to edit its rows."
+msgstr "這些分組就是首頁上的內容行。展開分組即可編輯其中的內容行。"
+
+msgid "These groups are the rows on the home screen. Use the arrows to reorder, click to edit."
+msgstr "這些分組就是首頁上的內容行。用箭頭調整順序，點擊即可編輯。"
+
+msgid "Third-Party Connections"
+msgstr "第三方關聯"
+
+msgid "This account is connected."
+msgstr "此帳戶已連接。"
+
+msgid "This account is view-only, so provider settings cannot be changed."
+msgstr "此帳戶只能查看，無法修改數據源設定。"
+
+msgid "This app is already installed."
+msgstr "此 App 已安裝。"
+
+msgid "This browser does not support service workers."
+msgstr "此瀏覽器不支援 Service Worker。"
+
+msgid "This import mode is not supported by AniList."
+msgstr "AniList 不支援此匯入模式。"
+
+msgid "This import mode is not supported by this provider."
+msgstr "該數據源不支援此匯入方式。"
+
+msgid "This is the one shared cache here. Clearing it affects every user on this Floppy instance, not just you."
+msgstr "這是此處唯一的共享快取。清除它會影響這個 Floppy 實例上的所有用戶，而不只是你。"
+
+msgid "This is you"
+msgstr "這是你"
+
+msgid "This must be run from a terminal with access to the Floppy container. It cannot be done from this UI."
+msgstr "必須在能訪問 Floppy 容器的終端中運行，無法在此界面中完成。"
+
+#, python-format
+msgid "This permanently deletes every %(label)s entry in your account."
+msgstr "這會永久刪除你帳戶中所有的%(label)s記錄。"
+
+msgid "This permanently deletes {username} and all of their tracked media, history, ratings, lists and settings. This cannot be undone."
+msgstr "這將永久刪除 {username} 及其所有已追蹤的作品、歷史記錄、評分、清單和設定。此操作無法撤銷。"
+
+msgid "This permanently removes your account, tracking history, lists, tags, integrations, API tokens and scheduled syncs. It cannot be undone. Other users are not affected."
+msgstr "這會永久刪除你的帳戶、追蹤歷史記錄、清單、標籤、整合、API 令牌和定時同步，且無法撤銷。其他用戶不受影響。"
+
+msgid "This provider signs in through its own page. Finish there, then come back and refresh."
+msgstr "此數據源需要在它自己的頁面登入。完成後回到這裡刷新。"
+
+msgid "This row has no items to preview."
+msgstr "此內容行沒有可預覽的條目。"
+
+msgid "This runs all four clears at once: Search (instance-wide) plus your History, Statistics, and Discover caches."
+msgstr "這會一次執行全部四項清除：搜尋（整個實例）以及你的歷史記錄、統計和發現快取。"
+
+msgid "This section is view-only for demo accounts."
+msgstr "演示帳戶只能查看此部分。"
+
+msgid "This service uses a device-code login rather than a one-step form."
+msgstr "此服務使用設備碼登入，而不是一步完成的表單。"
+
+msgid "This status is read-only for your account. An instance administrator can change the saved listener."
+msgstr "此狀態對你的帳戶為只讀。實例管理員可以修改已儲存的監聽端口。"
+
+msgid "This stops the recurring CSV export. Files already written stay on the server."
+msgstr "這會停止定期 CSV 匯出。已生成的檔案仍保留在伺服器上。"
+
+msgid "This token authenticates webhook requests from your media servers. It has full access to your account, so for apps and API clients create an app token below instead, those can be limited and revoked one at a time."
+msgstr "此令牌用於驗證來自媒體伺服器的 Webhook 請求。它擁有你帳戶的完整權限，因此 App 和 API 客戶端請改用下面的應用令牌，它們可以限制權限並單獨撤銷。"
+
+msgid "Title lines"
+msgstr "標題行數"
+
+msgid "Title lines on hover"
+msgstr "懸停時的標題行數"
+
+msgid "Title on hover"
+msgstr "懸停時的標題"
+
+msgid "Title overflow"
+msgstr "標題過長時"
+
+msgid "To reach Floppy away from your home network, configure a secure externally reachable address with a Cloudflare Tunnel, VPN, or another method, then enter that address here."
+msgstr "要在家庭網絡之外訪問 Floppy，請透過 Cloudflare Tunnel、VPN 或其他方式配置一個安全的外網地址，然後在這裡填寫。"
+
+msgid "Toggle media type headers"
+msgstr "切換作品類型標題"
+
+msgid "Toggle media type labels"
+msgstr "切換作品類型標記"
+
+msgid "Token created"
+msgstr "令牌已建立"
+
+msgid "Tracking for this provider is set up on the server."
+msgstr "此數據源的追蹤需要在伺服器上設定。"
+
+msgid "Turn a Discover row into a feed for Radarr, Sonarr or another RSS reader."
+msgstr "把“發現”中的內容行變成訂閱源，供 Radarr、Sonarr 或其他 RSS 閱讀器使用。"
+
+msgid "Turn on Open as Web App if it is shown, then tap Add."
+msgstr "如果顯示“作為網頁 App 打開”，請將其打開，然後輕點“添加”。"
+
+#, python-format
+msgid "Type %(phrase)s to confirm"
+msgstr "輸入 %(phrase)s 以確認"
+
+#, python-format
+msgid "Type %(phrase)s to confirm."
+msgstr "輸入 %(phrase)s 以確認。"
+
+msgid "Type DELETE to confirm."
+msgstr "輸入 DELETE 以確認。"
+
+msgid "Type RESTORE to confirm."
+msgstr "輸入 RESTORE 以確認。"
+
+msgid "Type RESTORE to replace the current library with the selected backup."
+msgstr "輸入 RESTORE，用所選備份替換當前的媒體庫。"
+
+msgid "Type at least two characters to search."
+msgstr "請至少輸入兩個字符再搜尋。"
+
+msgid "Type your username to confirm"
+msgstr "輸入你的用戶名稱以確認"
+
+msgid "Unavailable until its adapter is verified"
+msgstr "適配器透過驗證前不可用"
+
+msgid "Undo this import"
+msgstr "撤銷此次匯入"
+
+msgid "Unreadable"
+msgstr "無法讀取"
+
+msgid "Unsaved notification changes"
+msgstr "通知設定有未儲存的更改"
+
+msgid "Unsupported"
+msgstr "不支援"
+
+msgid "Unused recovery codes:"
+msgstr "未使用的恢復碼："
+
+msgid "Update Password"
+msgstr "更新密碼"
+
+msgid "Updated"
+msgstr "已更新"
+
+msgid "Updates arrive through the app distribution channel."
+msgstr "更新會透過 App 的分發渠道推送。"
+
+msgid "Upgrading to Superuser"
+msgstr "升級為超級用戶"
+
+msgid "Uploading"
+msgstr "正在上傳"
+
+msgid "Use a Seerr webhook to automatically add requested/approved media into Floppy."
+msgstr "使用 Seerr Webhook，自動將已請求/已批准的作品添加到 Floppy。"
+
+msgid "Use an integer from 1 through 65535."
+msgstr "請輸入 1 到 65535 之間的整數。"
+
+msgid "Use an integer from 1 through 65535. Saving changes the next listener value. It does not restart Floppy."
+msgstr "請輸入 1 到 65535 之間的整數。儲存只會更改下次使用的監聽端口，不會重啟 Floppy。"
+
+msgid "Use authenticator code instead"
+msgstr "改用身份驗證器驗證碼"
+
+msgid "Use defaults"
+msgstr "使用預設設定"
+
+msgid "Use the URL below, not the address of this page. It works in Stremio directly, or in an addon manager such as AIOStreams or AIOMetadata."
+msgstr "請使用下面的 URL，而不是當前頁面的地址。它可以直接在 Stremio 中使用，也可以用於 AIOStreams 或 AIOMetadata 等插件管理器。"
+
+msgid "Use the browser install control in the address bar or menu."
+msgstr "使用瀏覽器地址欄或選單中的安裝按鈕。"
+
+msgid "Use the guide for the browser app on another device."
+msgstr "在其他設備上安裝瀏覽器版時，請參考指南。"
+
+msgid "Use your authenticator app code first for self-service recovery. If you do not have an authenticator code, use a recovery code instead."
+msgstr "請優先使用身份驗證器 App 中的驗證碼自助找回。如果沒有身份驗證器驗證碼，請改用恢復碼。"
+
+msgid "User"
+msgstr "用戶"
+
+msgid "User accounts"
+msgstr "用戶帳戶"
+
+msgid "User created."
+msgstr "用戶已建立。"
+
+msgid "User deleted."
+msgstr "用戶已刪除。"
+
+msgid "Username"
+msgstr "用戶名稱"
+
+msgid "Users"
+msgstr "用戶"
+
+msgid "Verify Authenticator"
+msgstr "驗證身份驗證器"
+
+msgid "Verify with a 6-digit code to activate authenticator login recovery."
+msgstr "輸入 6 位驗證碼完成驗證，即可啟用透過身份驗證器找回登入。"
+
+msgid "Version:"
+msgstr "版本："
+
+msgid "View activity"
+msgstr "查看動態"
+
+msgid "Waiting"
+msgstr "等待中"
+
+msgid "Waiting for approval"
+msgstr "等待審核"
+
+msgid "Waiting for approval…"
+msgstr "等待批准…"
+
+msgid "Waiting for you to authorize Floppy…"
+msgstr "正在等待你授權 Floppy…"
+
+msgid "Watched-state sync"
+msgstr "觀看狀態同步"
+
+msgid "Watched-state sync between your media servers, and titles that were not safe to match automatically."
+msgstr "媒體伺服器之間的觀看狀態同步，以及無法安全自動匹配的作品。"
+
+msgid "Watched-state sync directions and conflicts are managed in Connections."
+msgstr "觀看狀態同步的方向和衝突在“連接”中管理。"
+
+msgid "Watchlist"
+msgstr "想看清單"
+
+msgid "Watchlist status"
+msgstr "想看清單狀態"
+
+msgid "Watchlist tag"
+msgstr "想看清單標籤"
+
+msgid "Web install"
+msgstr "網頁安裝"
+
+msgid "Web only"
+msgstr "僅限網頁版"
+
+msgid "Webhook URL"
+msgstr "Webhook URL"
+
+msgid "Welcome to Floppy: create your first account"
+msgstr "歡迎使用 Floppy：建立你的第一個帳戶"
+
+msgid "Welcome to Floppy: set up your account to get started"
+msgstr "歡迎使用 Floppy：設定你的帳戶以開始使用"
+
+msgid "What's new"
+msgstr "新功能"
+
+msgid "When set, each request carries an HMAC signature so the receiver can verify it. Leave blank to keep the current secret."
+msgstr "設定後，每個請求都會帶上 HMAC 簽名，供接收方驗證。留空則保留當前密鑰。"
+
+msgid "Wishlist items"
+msgstr "願望單條目"
+
+msgid "Wrap onto multiple lines"
+msgstr "換行顯示"
+
+msgid "You are a Superuser. You have full administrative access to this Floppy instance."
+msgstr "你是超級用戶，擁有此 Floppy 實例的全部管理權限。"
+
+msgid "You are a regular user. Superuser access grants full administrative control over this Floppy instance."
+msgstr "你是普通用戶。超級用戶擁有此 Floppy 實例的全部管理權限。"
+
+msgid "You are the only superuser. Promote another account before deleting this one."
+msgstr "你是唯一的超級用戶。刪除此帳戶前，請先將另一個帳戶提升為超級用戶。"
+
+msgid "You can return to your device."
+msgstr "你可以回到設備上繼續。"
+
+msgid "You didn't pick any services to connect, that's fine, you can add them anytime from Settings > Import."
+msgstr "你沒有選擇要連接的服務，沒關係，之後隨時可以在“設定 > 匯入”中添加。"
+
+#, python-format
+msgid "You imported %(name)s's history, but that only covers what already happened. Set up a webhook so new plays are tracked as they happen."
+msgstr "你已匯入 %(name)s 的歷史記錄，但那隻包含過去的內容。設定 Webhook 後，新的播放會即時記錄。"
+
+#, python-format
+msgid "You will be sent to %(name)s to sign in, then brought right back here."
+msgstr "你會被帶到 %(name)s 登入，完成後回到這裡。"
+
+msgid "Your"
+msgstr "你的"
+
+msgid "Your Home screen is up to date."
+msgstr "首頁已是最新。"
+
+msgid "Your account and all of its data will be removed. This cannot be undone."
+msgstr "你的帳戶及其全部數據都會被移除，此操作無法撤銷。"
+
+msgid "Your appearance is up to date."
+msgstr "外觀已是最新。"
+
+msgid "Your cached History page (just you)"
+msgstr "你的歷史記錄頁面快取（僅你自己）"
+
+msgid "Your cached Statistics page (just you)"
+msgstr "你的統計頁面快取（僅你自己）"
+
+msgid "Your card layouts are up to date."
+msgstr "卡片佈局已是最新。"
+
+msgid "Your connected services are queued to import. This can take a few minutes depending on how much history they have."
+msgstr "已連接的服務正在排隊匯入。根據歷史記錄的多少，可能需要幾分鐘。"
+
+msgid "Your key may avoid shared instance or bundled rate limits."
+msgstr "使用自己的密鑰可以避開實例共享或內置密鑰的速率限制。"
+
+msgid "Your recommendation rows & taste profile (just you)"
+msgstr "你的推薦欄目和口味畫像（僅你自己）"
+
+msgid "Your setup is saved. You can change media types, services and metadata keys anytime in Settings."
+msgstr "設定已儲存。你隨時可以在“設定”中修改作品類型、服務和元數據密鑰。"
+
+msgid "Your username"
+msgstr "你的用戶名稱"
+
+msgid "Zero ratings"
+msgstr "零分評分"
+
+msgid "controls this instance. This form cannot replace it. Change or remove the environment variable, then restart Floppy."
+msgstr "正在控制此實例，此表單無法替代它。請修改或移除該環境變量，然後重啟 Floppy。"
+
+msgid "has the iOS and Android steps."
+msgstr "，其中有 iOS 和 Android 的步驟。"
+
+msgid "iOS and iPadOS"
+msgstr "iOS 和 iPadOS"
+
+msgid "installation guide"
+msgstr "安裝指南"
+
+msgid "saved URLs"
+msgstr "已儲存的 URL"
+
+msgid "the provider"
+msgstr "該數據源"
+
+msgid "this service"
+msgstr "該服務"
+
+msgid "users like you"
+msgstr "像你這樣的用戶"
+
+msgid "{kind} cache is clearing…"
+msgstr "正在清除{kind}快取…"
+
+msgid "{tag} release notes"
+msgstr "{tag} 更新說明"
+
+msgid "{tag} release page on GitHub"
+msgstr "GitHub 上的 {tag} 發佈頁面"
+
+msgid "• For a normal host-port change, keep Floppy on 8000 and map another host port, for example 9000:8000."
+msgstr "• 如果只是更改主機端口，請讓 Floppy 保持在 8000，並映射另一個主機端口，例如 9000:8000。"
+
+msgid "• If Floppy shares another container's network namespace, publish the selected port on the container that owns that namespace."
+msgstr "• 如果 Floppy 共用另一個容器的網絡命名空間，請在擁有該命名空間的容器上發佈所選端口。"
+
+msgid "• If the internal listener must move, use the same target in the container mapping, for example 9000:9000."
+msgstr "• 如果必須更改內部監聽端口，容器映射中也要使用相同的目標端口，例如 9000:9000。"
+
+msgid "• The private application hop remains internal and is not changed by this setting."
+msgstr "• 應用內部的私有轉發保持不變，不受此設定影響。"
+
+#, python-format
+msgid "%(count)s connected provider available."
+msgid_plural "%(count)s connected providers available."
+msgstr[0] "有 %(count)s 個已關聯的登入方式可用。"
+
+#, python-format
+msgid "%(count)s item needs your decision"
+msgid_plural "%(count)s items need your decision"
+msgstr[0] "%(count)s 項需要你來決定"
+
+#, python-format
+msgid "%(count)s media type tracked"
+msgid_plural "%(count)s media types tracked"
+msgstr[0] "已追蹤 %(count)s 種作品類型"
+
+#, python-format
+msgid "%(count)s service connected"
+msgid_plural "%(count)s services connected"
+msgstr[0] "已連接 %(count)s 個服務"
+
+#, python-format
+msgid "%(count)s service left to connect."
+msgid_plural "%(count)s services left to connect."
+msgstr[0] "還有 %(count)s 個服務待連接。"
+
+msgid "Activity Rhythm"
+msgstr "活動節奏"
+
+msgid "Each cell is one day. Brighter means more."
+msgstr "每格代表一天，顏色越亮表示越多。"
+
+msgid "Activity History"
+msgstr "活動記錄"
+
+msgid "Each cell is one day. Brighter means more activity."
+msgstr "每格代表一天，顏色越亮表示動態越多。"
+
+msgid "No activity history for this range."
+msgstr "此範圍內沒有活動記錄。"
+
+msgid "Less"
+msgstr "少"
+
+msgid "More"
+msgstr "多"
+
+msgid "Hours by Month"
+msgstr "每月時長"
+
+msgid "Hours by Day of Week"
+msgstr "按星期的時長"
+
+msgid "Hours by Time of Day"
+msgstr "按時段的時長"
+
+msgid "Status Composition"
+msgstr "狀態構成"
+
+msgid "Rating Distribution"
+msgstr "評分分佈"
+
+#, python-format
+msgid "How your %(count)s rated items are distributed."
+msgstr "你評過分的 %(count)s 個條目的評分分佈。"
+
+msgid "Status Breakdown"
+msgstr "狀態明細"
+
+msgid "Completion by Media Type"
+msgstr "各作品類型完成情況"
+
+msgid "Completed items by type."
+msgstr "按類型統計的已完成條目。"
+
+msgid "No completion data for this range."
+msgstr "此範圍內沒有完成數據。"
+
+msgid "Featured Repeat Player"
+msgstr "熟面孔"
+
+msgid "The most recurring talent in your library."
+msgstr "你的媒體庫中出現次數最多的演職人員。"
+
+msgid "No repeat cast or crew found for this range."
+msgstr "該時間範圍內沒有重複出現的演員或製作人員。"
+
+msgid "Shows"
+msgstr "劇集"
+
+msgid "Known For:"
+msgstr "代表作："
+
+msgid "No primary roles available."
+msgstr "暫無主要角色。"
+
+msgid "View Profile"
+msgstr "查看資料"
+
+msgid "Statistics charts could not be loaded."
+msgstr "無法載入統計圖表。"
+
+msgid "Check the server connection and try again."
+msgstr "請檢查與伺服器的連接後重試。"
+
+msgid "Nothing tracked in this range"
+msgstr "此範圍內沒有記錄"
+
+msgid "Choose a wider range or add something to your library."
+msgstr "請選擇更大的範圍，或向媒體庫添加內容。"
+
+msgid "Loading charts..."
+msgstr "正在載入圖表…"
+
+msgid "Calculated on the server from your tracked history."
+msgstr "由伺服器根據你的記錄計算。"
+
+#, python-format
+msgid "%(title)s. %(hours)s active hours across %(sessions)s sessions. Peak %(peak)s sessions."
+msgstr "%(title)s。%(hours)s 個活躍時段，共 %(sessions)s 次記錄。峰值 %(peak)s 次。"
+
+#, python-format
+msgid "%(title)s. %(days)s active days in %(range)s."
+msgstr "%(title)s。%(range)s內有 %(days)s 個活躍日。"
+
+#, python-format
+msgid "%(title)s. %(days)s active days."
+msgstr "%(title)s。共 %(days)s 個活躍日。"
+
+msgid "Compare to:"
+msgstr "對比："
+
+msgid "Refresh statistics"
+msgstr "刷新統計"
+
+msgid "Refreshing statistics"
+msgstr "正在刷新統計"
+
+msgid "Apply range"
+msgstr "應用範圍"
+
+msgid "Predefined ranges"
+msgstr "預設範圍"
+
+msgid "Completed Items"
+msgstr "已完成條目"
+
+msgid "Average Rating"
+msgstr "平均評分"
+
+msgid "Most Active Day"
+msgstr "最活躍的一天"
+
+msgid "Current Streak"
+msgstr "當前連續"
+
+msgid "Show information"
+msgstr "顯示說明"
+
+msgid "Show comparison totals"
+msgstr "顯示對比總計"
+
+msgid "Loading statistics..."
+msgstr "正在載入統計…"
+
+msgid "Statistics could not be loaded."
+msgstr "無法載入統計。"
+
+#, python-format
+msgid "You've spent %(hours)s hours"
+msgstr "你已投入 %(hours)s 小時"
+
+#, python-format
+msgid "with %(count)s %(type)s."
+msgstr "涉及 %(count)s %(type)s。"
+
+#, python-format
+msgid "That's %(days)s days of %(flavor)s. Keep exploring."
+msgstr "相當於 %(days)s 天的%(flavor)s。繼續探索吧。"
+
+#, python-format
+msgid "Longest: %(streak)s"
+msgstr "最長：%(streak)s"
+
+#, python-format
+msgid "vs %(period)s"
+msgstr "對比 %(period)s"
+
+#, python-format
+msgid "%(count)s types selected"
+msgstr "已選 %(count)s 種類型"
+
+msgid "Comparison"
+msgstr "對比"
+
+msgid "Your activity against another period."
+msgstr "與另一時間段對比你的動態。"
+
+msgid "No comparison data available for this range."
+msgstr "此範圍內沒有對比數據。"
+
+msgid "Role Leaders"
+msgstr "常看的演職人員"
+
+msgid "Top contributors by role across your library."
+msgstr "你的媒體庫中各職能的主要貢獻者。"
+
+msgid "No cast or crew data available for this range."
+msgstr "此範圍內沒有演員或製作人員數據。"
+
+msgid "Studio Footprint"
+msgstr "製作公司分佈"
+
+msgid "Studios that appear most often."
+msgstr "出現最多的製作公司。"
+
+msgid "Top Studios"
+msgstr "熱門工作室"
+
+msgid "No studio data available for this range."
+msgstr "此時間範圍內暫無工作室數據。"
+
+msgid "Taste Signals"
+msgstr "口味信號"
+
+msgid "What your library says about your taste."
+msgstr "從你的媒體庫看你的口味。"
+
+msgid "Era Spotlight"
+msgstr "年代聚焦"
+
+msgid "No genre data available for this range."
+msgstr "此範圍內沒有類型數據。"
+
+msgid "No release-year data available for this range."
+msgstr "此範圍內沒有發行年份數據。"
+
+msgid "Activity Overview"
+msgstr "動態概覽"
+
+msgid "No activity data available for this range."
+msgstr "此範圍內沒有動態數據。"
+
+msgid "No data available for this range."
+msgstr "此範圍內沒有數據。"
+
+msgid "Top Rated"
+msgstr "評分最高"
+
+msgid "Most Played"
+msgstr "次數最多"
+
+msgid "No TV show data available."
+msgstr "暫無劇集數據。"
+
+msgid "No anime data available."
+msgstr "暫無動畫數據。"
+
+msgid "No movie data available."
+msgstr "暫無電影數據。"
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s 天"

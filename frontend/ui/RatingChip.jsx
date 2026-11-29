@@ -2,6 +2,7 @@ import { Modal } from './Modal';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RatingStars } from './RatingStars';
+import { translateLabels } from './labelText';
 
 const fallbackPalette = {
   lit: '#facc15',
@@ -79,7 +80,7 @@ export function RatingChip({
 }) {
   const [showCoverage, setShowCoverage] = useState(false);
   const colors = { ...fallbackPalette, ...palette };
-  const text = { ...defaultLabels, ...labels };
+  const text = { ...translateLabels(defaultLabels), ...labels };
   const rated = value !== null && value !== undefined;
   const hasDerived = Boolean(derived && derived.score !== null && derived.score !== undefined);
   const shown = displayValue ?? (rated ? String(value) : null);

@@ -1,14 +1,14 @@
-{% load i18n app_tags %}
+{% load i18n app_tags detail_i18n_tags %}
 {# Mediary detail hero: key metadata in a hairline grid under the title (Gallery prototype). Empty cells are skipped. #}
 {% with year=media.details|release_year runtime=media.details.runtime episodes=media.details.episodes pages=media.details.number_of_pages platforms=media.details.platforms %}
   {% if year or runtime or episodes or pages or platforms or media.details.format %}
     <dl class="mediary-hero-facts" data-mediary-hero="facts">
       {% if year %}<div><dt>{% translate "Year" context "detail field" %}</dt><dd>{{ year }}</dd></div>{% endif %}
-      {% if runtime %}<div><dt>{% translate "Runtime" context "detail field" %}</dt><dd>{{ runtime }}</dd></div>{% endif %}
+      {% if runtime %}<div><dt>{% translate "Runtime" context "detail field" %}</dt><dd>{{ runtime|localize_duration }}</dd></div>{% endif %}
       {% if episodes %}<div><dt>{% translate "Episodes" context "detail field" %}</dt><dd>{{ episodes }}</dd></div>{% endif %}
       {% if pages %}<div><dt>{% translate "Pages" context "detail field" %}</dt><dd>{{ pages }}</dd></div>{% endif %}
       {% if platforms %}<div><dt>{% translate "Platforms" context "detail field" %}</dt><dd>{% if platforms|first|length > 1 %}{{ platforms|slice:":2"|join:" / " }}{% else %}{{ platforms }}{% endif %}</dd></div>{% endif %}
-      {% if media.details.format and media_type != "anime" %}<div><dt>{% translate "Format" context "detail field" %}</dt><dd>{% translate media.details.format %}</dd></div>{% endif %}
+      {% if media.details.format and media_type != "anime" %}<div><dt>{% translate "Format" context "detail field" %}</dt><dd>{{ media.details.format|provider_format }}</dd></div>{% endif %}
       {% if current_instance and current_instance.end_date and not public_view %}<div><dt>{% translate "Last logged" context "mediary detail" %}</dt><dd>{{ current_instance.end_date|date:"Y-m-d" }}</dd></div>{% endif %}
     </dl>
   {% endif %}

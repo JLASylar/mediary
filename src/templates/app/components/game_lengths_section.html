@@ -1,6 +1,7 @@
 
 {% load i18n %}
 {% load humanize %}
+{% load detail_i18n_tags %}
 
 <style>
   .game-length-highlight-card {
@@ -109,7 +110,7 @@
           </div>
           <div class="game-length-highlight-copy">
             <h3 class="game-length-highlight-label">{% translate card.label %}</h3>
-            <p class="game-length-highlight-value">{{ card.value }}</p>
+            <p class="game-length-highlight-value">{{ card.value|localize_duration }}</p>
             <p class="game-length-highlight-meta">
               {% blocktranslate trimmed with value_1=card.count|intcomma count count=card.count %}{{ value_1 }} submission{% plural %}{{ value_1 }} submissions{% endblocktranslate %}
             </p>

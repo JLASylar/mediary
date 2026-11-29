@@ -1,5 +1,6 @@
 
 {% load i18n %}
+{% load verb_tags %}
 {% load app_tags %}
 {% load user_tags %}
 
@@ -43,9 +44,9 @@
           {% translate "Date not recorded" %}
         {% endif %}
         {% if entry.media_type == MediaTypes.PODCAST.value and entry.progress_display %}
-          · {{ entry.progress_display }}{% if entry.runtime_display %} / {{ entry.runtime_display }}{% endif %}
+          · {{ entry.progress_display|durations_local }}{% if entry.runtime_display %} / {{ entry.runtime_display|durations_local }}{% endif %}
         {% elif entry.runtime_display %}
-          · {{ entry.runtime_display }}
+          · {{ entry.runtime_display|durations_local }}
         {% endif %}
         {% if entry.position_display %}
           · {% if entry.position_unit == "page" %}{% if entry.position_total_display %}{% blocktranslate trimmed with position=entry.position_display total=entry.position_total_display %}at page {{ position }} / {{ total }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with position=entry.position_display %}at page {{ position }}{% endblocktranslate %}{% endif %}{% elif entry.position_total_display %}{% blocktranslate trimmed with position=entry.position_display total=entry.position_total_display %}stopped at {{ position }} / {{ total }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with position=entry.position_display %}stopped at {{ position }}{% endblocktranslate %}{% endif %}

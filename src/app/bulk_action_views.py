@@ -8,6 +8,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
 from django.db import transaction
 from django.http import JsonResponse
+from django.utils.translation import gettext
 from django.views.decorators.http import require_GET, require_POST
 
 from app import bulk_actions
@@ -21,7 +22,7 @@ from app.services import bulk_show_plays
 
 def _missing_item_ids_response():
     return JsonResponse(
-        {"success": False, "error": "At least one item is required."},
+        {"success": False, "error": gettext("At least one item is required.")},
         status=400,
     )
 
@@ -39,7 +40,7 @@ def bulk_status_update(request):
     clearing_status = status == bulk_actions.NO_STATUS_VALUE
     if status not in valid_statuses and not clearing_status:
         return JsonResponse(
-            {"success": False, "error": "Invalid status."},
+            {"success": False, "error": gettext("Invalid status.")},
             status=400,
         )
 
@@ -127,7 +128,7 @@ def bulk_show_plays_start(request):
         return JsonResponse(
             {
                 "success": False,
-                "error": f"Select up to {bulk_show_plays.MAX_SHOWS:,} shows at a time.",
+                "error": gettext("Select up to %(count)s shows at a time.") % {"count": f"{bulk_show_plays.MAX_SHOWS:,}"},
             },
             status=400,
         )
@@ -145,7 +146,7 @@ def bulk_show_plays_start(request):
         return JsonResponse(
             {
                 "success": False,
-                "error": "Another history job is still running. Try again soon.",
+                "error": gettext("Another history job is still running. Try again soon."),
             },
             status=409,
         )
@@ -175,7 +176,7 @@ def bulk_show_plays_status(request, operation_id):
     state = cache.get(bulk_show_plays.status_key(request.user.id, operation_id))
     if state is None:
         return JsonResponse(
-            {"success": False, "error": "This job has expired."},
+            {"success": False, "error": gettext("This job has expired.")},
             status=404,
         )
     return JsonResponse({"success": True, **state})

@@ -1,6 +1,7 @@
 import { Modal, ModalCloseButton } from './Modal';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { t } from './i18n';
 
 const FALLBACK_PALETTE = {
   surface: '#27272a',
@@ -12,7 +13,7 @@ const FALLBACK_PALETTE = {
 
 export function MediaCardActionHost({ action, open = false, labels = {}, palette, onClose, children }) {
   const colors = { ...FALLBACK_PALETTE, ...(palette || {}) };
-  const closeLabel = labels.close || 'Close';
+  const closeLabel = labels.close || t('Close');
   return <Modal visible={!!open && !!action} transparent animationType="fade" onRequestClose={onClose}>
     <View style={styles.root}>
       <Pressable accessible={false} accessibilityLabel={closeLabel} onPress={onClose}

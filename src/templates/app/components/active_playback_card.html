@@ -1,12 +1,14 @@
 
 {% load i18n %}
 {% load app_tags %}
+{% load verb_tags %}
 {% playback_card_react active_playback_card as playback_card %}
 {{ playback_card.props|json_script:playback_card.id }}
 
 <div data-active-playback-card
      data-playback-card-root
      data-props-id="{{ playback_card.id }}"
+     data-playback-heading="{{ active_playback_card|now_playing_heading }}"
      data-playback-status="{{ active_playback_card.status }}"
      data-playback-image-source="{{ active_playback_card.image_source|default:'primary' }}"
      data-playback-offset="{{ active_playback_card.offset_seconds }}"
@@ -14,7 +16,7 @@
      data-playback-updated-at="{{ active_playback_card.updated_at_ts }}">
   <div class="mb-2 flex items-start justify-between gap-3">
     <div class="min-w-0 flex-1">
-      <h3 class="text-lg font-semibold leading-none text-[var(--color-text)]">{% translate "Now Playing" %}</h3>
+      <h3 class="text-lg font-semibold leading-none text-[var(--color-text)]">{{ active_playback_card|now_playing_heading }}</h3>
     </div>
     {% if active_playback_card.checkin_control %}
       {% with control=active_playback_card.checkin_control %}

@@ -4,18 +4,18 @@ import { SettingsCard } from '../settings/SettingsCard';
 import { Button } from '../ui/Button';
 import { DeviceConnectCard } from '../ui/DeviceConnect';
 import { TextField } from '../ui/TextField';
-import { t } from '../ui/i18n';
+import { t, tf } from '../ui/i18n';
 
 export const providerLinkCopy = {
-  title: 'Connect your account',
-  copy: 'Sign in to this service from the app. You approve Floppy on the service, then return here.',
-  deviceCopy: 'Enter this code on the service to approve Floppy.',
-  action: 'Connect',
-  starting: 'Starting…',
-  serverUrl: 'Server URL',
-  redirectWaiting: 'Finish signing in in your browser, then return to Floppy.',
-  redirectDone: 'Check connection',
-  failed: 'Could not start the connection. Try again.',
+  title: t('Connect your account'),
+  copy: t('Sign in to this service from the app. You approve Floppy on the service, then return here.'),
+  deviceCopy: t('Enter this code on the service to approve Floppy.'),
+  action: t('Connect'),
+  starting: t('Starting…'),
+  serverUrl: t('Server URL'),
+  redirectWaiting: t('Finish signing in in your browser, then return to Floppy.'),
+  redirectDone: t('Check connection'),
+  failed: t('Could not start the connection. Try again.'),
 };
 
 /**
@@ -104,7 +104,7 @@ export function ProviderLinkCard({
   const card = { ...palette, background: palette.surface ?? palette.background };
   if (phase === 'device' && device) {
     return <DeviceConnectCard code={device.userCode} state={wait.state} error={wait.error}
-      title={label ? `Connect ${label}` : copy.title} description={copy.deviceCopy}
+      title={label ? tf('Connect %(name)s', { name: label }) : copy.title} description={copy.deviceCopy}
       palette={palette} onCopy={onCopy} onOpen={() => onOpenUrl?.(device.openUrl || device.verificationUrl)}
       onCancel={cancel} onRetry={start} />;
   }

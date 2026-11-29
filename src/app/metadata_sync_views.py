@@ -389,8 +389,8 @@ def move_library_item(request, item_id):
                 "app/components/library_move_results.html",
                 {
                     "error": (
-                        "The database is busy with another operation. "
-                        "Nothing was changed; please try Move again."
+                        gettext("The database is busy with another operation. "
+                        "Nothing was changed; please try Move again.")
                     ),
                     "library_move_results_props": _library_move_results_props(
                         request,

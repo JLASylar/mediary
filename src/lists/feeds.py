@@ -2,6 +2,7 @@ from itertools import batched
 from urllib.parse import quote
 
 from django.apps import apps
+from django.conf import settings
 from django.contrib.auth.decorators import login_not_required
 from django.contrib.syndication.views import Feed
 from django.db import connection
@@ -219,7 +220,7 @@ class PublicListFeed(Feed):
 
     def title(self, obj):
         """Return the feed title."""
-        return f"{obj.name} - Floppy"
+        return f"{obj.name} - {settings.SITE_NAME}"
 
     def link(self, obj):
         """Return the list detail URL."""

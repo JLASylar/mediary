@@ -98,7 +98,7 @@ def recommend_search(request, list_id):
     custom_list = get_object_or_404(CustomList, id=list_id)
 
     if not custom_list.can_recommend():
-        return JsonResponse({"error": "Recommendations not enabled"}, status=403)
+        return JsonResponse({"error": gettext("Recommendations not enabled")}, status=403)
 
     # Check if this is a request to show the preview modal
     show_preview = request.GET.get("show_preview")
@@ -125,7 +125,7 @@ def recommend_search(request, list_id):
                 exc_info=exc,
             )
             return JsonResponse(
-                {"error": "Unable to load details right now. Please try again."},
+                {"error": gettext("Unable to load details right now. Please try again.")},
                 status=502,
             )
 
@@ -222,7 +222,7 @@ def recommend_search(request, list_id):
             "media_type": media_type,
             "page": page,
             "total_pages": 1,
-            "error": "Search is temporarily unavailable. Please try again.",
+            "error": gettext("Search is temporarily unavailable. Please try again."),
         }
         return render(
             request,

@@ -8,6 +8,7 @@ import { Chip } from '../settings/Chip';
 import { SettingsCard } from '../settings/SettingsCard';
 import { isLightTheme, toneText } from '../settings/statusTones';
 
+import { t as translateMessage } from '../ui/i18n';
 const DEFAULT_PALETTE = {
   background: '#18181b',
   surface: '#27272a',
@@ -220,7 +221,7 @@ export function ProviderMetadataView({
   const colors = { ...DEFAULT_PALETTE, ...(palette || {}), isLight: light };
   const buttons = { ...DEFAULT_BUTTON_PALETTE, ...(buttonPalette || {}) };
   const text = { ...(model.labels || {}), ...(labels || {}) };
-  const t = key => text[key] ?? key;
+  const t = key => text[key] ?? translateMessage(key);
   const status = metadata.status || {};
   const sources = metadata.sources || [];
   const openLink = onOpenLink || onOpenUrl;

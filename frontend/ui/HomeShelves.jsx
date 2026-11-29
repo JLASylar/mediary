@@ -5,6 +5,8 @@ import { Rail } from './Rail';
 import { createFetchGate } from './fetchGate.js';
 import { ROW_WATCH_FALLBACK_MS, rowPriority, rowsToStart } from './homeRowLoading.js';
 import { sectionSpacing } from './sectionSpacing.js';
+import { translateLabels } from './labelText';
+import { t } from './i18n';
 
 // Web and native shelves must pick the same card width. Web computes it from
 // the phone breakpoint in mountHome; native passes the same value from here.
@@ -53,7 +55,7 @@ function mergePalette(palette) {
 }
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
 }
 
 const ROW_LOAD_RETRIES = 3;
@@ -104,7 +106,7 @@ function rowLoaded(row) {
 function sortLabel(row, labels) {
   const title = row?.titleMain || row?.title || '';
   const detail = row?.titleDetail ? ` • ${row.titleDetail}` : '';
-  return `${labels.toggleSort || 'Toggle sort direction for'} ${title}${detail}`;
+  return `${labels.toggleSort || t('Toggle sort direction for')} ${title}${detail}`;
 }
 
 const RailRow = React.memo(function RailRow({
@@ -160,7 +162,7 @@ const RailRow = React.memo(function RailRow({
     sortLabel={sortLabel(row, labels)}
     onLoadMore={onLoadMore ? () => onLoadMore(row) : undefined}
     loadingLabel={labels.loadingMore}
-    emptyLabel={labels.rowEmpty || 'Nothing here yet.'}
+    emptyLabel={labels.rowEmpty || t('Nothing here yet.')}
     accessibilityLabel={row.titleDetail ? `${row.titleMain || row.title} • ${row.titleDetail}` : (row.titleMain || row.title)}
     scrollLeftLabel={labels.scrollLeft}
     scrollRightLabel={labels.scrollRight}
@@ -215,7 +217,7 @@ export function rowHeightKey(mediaType, itemWidth) {
 
 function DeferredRow({ labels, palette, itemWidth = 176, rowRef, height }) {
   return <View ref={rowRef} style={[styles.skeleton, height ? { height } : null]}
-    accessibilityRole="progressbar" accessibilityLabel={labels.loadingRow || 'Loading row'}>
+    accessibilityRole="progressbar" accessibilityLabel={labels.loadingRow || t('Loading row')}>
     <View style={styles.skeletonHeader}>
       <View style={[styles.skeletonTitle, { backgroundColor: palette.surfaceStrong }]} />
     </View>

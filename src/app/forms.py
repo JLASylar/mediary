@@ -10,7 +10,7 @@ from django.conf import settings
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from app import config
+from app import config, media_verbs
 from app.helpers import minutes_to_hhmm, seconds_to_clock
 from app.models import (
     TV,
@@ -591,11 +591,13 @@ class MediaForm(RatingScaleFormMixin, forms.ModelForm):
         # imported rating) without tracking it. Label it like the list filter
         # instead of Django's default "---------".
         if "status" in self.fields:
+            # Worded for this form's media type: a game is played, a book read.
+            form_media_type = getattr(self._meta.model, "__name__", "").lower()
             self.fields["status"].choices = [
                 ("", _("No Status")),
                 *[
-                    (value, _(label))
-                    for value, label in self.fields["status"].choices
+                    (value, media_verbs.status_label(value, form_media_type))
+                    for value, _label in self.fields["status"].choices
                     if value
                 ],
             ]
@@ -1428,7 +1430,7 @@ class CollectionEntryForm(forms.ModelForm):
         widgets = {
             "item": forms.HiddenInput(),
             "media_type": forms.TextInput(
-                attrs={"placeholder": "Bluray, DVD, Digital"},
+                attrs={"placeholder": _("Bluray, DVD, Digital")},
             ),
             "resolution": forms.TextInput(attrs={"placeholder": "1080p, 4k"}),
             "hdr": forms.TextInput(attrs={"placeholder": "HDR10, Dolby Vision"}),

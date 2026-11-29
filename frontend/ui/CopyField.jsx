@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
 import { ConfirmDialog } from '../settings/ConfirmDialog';
+import { t } from './i18n';
 
 const defaultPalette = {
   text: '#fafafa',
@@ -33,14 +34,14 @@ export function CopyField({
   label,
   value,
   help,
-  copyLabel = 'Copy',
-  copiedLabel = 'Copied!',
-  errorMessage = 'Could not copy automatically.',
-  manualLabel = 'How to copy manually',
-  retryLabel = 'Try again',
-  closeLabel = 'Close',
-  recoveryTitle = 'Copy manually',
-  recoveryMessage = 'Select the value above and copy it with your usual shortcut, or tap and hold the value and choose Copy.',
+  copyLabel = t('Copy'),
+  copiedLabel = t('Copied!'),
+  errorMessage = t('Could not copy automatically.'),
+  manualLabel = t('How to copy manually'),
+  retryLabel = t('Try again'),
+  closeLabel = t('Close'),
+  recoveryTitle = t('Copy manually'),
+  recoveryMessage = t('Select the value above and copy it with your usual shortcut, or tap and hold the value and choose Copy.'),
   onCopy,
   disabled = false,
   palette = {},

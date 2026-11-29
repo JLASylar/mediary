@@ -2,6 +2,7 @@
 {% load i18n %}
 {% load app_tags %}
 {% load user_tags %}
+{% load detail_i18n_tags %}
 
 {% comment %}
   The section element renders even with no notes, and is deliberately inert when
@@ -26,7 +27,7 @@
     {% endcomment %}
     {% with entry_id=entry.id|stringformat:"s" %}
     {% with notes_modal_id=entry_id|add:"-notes" notes_content_id=entry_id|add:"-notes-content" %}
-      {{ entry.notes|json_script:notes_content_id }}
+      {{ entry.notes|import_note|json_script:notes_content_id }}
       {% if detail_notes_target_id %}
         {% with notes_modal_target_id=detail_notes_target_id|add:"-"|add:entry_id %}
           {% include "app/components/detail_notes_block.html" with entry=entry notes_modal_target_id=notes_modal_target_id %}
@@ -40,7 +41,7 @@
   {% empty %}
     {% if notes_entry %}
       {% with notes_modal_id=notes_entry.id|stringformat:"s"|add:"-notes" notes_content_id=notes_entry.id|stringformat:"s"|add:"-notes-content" %}
-        {{ notes_entry.notes|json_script:notes_content_id }}
+        {{ notes_entry.notes|import_note|json_script:notes_content_id }}
         {% if detail_notes_target_id %}
           {% with notes_modal_target_id=detail_notes_target_id %}
             {% include "app/components/detail_notes_block.html" with entry=notes_entry notes_modal_target_id=notes_modal_target_id %}

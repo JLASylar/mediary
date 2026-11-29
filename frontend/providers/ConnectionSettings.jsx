@@ -7,6 +7,7 @@ import { SettingsCard } from '../settings/SettingsCard';
 import { TextField } from '../ui/TextField';
 import { isLightTheme, toneText } from '../settings/statusTones';
 
+import { t } from '../ui/i18n';
 const defaultPalette = {
   background: '#18181b',
   surface: '#27272a',
@@ -36,30 +37,30 @@ const defaultButtonPalette = {
 };
 
 const defaultLabels = {
-  save: 'Save',
-  saving: 'Saving…',
-  saved: 'Credentials saved',
-  saveError: 'Could not save credentials. Try again.',
-  remove: 'Remove stored credentials',
-  personalSave: 'Save personal key',
-  personalSaving: 'Saving…',
-  personalSaved: 'Personal key saved',
-  personalRemoved: 'Personal key removed',
-  personalError: 'Could not save the personal key. Try again.',
-  instanceHelp: 'These credentials are shared across the instance.',
-  personalHelp: 'Your key may avoid shared instance or bundled rate limits.',
-  fallback: 'Leave a field blank to keep the current fallback.',
-  getKey: 'Get a key from {name}',
-  readOnly: 'Read-only',
-  editable: 'Editable',
-  publicApi: 'Public API',
-  readOnlyHelp: 'Read-only: explain instance credential access',
-  close: 'Close',
-  stored: 'Stored',
-  notSet: 'Not set',
-  your: 'Your',
-  environment: 'Environment',
-  bundled: 'Bundled default',
+  save: t('Save'),
+  saving: t('Saving…'),
+  saved: t('Credentials saved'),
+  saveError: t('Could not save credentials. Try again.'),
+  remove: t('Remove stored credentials'),
+  personalSave: t('Save personal key'),
+  personalSaving: t('Saving…'),
+  personalSaved: t('Personal key saved'),
+  personalRemoved: t('Personal key removed'),
+  personalError: t('Could not save the personal key. Try again.'),
+  instanceHelp: t('These credentials are shared across the instance.'),
+  personalHelp: t('Your key may avoid shared instance or bundled rate limits.'),
+  fallback: t('Leave a field blank to keep the current fallback.'),
+  getKey: t('Get a key from {name}'),
+  readOnly: t('Read-only'),
+  editable: t('Editable'),
+  publicApi: t('Public API'),
+  readOnlyHelp: t('Read-only: explain instance credential access'),
+  close: t('Close'),
+  stored: t('Stored'),
+  notSet: t('Not set'),
+  your: t('Your'),
+  environment: t('Environment'),
+  bundled: t('Bundled default'),
 };
 
 function statusPalette(colors, tone) {
@@ -189,7 +190,7 @@ export function ConnectionSettings({
   return <>
     <View style={styles.cardGrid}>
     <View style={styles.cardColumn}><SettingsCard
-      title={model.title || 'Provider credentials'}
+      title={model.title || t('Provider credentials')}
       badge={status}
       palette={badge}
       info_label={!editable ? labels.readOnlyHelp : undefined}
@@ -199,7 +200,7 @@ export function ConnectionSettings({
       {model.description ? <Text style={[styles.copy, { color: colors.textMuted }]}>{model.description}</Text> : null}
       {showKeyLink && (model.getKeyUrl || model.getKeyLabel) ? <Pressable
         accessibilityRole="link"
-        accessibilityLabel={(model.getKeyLabel || labels.getKey).replace('{name}', model.providerLabel || model.label || 'the provider')}
+        accessibilityLabel={(model.getKeyLabel || labels.getKey).replace('{name}', model.providerLabel || model.label || t('the provider'))}
         {...(model.linkProps || {})}
         onPress={event => {
           if (onOpenLink && model.getKeyUrl) {
@@ -209,7 +210,7 @@ export function ConnectionSettings({
         }}
         style={styles.linkRow}>
         <Text style={[styles.link, { color: colors.accent }]}>
-          {(model.getKeyLabel || labels.getKey).replace('{name}', model.providerLabel || model.label || 'the provider')}
+          {(model.getKeyLabel || labels.getKey).replace('{name}', model.providerLabel || model.label || t('the provider'))}
         </Text>
       </Pressable> : null}
       <View style={styles.fields}>
@@ -228,7 +229,7 @@ export function ConnectionSettings({
       {notice?.kind === 'instance' ? <Text accessibilityLiveRegion="polite" style={[styles.copy, { color: colors.success }]}>{notice.text}</Text> : null}
       {error?.kind === 'instance' ? <Text accessibilityRole="alert" style={[styles.copy, { color: colors.danger }]}>{error.text}</Text> : null}
     </SettingsCard></View>
-    {model.personalFields?.length ? <View style={styles.cardColumn}><SettingsCard title={model.personalTitle || 'Personal credentials'} palette={cards}>
+    {model.personalFields?.length ? <View style={styles.cardColumn}><SettingsCard title={model.personalTitle || t('Personal credentials')} palette={cards}>
       <Text style={[styles.copy, { color: colors.textSecondary }]}>{labels.personalHelp}</Text>
       <View style={styles.fields}>
         {model.personalFields.map(field => <FieldControl key={field.name}
@@ -258,9 +259,9 @@ export function ConnectionSettings({
     <Modal transparent visible={helpOpen} animationType="fade" accessibilityViewIsModal
       onRequestClose={() => setHelpOpen(false)}>
       <View style={styles.backdrop}>
-        <View role="dialog" accessibilityLabel={labels.readOnlyDialogTitle || 'Instance credential access'}
+        <View role="dialog" accessibilityLabel={labels.readOnlyDialogTitle || t('Instance credential access')}
           style={[styles.dialog, { borderColor: colors.surfaceMuted, backgroundColor: colors.surface }]}>
-          <Text role="heading" aria-level={2} style={[styles.dialogTitle, { color: colors.text }]}>{labels.readOnlyDialogTitle || 'Instance credential access'}</Text>
+          <Text role="heading" aria-level={2} style={[styles.dialogTitle, { color: colors.text }]}>{labels.readOnlyDialogTitle || t('Instance credential access')}</Text>
           <Text style={[styles.copy, { color: colors.textSecondary }]}>{model.readOnlyReason}</Text>
           <Button label={labels.close} tone="surface" onPress={() => setHelpOpen(false)} palette={buttons} />
         </View>

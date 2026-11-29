@@ -46,7 +46,7 @@ function PlatformsRow({ names, collected, counts, palette }) {
     items={all.map(name => ({ key: name, label: name, count: counts[name] }))} />;
 }
 
-export function DetailMetadata({ facts = [], title = 'Details', emptyLabel = 'No details available',
+export function DetailMetadata({ facts = [], title = t('Details'), emptyLabel = t('No details available'),
   palette, onOpenLink, onOpenPerson, promoted = false, variant = 'native', collectedPlatforms = [], platformCounts = {}, children }) {
   const rows = promoted ? facts.filter(fact => !fact.promoted) : facts;
   if (promoted && !rows.length && !children) return null;
@@ -66,7 +66,7 @@ export function DetailMetadata({ facts = [], title = 'Details', emptyLabel = 'No
   </View>;
 }
 
-export function DetailWatchProviders({ providers, region, title = 'Streaming', emptyLabel = 'No watch providers', palette, variant = 'native' }) {
+export function DetailWatchProviders({ providers, region, title = t('Streaming'), emptyLabel = t('No watch providers'), palette, variant = 'native' }) {
   if (region === 'UNSET' || providers === null || providers === undefined) return null;
   return <CollectionGroup title={title} palette={palette} variant={variant}>
     <CollectionRow icon={actionIcons.play} label={providers.length ? '' : emptyLabel} palette={palette} multiline>
@@ -83,11 +83,11 @@ export function DetailWatchProviders({ providers, region, title = 'Streaming', e
 }
 
 // Native apps open a studio in their own screen (`onOpenStudio`); the browser follows the href.
-export function DetailStudios({ studios = [], title = 'Studios', palette, onOpenLink, onOpenStudio, variant = 'native' }) {
+export function DetailStudios({ studios = [], title = t('Studios'), palette, onOpenLink, onOpenStudio, variant = 'native' }) {
   if (!studios.length) return null;
   return <CollectionGroup title={title} palette={palette} variant={variant}>
     {studios.slice(0, 12).map((studio, index) => <CollectionRow key={studio.studio_id || index} icon={actionIcons.building}
-      image={studio.logo || undefined} label={studio.name || 'Unknown Studio'} palette={palette}
+      image={studio.logo || undefined} label={studio.name || t('Unknown Studio')} palette={palette}
       onPress={onOpenStudio ? () => onOpenStudio(studio) : studio.href && onOpenLink ? () => onOpenLink(studio.href, studio) : undefined}
       chevron={!!(onOpenStudio || (studio.href && onOpenLink))} />)}
   </CollectionGroup>;
@@ -110,7 +110,7 @@ export function DetailMediumExtras({ gameLengths, youtubeWatch, playedLabel, lab
 }
 
 // Genre opens the Summary-style breakdown: each genre with how many of the viewer's other items carry it.
-export function DetailGenres({ genres = [], title = 'Genres', palette, variant = 'native' }) {
+export function DetailGenres({ genres = [], title = t('Genres'), palette, variant = 'native' }) {
   if (!genres.length) return null;
   return <CollectionGroup title={title} palette={palette} variant={variant}>
     <CollectionExpandRow key="genres" icon={actionIcons.tag} label={t("Genre")} palette={palette}
@@ -119,7 +119,7 @@ export function DetailGenres({ genres = [], title = 'Genres', palette, variant =
 }
 
 export function DetailTrackingHistory({ entries = [], count = entries.length + 1, hasMore = false,
-  title = 'Your History', repeatsLabel = 'Show Repeats', palette, onEdit, onOpenHistory, variant = 'native' }) {
+  title = t('Your History'), repeatsLabel = t('Show Repeats'), palette, onEdit, onOpenHistory, variant = 'native' }) {
   const [expanded, setExpanded] = React.useState(false);
   if (count < 2) return null;
   return <View style={styles.stack}>
@@ -132,9 +132,9 @@ export function DetailTrackingHistory({ entries = [], count = entries.length + 1
       </CollectionRow>
     </CollectionGroup>
     {expanded ? entries.map(entry => <CollectionGroup key={entry.id} palette={palette} variant={variant}>
-      <CollectionRow icon={actionIcons.star} label={entry.scoreLabel || 'Not rated'} palette={palette}
+      <CollectionRow icon={actionIcons.star} label={entry.scoreLabel || t('Not rated')} palette={palette}
         onPress={entry.editable && onEdit ? () => onEdit(entry) : undefined} chevron={!!(entry.editable && onEdit)}
-        accessibilityLabel={entry.editable && onEdit ? 'Edit tracking entry' : undefined} />
+        accessibilityLabel={entry.editable && onEdit ? t('Edit tracking entry') : undefined} />
       {[[entry.statusLabel, actionIcons.pulse], [entry.progressLabel, actionIcons.list],
         [entry.startedLabel, actionIcons.calendar], [entry.finishedLabel, actionIcons.circleCheck]]
         .filter(([line]) => line).map(([line, icon]) => <CollectionRow key={line} icon={icon} label={line} palette={palette} />)}

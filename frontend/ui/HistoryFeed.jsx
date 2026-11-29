@@ -13,6 +13,8 @@ import { RatingStars } from './RatingStars';
 import { RefreshNotice } from './RefreshNotice';
 import { SelectField } from './SelectField';
 import { t } from './i18n';
+import { statusLabel } from './statusLabels';
+import { translateLabels } from './labelText';
 
 const DEFAULT_PALETTE = {
   background: '#18181b',
@@ -153,7 +155,7 @@ const DEFAULT_MEDIA_TYPES = [
 ];
 
 function mergeLabels(labels) {
-  return { ...DEFAULT_LABELS, ...(labels || {}) };
+  return { ...translateLabels(DEFAULT_LABELS), ...(labels || {}) };
 }
 
 function mergePalette(palette) {
@@ -274,7 +276,7 @@ function cardModel(entry, copy, webActions) {
     image: entry.image || { src: null, fallback: '', source: 'primary' },
     title: entry.title,
     altTitle: entry.altTitle || null,
-    statusChip: entry.status ? { kind: 'status-native', status: entry.status, label: entry.status } : null,
+    statusChip: entry.status ? { kind: 'status-native', status: entry.status, label: statusLabel(entry.status, entry.mediaType) } : null,
     cornerChips: entry.runtime ? [{ kind: 'runtime-top', text: entry.runtime }] : [],
     titleLinks: [],
     progressBar: null,
@@ -692,10 +694,10 @@ export function HistoryActivityDialog({
   const totalMinutes = sessions.reduce((sum, session) => sum + minutesFromRuntime(session.runtimeMinutes ?? session.runtime), 0);
   const stats = [
     { label: copy.sessions, value: String(sessions.length) },
-    { label: copy.trackedTime, value: durationLabel(totalMinutes) || 'None' },
-    { label: copy.firstSession, value: sessions[0]?.when || sessions[0]?.date || 'None' },
-    { label: copy.lastSession, value: sessions[sessions.length - 1]?.when || sessions[sessions.length - 1]?.date || 'None' },
-    { label: copy.averageSession, value: durationLabel(Math.round(totalMinutes / Math.max(sessions.length, 1))) || 'None' },
+    { label: copy.trackedTime, value: durationLabel(totalMinutes) || t('None') },
+    { label: copy.firstSession, value: sessions[0]?.when || sessions[0]?.date || t('None') },
+    { label: copy.lastSession, value: sessions[sessions.length - 1]?.when || sessions[sessions.length - 1]?.date || t('None') },
+    { label: copy.averageSession, value: durationLabel(Math.round(totalMinutes / Math.max(sessions.length, 1))) || t('None') },
   ];
   return <DialogShell title={copy.activityHistory} closeLabel={copy.close} onClose={onClose} colors={colors}>
     <ScrollView contentContainerStyle={styles.dialogBody} style={styles.dialogScroll}>
@@ -778,9 +780,9 @@ export function HistoryEditDialog({ entry, labels, palette, onClose, onSave, onD
       {hasField('status') ? <View>
         <Text style={[styles.dialogLabel, { color: colors.textMuted }]}>{copy.status}</Text>
         <View style={styles.chipRow}>
-          {EDIT_STATUSES.map(item => <Badge key={item} label={item} size="sm"
+          {EDIT_STATUSES.map(item => <Badge key={item} label={statusLabel(item, entry.mediaType)} size="sm"
             tone={status === item ? 'indigo' : 'outline'} palette={chipPalette(colors)}
-            accessibilityLabel={item}
+            accessibilityLabel={statusLabel(item, entry.mediaType)}
             onPress={() => setStatus(current => current === item ? '' : item)} />)}
         </View>
       </View> : null}

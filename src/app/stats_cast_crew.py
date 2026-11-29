@@ -388,6 +388,11 @@ def build_media_strip_row(
         "row_id": row_id,
         "title": title,
         "summary": summary,
+        # The parts of the English title and summary above, kept so the view
+        # can word them in the viewer's language when the row is rendered.
+        "person_name": person_name or "",
+        "title_count": title_count,
+        "sort_by": sort_by,
         "items": items,
         "total": len(items),
         "loaded_count": len(items),

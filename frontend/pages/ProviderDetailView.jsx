@@ -13,26 +13,27 @@ import { SettingsCard } from '../settings/SettingsCard';
 import { Button } from '../ui/Button';
 import { SetupGuide } from '../ui/SetupGuide';
 
+import { t } from '../ui/i18n';
 export const providerDetailCopy = {
-  browserTitle: 'Connect in your browser',
-  browserCopy: 'This provider signs in through its own page. Finish there, then come back and refresh.',
-  browserAction: 'Open in browser',
-  statusTitle: 'Connection status',
-  testTitle: 'Test connection',
-  testCopy: 'Check that the saved server still accepts the connection.',
-  testAction: 'Test connection',
-  testing: 'Testing…',
-  syncTitle: 'Sync',
-  syncCopy: 'Watched-state sync directions and conflicts are managed in Connections.',
-  syncAction: 'Open Connections',
-  noTracking: 'Tracking for this provider is set up on the server.',
-  formSaved: 'Saved.',
-  formFailed: 'Could not save these settings.',
-  importQueued: 'Import queued. Progress appears under Activity.',
-  uploading: 'Uploading',
-  viewActivity: 'View activity',
-  importFailed: 'Could not start the import.',
-  readOnly: 'This account is view-only, so provider settings cannot be changed.',
+  browserTitle: t('Connect in your browser'),
+  browserCopy: t('This provider signs in through its own page. Finish there, then come back and refresh.'),
+  browserAction: t('Open in browser'),
+  statusTitle: t('Connection status'),
+  testTitle: t('Test connection'),
+  testCopy: t('Check that the saved server still accepts the connection.'),
+  testAction: t('Test connection'),
+  testing: t('Testing…'),
+  syncTitle: t('Sync'),
+  syncCopy: t('Watched-state sync directions and conflicts are managed in Connections.'),
+  syncAction: t('Open Connections'),
+  noTracking: t('Tracking for this provider is set up on the server.'),
+  formSaved: t('Saved.'),
+  formFailed: t('Could not save these settings.'),
+  importQueued: t('Import queued. Progress appears under Activity.'),
+  uploading: t('Uploading'),
+  viewActivity: t('View activity'),
+  importFailed: t('Could not start the import.'),
+  readOnly: t('This account is view-only, so provider settings cannot be changed.'),
 };
 
 // Option forms the detail payload lists under `forms`, by the tab that shows them
@@ -43,13 +44,13 @@ const FORMS_BY_TAB = {
   import: ['plex_mark_watched', 'hardcover_sync'],
 };
 const FORM_TITLES = {
-  jellyfin_events: 'Jellyfin Webhook Events',
-  plex_usernames: 'Plex Webhook Filter',
-  plex_mark_watched: 'Plex Watched Changes',
+  jellyfin_events: t('Jellyfin Webhook Events'),
+  plex_usernames: t('Plex Webhook Filter'),
+  plex_mark_watched: t('Plex Watched Changes'),
   koreader: 'KOReader',
-  seerr_settings: 'Seerr Settings',
-  hardcover_sync: 'Hardcover sync',
-  group_scrobbled_anime: 'Media Server Scrobbles',
+  seerr_settings: t('Seerr Settings'),
+  hardcover_sync: t('Hardcover sync'),
+  group_scrobbled_anime: t('Media Server Scrobbles'),
 };
 
 function FormCard({ formKey, form, copy, onSaveForm, preferences, palette, buttonPalette, plain = false }) {
@@ -75,10 +76,10 @@ function FormCard({ formKey, form, copy, onSaveForm, preferences, palette, butto
 
 // The shared import-preference card, fed the same options the web island builds.
 function importPreferencesModel(initial) {
-  const t = text => initial.labels?.[text] ?? text;
-  const options = list => list.map(option => ({ ...option, label: t(option.label) }));
+  const label = text => initial.labels?.[text] ?? t(text);
+  const options = list => list.map(option => ({ ...option, label: label(option.label) }));
   return {
-    title: t('Import preferences'),
+    title: label('Import preferences'),
     profile: initial.profile,
     editable: initial.editable,
     fixed: initial.fixed,
@@ -177,7 +178,7 @@ function TestCard({ copy, onTest, palette, buttonPalette }) {
       const result = await onTest?.();
       setState({ busy: false, message: result?.message || '', ok: result?.ok !== false });
     } catch (reason) {
-      setState({ busy: false, message: reason?.message || 'The check failed. Try again.', ok: false });
+      setState({ busy: false, message: reason?.message || t('The check failed. Try again.'), ok: false });
     }
   }
   return <SettingsCard title={copy.testTitle} palette={{ ...palette, background: palette.surface ?? palette.background }}>
@@ -257,9 +258,9 @@ export function ProviderDetailView({
     model={accountSettingsModel(connection.account, page.labels)} onDisconnect={onDisconnect}
     formContent={<FormStack tab="connection" {...formProps} plain />}
     palette={palette} buttonPalette={buttonPalette} /> : browserAccount;
-  const seerrForm = slug === 'seerr' ? <SettingsCard title="Seerr Integration"
+  const seerrForm = slug === 'seerr' ? <SettingsCard title={t('Seerr Integration')}
     palette={{ ...palette, background: palette.surfaceStrong }}>
-    <Text style={[styles.copy, { color: palette.textMuted }]}>Use a Seerr webhook to automatically add requested/approved media into Floppy.</Text>
+    <Text style={[styles.copy, { color: palette.textMuted }]}>{t('Use a Seerr webhook to automatically add requested/approved media into Floppy.')}</Text>
     <FormStack tab={tab} {...formProps} palette={{ ...palette, surface: palette.surfaceDim || palette.surface }} />
   </SettingsCard> : null;
   const slots = {
@@ -280,7 +281,7 @@ export function ProviderDetailView({
       {!connection.account ? browserAccount : null}
     </View>,
     tracking: <View style={styles.stack}>
-      {settingsModel.guidesSessionRequired ? <Text style={[styles.copy, { color: palette.textMuted }]}>Sign in with your username and password to manage this.</Text> : guideList.length ? guideList : (detail.forms && FORMS_BY_TAB.tracking.some(key => detail.forms[key]) ? null
+      {settingsModel.guidesSessionRequired ? <Text style={[styles.copy, { color: palette.textMuted }]}>{t('Sign in with your username and password to manage this.')}</Text> : guideList.length ? guideList : (detail.forms && FORMS_BY_TAB.tracking.some(key => detail.forms[key]) ? null
         : <Text style={[styles.copy, { color: palette.textMuted }]}>{copy.noTracking}</Text>)}
       {slug === 'seerr' ? seerrForm : <FormStack tab="tracking" {...formProps} />}
       {slug === 'stremio' ? stremioInstallContent : null}
