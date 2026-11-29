@@ -148,15 +148,29 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
   const cards = useRef([]);
   const state = useRef({ pos: 0, f: reduced ? 1 : 0, anim: null, cur: -1, drag: null });
   const [cur, setCur] = useState(0);
+  // `shown` trails `cur`: the copy and the backdrop only change once the arc
+  // rests on a title, so a drag across five posters does not replay five reveals.
+  const [shown, setShown] = useState(0);
   const [intro, setIntro] = useState(!reduced);
+  const hold = useRef({ hover: false, focus: false });
   // The loading silhouette stays until the arc actually starts to unfold (images decoded).
   const [launched, setLaunched] = useState(reduced);
   const firstCopy = useRef(true);
-  const item = items[Math.min(cur, items.length - 1)];
+  const item = items[Math.min(shown, items.length - 1)];
 
-  const geometry = useCallback(() => (phone
-    ? { step: 230, deck: true }
-    : { step: 236, depth: 230, rot: 20, lift: 10 }), [phone]);
+  useEffect(() => {
+    if (cur === shown) return undefined;
+    const timer = setTimeout(() => setShown(cur), 160);
+    return () => clearTimeout(timer);
+  }, [cur, shown]);
+
+  // Distances follow the card's real width (set in CSS from the viewport height).
+  const geometry = useCallback(() => {
+    const k = (cards.current[0]?.offsetWidth || (phone ? 216 : 300)) / (phone ? 216 : 300);
+    return phone
+      ? { step: 230 * k, k, deck: true }
+      : { step: 236 * k, depth: 230 * k, rot: 20, lift: 10 * k, k };
+  }, [phone]);
 
   const layout = useCallback(() => {
     const s = state.current;
@@ -170,8 +184,8 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
         if (d < -1.2 || d > 4.5) { card.style.visibility = 'hidden'; return; }
         card.style.visibility = '';
         let x; let y; let z; let rz; let scale; let opacity;
-        if (d < 0) { x = d * 300 * s.f; y = -d * 18; z = 0; rz = d * 14; scale = 1; opacity = Math.max(0, 1 + d * 0.9); }
-        else { x = d * 34 * s.f; y = -d * 12 * s.f; z = -d * 60 * s.f; rz = d * 3.5 * s.f; scale = 1 - d * 0.06 * s.f; opacity = Math.max(0, Math.min(1, 1.15 - d * 0.22)); }
+        if (d < 0) { x = d * 300 * g.k * s.f; y = -d * 18; z = 0; rz = d * 14; scale = 1; opacity = Math.max(0, 1 + d * 0.9); }
+        else { x = d * 34 * g.k * s.f; y = -d * 12 * g.k * s.f; z = -d * 60 * s.f; rz = d * 3.5 * s.f; scale = 1 - d * 0.06 * s.f; opacity = Math.max(0, Math.min(1, 1.15 - d * 0.22)); }
         card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${rz}deg) scale(${scale})`;
         card.style.zIndex = String(200 - Math.round(d * 20));
         card.style.opacity = String(opacity);
@@ -202,17 +216,48 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
   }, [items.length, layout]);
 
   // Backdrop: the front poster, blurred, cross-fades in a layer the effect owns.
+  // The poster is blurred in a small canvas and stretched over the stage, which
+  // gives the soft wash of colour without a full-screen CSS blur filter (the
+  // filter made Safari repaint the whole stage on every drag and scroll frame).
   useEffect(() => {
     const wrap = bgRef.current;
-    if (!wrap || !item?.imageBig) return;
-    const layer = document.createElement('div');
-    layer.className = 'mh-bgl';
-    layer.style.backgroundImage = `url("${item.imageBig.replace(/"/g, '%22')}")`;
-    wrap.append(layer);
-    const olds = [...wrap.children].slice(0, -1);
-    animate(layer, { opacity: [0, 1] }, { duration: firstCopy.current ? 1.4 : 0.7, ease: 'easeOut' })
-      .then(() => olds.forEach(node => node.remove()));
-  }, [item?.imageBig]);
+    const src = item?.image || item?.imageBig;
+    if (!wrap || !src) return undefined;
+    let dead = false;
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      if (dead) return;
+      // Blur by pyramid: halve down to 12 px wide, then double back up. Each
+      // step is the browser's bilinear resample, so the result is a smooth wash.
+      const scaled = (source, w, h) => {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const g = c.getContext('2d');
+        g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+        g.drawImage(source, 0, 0, w, h);
+        return c;
+      };
+      const crop = document.createElement('canvas');
+      crop.width = 96; crop.height = 60;
+      const sh = Math.min(img.naturalHeight, img.naturalWidth / (96 / 60));
+      const sy = Math.max(0, (img.naturalHeight - sh) * 0.3);
+      crop.getContext('2d').drawImage(img, 0, sy, img.naturalWidth, sh, 0, 0, 96, 60);
+      let step = crop;
+      for (const [w, h] of [[48, 30], [24, 15], [12, 8], [24, 15], [48, 30], [96, 60], [192, 120]]) step = scaled(step, w, h);
+      const layer = step;
+      layer.className = 'mh-bgl';
+      const ctx = layer.getContext('2d');
+      ctx.fillStyle = 'rgb(14 15 19 / 50%)';
+      ctx.fillRect(0, 0, layer.width, layer.height);
+      wrap.append(layer);
+      const olds = [...wrap.children].slice(0, -1);
+      animate(layer, { opacity: [0, 1] }, { duration: firstCopy.current ? 1.2 : 0.6, ease: 'easeOut' })
+        .then(() => olds.forEach(node => node.remove()));
+    };
+    img.src = src;
+    return () => { dead = true; };
+  }, [item?.image, item?.imageBig]);
 
   // Intro: the arc unfolds from one stacked poster while turning to the first title.
   useEffect(() => {
@@ -220,21 +265,21 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
     if (!items.length) return undefined;
     let cancelled = false;
     if (reduced) { s.f = 1; s.pos = 0; layout(); setIntro(false); return undefined; }
-    s.f = 0; s.pos = Math.min(3, items.length - 1); layout();
+    s.f = 0; s.pos = Math.min(2, items.length - 1); layout();
     const arc = arcRef.current;
     if (arc) arc.style.opacity = '0';
-    const imgs = cards.current.slice(0, 3).map(card => card?.querySelector('img')).filter(Boolean);
+    const imgs = cards.current.slice(0, 1).map(card => card?.querySelector('img')).filter(Boolean);
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     (async () => {
-      await Promise.race([Promise.all(imgs.map(img => img.decode?.().catch(() => {}))), wait(1000)]);
+      await Promise.race([Promise.all(imgs.map(img => img.decode?.().catch(() => {}))), wait(500)]);
       if (window.__mhIntroDelay) await wait(window.__mhIntroDelay);
       if (cancelled) return;
       window.__mhIntroStarted = performance.now();
       setLaunched(true);
       if (arc) animate(arc, { opacity: [0, 1] }, { duration: 0.6 });
-      animate(0, 1, { duration: 1.6, ease: OUT, onUpdate: v => { s.f = v; layout(); } });
-      s.anim = animate(s.pos, 0, { duration: 1.9, ease: OUT, onUpdate: v => { s.pos = v; layout(); } });
-      await wait(1150);
+      animate(0, 1, { duration: 1.2, ease: OUT, onUpdate: v => { s.f = v; layout(); } });
+      s.anim = animate(s.pos, 0, { duration: 1.4, ease: OUT, onUpdate: v => { s.pos = v; layout(); } });
+      await wait(650);
       if (!cancelled) setIntro(false);
     })();
     return () => { cancelled = true; s.anim?.stop(); };
@@ -257,7 +302,7 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
     animate(words, { y: ['105%', '0%'] }, { duration: first ? 0.9 : 0.7, ease: EASE, delay: stagger(first ? 0.07 : 0.05) });
     animate(rows, { opacity: [0, 1], y: [first ? 14 : 10, 0] }, { duration: first ? 0.6 : 0.5, ease: EASE, delay: stagger(first ? 0.07 : 0.05, { startDelay: first ? 0.25 : 0.12 }) });
     if (first && uiRef.current) animate([...uiRef.current.children], { opacity: [0, 1] }, { duration: 0.8, delay: stagger(0.08, { startDelay: 0.3 }) });
-  }, [cur, intro, reduced, item?.key]);
+  }, [shown, intro, reduced, item?.key]);
 
   // Drag (pointer), with inertia and rubber-banded ends.
   useEffect(() => {
@@ -336,6 +381,23 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
     return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); };
   }, [active, go, layout]);
 
+  // Autoplay: one title every few seconds, wrapping round. It waits while the
+  // pointer or keyboard focus is on the stage, while a card is being dragged, a
+  // sheet is open, the tab is hidden or the stage has scrolled away.
+  useEffect(() => {
+    if (reduced || intro || !active || items.length < 2) return undefined;
+    const stage = stageRef.current;
+    let seen = true;
+    const io = new IntersectionObserver(([entry]) => { seen = entry.intersectionRatio > 0.6; }, { threshold: [0, 0.6, 1] });
+    if (stage) io.observe(stage);
+    const timer = setInterval(() => {
+      const s = state.current;
+      if (!seen || document.hidden || s.drag || hold.current.hover || hold.current.focus) return;
+      go(s.cur >= items.length - 1 ? 0 : s.cur + 1);
+    }, 5200);
+    return () => { clearInterval(timer); io.disconnect(); };
+  }, [reduced, intro, active, items.length, go, cur]);
+
   const long = useLongPress(target => {
     const i = Number(target.dataset.index);
     if (i === state.current.cur) onQuick(items[i], target.getBoundingClientRect());
@@ -349,7 +411,11 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
   };
 
   const eyebrow = item ? eyebrowFor(labels, item) : null;
-  return <section ref={stageRef} className={`mh-stage${phone ? ' is-deck' : ''}`} aria-roledescription="carousel" aria-label={labels.region}>
+  return <section ref={stageRef} className={`mh-stage${phone ? ' is-deck' : ''}`} aria-roledescription="carousel" aria-label={labels.region}
+    onPointerMove={event => { hold.current.hover = event.pointerType === 'mouse' && Boolean(event.target.closest?.('.mh-arc-card, .mh-stage-copy, .mh-stage-btns')); }}
+    onPointerLeave={() => { hold.current.hover = false; }}
+    onFocus={event => { hold.current.focus = event.target.matches?.(':focus-visible') || false; }}
+    onBlur={() => { hold.current.focus = false; }}>
     <div ref={bgRef} className="mh-hero-bg" aria-hidden="true" />
     {launched ? null : <div className="mh-arc" aria-hidden="true"><span className="mh-skel" /><span className="mh-skel mh-skel-back" /></div>}
     <div ref={arcRef} className="mh-arc" onPointerDown={event => {
@@ -362,7 +428,7 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
         className={`mh-arc-card${i === cur ? ' is-on' : ''}${entry.image ? '' : ' is-blank'}`} data-index={i}
         aria-label={entry.title} aria-current={i === cur ? 'true' : undefined}
         onClick={event => onCardClick(event, i)} {...long.handlers}>
-        {entry.imageBig ? <img src={entry.imageBig} alt="" draggable="false" decoding="async"
+        {entry.imageBig ? <img src={entry.imageBig} alt="" draggable="false" decoding="async" loading={i < 4 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined}
           onError={event => { event.currentTarget.remove(); }} /> : null}
         <span className="mh-arc-blank" aria-hidden="true">{entry.title}</span>
         <span className="mh-arc-shade" />
@@ -549,13 +615,14 @@ function Wall({ items, total, kind, href, labels, reduced, phone, hover, onOpen,
     const apply = () => {
       plane.style.transform = `translate(-50%,-50%) rotateX(${base.rx + tilt.y * -6}deg) rotateZ(${base.rz}deg) rotateY(${tilt.x * 6}deg) translateY(${(0.5 - progress) * 22}%)`;
     };
-    cleanups.push(scroll(p => { progress = p; apply(); }, { target: wall, offset: ['start end', 'end start'] }));
+    cleanups.push(scroll(p => { if (Math.abs(p - progress) < 0.002) return; progress = p; apply(); }, { target: wall, offset: ['start end', 'end start'] }));
     apply();
     if (!hover) return () => cleanups.forEach(fn => fn?.());
     // Cell centres are cached (re-measured on scroll/resize), not read every frame.
     let centres = [];
     const measure = () => { centres = cards.map(card => { const r = card.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
     const lifted = new Map();
+    const dimmed = new Map();
     const tiltState = { x: 0, y: 0 };
     let raf = 0; let mx = 0; let my = 0; let inside = false; let stale = true;
     const frame = () => {
@@ -568,10 +635,14 @@ function Wall({ items, total, kind, href, labels, reduced, phone, hover, onOpen,
         if (lifted.get(card) === q) return;
         lifted.set(card, q);
         animate(card, { z: q * 120, scale: 1 + q * 0.08 }, { type: 'spring', stiffness: 220, damping: 22 });
-        animate(card.lastElementChild, { opacity: inside ? 0.62 - q * 0.62 : 0.25 }, { duration: 0.35 });
+        const dim = inside ? Math.round((0.62 - q * 0.62) * 10) / 10 : 0.25;
+        if (dimmed.get(card) !== dim) { dimmed.set(card, dim); animate(card.lastElementChild, { opacity: dim }, { duration: 0.35 }); }
       });
     };
-    const tiltTo = (x, y) => animate(tiltState, { x, y }, { type: 'spring', stiffness: 60, damping: 18, onUpdate: () => { tilt = { ...tiltState }; apply(); stale = true; } });
+    // The tilt is a few degrees; cell centres measured at rest are close enough,
+    // so nothing is re-measured while the plane moves (that forced a layout per frame).
+    let tiltAnim = null;
+    const tiltTo = (x, y) => { tiltAnim?.stop(); tiltAnim = animate(tiltState, { x, y }, { type: 'spring', stiffness: 60, damping: 18, onUpdate: () => { tilt = { ...tiltState }; apply(); } }); };
     const onMove = event => {
       mx = event.clientX; my = event.clientY; inside = true;
       const r = wall.getBoundingClientRect();
@@ -579,14 +650,17 @@ function Wall({ items, total, kind, href, labels, reduced, phone, hover, onOpen,
       if (!raf) raf = requestAnimationFrame(frame);
     };
     const onLeave = () => { inside = false; tiltTo(0, 0); if (!raf) raf = requestAnimationFrame(frame); };
-    const markStale = () => { stale = true; };
-    wall.addEventListener('pointermove', onMove);
+    let settle = 0;
+    const markStale = () => { clearTimeout(settle); settle = setTimeout(() => { stale = true; }, 140); };
+    wall.addEventListener('pointermove', onMove, { passive: true });
     wall.addEventListener('pointerleave', onLeave);
     window.addEventListener('scroll', markStale, { passive: true });
     window.addEventListener('resize', markStale);
     return () => {
       cleanups.forEach(fn => fn?.());
       cancelAnimationFrame(raf);
+      clearTimeout(settle);
+      tiltAnim?.stop();
       wall.removeEventListener('pointermove', onMove);
       wall.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('scroll', markStale);
@@ -602,7 +676,7 @@ function Wall({ items, total, kind, href, labels, reduced, phone, hover, onOpen,
         {cells.map((entry, k) => <button key={`${entry.key}-${k}`} type="button" className="mh-wcard" data-index={k}
           tabIndex={k < items.length ? 0 : -1} aria-hidden={k < items.length ? undefined : 'true'} aria-label={entry.title}
           onClick={event => { if (long.fired.current) { long.fired.current = false; event.preventDefault(); return; } onOpen(entry); }} {...long.handlers}>
-          {entry.image ? <img src={entry.image} alt="" loading="lazy" draggable="false" onError={event => { event.currentTarget.remove(); }} /> : null}
+          {entry.image ? <img src={entry.imageSmall || entry.image} alt="" loading="lazy" decoding="async" draggable="false" onError={event => { event.currentTarget.remove(); }} /> : null}
           <span className="mh-wcard-shade" />
         </button>)}
       </div>
@@ -639,15 +713,17 @@ function ShelfCard({ entry, labels, onOpen, onQuick }) {
   </article>;
 }
 
-function Shelf({ row, labels, reduced, phone, onOpen, onQuick, onLoadRow }) {
+function Shelf({ row, labels, reduced, phone, canLoad, onOpen, onQuick, onLoadRow }) {
   const ref = useRef(null);
   useEffect(() => {
     const node = ref.current;
-    if (!node) return undefined;
+    // Until the stage has its data the page is one screen tall and every shelf
+    // would count as "near the viewport"; wait, so rows do not race the hero.
+    if (!node || !canLoad) return undefined;
     return inView(node, () => {
       if (row.state === 'idle') onLoadRow(row);
     }, { margin: '0px 0px 400px 0px' });
-  }, [row.state, row.id, onLoadRow]);
+  }, [row.state, row.id, onLoadRow, canLoad]);
   const [inSight, setInSight] = useState(reduced);
   useEffect(() => {
     const node = ref.current;
@@ -763,6 +839,29 @@ function Toast({ toast }) {
   </div>;
 }
 
+// The wordmark is set to the exact width of its row: measured once at a known
+// size, then scaled (and re-fitted when the row or the font changes).
+function FootMark() {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const foot = ref.current;
+    const word = foot?.firstElementChild;
+    if (!foot || !word) return undefined;
+    const fit = () => {
+      word.style.fontSize = '200px';
+      const natural = word.scrollWidth;
+      const room = foot.clientWidth - parseFloat(getComputedStyle(foot).paddingLeft) - parseFloat(getComputedStyle(foot).paddingRight);
+      if (natural > 0 && room > 0) word.style.fontSize = `${(200 * room / natural).toFixed(2)}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(foot);
+    document.fonts?.ready?.then(fit);
+    return () => observer.disconnect();
+  }, []);
+  return <footer ref={ref} className="mh-foot" aria-hidden="true"><span>MEDIARY</span></footer>;
+}
+
 export function MediaryHome({ model, labels, reduced = false, phone = false, hover = true, onOpen, onAction, onLoadRow }) {
   const rootRef = useRef(null);
   const [quick, setQuick] = useState(null);
@@ -829,9 +928,9 @@ export function MediaryHome({ model, labels, reduced = false, phone = false, hov
         <div className="mh-sec-title"><h2>{labels.shelves}</h2><span className="mh-caps">YOUR SHELVES</span></div>
         <p>{labels.shelvesHint} {s.links?.settings ? <a className="mh-link" href={s.links.settings}>{labels.editShelves}<Ic name="arrow" /></a> : null}</p>
       </div>
-      {s.rows.map(row => <Shelf key={row.id} row={row} labels={labels} reduced={reduced} phone={phone} onOpen={onOpen} onQuick={openQuick} onLoadRow={onLoadRow} />)}
+      {s.rows.map(row => <Shelf key={row.id} row={row} labels={labels} reduced={reduced} phone={phone} canLoad={s.ready} onOpen={onOpen} onQuick={openQuick} onLoadRow={onLoadRow} />)}
     </div> : null}
-    <footer className="mh-foot" aria-hidden="true"><span>MEDIARY</span></footer>
+    <FootMark />
     {quick ? <QuickSheet quick={quick} labels={labels} phone={phone} onClose={closeQuick} onAction={runAction} onOpen={onOpen} /> : null}
     <Toasts toasts={toasts} />
   </div>;

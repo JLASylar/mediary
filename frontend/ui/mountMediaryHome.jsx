@@ -26,8 +26,8 @@ const usable = src => Boolean(src) && !String(src).startsWith('data:');
 
 function sized(src, big) {
   if (!usable(src)) return '';
-  if (src.includes('image.tmdb.org')) return src.replace(/\/(w\d+|original)\//, big ? '/w780/' : '/w342/');
-  if (src.includes('images.igdb.com')) return src.replace(/\/t_[a-z0-9_]+\//, big ? '/t_cover_big_2x/' : '/t_cover_big/');
+  if (src.includes('image.tmdb.org')) return src.replace(/\/(w\d+|original)\//, big === 'small' ? '/w185/' : big ? '/w780/' : '/w342/');
+  if (src.includes('images.igdb.com')) return src.replace(/\/t_[a-z0-9_]+\//, big === 'small' ? '/t_cover_small_2x/' : big ? '/t_cover_big_2x/' : '/t_cover_big/');
   return src;
 }
 
@@ -42,6 +42,7 @@ function fromEntry(entry, labels) {
     title: it.localized_title || it.title || '',
     image: sized(it.image, false),
     imageBig: sized(it.image, true),
+    imageSmall: sized(it.image, 'small'),
     href: it.url,
     mediaType: type,
     family: family(type),
@@ -118,13 +119,36 @@ function media() {
   };
 }
 
+// The last stage and strip are kept in this browser, so Home paints at once on
+// the next visit and the fresh lists replace it when they arrive.
+const SNAP = 'mediary:home:v1:';
+function readSnapshot(key) {
+  try {
+    const snap = JSON.parse(window.localStorage.getItem(SNAP + (key || '')) || 'null');
+    return snap && Array.isArray(snap.arc) && snap.arc.length ? snap : null;
+  } catch (error) { return null; }
+}
+function saveSnapshot(key, snap) {
+  try { window.localStorage.setItem(SNAP + (key || ''), JSON.stringify(snap)); } catch (error) { /* private mode or full */ }
+}
+// Keep the array the stage already has when the titles and their order are
+// unchanged, so a refresh does not restart what is on screen.
+function sameKeys(prev, next) {
+  if (prev.length !== next.length || prev.some((item, i) => item.key !== next[i].key)) return next;
+  const merged = prev.map((item, i) => (JSON.stringify(item) === JSON.stringify(next[i]) ? item : next[i]));
+  return merged.every((item, i) => item === prev[i]) ? prev : merged;
+}
+
 function Adapter({ props }) {
   const labels = props.mediary?.labels || {};
   const links = props.mediary || {};
   const request = useMemo(() => createWebRequest({ csrfToken: props.csrfToken }), [props.csrfToken]);
   const home = useMemo(() => createRemoteHomeActions(request), [request]);
   const [env, setEnv] = useState(media);
-  const [data, setData] = useState({ ready: false, arc: [], done: [], doneTotal: 0, wall: [], wallTotal: 0, wallKind: 'plan', band: null, wallType: 'movie' });
+  const [data, setData] = useState(() => {
+    const snap = readSnapshot(props.mediary?.cacheKey);
+    return { ready: Boolean(snap), arc: snap?.arc || [], done: snap?.done || [], doneTotal: snap?.doneTotal || 0, wall: [], wallTotal: 0, wallKind: 'plan', band: null, wallType: 'movie' };
+  });
   const [rows, setRows] = useState(() => rowsFromProps(props));
   const cards = useRef(new Map());
 
@@ -168,8 +192,9 @@ function Adapter({ props }) {
     const year = new Date().getFullYear();
     const from = `${year}-01-01`;
     const visual = page => (page.results || []).filter(entry => VISUAL.has(entry.item?.media_type)).map(entry => refine(fromEntry(entry, labels)));
-    // Second wave (counts, statistics, watchlist) starts at once but lands after the stage.
-    const rest = Promise.all([
+    // Second wave (counts, statistics, watchlist): held back until the stage has its
+    // data, so six extra requests do not queue in front of the two the hero needs.
+    const loadRest = () => Promise.all([
       list({ status: 0, sort: 'date_added', direction: 'desc', limit: 80 }),
       count('movie', { status: 3, completed_date_from: from }),
       count('tv', { status: 3, completed_date_from: from }),
@@ -177,18 +202,19 @@ function Adapter({ props }) {
       list({ status: 3, completed_date_from: from, limit: 1 }).then(page => page.pagination?.total || 0),
       request('/api/v1/statistics/overview/', { query: { range_name: 'This Year' } }).catch(() => null),
     ]);
-    // First wave: the stage and the strip, so the hero is not held back by the rest.
-    const [progress, done] = await Promise.all([
-      list({ status: 1, sort: 'updated', direction: 'desc', limit: 30 }),
-      list({ status: 3, sort: 'end_date', direction: 'desc', limit: 30 }),
-    ]);
+    // First wave: the stage first (one request), then the strip.
+    const progress = await list({ status: 1, sort: 'updated', direction: 'desc', limit: 24 });
+    const donePage = list({ status: 3, sort: 'end_date', direction: 'desc', limit: 24 });
     let arc = visual(progress).sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
+    if (arc.length >= 5) setData(prev => ({ ...prev, ready: true, arc: sameKeys(prev.arc, arc.slice(0, 18)) }));
+    const done = await donePage;
     const doneItems = visual(done).filter(item => item.image).slice(0, 10);
     if (arc.length < 5) arc = arc.concat(visual(done).filter(item => item.image).slice(0, 12 - arc.length));
     arc = arc.slice(0, 18);
-    setData(prev => ({ ...prev, ready: true, arc, done: doneItems, doneTotal: done.pagination?.total || doneItems.length }));
+    setData(prev => ({ ...prev, ready: true, arc: sameKeys(prev.arc, arc), done: doneItems, doneTotal: done.pagination?.total || doneItems.length }));
+    saveSnapshot(props.mediary?.cacheKey, { arc, done: doneItems, doneTotal: done.pagination?.total || doneItems.length });
 
-    const [plan, films, series, games, finished, stats] = await rest;
+    const [plan, films, series, games, finished, stats] = await loadRest();
     let wall = visual(plan).filter(item => item.image);
     let wallKind = 'plan';
     let wallTotal = plan.pagination?.total || wall.length;
