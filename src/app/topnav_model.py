@@ -7,6 +7,7 @@ sit under Library, the secondary pages under More, settings and logout under the
 account menu.
 """
 
+from django.templatetags.static import static
 from django.utils.translation import gettext as _
 from django.utils.translation import pgettext
 
@@ -73,6 +74,10 @@ def topnav_model(request, user, media_type, global_search):
     bottom = side["bottom"]
     return {
         "wordmark": "Mediary",
+        # The door-and-cat mark: the light variant sits on the light theme's pale bar.
+        "mark": static(
+            "img/mediary-mark-light.svg" if getattr(user, "theme", "") == "light" else "img/mediary-mark.svg",
+        ),
         "homeHref": home["href"],
         "sections": sections,
         "more": more,

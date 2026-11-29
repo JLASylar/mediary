@@ -137,6 +137,9 @@
           sizes="180x180"
           href="{% static "favicon/apple-touch-icon.png" %}">
     <link rel="icon"
+          type="image/svg+xml"
+          href="{% static "favicon/favicon.svg" %}">
+    <link rel="icon"
           type="image/png"
           sizes="32x32"
           href="{% static "favicon/favicon-32x32.png" %}">
@@ -234,7 +237,7 @@
             <div data-topnav-root data-props-id="{{ topnav.id }}">
               {# Server fallback until the island mounts (and without JavaScript). #}
               <div class="topnav-fallback" hx-boost="true">
-                <a href="{% url 'home' %}" class="topnav-fallback__wordmark">MEDIARY</a>
+                <a href="{% url 'home' %}" class="topnav-fallback__wordmark"><img src="{% static 'img/mediary-mark.svg' %}" alt="" width="20" height="26">MEDIARY</a>
                 {% if user.is_authenticated %}
                   <nav aria-label="{% translate 'Navigation' %}">
                     <a href="{% url 'home' %}">{% translate "Home" %}</a>
@@ -256,7 +259,7 @@
           <header class="topnav-shell">
             <div data-topnav-root>
               <div class="topnav-fallback">
-                <a href="{% url 'home' %}" class="topnav-fallback__wordmark">MEDIARY</a>
+                <a href="{% url 'home' %}" class="topnav-fallback__wordmark"><img src="{% static 'img/mediary-mark.svg' %}" alt="" width="20" height="26">MEDIARY</a>
               </div>
             </div>
           </header>

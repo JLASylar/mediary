@@ -53,12 +53,13 @@
             src="{% static 'js/image-fallback.js' %}{% get_static_file_mtime 'js/image-fallback.js' %}"></script>
 
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicon/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/svg+xml" href="{% static 'favicon/favicon.svg' %}">
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon/favicon-32x32.png' %}">
     <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon/favicon-16x16.png' %}">
     <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}">
     <link rel="shortcut icon" href="{% static 'favicon/favicon.ico' %}">
-    <meta name="msapplication-TileColor" content="#181a1b">
-    <meta name="theme-color" content="#181a1b">
+    <meta name="msapplication-TileColor" content="#0e0f13">
+    <meta name="theme-color" content="#0e0f13">
   </head>
 
   <body>
@@ -71,25 +72,13 @@
           <div class="container mx-auto px-4">
             {% shell_topbar_react public=True as shell_topbar %}{% if shell_topbar.props %}{{ shell_topbar.props|json_script:shell_topbar.id }}{% endif %}<div data-shell-root data-props-id="{{ shell_topbar.id }}">
               <div class="h-16 flex items-center justify-between">
-                <h1 class="flex items-center">
-                  {% if user.is_authenticated and user.logo_style == 'monochrome' %}
-                    <img src="{% static 'img/floppy-logo-white.png' %}"
-                         alt="Floppy"
-                         width="158"
-                         height="48"
-                         class="h-9 w-[158px] object-cover object-center">
-                  {% else %}
-                  <img src="{% static 'img/floppy-logo.png' %}"
-                       srcset="{% static 'img/floppy-logo.png' %} 1x, {% static 'img/floppy-logo@2x.png' %} 2x"
-                       alt="Floppy"
-                       width="158"
-                       height="48"
-                       class="h-9 w-auto">
-                  {% endif %}
+                <h1 class="flex items-center gap-3">
+                  <img src="{% static 'img/mediary-mark.svg' %}" alt="" width="24" height="31" class="h-8 w-auto">
+                  <span class="font-[Oswald,'Noto_Sans_SC',sans-serif] font-bold text-lg tracking-[0.34em]">MEDIARY</span>
                 </h1>
                 {% if REGISTRATION %}
                   <a href="{% url 'account_login' %}"
-                     class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors text-sm">
+                     class="px-4 py-2 bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-accent-contrast)] rounded-md transition-colors text-sm">
                     {% translate "Sign In" %}
                   </a>
                 {% endif %}

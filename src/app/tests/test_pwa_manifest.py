@@ -62,15 +62,15 @@ class WebManifestTests(SimpleTestCase):
             )
 
     def test_manifest_declares_a_standalone_root_scoped_identity(self):
-        self.assertEqual(self.manifest["name"], "Floppy - Media Tracker")
-        self.assertEqual(self.manifest["short_name"], "Floppy")
+        self.assertEqual(self.manifest["name"], "Mediary")
+        self.assertEqual(self.manifest["short_name"], "Mediary")
         self.assertEqual(self.manifest["id"], "/")
         self.assertEqual(self.manifest["start_url"], "/")
         self.assertEqual(self.manifest["scope"], "/")
         self.assertEqual(self.manifest["display"], "standalone")
         self.assertEqual(self.manifest["display_override"], ["standalone"])
-        self.assertEqual(self.manifest["theme_color"], "#181a1b")
-        self.assertEqual(self.manifest["background_color"], "#212529")
+        self.assertEqual(self.manifest["theme_color"], "#0e0f13")
+        self.assertEqual(self.manifest["background_color"], "#0e0f13")
 
     def test_manifest_icon_files_match_their_declared_sizes(self):
         from PIL import Image

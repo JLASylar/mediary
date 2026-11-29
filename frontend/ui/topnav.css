@@ -162,6 +162,9 @@ html[data-topnav-locked="1"] body {
 }
 
 .topnav-fallback__wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font: 700 19px/1 Oswald, "Noto Sans SC", sans-serif;
   letter-spacing: 6.5px;
   color: var(--color-text);

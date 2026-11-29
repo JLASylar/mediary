@@ -1,15 +1,15 @@
 {
-    "name": "Floppy - Media Tracker",
-    "short_name": "Floppy",
-    "description": "Track your movies, TV shows, anime, manga, games and books",
+    "name": "Mediary",
+    "short_name": "Mediary",
+    "description": "A diary of everything you watch, play and read",
     "start_url": "/",
     "id": "/",
     "display": "standalone",
     "display_override": [
         "standalone"
     ],
-    "theme_color": "#181a1b",
-    "background_color": "#212529",
+    "theme_color": "#0e0f13",
+    "background_color": "#0e0f13",
     "orientation": "portrait-primary",
     "scope": "/",
     "icons": [

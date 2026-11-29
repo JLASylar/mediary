@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 // Mediary shell: a slim floating top bar (desktop), a compact bar plus a bottom
 // tab bar (phone), and the menus they open. Presentation only: the platform
@@ -36,9 +36,13 @@ function Wordmark({ model, linkProps, palette, compact }) {
   return <Pressable {...linkProps(model.homeHref)} accessibilityRole="link"
     accessibilityLabel={model.wordmark} dataSet={{ topnavWordmark: '1' }}
     style={({ focused }) => [styles.wordmark, focused && palette.focusStyle]}>
-    <Text style={[styles.wordmarkText, compact && styles.wordmarkCompact, { color: palette.text }]}>
-      {String(model.wordmark || '').toUpperCase()}
-    </Text>
+    <View style={styles.wordmarkRow}>
+      {model.mark ? <Image source={{ uri: model.mark }} accessibilityIgnoresInvertColors
+        style={compact ? styles.markCompact : styles.mark} resizeMode="contain" /> : null}
+      <Text style={[styles.wordmarkText, compact && styles.wordmarkCompact, { color: palette.text }]}>
+        {String(model.wordmark || '').toUpperCase()}
+      </Text>
+    </View>
   </Pressable>;
 }
 
@@ -261,6 +265,9 @@ const styles = StyleSheet.create({
   },
   barCompact: { height: 56, paddingLeft: 16, paddingRight: 6, borderWidth: 0, borderBottomWidth: 1 },
   wordmark: { paddingVertical: 6, borderRadius: 6 },
+  wordmarkRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  mark: { width: 22, height: 29 },
+  markCompact: { width: 20, height: 26 },
   wordmarkText: { fontFamily: DISPLAY_FONT, fontWeight: '700', fontSize: 19, letterSpacing: 6.5 },
   wordmarkCompact: { fontSize: 17, letterSpacing: 5 },
   spacer: { flex: 1 },
