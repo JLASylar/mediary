@@ -4889,6 +4889,33 @@
           "evidence": "Not run."
         }
       }
+    },
+    "frontend/ui/libraryCanvasGroups.js": {
+      "register": "LIBRARY",
+      "components": [
+        "makeGroups",
+        "hasPeopleClusters",
+        "matchItems",
+        "sortItems",
+        "genreLabel",
+        "isOrdinal",
+        "MODES"
+      ],
+      "purpose": "Pure clustering for the library canvas (genre with provider genre aliases, decade, my rating, status, greedy shared-people clusters), people-mode availability and title search; shared by the web and native canvas.",
+      "verification": {
+        "web": {
+          "status": "verified",
+          "evidence": "Playwright Chromium on Windows (P3, 2026-11-29): 1440x900 and 390x844 in zh-hans; recordings of grid to canvas, re-cluster by genre / decade / my rating / people, wheel and pinch zoom, drag / swipe pan, search fly-to, quick score / status (right click, long press) and the poster-to-detail transition; 1001 posters at 60 fps in re-cluster, camera flight and drag (design/impl/p3p4/fps-headless.json); no console errors."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        }
+      }
     }
   },
   "platform": {
@@ -6275,6 +6302,98 @@
           "evidence": "Not verified: Expo keeps its HomeView and does not mount this component; no simulator on this Windows PC."
         }
       }
+    },
+    "frontend/ui/LibraryCanvas.web.jsx": {
+      "kind": "presentation",
+      "register": "LIBRARY",
+      "components": [
+        "LibraryCanvas",
+        "LibraryViewSwitch"
+      ],
+      "purpose": "Mediary library canvas for the browser: every poster of the filtered library on a pannable / zoomable Canvas 2D plane (d3-zoom camera, d3-force cluster packing, Motion re-layout arcs), re-clustered by genre, decade, my rating, status or shared people, search highlight and fly-to, DOM cluster labels, quick sheet on long press / right click, plus the 网格 / 画布 switch. Web-only presentation because it draws on a canvas with DOM pointer and wheel handling.",
+      "verification": {
+        "web": {
+          "status": "verified",
+          "evidence": "Playwright Chromium on Windows (P3, 2026-11-29): 1440x900 and 390x844 in zh-hans; recordings of grid to canvas, re-cluster by genre / decade / my rating / people, wheel and pinch zoom, drag / swipe pan, search fly-to, quick score / status (right click, long press) and the poster-to-detail transition; 1001 posters at 60 fps in re-cluster, camera flight and drag (design/impl/p3p4/fps-headless.json); no console errors."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        }
+      }
+    },
+    "frontend/ui/LibraryCanvas.native.jsx": {
+      "kind": "presentation",
+      "register": "LIBRARY",
+      "components": [
+        "LibraryCanvas",
+        "LibraryViewSwitch"
+      ],
+      "purpose": "Native counterpart of LibraryCanvas: the same clusters (shared libraryCanvasGroups.js) as labelled horizontal poster rows and the same view switch, with React Native primitives; not mounted by Expo yet.",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Native counterpart; the web uses the .web.jsx file."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        }
+      }
+    },
+    "frontend/ui/PeopleMap.web.jsx": {
+      "kind": "presentation",
+      "register": "PEOPLE",
+      "components": [
+        "PeopleMap",
+        "PeopleViewSwitch"
+      ],
+      "purpose": "Mediary detail-page people map for the browser: an SVG radial (title or person in the centre, people / titles in ring one, their other library titles or co-workers in ring two), re-centre with a Motion re-layout, hover / tap path highlight, back and reset, and the 关系图 / 列表 switch. Web-only presentation because it draws SVG imperatively.",
+      "verification": {
+        "web": {
+          "status": "verified",
+          "evidence": "Playwright Chromium on Windows (P4, 2026-11-29): 1440x900 and 390x844 in zh-hans; recordings of the map loading on a detail page, hover / first-tap path highlight, re-centre on a person and on a title, back and reset; no console errors (design/impl/p3p4/)."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        }
+      }
+    },
+    "frontend/ui/PeopleMap.native.jsx": {
+      "kind": "presentation",
+      "register": "PEOPLE",
+      "components": [
+        "PeopleMap",
+        "PeopleViewSwitch"
+      ],
+      "purpose": "Native counterpart of PeopleMap: the same graph as a flat list (each person with their count and a row of their other titles) and the same view switch; not mounted by Expo yet.",
+      "verification": {
+        "web": {
+          "status": "unverified",
+          "evidence": "Native counterpart; the web uses the .web.jsx file."
+        },
+        "ios": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        },
+        "android": {
+          "status": "unverified",
+          "evidence": "Not verified: Expo keeps its own screens and does not mount this component; no simulator on this Windows PC."
+        }
+      }
     }
   },
   "web_adapters": {
@@ -6746,6 +6865,18 @@
     "frontend/ui/mountLoginIntro.jsx": {
       "register": "SHELL",
       "purpose": "Plays the server-rendered Mediary logo intro on the sign-in pages once per browser session with Motion; reduced motion and later visits keep the end state."
+    },
+    "frontend/ui/mountLibraryCanvas.jsx": {
+      "register": "LIBRARY",
+      "purpose": "Django/browser integration for LibraryCanvas on media list pages: per-device 网格 / 画布 choice in localStorage (phones and low-power devices default to the grid; the account layout preference stays grid/table for the API and Expo), hides the server grid while the canvas shows, loads /api/v1/media/<type>/ 200 at a time with the page's filter form, reloads after htmx filter swaps, people clusters from /api/v1/people/graph/, quick status / score / progress +1 and the poster transition on open."
+    },
+    "frontend/ui/mountPeopleMap.jsx": {
+      "register": "PEOPLE",
+      "purpose": "Django/browser integration for PeopleMap on detail pages: fetches /api/v1/people/graph/ for title and person centres into one cache, hides the classic cast / crew rows while the map shows (choice per device), opens titles with the poster transition and people on their page."
+    },
+    "frontend/ui/viewTransition.web.js": {
+      "register": "DETAIL",
+      "purpose": "Poster to detail page transition: names the clicked grid poster (or a fixed stand-in for a canvas / map poster) mediary-poster for the cross-document View Transition into the detail poster, cleans up on return, and marks browsers without support so the detail poster fades in instead."
     }
   }
 }

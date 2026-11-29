@@ -313,6 +313,8 @@ Status: `Partial / coexisting`
 - `src/templates/app/components/media_settings_menu.html`
 - `src/templates/app/media_list.html`
 
+- `frontend/ui/LibraryCanvas.web.jsx`, `frontend/ui/LibraryCanvas.native.jsx`, `frontend/ui/libraryCanvasGroups.js`, `frontend/ui/mountLibraryCanvas.jsx`, `frontend/ui/library-canvas.css`, `src/app/mediary_canvas_model.py`, `src/templates/app/media_list.html` (Mediary library canvas since P3)
+
 ## ALPHABET
 
 Status: `Web Migrated`
@@ -623,6 +625,8 @@ Status: `Partial / coexisting` — Expo uses the shared detail composition; the 
 - `frontend/ui/DetailPage.jsx` (action bar, score row, collection, notes, related grid, issue and episode cards; mounted by `expo/app/surfaces/DetailFeatures.jsx`)
 - `frontend/ui/DetailEpisode.jsx` (episode title line and picker; mounted by `expo/app/surfaces/DetailFeatures.jsx`)
 
+- `frontend/ui/viewTransition.web.js`, `frontend/ui/view-transitions.css`, `src/templates/app/media_details.html` (Mediary poster → detail view transition since P4)
+
 ## CHILDREN
 
 Status: `Partial / coexisting` — browser rows remain server-owned; Expo renders the shared child composition.
@@ -821,6 +825,8 @@ The `people_cast` web adapter supplies the episode route's provider to its legac
 - `src/templates/app/person_detail.html`
 - `src/templates/app/studio_detail.html`
 - `frontend/ui/PeopleToolbar.jsx`
+
+- `frontend/ui/PeopleMap.web.jsx`, `frontend/ui/PeopleMap.native.jsx`, `frontend/ui/mountPeopleMap.jsx`, `frontend/ui/people-map.css`, `src/api/fork_views_people_graph.py`, `src/templates/app/components/detail_secondary_content.html` (Mediary people map since P4)
 
 ## TAGS
 
