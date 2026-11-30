@@ -68,10 +68,12 @@ def fragment(request, source, media_type, media_id):
     except Exception:  # noqa: BLE001
         sections = []
     links = service.attach_links(board, sections, data)
-    if not board["count"] and not awards["total"] and not links:
+    # Wikidata was slow or down: show what there is and ask once more in a few seconds.
+    retry = request.path + "?retry=1" if data.get("failed") and not request.GET.get("retry") else ""
+    if not board["count"] and not awards["total"] and not links and not retry:
         return HttpResponse("")
     return render(request, "mediary_acclaim/section.html", {
-        "board": board, "awards": awards, "links": links, "wikidata_id": data.get("wikidata_id"),
+        "board": board, "awards": awards, "links": links, "wikidata_id": data.get("wikidata_id"), "retry": retry,
     })
 
 
@@ -102,8 +104,9 @@ def music_fragment(request, kind, pk):
                                title if kind == "album" else "", "music", year)
     board = service.board(data, {})
     awards = service.awards(data)
-    if not board["count"] and not awards["total"]:
+    retry = request.path + "?retry=1" if data.get("failed") and not request.GET.get("retry") else ""
+    if not board["count"] and not awards["total"] and not retry:
         return HttpResponse("")
     return render(request, "mediary_acclaim/section.html", {
-        "board": board, "awards": awards, "links": [], "wikidata_id": data.get("wikidata_id"),
+        "board": board, "awards": awards, "links": [], "wikidata_id": data.get("wikidata_id"), "retry": retry,
     })

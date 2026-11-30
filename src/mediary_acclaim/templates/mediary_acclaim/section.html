@@ -1,5 +1,6 @@
 {% load i18n %}
 {# Reception board (every score source on one 0–100 scale) and the awards ledger. #}
+{% if retry %}<span hidden hx-get="{{ retry }}" hx-trigger="load delay:6s" hx-target="#mediary-acclaim" hx-swap="innerHTML"></span>{% endif %}
 <section class="ma" aria-label="{% translate 'Reception and awards' %}">
   {% if board.count or links %}
     <div class="ma-block">

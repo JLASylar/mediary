@@ -124,8 +124,8 @@ def load(item, metadata, media_type, source, media_id):
         logger.warning("Wikidata lookup failed for %s %s: %s", media_type, media_id, error)
         if row:
             return {"wikidata_id": row.wikidata_id, "awards": row.awards, "scores": row.scores, "steam": row.steam}
-        cache.set(key, empty, timeout=600)
-        return empty
+        # Nothing is stored, so the next request asks again; "failed" lets the page retry once by itself.
+        return {**empty, "failed": True}
     if item is not None and getattr(item, "pk", None):
         try:
             Acclaim.objects.update_or_create(item_id=item.pk, defaults={
@@ -150,8 +150,7 @@ def load_by_ids(cache_name, ids, title, media_type, year=None):
         data = _lookup(ids, title, None, media_type, year)
     except wikidata.WikidataError as error:
         logger.warning("Wikidata lookup failed for %s: %s", cache_name, error)
-        cache.set(key, empty, timeout=600)
-        return empty
+        return {**empty, "failed": True}
     cache.set(key, data, timeout=(FRESH_DAYS if data["wikidata_id"] else EMPTY_RETRY_DAYS) * 86400)
     return data
 

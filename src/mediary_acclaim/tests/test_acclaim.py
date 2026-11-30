@@ -103,3 +103,17 @@ class LinkTests(SimpleTestCase):
         urls = {row["key"]: row["url"] for row in board["audience"]}
         self.assertEqual(urls, {"provider": "https://tmdb.test/1", "imdb": "https://imdb.test/tt1"})
         self.assertEqual([link["label"] for link in rest], ["JustWatch", "Wikidata"])
+
+
+class FailedLookupTests(SimpleTestCase):
+    """A lookup Wikidata did not answer is not remembered as 'nothing found'."""
+
+    def test_failed_lookup_is_flagged_and_not_cached(self):
+        from unittest import mock
+
+        from django.core.cache import cache
+
+        with mock.patch.object(service, "_lookup", side_effect=wikidata.WikidataError("ReadTimeout")):
+            data = service.load_by_ids("test:failed", {"mb_artist": "x"}, "", "music")
+        self.assertTrue(data.get("failed"))
+        self.assertIsNone(cache.get(f"{service.CACHE_PREFIX}test:failed"))

@@ -10,7 +10,7 @@ import requests
 SPARQL = "https://query.wikidata.org/sparql"
 API = "https://www.wikidata.org/w/api.php"
 USER_AGENT = "Mediary/1.0 (self-hosted media tracker; awards lookup)"
-TIMEOUT = 15
+TIMEOUT = 25
 QID = re.compile(r"^Q[1-9]\d*$")
 LABEL_LANGS = ("zh-hant", "zh-tw", "zh-hk", "zh", "zh-hans", "zh-cn", "en", "mul")
 
