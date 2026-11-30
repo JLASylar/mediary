@@ -10,7 +10,8 @@ import requests
 
 SPARQL = "https://query.wikidata.org/sparql"
 API = "https://www.wikidata.org/w/api.php"
-USER_AGENT = "Mediary/1.0 (self-hosted media tracker; awards lookup)"
+# Wikimedia asks API clients to name a contact; unnamed ones get 10 requests a minute.
+USER_AGENT = "Mediary/1.0 (https://github.com/JLASylar/mediary)"
 TIMEOUT = 25
 BUSY_TRIES = 3  # a metered answer (429 or 503 with Retry-After) is waited out, at most twice
 BUSY_WAIT = 60  # ... unless it asks for longer than its one-minute window
