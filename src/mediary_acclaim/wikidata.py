@@ -103,11 +103,17 @@ def resolve(identifiers, session=None):
     direct = str(identifiers.get("wikidata") or "")
     if QID.match(direct):
         return direct
-    parts = [
-        f"{{ ?item wdt:{ID_PROPS[name]} {_quote(value)} }}"
-        for name, value in identifiers.items()
-        if name in ID_PROPS and value
-    ]
+    # Wikidata's statement search answers in about a second; the same question
+    # as one SPARQL UNION took 7-25 s cold and timed out from the server.
+    claims = [f"{ID_PROPS[name]}={value}" for name, value in identifiers.items()
+              if name in ID_PROPS and value and re.fullmatch(r"[\w.:-]+", str(value))]
+    if claims:
+        data = _get(API, {"action": "query", "list": "search", "srsearch": "haswbstatement:" + "|".join(claims[:8]),
+                          "srnamespace": 0, "srlimit": 3, "format": "json"}, session)
+        for hit in (data.get("query") or {}).get("search") or []:
+            if QID.match(str(hit.get("title") or "")):
+                return hit["title"]
+    parts = []
     for isbn in identifiers.get("isbn") or []:
         digits = re.sub(r"[^0-9Xx]", "", str(isbn))
         if len(digits) == 10:  # noqa: PLR2004

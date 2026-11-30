@@ -191,3 +191,22 @@ class QueueTests(SimpleTestCase):
             self.assertFalse(service.queue("music:album:5", "lookup_music",
                                            {"cache_name": "music:album:5", "ids": {"mb_release_group": "x"}, "title": "T"}))
         self.assertEqual(service.peek_ids("music:album:5"), (found, True))
+
+
+class ResolveTests(SimpleTestCase):
+    """Identifiers are matched through Wikidata's statement search."""
+
+    def test_identifiers_become_one_statement_search(self):
+        from unittest import mock
+
+        answer = {"query": {"search": [{"title": "Q1079"}]}}
+        with mock.patch.object(wikidata, "_get", return_value=answer) as get:
+            self.assertEqual(wikidata.resolve({"imdb": "tt0903747", "tmdb_tv": "1396", "unknown": "x"}), "Q1079")
+        self.assertEqual(get.call_args.args[1]["srsearch"], "haswbstatement:P345=tt0903747|P4983=1396")
+
+    def test_known_qid_asks_nobody(self):
+        from unittest import mock
+
+        with mock.patch.object(wikidata, "_get") as get:
+            self.assertEqual(wikidata.resolve({"wikidata": "Q42", "imdb": "tt1"}), "Q42")
+        get.assert_not_called()
