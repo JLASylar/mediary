@@ -4,6 +4,7 @@ Only public identifiers leave the server (an IMDb id, a Steam app id, a title).
 """
 
 import re
+import time
 
 import requests
 
@@ -11,6 +12,8 @@ SPARQL = "https://query.wikidata.org/sparql"
 API = "https://www.wikidata.org/w/api.php"
 USER_AGENT = "Mediary/1.0 (self-hosted media tracker; awards lookup)"
 TIMEOUT = 25
+BUSY_TRIES = 3  # a metered answer (429 or 503 with Retry-After) is waited out, at most twice
+BUSY_WAIT = 60  # ... unless it asks for longer than its one-minute window
 QID = re.compile(r"^Q[1-9]\d*$")
 LABEL_LANGS = ("zh-hant", "zh-tw", "zh-hk", "zh", "zh-hans", "zh-cn", "en", "mul")
 
@@ -47,7 +50,7 @@ TYPE_CLASSES = {
 GENERIC_BODY = re.compile(
     r"^(class of award|award|group of awards|film award|television award|literary award|"
     r"music award|video game award|science fiction award|science award|recurring event|"
-    r"award ceremony|international award|prize|honorary title|category of .*award.*)$",
+    r"award ceremony|international award|prize|honorary title|(?:.* )?award category|award for best .*|category of .*award.*)$",
     re.IGNORECASE,
 )
 SCORE = re.compile(r"^\s*(\d+(?:[.,]\d+)?)\s*(?:/\s*(\d+(?:[.,]\d+)?)|(%))?\s*$")
@@ -69,13 +72,18 @@ class WikidataError(Exception):
 
 
 def _get(url, params, session=None):
-    try:
-        response = (session or requests).get(
-            url, params=params, timeout=TIMEOUT,
-            headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json, application/json"},
-        )
-    except requests.RequestException as error:
-        raise WikidataError(type(error).__name__) from error
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json, application/json"}
+    for attempt in range(BUSY_TRIES):
+        try:
+            response = (session or requests).get(url, params=params, timeout=TIMEOUT, headers=headers)
+        except requests.RequestException as error:
+            raise WikidataError(type(error).__name__) from error
+        # Wikimedia meters its APIs by the minute and says how long to wait.
+        wait = response.headers.get("Retry-After", "")
+        if response.status_code in (429, 503) and wait.isdigit() and int(wait) <= BUSY_WAIT and attempt < BUSY_TRIES - 1:
+            time.sleep(int(wait) or 1)
+            continue
+        break
     if response.status_code != 200:  # noqa: PLR2004
         raise WikidataError(f"HTTP {response.status_code}")
     try:
@@ -149,14 +157,6 @@ def search(title, media_type, year=None, session=None):
     return next((qid for qid in candidates if qid in ok), "")
 
 
-def steam_app_id(qid, session=None):
-    """Steam application id recorded on the entity, or ''."""
-    if not QID.match(qid or ""):
-        return ""
-    rows = _sparql(f"SELECT ?app WHERE {{ wd:{qid} wdt:P1733 ?app }} LIMIT 1", session)
-    return rows[0]["app"]["value"] if rows else ""
-
-
 def parse_score(text):
     """'95/100', '9/10', '97%', '4.5/5' -> (shown, value out of 100) or None."""
     match = SCORE.match(str(text or ""))
@@ -176,107 +176,139 @@ def parse_score(text):
     return str(text).strip(), round(value / scale * 100, 1)
 
 
-def _labels(qids, session=None):
+def _entities(qids, props, session=None):
+    """Entities by id from the entity API, 50 a call (its limit).
+
+    The same data through SPARQL took 15-30 s cold from the server and timed
+    out; this endpoint answers in about a second.
+    """
     out = {}
-    wanted = [qid for qid in dict.fromkeys(qids) if qid]
+    wanted = [qid for qid in dict.fromkeys(qids) if QID.match(qid or "")]
     for start in range(0, len(wanted), 50):
-        data = _get(API, {"action": "wbgetentities", "ids": "|".join(wanted[start:start + 50]), "props": "labels",
+        data = _get(API, {"action": "wbgetentities", "ids": "|".join(wanted[start:start + 50]), "props": props,
                           "languages": "|".join(LABEL_LANGS), "format": "json"}, session)
+        if "error" in data:
+            raise WikidataError(str((data["error"] or {}).get("code") or "API error"))
         for qid, entity in (data.get("entities") or {}).items():
-            labels = {code: value.get("value", "") for code, value in (entity.get("labels") or {}).items()}
-            pick = lambda *codes: next((labels[c] for c in codes if labels.get(c)), "")  # noqa: E731
-            out[qid] = {
-                "en": pick("en", "mul"),
-                "zh-hant": pick("zh-hant", "zh-tw", "zh-hk", "zh", "zh-hans", "zh-cn"),
-                "zh-hans": pick("zh-hans", "zh-cn", "zh", "zh-hant", "zh-tw"),
-            }
+            out[qid] = entity
+            origin = (entity.get("redirects") or {}).get("from")
+            if origin:  # asked for a merged entity: answer under the id we asked for too
+                out[origin] = entity
     return out
 
 
+def _names(entity):
+    labels = {code: value.get("value", "") for code, value in (entity.get("labels") or {}).items()}
+    pick = lambda *codes: next((labels[c] for c in codes if labels.get(c)), "")  # noqa: E731
+    return {
+        "en": pick("en", "mul"),
+        "zh-hant": pick("zh-hant", "zh-tw", "zh-hk", "zh", "zh-hans", "zh-cn"),
+        "zh-hans": pick("zh-hans", "zh-cn", "zh", "zh-hant", "zh-tw"),
+    }
+
+
+def _labels(qids, session=None):
+    return {qid: _names(entity) for qid, entity in _entities(qids, "labels", session).items()}
+
+
+def _statements(entity, prop):
+    return [st for st in (entity.get("claims") or {}).get(prop) or [] if st.get("rank") != "deprecated"]
+
+
+def _value(snak):
+    if (snak or {}).get("snaktype") != "value":
+        return None
+    return (snak.get("datavalue") or {}).get("value")
+
+
+def _snak_qid(snak):
+    value = _value(snak)
+    qid = str(value.get("id") or "") if isinstance(value, dict) else ""
+    return qid if QID.match(qid) else ""
+
+
+def _snak_year(snak):
+    value = _value(snak)
+    match = re.match(r"\+(\d{1,4})-", str(value.get("time") or "")) if isinstance(value, dict) else None
+    return int(match.group(1)) if match else None
+
+
+def _first_text(entity, prop):
+    for statement in _statements(entity, prop):
+        value = _value(statement.get("mainsnak"))
+        if isinstance(value, str) and value:
+            return value
+    return ""
+
+
 def fetch(qid, session=None):
-    """Return ``{"awards": [...], "scores": [...]}`` for one entity."""
+    """Return ``{"awards": [...], "scores": [...], "steam_app": "..."}`` for one entity."""
     if not QID.match(qid or ""):
-        return {"awards": [], "scores": []}
-    # Three small queries instead of one wide one: joined together, a nomination
-    # with five nominees times the award's classes multiplies past any row limit.
-    award_rows = _sparql(f"""
-SELECT ?kind ?award ?year ?who WHERE {{
-  {{ wd:{qid} p:P166 ?st . ?st ps:P166 ?award . BIND("won" AS ?kind) OPTIONAL {{ ?st pq:P1346 ?who }} }}
-  UNION {{ wd:{qid} p:P1411 ?st . ?st ps:P1411 ?award . BIND("nominated" AS ?kind) OPTIONAL {{ ?st pq:P2453 ?who }} }}
-  OPTIONAL {{ ?st pq:P585 ?date }} BIND(YEAR(?date) AS ?year)
-}} LIMIT 3000""", session)
-    score_rows = _sparql(f"""
-SELECT ?score ?by ?platform WHERE {{
-  wd:{qid} p:P444 ?st . ?st ps:P444 ?score . ?st pq:P447 ?by . OPTIONAL {{ ?st pq:P400 ?platform }}
-}} LIMIT 500""", session)
+        return {"awards": [], "scores": [], "steam_app": ""}
+    entity = _entities([qid], "claims", session).get(qid) or {}
 
     awards, scores, ids = {}, {}, []
-    for row in score_rows:
-        parsed = parse_score(row.get("score", {}).get("value"))
-        by = _qid(row, "by")
+    for statement in _statements(entity, "P444"):
+        parsed = parse_score(_value(statement.get("mainsnak")))
+        qualifiers = statement.get("qualifiers") or {}
+        by = next(filter(None, map(_snak_qid, qualifiers.get("P447") or [])), "")
         if not parsed or not by:
             continue
         entry = scores.setdefault(by, {"by": by, "values": [], "platforms": set()})
         entry["values"].append(parsed)
-        if _qid(row, "platform"):
-            entry["platforms"].add(_qid(row, "platform"))
+        entry["platforms"].update(filter(None, map(_snak_qid, qualifiers.get("P400") or [])))
         ids.append(by)
-    for row in award_rows:
-        kind = row.get("kind", {}).get("value")
-        award = _qid(row, "award")
-        if not award:
-            continue
-        year = row.get("year", {}).get("value")
-        entry = awards.setdefault((award, year or ""), {
-            "award": award, "year": int(year) if year else None, "kind": kind, "people": [], "parts": [], "classes": []})
-        if kind == "won" and entry["kind"] != "won":
-            entry["kind"], entry["people"] = "won", []  # the winners replace the nominee list
-        who = _qid(row, "who")
-        if who and kind == entry["kind"] and who not in entry["people"]:
-            entry["people"].append(who)
-    award_ids = list(dict.fromkeys(entry["award"] for entry in awards.values()))
-    bodies = {}
-    for start in range(0, len(award_ids), 80):
-        values = " ".join(f"wd:{award}" for award in award_ids[start:start + 80])
-        for row in _sparql(f"SELECT ?award ?part ?cls WHERE {{ VALUES ?award {{ {values} }} "
-                           f"OPTIONAL {{ ?award wdt:P361 ?part }} OPTIONAL {{ ?award wdt:P31 ?cls }} }}", session):
-            slot = bodies.setdefault(_qid(row, "award"), {"parts": [], "classes": []})
-            for name, bucket in (("part", "parts"), ("cls", "classes")):
-                value = _qid(row, name)
-                if value and value not in slot[bucket]:
-                    slot[bucket].append(value)
+    # Wins first: a nomination recorded for an award that was also won adds nothing.
+    for kind, prop, who_prop in (("won", "P166", "P1346"), ("nominated", "P1411", "P2453")):
+        for statement in _statements(entity, prop):
+            award = _snak_qid(statement.get("mainsnak"))
+            if not award:
+                continue
+            qualifiers = statement.get("qualifiers") or {}
+            year = next(filter(None, map(_snak_year, qualifiers.get("P585") or [])), None)
+            entry = awards.setdefault((award, year or ""), {
+                "award": award, "year": year, "kind": kind, "people": [], "parts": [], "classes": []})
+            if kind != entry["kind"]:
+                continue
+            for who in filter(None, map(_snak_qid, qualifiers.get(who_prop) or [])):
+                if who not in entry["people"]:
+                    entry["people"].append(who)
+    award_entities = _entities([entry["award"] for entry in awards.values()], "labels|claims", session)
+    labels = {award: _names(found) for award, found in award_entities.items()}
     for entry in awards.values():
-        slot = bodies.get(entry["award"], {})
-        entry["parts"], entry["classes"] = slot.get("parts", []), slot.get("classes", [])
-        ids.extend([entry["award"], *entry["people"], *entry["parts"], *entry["classes"]])
-    labels = _labels(ids, session)
+        found = award_entities.get(entry["award"]) or {}
+        for prop, bucket in (("P361", "parts"), ("P31", "classes")):
+            for value in filter(None, (_snak_qid(st.get("mainsnak")) for st in _statements(found, prop))):
+                if value not in entry[bucket]:
+                    entry[bucket].append(value)
+        ids.extend([*entry["people"], *entry["parts"], *entry["classes"]])
+    labels.update(_labels([one for one in ids if one not in labels], session))
     out_awards = []
     for entry in awards.values():
-        body = next((qid for qid in entry["parts"] if labels.get(qid, {}).get("en")), "")
+        body = next((one for one in entry["parts"] if labels.get(one, {}).get("en")), "")
         if not body:
-            body = next((qid for qid in entry["classes"]
-                         if labels.get(qid, {}).get("en") and not GENERIC_BODY.match(labels[qid]["en"])), "")
+            body = next((one for one in entry["classes"]
+                         if labels.get(one, {}).get("en") and not GENERIC_BODY.match(labels[one]["en"])), "")
+        named = labels.get(entry["award"]) or {}
         out_awards.append({
             "kind": entry["kind"], "year": entry["year"], "id": entry["award"],
-            "award": labels.get(entry["award"]) or {"en": entry["award"]},
+            "award": named if named.get("en") or named.get("zh-hant") else {"en": entry["award"]},
             "body": labels.get(body) if body else None,
-            "people": [labels[qid] for qid in entry["people"][:6] if labels.get(qid, {}).get("en") or labels.get(qid, {}).get("zh-hant")],
+            "people": [labels[one] for one in entry["people"][:6]
+                       if labels.get(one, {}).get("en") or labels.get(one, {}).get("zh-hant")],
         })
     out_awards.sort(key=lambda a: (-(a["year"] or 0), a["kind"] != "won", a["award"].get("en", "")))
     out_scores = []
     for entry in scores.values():
         norms = [norm for _shown, norm in entry["values"]]
         best = max(entry["values"], key=lambda pair: pair[1])
-        out_scores.append({"by": entry["by"], "labels": labels.get(entry["by"]) or {"en": entry["by"]},
+        named = labels.get(entry["by"]) or {}
+        out_scores.append({"by": entry["by"], "labels": named if named.get("en") or named.get("zh-hant") else {"en": entry["by"]},
                            "value": best[0], "norm": round(sum(norms) / len(norms), 1), "platforms": len(entry["platforms"])})
-    props = " ".join(f"wdt:{prop}" for prop, _pattern in PAGES.values())
-    found = {}
-    if out_scores:
-        for row in _sparql(f"SELECT ?p ?v WHERE {{ VALUES ?p {{ {props} }} wd:{qid} ?p ?v }} LIMIT 40", session):
-            found.setdefault(row["p"]["value"].rsplit("/", 1)[-1], row["v"]["value"])
     for score in out_scores:
         prop, pattern = PAGES.get(str(score["labels"].get("en") or "").lower(), ("", ""))
-        if found.get(prop):
-            score["url"] = pattern.format(found[prop])
+        page = _first_text(entity, prop) if prop else ""
+        if page:
+            score["url"] = pattern.format(page)
     out_scores.sort(key=lambda s: -s["norm"])
-    return {"awards": out_awards, "scores": out_scores}
+    return {"awards": out_awards, "scores": out_scores, "steam_app": _first_text(entity, "P1733")}

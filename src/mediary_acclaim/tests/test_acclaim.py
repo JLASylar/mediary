@@ -210,3 +210,82 @@ class ResolveTests(SimpleTestCase):
         with mock.patch.object(wikidata, "_get") as get:
             self.assertEqual(wikidata.resolve({"wikidata": "Q42", "imdb": "tt1"}), "Q42")
         get.assert_not_called()
+
+
+def _item(qid):
+    return {"snaktype": "value", "datavalue": {"value": {"id": qid}}}
+
+
+def _label(text):
+    return {"labels": {"en": {"value": text}}}
+
+
+class FetchTests(SimpleTestCase):
+    """Awards and scores are read from the entity API, not from SPARQL."""
+
+    def test_statements_become_awards_scores_and_links(self):
+        from unittest import mock
+
+        when = {"snaktype": "value", "datavalue": {"value": {"time": "+2013-00-00T00:00:00Z"}}}
+        work = {"claims": {
+            "P166": [
+                {"rank": "normal", "mainsnak": _item("Q10"), "qualifiers": {"P585": [when], "P1346": [_item("Q20")]}},
+                {"rank": "deprecated", "mainsnak": _item("Q11")},
+                {"rank": "normal", "mainsnak": {"snaktype": "somevalue"}},
+            ],
+            "P1411": [
+                {"rank": "normal", "mainsnak": _item("Q10"), "qualifiers": {"P585": [when], "P2453": [_item("Q21")]}},
+                {"rank": "normal", "mainsnak": _item("Q12")},
+            ],
+            "P444": [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": "90/100"}},
+                      "qualifiers": {"P447": [_item("Q30")], "P400": [_item("Q40"), _item("Q41")]}}],
+            "P1712": [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": "game/x"}}}],
+            "P1733": [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": "292030"}}}],
+        }}
+        answers = {
+            "Q1": work,
+            "Q10": {**_label("Best Drama"), "claims": {"P31": [{"mainsnak": _item("Q50")}, {"mainsnak": _item("Q51")}]}},
+            "Q12": _label("Best Cast"),
+            "Q20": _label("Winner"), "Q21": _label("Nominee"), "Q30": _label("Metacritic"),
+            "Q50": _label("television award category"), "Q51": _label("Golden Globes"),
+        }
+        asked = []
+
+        def get(_url, params, _session=None):
+            asked.append(params)
+            return {"entities": {qid: answers.get(qid, {}) for qid in params["ids"].split("|")}}
+
+        with mock.patch.object(wikidata, "_get", side_effect=get):
+            data = wikidata.fetch("Q1")
+        self.assertEqual({call["action"] for call in asked}, {"wbgetentities"})
+        self.assertEqual(len(asked), 3)  # the work, its awards, every other name
+        self.assertEqual([(a["id"], a["year"], a["kind"]) for a in data["awards"]],
+                         [("Q10", 2013, "won"), ("Q12", None, "nominated")])
+        won = data["awards"][0]
+        self.assertEqual(won["people"], [{"en": "Winner", "zh-hant": "", "zh-hans": ""}])
+        self.assertEqual(won["body"]["en"], "Golden Globes")
+        self.assertEqual(data["scores"], [{"by": "Q30", "labels": {"en": "Metacritic", "zh-hant": "", "zh-hans": ""},
+                                           "value": "90/100", "norm": 90.0, "platforms": 2,
+                                           "url": "https://www.metacritic.com/game/x"}])
+        self.assertEqual(data["steam_app"], "292030")
+
+    def test_a_metered_answer_is_waited_out(self):
+        from unittest import mock
+
+        busy = mock.Mock(status_code=429, headers={"Retry-After": "2"})
+        fine = mock.Mock(status_code=200, headers={})
+        fine.json.return_value = {"entities": {}}
+        session = mock.Mock()
+        session.get.side_effect = [busy, fine]
+        with mock.patch.object(wikidata.time, "sleep") as sleep:
+            self.assertEqual(wikidata._get(wikidata.API, {}, session), {"entities": {}})
+        sleep.assert_called_once_with(2)
+
+    def test_a_long_wait_is_a_failure(self):
+        from unittest import mock
+
+        session = mock.Mock()
+        session.get.return_value = mock.Mock(status_code=429, headers={"Retry-After": "600"})
+        with mock.patch.object(wikidata.time, "sleep") as sleep, self.assertRaises(wikidata.WikidataError):
+            wikidata._get(wikidata.API, {}, session)
+        sleep.assert_not_called()

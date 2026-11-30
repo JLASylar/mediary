@@ -95,7 +95,7 @@ def _lookup(ids, title, original_title, media_type, year):
     data = wikidata.fetch(qid) if qid else {"awards": [], "scores": []}
     reviews = {}
     if kind == "game":
-        reviews = steam.reviews(ids.get("steam") or (wikidata.steam_app_id(qid) if qid else ""))
+        reviews = steam.reviews(ids.get("steam") or data.get("steam_app") or "")
     return {"wikidata_id": qid, "awards": data["awards"], "scores": data["scores"], "steam": reviews}
 
 
