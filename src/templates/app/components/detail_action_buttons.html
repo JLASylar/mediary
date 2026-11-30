@@ -56,8 +56,9 @@
           </div>
 
           {% detail_action_row media media_type as row %}
-          <div class="flex w-full flex-wrap items-center gap-2 md:w-auto">
-            {% if row.link %}
+          <div class="md-actions flex w-full flex-wrap items-center gap-2 md:w-auto">
+            {# Mediary fork: with the reception section on the page, its rows carry the links. #}
+            {% if row.link and not mediary_acclaim_url %}
               <div x-data="{ linksOpen: false, linksPinned: false }"
                    class="relative z-40 flex-1 md:flex-none"
                    @mouseenter="linksOpen = true"

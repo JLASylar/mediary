@@ -53,6 +53,17 @@ GENERIC_BODY = re.compile(
 SCORE = re.compile(r"^\s*(\d+(?:[.,]\d+)?)\s*(?:/\s*(\d+(?:[.,]\d+)?)|(%))?\s*$")
 
 
+# Reviewer (English name, lower case) -> (identifier property, page URL pattern).
+PAGES = {
+    "metacritic": ("P1712", "https://www.metacritic.com/{}"),
+    "rotten tomatoes": ("P1258", "https://www.rottentomatoes.com/{}"),
+    "allmovie": ("P1562", "https://www.allmovie.com/movie/{}"),
+    "letterboxd": ("P6127", "https://letterboxd.com/film/{}/"),
+    "allmusic": ("P1729", "https://www.allmusic.com/album/{}"),
+    "goodreads": ("P8383", "https://www.goodreads.com/work/{}"),
+}
+
+
 class WikidataError(Exception):
     """Wikidata did not answer usefully (network, HTTP or payload error)."""
 
@@ -252,5 +263,14 @@ SELECT ?score ?by ?platform WHERE {{
         best = max(entry["values"], key=lambda pair: pair[1])
         out_scores.append({"by": entry["by"], "labels": labels.get(entry["by"]) or {"en": entry["by"]},
                            "value": best[0], "norm": round(sum(norms) / len(norms), 1), "platforms": len(entry["platforms"])})
+    props = " ".join(f"wdt:{prop}" for prop, _pattern in PAGES.values())
+    found = {}
+    if out_scores:
+        for row in _sparql(f"SELECT ?p ?v WHERE {{ VALUES ?p {{ {props} }} wd:{qid} ?p ?v }} LIMIT 40", session):
+            found.setdefault(row["p"]["value"].rsplit("/", 1)[-1], row["v"]["value"])
+    for score in out_scores:
+        prop, pattern = PAGES.get(str(score["labels"].get("en") or "").lower(), ("", ""))
+        if found.get(prop):
+            score["url"] = pattern.format(found[prop])
     out_scores.sort(key=lambda s: -s["norm"])
     return {"awards": out_awards, "scores": out_scores}

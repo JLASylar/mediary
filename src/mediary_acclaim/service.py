@@ -137,6 +137,65 @@ def load(item, metadata, media_type, source, media_id):
     return data
 
 
+def load_by_ids(cache_name, ids, title, media_type, year=None):
+    """Like ``load`` for things that are not catalogue items (music): cache only."""
+    empty = {"wikidata_id": "", "awards": [], "scores": [], "steam": {}}
+    if not enabled():
+        return empty
+    key = f"{CACHE_PREFIX}{cache_name}"
+    cached = cache.get(key)
+    if cached is not None:
+        return cached
+    try:
+        data = _lookup(ids, title, None, media_type, year)
+    except wikidata.WikidataError as error:
+        logger.warning("Wikidata lookup failed for %s: %s", cache_name, error)
+        cache.set(key, empty, timeout=600)
+        return empty
+    cache.set(key, data, timeout=(FRESH_DAYS if data["wikidata_id"] else EMPTY_RETRY_DAYS) * 86400)
+    return data
+
+
+# Score row key -> link brand that carries its page.
+ROW_BRANDS = {"imdb": ("imdb",), "trakt": ("trakt",), "mal": ("mal", "myanimelist"), "douban": ("douban",),
+              "opencritic": ("opencritic",), "steam": ("steam",), "rt-tomatometer": ("rottentomatoes",),
+              "rt-popcornmeter": ("rottentomatoes",), "metacritic": ("metacritic",)}
+
+
+def attach_links(board, sections, data):
+    """Give score rows their page link; return the links no row took.
+
+    ``sections`` is what the detail page's link menu used to show.
+    """
+    entries = [entry for section in sections or [] for entry in section.get("entries") or [] if entry.get("url")]
+    used = set()
+    rows = [*board.get("critics", []), *board.get("audience", [])]
+    for row in rows:
+        brands = ROW_BRANDS.get(row["key"], ())
+        if row["key"] == "provider" and entries:
+            match = entries[0]  # the first entry is the tracking source's own page
+        else:
+            name = row["name"].lower().replace(" ", "")
+            match = next((entry for entry in entries
+                          if entry.get("brand") in brands or str(entry.get("label", "")).lower().replace(" ", "") == name), None)
+        if match:
+            used.add(match["url"])
+            row["url"] = row["url"] or match["url"]
+        if row["url"]:
+            used.add(row["url"])
+    named = {row["name"].lower().replace(" ", "") for row in rows if row["url"]}
+    rest = [{"label": entry["label"], "url": entry["url"]} for entry in entries
+            if entry["url"] not in used and str(entry["label"]).lower().replace(" ", "") not in named]
+    if data.get("wikidata_id"):
+        rest.append({"label": "Wikidata", "url": f"https://www.wikidata.org/wiki/{data['wikidata_id']}"})
+    seen, out = set(), []
+    for link in rest:
+        if link["url"] not in seen:
+            seen.add(link["url"])
+            out.append(link)
+    return out
+
+
 def _lang():
     code = (get_language() or "en").lower()
     if code.startswith("zh"):
@@ -194,7 +253,7 @@ def board(data, context):
             if any(row["key"].startswith(live) for row in rows):
                 continue
             rows.append(_entry(f"wd-{score['by']}", (score.get("labels") or {}).get("en") or "", "critics",
-                               score["value"], score["norm"], "", "", ""))
+                               score["value"], score["norm"], "", score.get("url"), ""))
             continue
         note = _("%(count)s platforms") % {"count": score["platforms"]} if score.get("platforms", 0) > 1 else ""
         if any(name in english for name in AUDIENCE_NAMES):
@@ -207,7 +266,7 @@ def board(data, context):
         name = (score.get("labels") or {}).get("en") or label(score.get("labels"))
         if not name:
             continue
-        rows.append(_entry(f"wd-{score['by']}", name, group, score["value"], score["norm"], "", "", note))
+        rows.append(_entry(f"wd-{score['by']}", name, group, score["value"], score["norm"], "", score.get("url"), note))
     metadata = context.get("metadata") or {}
     if metadata.get("score") not in (None, "", 0):
         try:

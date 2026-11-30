@@ -56,3 +56,11 @@ a.ma-name:hover { color: var(--ma-accent); }
   .ma-mean b { font-size: 2.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ma-block, .ma-track i { animation: none; } }
+.ma-out { margin-left: 5px; font-size: .75em; color: var(--color-text-muted); transition: transform 180ms, color 180ms; display: inline-block; }
+a.ma-name:hover .ma-out { color: var(--ma-accent); transform: translate(2px, -2px); }
+.ma-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 18px; margin-top: 6px; border-top: 1px solid var(--ma-line); }
+.ma-links-label { margin-right: 6px; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--color-text-muted); }
+.ma-links a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent); font-size: .8125rem; color: var(--color-text-secondary); text-decoration: none; transition: border-color 180ms, color 180ms, background-color 180ms; }
+.ma-links a span { font-size: .75em; color: var(--color-text-muted); }
+.ma-links a:hover { border-color: color-mix(in srgb, var(--ma-accent) 60%, transparent); color: var(--color-text); background: color-mix(in srgb, var(--ma-accent) 8%, transparent); }
+.ma-music { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; }

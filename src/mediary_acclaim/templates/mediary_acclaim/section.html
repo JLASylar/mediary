@@ -1,11 +1,11 @@
 {% load i18n %}
 {# Reception board (every score source on one 0–100 scale) and the awards ledger. #}
 <section class="ma" aria-label="{% translate 'Reception and awards' %}">
-  {% if board.count >= 2 %}
+  {% if board.count or links %}
     <div class="ma-block">
       <header class="ma-head">
         <h2 class="ma-title">{% translate "Reception" %}</h2>
-        <p class="ma-sub">{% blocktranslate count n=board.count %}{{ n }} source, each on its own scale{% plural %}{{ n }} sources, each on its own scale{% endblocktranslate %}</p>
+        {% if board.count %}<p class="ma-sub">{% blocktranslate count n=board.count %}{{ n }} source, each on its own scale{% plural %}{{ n }} sources, each on its own scale{% endblocktranslate %}</p>{% endif %}
       </header>
       <div class="ma-board">
         {% if board.critics %}
@@ -17,7 +17,7 @@
             <ul class="ma-rows">
               {% for row in board.critics %}
                 <li class="ma-row" style="--i: {{ forloop.counter0 }}; --v: {{ row.norm|stringformat:'.1f' }}">
-                  {% if row.url %}<a class="ma-name" href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.name }}</a>{% else %}<span class="ma-name">{{ row.name }}</span>{% endif %}
+                  {% if row.url %}<a class="ma-name" href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.name }}<span class="ma-out" aria-hidden="true">↗</span></a>{% else %}<span class="ma-name">{{ row.name }}</span>{% endif %}
                   <span class="ma-note">{{ row.note }}</span>
                   <span class="ma-value">{{ row.shown }}</span>
                   <span class="ma-track" aria-hidden="true"><i></i></span>
@@ -35,7 +35,7 @@
             <ul class="ma-rows">
               {% for row in board.audience %}
                 <li class="ma-row" style="--i: {{ forloop.counter0 }}; --v: {{ row.norm|stringformat:'.1f' }}">
-                  {% if row.url %}<a class="ma-name" href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.name }}</a>{% else %}<span class="ma-name">{{ row.name }}</span>{% endif %}
+                  {% if row.url %}<a class="ma-name" href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.name }}<span class="ma-out" aria-hidden="true">↗</span></a>{% else %}<span class="ma-name">{{ row.name }}</span>{% endif %}
                   <span class="ma-note">{% if row.count %}{% blocktranslate with count=row.count %}{{ count }} ratings{% endblocktranslate %}{% if row.note %} · {{ row.note }}{% endif %}{% else %}{{ row.note }}{% endif %}</span>
                   <span class="ma-value">{{ row.shown }}</span>
                   <span class="ma-track" aria-hidden="true"><i></i></span>
@@ -45,6 +45,12 @@
           </div>
         {% endif %}
       </div>
+      {% if links %}
+        <nav class="ma-links" aria-label="{% translate 'Links' %}">
+          <span class="ma-links-label">{% translate "Links" %}</span>
+          {% for link in links %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}<span aria-hidden="true">↗</span></a>{% endfor %}
+        </nav>
+      {% endif %}
     </div>
   {% endif %}
 

@@ -822,6 +822,7 @@ def _render_music_artist_details(request, artist):
             delete_confirm="Are you sure you want to delete all plays for this artist? This cannot be undone.",
         ),
         "detail_collection_mode": "music_artist",
+        "mediary_acclaim_url": reverse("mediary_acclaim_music", kwargs={"kind": "artist", "pk": artist.id}),
         "detail_link_sections": detail_link_sections,
         "discography_groups": discography_groups,
         "band_members": band_members,
@@ -1128,6 +1129,7 @@ def _render_music_album_details(request, artist, album):
             delete_confirm="Are you sure you want to delete all plays for this album? This cannot be undone.",
         ),
         "detail_collection_mode": "music_album",
+        "mediary_acclaim_url": reverse("mediary_acclaim_music", kwargs={"kind": "album", "pk": album.id}),
         "detail_link_sections": detail_link_sections,
         "detail_tag_sections": detail_tag_sections,
         "detail_tag_preview_genres_json": json.dumps(album.genres or []),
@@ -1261,6 +1263,7 @@ def _render_music_track_details(request, track):
             "related": {},
         },
         "music_repair_poll": _music_repair_poll("track", track.id, repair_polling),
+        "mediary_acclaim_url": reverse("mediary_acclaim_music", kwargs={"kind": "track", "pk": track.id}),
     }
     return render(request, "app/media_details.html", context)
 

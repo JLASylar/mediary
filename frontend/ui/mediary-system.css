@@ -257,3 +257,13 @@ html.mediary .detail-progress-card__value, html.mediary .detail-provider-score-c
 
 /* detail: the main action is the tall pill on every title; its companions are 44 px circles */
 html.mediary :is(.detail-carousel-grid, .detail-flat-top) :is(button, a).rounded-xl.px-5.py-3 { min-height: var(--md-h-lg); padding-inline: 1.375rem; font-size: 1rem; }
+
+/* detail: the companion actions sit together at the start of the row, evenly spaced,
+   instead of being spread across it (they are icons, not columns). */
+html.mediary .md-actions { justify-content: flex-start; gap: 10px; }
+html.mediary .md-actions > * { flex: 0 0 auto !important; width: auto; }
+html.mediary .md-actions :is(button, a).inline-flex.h-11 { width: 44px; flex: 0 0 44px; }
+@media (max-width: 767.98px) {
+  html.mediary .md-actions { justify-content: space-between; gap: 0; padding-inline: 2px; }
+  html.mediary .md-actions:has(> :nth-child(-n+3):last-child) { justify-content: flex-start; gap: 14px; }
+}

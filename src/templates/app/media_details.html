@@ -28,6 +28,10 @@
   {% elif music_detail_kind == "track" %}
     {% include "app/components/detail_music_track.html" %}
   {% endif %}
+  {# Mediary fork: reception + awards for music (src/mediary_acclaim). #}
+  {% if music_detail_kind and mediary_acclaim_url %}
+    <div id="mediary-acclaim" class="ma-music" hx-get="{{ mediary_acclaim_url }}" hx-trigger="load delay:400ms" hx-swap="innerHTML"></div>
+  {% endif %}
   {% if music_repair_poll %}
     {% include "app/components/music_repair_poll.html" with poll=music_repair_poll %}
   {% endif %}

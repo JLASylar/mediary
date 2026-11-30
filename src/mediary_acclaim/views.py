@@ -60,8 +60,50 @@ def fragment(request, source, media_type, media_id):
             stored[name] = None
     board = service.board(data, {"metadata": metadata, "source": source, "rt": rt_scores, "douban": douban, **stored})
     awards = service.awards(data)
-    if board["count"] < 2 and not awards["total"]:  # noqa: PLR2004
+    # The links that used to sit behind the hero's link button: each one that
+    # belongs to a score row becomes that row's link, the rest are listed below.
+    try:
+        sections = detail_builders.build_detail_link_sections(
+            metadata, media_type, source, source, item=item, viewer=request.user)
+    except Exception:  # noqa: BLE001
+        sections = []
+    links = service.attach_links(board, sections, data)
+    if not board["count"] and not awards["total"] and not links:
         return HttpResponse("")
     return render(request, "mediary_acclaim/section.html", {
-        "board": board, "awards": awards, "wikidata_id": data.get("wikidata_id"),
+        "board": board, "awards": awards, "links": links, "wikidata_id": data.get("wikidata_id"),
+    })
+
+
+@require_GET
+def music_fragment(request, kind, pk):
+    """HTMX fragment: reception and awards of a music artist, album or track."""
+    if not service.enabled():
+        return HttpResponse("")
+    from app.models import Album, Artist, Track
+
+    ids, title, year = {}, "", None
+    if kind == "artist":
+        row = Artist.objects.filter(pk=pk).first()
+        if row:
+            ids, title = {"mb_artist": row.musicbrainz_id}, row.name
+    elif kind == "album":
+        row = Album.objects.filter(pk=pk).first()
+        if row:
+            ids, title = {"mb_release_group": row.musicbrainz_release_group_id}, row.title
+            year = getattr(getattr(row, "release_date", None), "year", None)
+    else:
+        row = Track.objects.filter(pk=pk).first()
+        if row:
+            ids, title = {"mb_recording": row.musicbrainz_recording_id}, row.title
+    if not row:
+        return HttpResponse("")
+    data = service.load_by_ids(f"music:{kind}:{pk}", {k: v for k, v in ids.items() if v},
+                               title if kind == "album" else "", "music", year)
+    board = service.board(data, {})
+    awards = service.awards(data)
+    if not board["count"] and not awards["total"]:
+        return HttpResponse("")
+    return render(request, "mediary_acclaim/section.html", {
+        "board": board, "awards": awards, "links": [], "wikidata_id": data.get("wikidata_id"),
     })
