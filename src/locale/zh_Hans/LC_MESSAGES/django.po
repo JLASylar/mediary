@@ -20809,3 +20809,6 @@ msgstr "豆瓣"
 
 msgid "Other honours"
 msgstr "其他荣誉"
+
+msgid "Fetching critics' scores and awards"
+msgstr "正在查阅媒体评分与获奖记录"

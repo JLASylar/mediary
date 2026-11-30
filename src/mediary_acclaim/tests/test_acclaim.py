@@ -104,6 +104,15 @@ class LinkTests(SimpleTestCase):
         self.assertEqual(urls, {"provider": "https://tmdb.test/1", "imdb": "https://imdb.test/tt1"})
         self.assertEqual([link["label"] for link in rest], ["JustWatch", "Wikidata"])
 
+    def test_one_link_per_name(self):
+        board = service.board({"scores": []}, {})
+        sections = [{"title": "External links", "entries": [
+            {"label": "Letterboxd", "url": "https://letterboxd.com/tmdb/100", "brand": "letterboxd"},
+            {"label": "Letterboxd", "url": "https://www.letterboxd.com/tmdb/100", "brand": "letterboxd"},
+        ]}]
+        rest = service.attach_links(board, sections, {})
+        self.assertEqual([link["url"] for link in rest], ["https://letterboxd.com/tmdb/100"])
+
 
 class FailedLookupTests(SimpleTestCase):
     """A lookup Wikidata did not answer is not remembered as 'nothing found'."""
@@ -117,3 +126,68 @@ class FailedLookupTests(SimpleTestCase):
             data = service.load_by_ids("test:failed", {"mb_artist": "x"}, "", "music")
         self.assertTrue(data.get("failed"))
         self.assertIsNone(cache.get(f"{service.CACHE_PREFIX}test:failed"))
+
+
+@override_settings(CELERY_BROKER_URL="redis://broker.test/0")
+class QueueTests(SimpleTestCase):
+    """Lookups run on a worker; the page only queues them and polls."""
+
+    def setUp(self):
+        from django.core.cache import cache
+
+        cache.clear()
+
+    def test_queued_once_and_polled(self):
+        from unittest import mock
+
+        from mediary_acclaim import tasks
+
+        with mock.patch.object(tasks.lookup_music, "delay") as delay:
+            self.assertTrue(service.queue("music:album:1", "lookup_music", {"cache_name": "music:album:1"}))
+            self.assertTrue(service.queue("music:album:1", "lookup_music", {"cache_name": "music:album:1"}))
+        delay.assert_called_once_with(cache_name="music:album:1")
+
+    def test_polling_stops_after_the_window(self):
+        from unittest import mock
+
+        from mediary_acclaim import tasks
+
+        with mock.patch.object(tasks.lookup_music, "delay"):
+            service.queue("music:album:2", "lookup_music", {})
+            with mock.patch.object(service.time, "time", return_value=service.time.time() + service.POLL_SECONDS + 1):
+                self.assertFalse(service.queue("music:album:2", "lookup_music", {}))
+
+    def test_broker_down_does_not_break_the_page(self):
+        from unittest import mock
+
+        from mediary_acclaim import tasks
+
+        with mock.patch.object(tasks.lookup_music, "delay", side_effect=OSError("no broker")):
+            self.assertFalse(service.queue("music:album:3", "lookup_music", {}))
+
+    def test_worker_retries_then_remembers_the_failure_briefly(self):
+        from unittest import mock
+
+        from django.core.cache import cache
+
+        from mediary_acclaim import tasks
+
+        with mock.patch.object(tasks.lookup_music, "delay"):
+            service.queue("music:artist:4", "lookup_music", {})
+        with mock.patch.object(service, "_lookup", side_effect=wikidata.WikidataError("ReadTimeout")) as lookup:
+            self.assertEqual(service.run_music("music:artist:4", {"mb_artist": "x"}, ""), "failed")
+        self.assertEqual(lookup.call_count, service.LOOKUP_ATTEMPTS)
+        self.assertIsNone(cache.get(f"{service.CACHE_PREFIX}job:music:artist:4"))
+        with mock.patch.object(tasks.lookup_music, "delay") as delay:
+            self.assertFalse(service.queue("music:artist:4", "lookup_music", {}))
+        delay.assert_not_called()
+
+    def test_worker_answer_is_what_the_page_reads(self):
+        from unittest import mock
+
+        found = {"wikidata_id": "Q1", "awards": [], "scores": [], "steam": {}}
+        # Tests run tasks eagerly: queueing finishes the lookup, so nothing is left to poll.
+        with mock.patch.object(service, "_lookup", return_value=found):
+            self.assertFalse(service.queue("music:album:5", "lookup_music",
+                                           {"cache_name": "music:album:5", "ids": {"mb_release_group": "x"}, "title": "T"}))
+        self.assertEqual(service.peek_ids("music:album:5"), (found, True))

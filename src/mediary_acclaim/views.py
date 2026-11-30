@@ -16,9 +16,10 @@ logger = logging.getLogger(__name__)
 def fragment(request, source, media_type, media_id):
     """HTMX fragment: the reception board and awards of one title.
 
-    Loaded after the page because a first lookup asks Wikidata (and Steam for
-    games); the answer is stored for 30 days. Renders nothing when there is
-    neither a second score source nor an award to show.
+    Shows at once what the site already holds. Wikidata (and Steam for games)
+    are asked by a worker; until it answers the fragment carries a poller,
+    whose requests get 204 while the lookup runs. The answer is stored for 30
+    days. Renders nothing when there is nothing to show and nothing pending.
     """
     if not service.enabled():
         return HttpResponse("")
@@ -31,7 +32,16 @@ def fragment(request, source, media_type, media_id):
         logger.warning("Acclaim: no metadata for %s %s", media_type, media_id)
         metadata = {}
     item = Item.objects.filter(media_id=media_id, source=source, media_type=lookup_type).first()
-    data = service.load(item, metadata, lookup_type, source, media_id)
+    data, fresh = service.peek(item, lookup_type, source, media_id)
+    pending = False
+    if not fresh:
+        pending = service.queue(service.title_name(source, lookup_type, media_id), "lookup_title",
+                                {"source": source, "media_type": lookup_type, "media_id": str(media_id)})
+        if not pending:
+            data = service.peek(item, lookup_type, source, media_id)[0] or data
+    if pending and request.GET.get("poll"):
+        return HttpResponse(status=204)  # htmx leaves the page as it is and asks again
+    data = data or service.EMPTY
 
     rt_scores = None
     if lookup_type in rottentomatoes.LINKED_MEDIA_TYPES and metadata:
@@ -68,12 +78,11 @@ def fragment(request, source, media_type, media_id):
     except Exception:  # noqa: BLE001
         sections = []
     links = service.attach_links(board, sections, data)
-    # Wikidata was slow or down: show what there is and ask once more in a few seconds.
-    retry = request.path + "?retry=1" if data.get("failed") and not request.GET.get("retry") else ""
-    if not board["count"] and not awards["total"] and not links and not retry:
+    if not board["count"] and not awards["total"] and not links and not pending:
         return HttpResponse("")
     return render(request, "mediary_acclaim/section.html", {
-        "board": board, "awards": awards, "links": links, "wikidata_id": data.get("wikidata_id"), "retry": retry,
+        "board": board, "awards": awards, "links": links, "wikidata_id": data.get("wikidata_id"),
+        "poll": request.path + "?poll=1" if pending else "",
     })
 
 
@@ -100,13 +109,23 @@ def music_fragment(request, kind, pk):
             ids, title = {"mb_recording": row.musicbrainz_recording_id}, row.title
     if not row:
         return HttpResponse("")
-    data = service.load_by_ids(f"music:{kind}:{pk}", {k: v for k, v in ids.items() if v},
-                               title if kind == "album" else "", "music", year)
+    name = f"music:{kind}:{pk}"
+    data, fresh = service.peek_ids(name)
+    pending = False
+    if not fresh:
+        pending = service.queue(name, "lookup_music", {
+            "cache_name": name, "ids": {k: v for k, v in ids.items() if v},
+            "title": title if kind == "album" else "", "year": year})
+        if not pending:
+            data = service.peek_ids(name)[0]
+    if pending and request.GET.get("poll"):
+        return HttpResponse(status=204)
+    data = data or service.EMPTY
     board = service.board(data, {})
     awards = service.awards(data)
-    retry = request.path + "?retry=1" if data.get("failed") and not request.GET.get("retry") else ""
-    if not board["count"] and not awards["total"] and not retry:
+    if not board["count"] and not awards["total"] and not pending:
         return HttpResponse("")
     return render(request, "mediary_acclaim/section.html", {
-        "board": board, "awards": awards, "links": [], "wikidata_id": data.get("wikidata_id"), "retry": retry,
+        "board": board, "awards": awards, "links": [], "wikidata_id": data.get("wikidata_id"),
+        "poll": request.path + "?poll=1" if pending else "",
     })

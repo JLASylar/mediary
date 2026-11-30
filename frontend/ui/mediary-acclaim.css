@@ -55,7 +55,10 @@ a.ma-name:hover { color: var(--ma-accent); }
   .ma-people { grid-column: 3; text-align: left; white-space: normal; }
   .ma-mean b { font-size: 2.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .ma-block, .ma-track i { animation: none; } }
+.ma-pending { display: flex; align-items: center; gap: 10px; margin: 14px 0 -6px; font-size: .8125rem; color: var(--color-text-muted); }
+.ma-pending i { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-accent); animation: ma-pulse 1.4s ease-in-out infinite; }
+@keyframes ma-pulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .ma-block, .ma-track i, .ma-pending i { animation: none; } }
 .ma-out { margin-left: 5px; font-size: .75em; color: var(--color-text-muted); transition: transform 180ms, color 180ms; display: inline-block; }
 a.ma-name:hover .ma-out { color: var(--ma-accent); transform: translate(2px, -2px); }
 .ma-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 18px; margin-top: 6px; border-top: 1px solid var(--ma-line); }

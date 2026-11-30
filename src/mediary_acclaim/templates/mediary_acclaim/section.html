@@ -1,6 +1,6 @@
 {% load i18n %}
 {# Reception board (every score source on one 0–100 scale) and the awards ledger. #}
-{% if retry %}<span hidden hx-get="{{ retry }}" hx-trigger="load delay:6s" hx-target="#mediary-acclaim" hx-swap="innerHTML"></span>{% endif %}
+{% if poll %}<span hidden hx-get="{{ poll }}" hx-trigger="every 3s" hx-target="#mediary-acclaim" hx-swap="innerHTML"></span>{% endif %}
 <section class="ma" aria-label="{% translate 'Reception and awards' %}">
   {% if board.count or links %}
     <div class="ma-block">
@@ -8,6 +8,7 @@
         <h2 class="ma-title">{% translate "Reception" %}</h2>
         {% if board.count %}<p class="ma-sub">{% blocktranslate count n=board.count %}{{ n }} source, each on its own scale{% plural %}{{ n }} sources, each on its own scale{% endblocktranslate %}</p>{% endif %}
       </header>
+      {% if poll %}<p class="ma-pending" role="status"><i aria-hidden="true"></i>{% translate "Fetching critics' scores and awards" %}</p>{% endif %}
       <div class="ma-board">
         {% if board.critics %}
           <div class="ma-col">

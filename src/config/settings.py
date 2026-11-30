@@ -1907,6 +1907,9 @@ CELERY_TASK_ROUTES = {
     # A per-item push is one quick API call that follows a watch or an edit.
     # At default priority it starved behind back-to-back statistics syncs.
     "Sync status to MyAnimeList": {"priority": CELERY_TASK_PRIORITY_INTERACTIVE},
+    # Mediary fork: the detail page is polling for these (reception board).
+    "Mediary acclaim lookup": {"priority": CELERY_TASK_PRIORITY_INTERACTIVE},
+    "Mediary acclaim music lookup": {"priority": CELERY_TASK_PRIORITY_INTERACTIVE},
     "Warm Discover API Cache": {"priority": CELERY_TASK_PRIORITY_BACKGROUND},
     "Warm Discover Startup Tabs": {"priority": CELERY_TASK_PRIORITY_BACKGROUND},
     "Warm History Day Cache Coverage": {"priority": CELERY_TASK_PRIORITY_BACKGROUND},
@@ -2325,7 +2328,8 @@ if MEDIARY_DOUBAN:
     }
 
 # Mediary fork: reception board + awards (src/mediary_acclaim). Asks Wikidata and
-# the Steam store when a detail page is opened; results are kept for 30 days.
+# the Steam store from a worker when a detail page is opened; results are kept
+# for 30 days.
 MEDIARY_ACCLAIM = config("MEDIARY_ACCLAIM", default=True, cast=bool)
 
 # Mediary fork: the product name shown in page titles ("Home - Mediary"). The one

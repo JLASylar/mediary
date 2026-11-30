@@ -1,6 +1,8 @@
 """Assemble the reception board and the awards list for a detail page."""
 
 import logging
+import threading
+import time
 from datetime import timedelta
 
 from django.conf import settings
@@ -17,6 +19,13 @@ logger = logging.getLogger(__name__)
 FRESH_DAYS = 30
 EMPTY_RETRY_DAYS = 5
 CACHE_PREFIX = "mediary-acclaim:v1:"
+# A lookup is queued once; the page polls for this long, the marker outlives a busy worker.
+POLL_SECONDS = 90
+QUEUED_SECONDS = 600
+# After a lookup failed (Wikidata down or slow) nothing asks again for this long.
+FAILED_SECONDS = 600
+LOOKUP_ATTEMPTS = 2
+EMPTY = {"wikidata_id": "", "awards": [], "scores": [], "steam": {}}
 # Wikidata reviewers that already have a live source of their own on the board.
 LIVE_ELSEWHERE = {"Q105584", "Q21039459"}  # Rotten Tomatoes, OpenCritic
 # Reviewers (by English name) the board already reads live, and ones that are audience votes.
@@ -90,8 +99,131 @@ def _lookup(ids, title, original_title, media_type, year):
     return {"wikidata_id": qid, "awards": data["awards"], "scores": data["scores"], "steam": reviews}
 
 
+def _stored(row):
+    return {"wikidata_id": row.wikidata_id, "awards": row.awards, "scores": row.scores, "steam": row.steam}
+
+
+def _fresh(row, now=None):
+    if not (row and row.checked_at):
+        return False
+    wait = FRESH_DAYS if row.wikidata_id else EMPTY_RETRY_DAYS * (1 + min(row.failed_count, 5))
+    return (now or timezone.now()) - row.checked_at < timedelta(days=wait)
+
+
+def peek(item, media_type, source, media_id):
+    """What is already known, without asking anyone: ``(data, fresh)``.
+
+    ``data`` is None when nothing is stored; a stored answer past its date
+    comes back with ``fresh`` False so the page can show it while it is renewed.
+    """
+    if item is not None and getattr(item, "pk", None):
+        from mediary_acclaim.models import Acclaim
+
+        try:
+            row = Acclaim.objects.filter(item_id=item.pk).first()
+        except DatabaseError:
+            row = None
+        return (_stored(row), _fresh(row)) if row and row.checked_at else (None, False)
+    cached = cache.get(f"{CACHE_PREFIX}{source}:{media_type}:{media_id}")
+    return (cached, cached is not None)
+
+
+def peek_ids(cache_name):
+    """``peek`` for things that are not catalogue items (music)."""
+    cached = cache.get(f"{CACHE_PREFIX}{cache_name}")
+    return (cached, cached is not None)
+
+
+def _job_key(name):
+    return f"{CACHE_PREFIX}job:{name}"
+
+
+def _failed_key(name):
+    return f"{CACHE_PREFIX}failed:{name}"
+
+
+def queue(name, task_name, kwargs):
+    """Have a worker look ``name`` up; return True while the page should poll.
+
+    The lookup takes 5-40 s (Wikidata), so it never runs inside a page request.
+    One marker per title keeps a reloaded page from queueing it twice.
+    """
+    if cache.get(_failed_key(name)):
+        return False
+    started = cache.get(_job_key(name))
+    now = time.time()
+    if started:
+        return now - float(started) < POLL_SECONDS
+    if not cache.add(_job_key(name), now, timeout=QUEUED_SECONDS):
+        return False
+    try:
+        if str(getattr(settings, "CELERY_BROKER_URL", "") or "").startswith("memory"):
+            # Local preview has no worker: a thread stands in for it.
+            threading.Thread(target=_in_thread, args=(task_name, kwargs), daemon=True).start()
+        else:
+            from mediary_acclaim import tasks
+
+            getattr(tasks, task_name).delay(**kwargs)
+    except Exception:  # noqa: BLE001 - a broker that is down must not break the page
+        logger.warning("Could not queue the acclaim lookup for %s", name)
+        cache.delete(_job_key(name))
+        return False
+    # An eager worker (tests) has already finished and cleared the marker.
+    return bool(cache.get(_job_key(name)))
+
+
+def _in_thread(task_name, kwargs):
+    from django.db import connection
+
+    try:
+        {"lookup_title": run_title, "lookup_music": run_music}[task_name](**kwargs)
+    finally:
+        connection.close()
+
+
+def _finish(name, attempt):
+    """Run ``attempt`` up to LOOKUP_ATTEMPTS times, then clear the queue marker."""
+    data = EMPTY
+    try:
+        for _try in range(LOOKUP_ATTEMPTS):
+            data = attempt()
+            if not data.get("failed"):
+                break
+    finally:
+        if data.get("failed"):
+            cache.set(_failed_key(name), 1, timeout=FAILED_SECONDS)
+        cache.delete(_job_key(name))
+    return "failed" if data.get("failed") else ("found" if data.get("wikidata_id") else "nothing")
+
+
+def title_name(source, media_type, media_id):
+    """Queue name of a catalogue title."""
+    return f"{source}:{media_type}:{media_id}"
+
+
+def run_title(source, media_type, media_id):
+    """Worker side: look one catalogue title up and store the answer."""
+    from app.models import Item
+    from app.providers import services
+
+    try:
+        metadata = services.get_media_metadata(media_type, media_id, source)
+    except Exception:  # noqa: BLE001 - identifiers on the item are enough to ask with
+        metadata = {}
+    item = Item.objects.filter(media_id=media_id, source=source, media_type=media_type).first()
+    return _finish(title_name(source, media_type, media_id), lambda: load(item, metadata, media_type, source, media_id))
+
+
+def run_music(cache_name, ids, title, year=None):
+    """Worker side: look a music artist, album or track up."""
+    return _finish(cache_name, lambda: load_by_ids(cache_name, ids, title, "music", year))
+
+
 def load(item, metadata, media_type, source, media_id):
-    """Cached Wikidata/Steam data for a title: ``{wikidata_id, awards, scores, steam}``."""
+    """Wikidata/Steam data for a title, asking them when nothing fresh is stored.
+
+    Slow: called by the worker (``run_title``), never from a page request.
+    """
     empty = {"wikidata_id": "", "awards": [], "scores": [], "steam": {}}
     if not enabled():
         return empty
@@ -123,8 +255,8 @@ def load(item, metadata, media_type, source, media_id):
     except wikidata.WikidataError as error:
         logger.warning("Wikidata lookup failed for %s %s: %s", media_type, media_id, error)
         if row:
-            return {"wikidata_id": row.wikidata_id, "awards": row.awards, "scores": row.scores, "steam": row.steam}
-        # Nothing is stored, so the next request asks again; "failed" lets the page retry once by itself.
+            return {**_stored(row), "failed": True}
+        # Nothing is stored, so a later lookup asks again.
         return {**empty, "failed": True}
     if item is not None and getattr(item, "pk", None):
         try:
@@ -187,10 +319,12 @@ def attach_links(board, sections, data):
             if entry["url"] not in used and str(entry["label"]).lower().replace(" ", "") not in named]
     if data.get("wikidata_id"):
         rest.append({"label": "Wikidata", "url": f"https://www.wikidata.org/wiki/{data['wikidata_id']}"})
+    # The same page can arrive twice (with and without "www."); one link per name is enough.
     seen, out = set(), []
     for link in rest:
-        if link["url"] not in seen:
-            seen.add(link["url"])
+        marks = {link["url"], str(link["label"]).lower()}
+        if not marks & seen:
+            seen |= marks
             out.append(link)
     return out
 
