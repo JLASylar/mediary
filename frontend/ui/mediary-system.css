@@ -260,10 +260,10 @@ html.mediary :is(.detail-carousel-grid, .detail-flat-top) :is(button, a).rounded
 
 /* detail: the companion actions sit together at the start of the row, evenly spaced,
    instead of being spread across it (they are icons, not columns). */
-html.mediary .md-actions { justify-content: flex-start; gap: 10px; }
-html.mediary .md-actions > * { flex: 0 0 auto !important; width: auto; }
-html.mediary .md-actions :is(button, a).inline-flex.h-11 { width: 44px; flex: 0 0 44px; }
+html.mediary [data-md-actions] { justify-content: flex-start; gap: 10px; }
+html.mediary [data-md-actions] > * { flex: 0 0 auto !important; width: auto; }
+html.mediary [data-md-actions] :is(button, a).inline-flex.h-11 { width: 44px; flex: 0 0 44px; }
 @media (max-width: 767.98px) {
-  html.mediary .md-actions { justify-content: space-between; gap: 0; padding-inline: 2px; }
-  html.mediary .md-actions:has(> :nth-child(-n+3):last-child) { justify-content: flex-start; gap: 14px; }
+  html.mediary [data-md-actions] { justify-content: space-between; gap: 0; padding-inline: 2px; }
+  html.mediary [data-md-actions]:has(> :nth-child(-n+3):last-child) { justify-content: flex-start; gap: 14px; }
 }

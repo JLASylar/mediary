@@ -628,6 +628,8 @@ class MediaDetailsViewTests(TestCase):
             "https://www.igdb.com/games/zone-of-the-enders-the-2nd-runner",
         )
 
+    # The links menu is the layout without the reception section (MEDIARY_ACCLAIM off).
+    @override_settings(MEDIARY_ACCLAIM=False)
     @patch("app.providers.services.get_media_metadata")
     def test_media_details_renders_action_row_before_chips_and_description(
         self, mock_get_metadata
@@ -2399,6 +2401,8 @@ class MediaDetailsViewTests(TestCase):
             ),
         )
 
+    # The links menu is the layout without the reception section (MEDIARY_ACCLAIM off).
+    @override_settings(MEDIARY_ACCLAIM=False)
     @patch("app.providers.services.get_media_metadata")
     def test_media_details_renders_links_action_with_source_and_external_links(
         self,
@@ -2491,6 +2495,8 @@ class MediaDetailsViewTests(TestCase):
             ],
         )
 
+    # The links menu is the layout without the reception section (MEDIARY_ACCLAIM off).
+    @override_settings(MEDIARY_ACCLAIM=False)
     @patch("app.providers.services.get_media_metadata")
     def test_media_details_uses_tvdb_and_wikidata_logos_in_link_sections(
         self,
@@ -2544,6 +2550,8 @@ class MediaDetailsViewTests(TestCase):
         )
         self.assertEqual(external_entry["logo_src"], "/static/img/wikidata-logo.png")
 
+    # The links menu is the layout without the reception section (MEDIARY_ACCLAIM off).
+    @override_settings(MEDIARY_ACCLAIM=False)
     @patch("app.providers.services.get_media_metadata")
     def test_media_details_uses_mal_logo_in_link_sections(
         self,
@@ -2583,6 +2591,8 @@ class MediaDetailsViewTests(TestCase):
         )
         self.assertEqual(source_entry["logo_src"], "/static/img/myanimelist-logo.svg")
 
+    # The links menu is the layout without the reception section (MEDIARY_ACCLAIM off).
+    @override_settings(MEDIARY_ACCLAIM=False)
     @patch("app.media_details_views._queue_game_lengths_refresh", return_value=True)
     @patch("app.providers.services.get_media_metadata")
     def test_media_details_uses_igdb_and_hltb_logos_in_link_sections(
@@ -2795,6 +2805,8 @@ class MediaDetailsViewTests(TestCase):
         self.assertIn('"focus": "notes"', button)
         self.assertNotIn("instance_id", button)
 
+    # The links menu is the layout without the reception section (MEDIARY_ACCLAIM off).
+    @override_settings(MEDIARY_ACCLAIM=False)
     @patch("app.providers.services.get_media_metadata")
     def test_media_details_renders_tag_preview_sections_next_to_links(
         self,

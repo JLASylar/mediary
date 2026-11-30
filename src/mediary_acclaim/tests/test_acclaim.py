@@ -85,3 +85,21 @@ class LoadTests(SimpleTestCase):
     @override_settings(MEDIARY_ACCLAIM=False)
     def test_disabled(self):
         self.assertEqual(service.load(None, {}, "movie", "tmdb", "1")["awards"], [])
+
+
+class LinkTests(SimpleTestCase):
+    """Score rows take the links the hero's link menu used to hold."""
+
+    def test_rows_take_their_links_and_the_rest_is_listed(self):
+        board = service.board({"scores": []}, {"metadata": {"score": 8.0}, "source": "tmdb", "imdb": {"rating": 7.0, "rating_count": 10}})
+        sections = [
+            {"title": "Source", "entries": [{"label": "TMDB", "url": "https://tmdb.test/1", "brand": "tmdb"}]},
+            {"title": "External links", "entries": [
+                {"label": "IMDb", "url": "https://imdb.test/tt1", "brand": "imdb"},
+                {"label": "JustWatch", "url": "https://justwatch.test/x", "brand": "justwatch"},
+            ]},
+        ]
+        rest = service.attach_links(board, sections, {"wikidata_id": "Q1"})
+        urls = {row["key"]: row["url"] for row in board["audience"]}
+        self.assertEqual(urls, {"provider": "https://tmdb.test/1", "imdb": "https://imdb.test/tt1"})
+        self.assertEqual([link["label"] for link in rest], ["JustWatch", "Wikidata"])
