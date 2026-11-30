@@ -2203,6 +2203,17 @@ def media_details(
             # The secondary fragment has no links menu, so it skips the lookups.
             viewer=None if public_view or render_secondary_only else request.user,
         ),
+        # Mediary fork: lazy reception board + awards (src/mediary_acclaim).
+        "mediary_acclaim_url": (
+            reverse(
+                "mediary_acclaim",
+                kwargs={"source": source, "media_type": media_type, "media_id": media_id},
+            )
+            if getattr(settings, "MEDIARY_ACCLAIM", True)
+            and not public_view
+            and media_type not in (MediaTypes.PODCAST.value, MediaTypes.EPISODE.value)
+            else None
+        ),
         "rt_extras_url": (
             reverse(
                 "rt_extras",

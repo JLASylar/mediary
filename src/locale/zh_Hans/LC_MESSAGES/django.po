@@ -20742,3 +20742,70 @@ msgstr "给这一期打分"
 
 msgid "Rate this episode"
 msgstr "给这一集打分"
+
+#, python-format
+msgid "%(n)s source, each on its own scale"
+msgid_plural "%(n)s sources, each on its own scale"
+msgstr[0] "%(n)s 个来源，各按自己的分制"
+
+msgid "Reception and awards"
+msgstr "口碑与奖项"
+
+msgid "Reception"
+msgstr "口碑"
+
+msgid "Critics"
+msgstr "媒体"
+
+msgid "Audience"
+msgstr "观众"
+
+msgid "Average of these sources, converted to 100"
+msgstr "以上来源换算成百分制后的平均"
+
+msgid "Awards"
+msgstr "奖项"
+
+msgid "Won"
+msgstr "获奖"
+
+msgid "Nominated"
+msgstr "提名"
+
+msgid "Show fewer"
+msgstr "收起"
+
+msgid "Source: Wikidata"
+msgstr "数据来源：Wikidata"
+
+#, python-format
+msgid "%(n)s won"
+msgstr "获奖 %(n)s"
+
+#, python-format
+msgid "%(n)s nominated"
+msgstr "提名 %(n)s"
+
+#, python-format
+msgid "Show all %(n)s"
+msgstr "展开全部 %(n)s 项"
+
+#, python-format
+msgid "%(count)s ratings"
+msgstr "%(count)s 人评分"
+
+#, python-format
+msgid "%(count)s platforms"
+msgstr "%(count)s 个平台"
+
+msgid "Tomatometer"
+msgstr "烂番茄新鲜度"
+
+msgid "Popcornmeter"
+msgstr "爆米花指数"
+
+msgid "Douban"
+msgstr "豆瓣"
+
+msgid "Other honours"
+msgstr "其他荣誉"

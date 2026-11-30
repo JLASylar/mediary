@@ -1,0 +1,295 @@
+"""Assemble the reception board and the awards list for a detail page."""
+
+import logging
+from datetime import timedelta
+
+from django.conf import settings
+from django.core.cache import cache
+from django.db import DatabaseError
+from django.utils import timezone
+from django.utils.translation import get_language
+from django.utils.translation import gettext as _
+
+from mediary_acclaim import steam, wikidata
+
+logger = logging.getLogger(__name__)
+
+FRESH_DAYS = 30
+EMPTY_RETRY_DAYS = 5
+CACHE_PREFIX = "mediary-acclaim:v1:"
+# Wikidata reviewers that already have a live source of their own on the board.
+LIVE_ELSEWHERE = {"Q105584", "Q21039459"}  # Rotten Tomatoes, OpenCritic
+# Reviewers (by English name) the board already reads live, and ones that are audience votes.
+SKIP_NAMES = ("internet movie database", "imdb", "the movie database", "tmdb", "myanimelist", "douban", "steam", "trakt")
+# Critic outlets worth a row; Wikidata also records many small aggregators.
+CRITIC_NAMES = ("metacritic", "allmovie", "allmusic", "pitchfork", "ign", "gamespot", "famitsu", "eurogamer", "edge",
+                "game informer", "pc gamer", "rolling stone", "nme", "the guardian", "rogerebert", "empire", "cinemascore",
+                "polygon", "destructoid", "kirkus", "publishers weekly", "sight and sound", "album of the year")
+AUDIENCE_NAMES = ("letterboxd", "goodreads", "filmaffinity", "kinopoisk", "anilist", "rate your music", "boardgamegeek",
+                  "allociné", "csfd", "librarything", "storygraph", "backloggd", "mobygames", "anidb", "kitsu", "bangumi")
+SOURCE_NAMES = {
+    "tmdb": "TMDB", "tvdb": "TheTVDB", "mal": "MyAnimeList", "igdb": "IGDB", "bgg": "BoardGameGeek",
+    "hardcover": "Hardcover", "openlibrary": "Open Library", "mangaupdates": "MangaUpdates",
+    "comicvine": "Comic Vine", "musicbrainz": "MusicBrainz", "googlebooks": "Google Books",
+}
+
+
+def enabled():
+    """Return True unless MEDIARY_ACCLAIM is switched off."""
+    return bool(getattr(settings, "MEDIARY_ACCLAIM", True))
+
+
+def identifiers(item, metadata, media_type, source, media_id):
+    """Public identifiers Wikidata can be asked about."""
+    external = dict(getattr(item, "provider_external_ids", None) or {})
+    external.update({k: v for k, v in ((metadata or {}).get("external_ids") or {}).items() if v})
+    ids = {"wikidata": external.get("wikidata_id"), "imdb": external.get("imdb_id"), "tvdb": external.get("tvdb_id")}
+    kind = "tv" if media_type in ("tv", "season", "episode") else media_type
+    if source == "tmdb":
+        ids["tmdb_tv" if kind in ("tv", "anime") and media_type != "movie" else "tmdb_movie"] = media_id
+        if kind == "anime":
+            ids["tmdb_movie"] = None
+    if source == "mal":
+        ids["mal_manga" if kind == "manga" else "mal_anime"] = media_id
+    if external.get("mal_id"):
+        ids.setdefault("mal_anime", external["mal_id"])
+    if kind == "game":
+        ids["steam"] = external.get("steam_app_id")
+    if source == "openlibrary":
+        ids["openlibrary"] = media_id
+    if source == "bgg":
+        ids["bgg"] = media_id
+    if source == "comicvine":
+        ids["comicvine"] = media_id
+    if kind == "book":
+        ids["isbn"] = list(getattr(item, "isbn", None) or (metadata or {}).get("isbn") or [])[:3]
+    return {name: value for name, value in ids.items() if value}
+
+
+def _year(metadata):
+    for key in ("release_date", "first_air_date", "start_date", "publish_date", "date"):
+        value = str((metadata or {}).get(key) or (metadata or {}).get("details", {}).get(key) or "")
+        if len(value) >= 4 and value[:4].isdigit():  # noqa: PLR2004
+            return int(value[:4])
+    return None
+
+
+def _lookup(ids, title, original_title, media_type, year):
+    """Ask Wikidata and Steam. Raises wikidata.WikidataError when Wikidata is unreachable."""
+    kind = "tv" if media_type in ("tv", "season", "episode") else media_type
+    qid = wikidata.resolve(ids)
+    if not qid:
+        for name in dict.fromkeys(filter(None, (original_title, title))):
+            qid = wikidata.search(name, kind, year)
+            if qid:
+                break
+    data = wikidata.fetch(qid) if qid else {"awards": [], "scores": []}
+    reviews = {}
+    if kind == "game":
+        reviews = steam.reviews(ids.get("steam") or (wikidata.steam_app_id(qid) if qid else ""))
+    return {"wikidata_id": qid, "awards": data["awards"], "scores": data["scores"], "steam": reviews}
+
+
+def load(item, metadata, media_type, source, media_id):
+    """Cached Wikidata/Steam data for a title: ``{wikidata_id, awards, scores, steam}``."""
+    empty = {"wikidata_id": "", "awards": [], "scores": [], "steam": {}}
+    if not enabled():
+        return empty
+    from mediary_acclaim.models import Acclaim
+
+    now = timezone.now()
+    row = None
+    key = f"{CACHE_PREFIX}{source}:{media_type}:{media_id}"
+    if item is not None and getattr(item, "pk", None):
+        try:
+            row = Acclaim.objects.filter(item_id=item.pk).first()
+        except DatabaseError:
+            row = None
+        if row and row.checked_at:
+            wait = FRESH_DAYS if row.wikidata_id else EMPTY_RETRY_DAYS * (1 + min(row.failed_count, 5))
+            if now - row.checked_at < timedelta(days=wait):
+                return {"wikidata_id": row.wikidata_id, "awards": row.awards, "scores": row.scores, "steam": row.steam}
+    else:
+        cached = cache.get(key)
+        if cached is not None:
+            return cached
+    ids = identifiers(item, metadata, media_type, source, media_id)
+    meta = metadata or {}
+    title = meta.get("title") or getattr(item, "title", None)
+    original = meta.get("original_title") or getattr(item, "original_title", None)
+    try:
+        released = getattr(item, "release_datetime", None)
+        data = _lookup(ids, title, original, media_type, _year(meta) or getattr(released, "year", None))
+    except wikidata.WikidataError as error:
+        logger.warning("Wikidata lookup failed for %s %s: %s", media_type, media_id, error)
+        if row:
+            return {"wikidata_id": row.wikidata_id, "awards": row.awards, "scores": row.scores, "steam": row.steam}
+        cache.set(key, empty, timeout=600)
+        return empty
+    if item is not None and getattr(item, "pk", None):
+        try:
+            Acclaim.objects.update_or_create(item_id=item.pk, defaults={
+                **data, "checked_at": now, "failed_count": 0 if data["wikidata_id"] else (row.failed_count + 1 if row else 1)})
+        except DatabaseError:
+            logger.warning("Could not store acclaim for item %s", item.pk)
+    else:
+        cache.set(key, data, timeout=FRESH_DAYS * 86400 if data["wikidata_id"] else EMPTY_RETRY_DAYS * 86400)
+    return data
+
+
+def _lang():
+    code = (get_language() or "en").lower()
+    if code.startswith("zh"):
+        return "zh-hans" if "hans" in code or code in ("zh-cn", "zh-sg") else "zh-hant"
+    return "en"
+
+
+def label(labels):
+    """Pick the label for the active language, falling back to English."""
+    if not labels:
+        return ""
+    return labels.get(_lang()) or labels.get("en") or next(iter(labels.values()), "")
+
+
+def _count(value):
+    value = int(value or 0)
+    if value >= 1_000_000:  # noqa: PLR2004
+        return f"{value / 1_000_000:.1f}M"
+    if value >= 10_000:  # noqa: PLR2004
+        return f"{value / 1000:.0f}K"
+    return f"{value:,}" if value else ""
+
+
+def _entry(key, name, group, shown, norm, count="", url="", note=""):
+    return {"key": key, "name": name, "group": group, "shown": shown, "norm": max(0, min(100, float(norm))),
+            "count": count, "url": url or "", "note": note}
+
+
+def board(data, context):
+    """Every score source for the title, critics first, each on a 0-100 scale.
+
+    ``context`` carries what the detail page already knows: ``metadata``,
+    ``source``, ``imdb``, ``trakt``, ``mal``, ``opencritic``, ``douban``, ``rt``.
+    """
+    rows = []
+    rt = context.get("rt") or {}
+    for part, name, group in (("tomatometer", _("Tomatometer"), "critics"), ("popcornmeter", _("Popcornmeter"), "audience")):
+        score = rt.get(part) or {}
+        if score.get("value") is not None:
+            counted = str(score.get("count") or "").isdigit()
+            rows.append(_entry(f"rt-{part}", name, group, f"{score['value']}%", score["value"],
+                               _count(score.get("count")) if counted else "", rt.get("url"),
+                               "Rotten Tomatoes" if counted or not score.get("count") else f"Rotten Tomatoes · {score['count']}"))
+    opencritic = context.get("opencritic") or {}
+    if opencritic.get("score") is not None:
+        rows.append(_entry("opencritic", "OpenCritic", "critics", str(opencritic["score"]), opencritic["score"],
+                           "", opencritic.get("url"), opencritic.get("tier") or ""))
+    for score in data.get("scores") or []:
+        english = str((score.get("labels") or {}).get("en") or "").lower()
+        if any(name in english for name in SKIP_NAMES):
+            continue
+        if score.get("by") in LIVE_ELSEWHERE:
+            # Wikidata's copy only stands in when the live source has nothing.
+            live = "rt-" if score["by"] == "Q105584" else "opencritic"
+            if any(row["key"].startswith(live) for row in rows):
+                continue
+            rows.append(_entry(f"wd-{score['by']}", (score.get("labels") or {}).get("en") or "", "critics",
+                               score["value"], score["norm"], "", "", ""))
+            continue
+        note = _("%(count)s platforms") % {"count": score["platforms"]} if score.get("platforms", 0) > 1 else ""
+        if any(name in english for name in AUDIENCE_NAMES):
+            group = "audience"
+        elif any(english == name or english.startswith(name + " ") or english.endswith(" " + name) for name in CRITIC_NAMES):
+            group = "critics"
+        else:
+            continue
+        # Brand names stay in their own spelling; only descriptive names are localised.
+        name = (score.get("labels") or {}).get("en") or label(score.get("labels"))
+        if not name:
+            continue
+        rows.append(_entry(f"wd-{score['by']}", name, group, score["value"], score["norm"], "", "", note))
+    metadata = context.get("metadata") or {}
+    if metadata.get("score") not in (None, "", 0):
+        try:
+            value = float(metadata["score"])
+            rows.append(_entry("provider", SOURCE_NAMES.get(context.get("source"), str(context.get("source") or "").upper()),
+                               "audience", f"{value:.1f}", value * 10, _count(metadata.get("score_count"))))
+        except (TypeError, ValueError):
+            pass
+    for key, name in (("imdb", "IMDb"), ("trakt", "Trakt"), ("mal", "MyAnimeList")):
+        score = context.get(key) or {}
+        if score.get("rating") is not None and not (key == "mal" and context.get("source") == "mal"):
+            try:
+                value = float(score["rating"])
+            except (TypeError, ValueError):
+                continue
+            norm = value if key == "trakt" and value > 10 else value * 10  # noqa: PLR2004
+            rows.append(_entry(key, name, "audience", f"{value:.1f}" if norm == value * 10 else f"{value:.0f}%", norm,
+                               _count(score.get("rating_count")), score.get("url") or score.get("link")))
+    douban = context.get("douban") or {}
+    if douban.get("rating") is not None:
+        rows.append(_entry("douban", _("Douban"), "audience", f"{float(douban['rating']):.1f}", float(douban["rating"]) * 10,
+                           _count(douban.get("count")), douban.get("url")))
+    steam_data = data.get("steam") or {}
+    if steam_data.get("percent") is not None:
+        rows.append(_entry("steam", "Steam", "audience", f"{steam_data['percent']}%", steam_data["percent"],
+                           _count(steam_data.get("total")), f"https://store.steampowered.com/app/{steam_data['app_id']}/#app_reviews_hash"))
+    if steam_data.get("metacritic") and not any("metacritic" in row["name"].lower() for row in rows):
+        rows.insert(0, _entry("metacritic", "Metacritic", "critics", f"{steam_data['metacritic']}/100", steam_data["metacritic"],
+                              "", steam_data.get("metacritic_url"), "PC"))
+    critics = [row for row in rows if row["group"] == "critics"]
+    audience = [row for row in rows if row["group"] == "audience"]
+    mean = lambda group: round(sum(row["norm"] for row in group) / len(group)) if group else None  # noqa: E731
+    return {"critics": critics[:8], "audience": audience[:8], "critics_mean": mean(critics),
+            "audience_mean": mean(audience), "count": len(rows)}
+
+
+def awards(data, collapse_after=8):
+    """Awards grouped by awarding body, wins first, plus totals."""
+    groups, order = {}, []
+    won = nominated = 0
+    for entry in data.get("awards") or []:
+        full = label(entry.get("award"))
+        body = label(entry.get("body")) if entry.get("body") else ""
+        if not body:
+            for mark in (" for ", " − ", " – ", " - ", "："):
+                if mark in full:
+                    body = full.split(mark, 1)[0].strip()
+                    break
+        category = full
+        for name in filter(None, (body, (entry.get("body") or {}).get("en"))):
+            if full.startswith(name) and len(full) > len(name):
+                category = full[len(name):].lstrip(" −–-:：").removeprefix("for ").strip() or full
+                break
+        if body and category == full:
+            for mark in (" − ", " – ", " - ", "："):
+                if mark in full:
+                    category = full.split(mark, 1)[1].strip() or full
+                    break
+        if body and category == full:
+            # Chinese names repeat the body as a prefix without a separator ("奧斯卡最佳影片獎").
+            shared = 0
+            while shared < min(len(body), len(full)) and body[shared] == full[shared]:
+                shared += 1
+            if shared >= 2 and len(full) - shared >= 2:  # noqa: PLR2004
+                category = full[shared:].lstrip(" −–-:：·").removeprefix("for ").strip() or full
+        body = body or _("Other honours")
+        if body not in groups:
+            groups[body] = {"body": body, "rows": [], "won": 0, "nominated": 0}
+            order.append(body)
+        is_win = entry.get("kind") == "won"
+        won += is_win
+        nominated += not is_win
+        groups[body]["won" if is_win else "nominated"] += 1
+        groups[body]["rows"].append({"year": entry.get("year"), "category": category, "won": is_win,
+                                     "people": [label(person) for person in entry.get("people") or [] if label(person)]})
+    ordered = sorted((groups[name] for name in order), key=lambda g: (-g["won"], -(g["won"] + g["nominated"])))
+    shown = 0
+    for group in ordered:
+        group["rows"].sort(key=lambda row: (not row["won"], -(row["year"] or 0)))
+        for row in group["rows"]:
+            row["extra"] = shown >= collapse_after
+            shown += 1
+        group["extra"] = all(row["extra"] for row in group["rows"])
+    return {"groups": ordered, "won": won, "nominated": nominated, "total": won + nominated,
+            "hidden": max(0, shown - collapse_after)}

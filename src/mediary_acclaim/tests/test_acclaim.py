@@ -1,0 +1,87 @@
+from django.test import SimpleTestCase, override_settings
+from django.utils import translation
+
+from mediary_acclaim import service, wikidata
+
+LABELS = lambda en, zh="": {"en": en, "zh-hant": zh, "zh-hans": zh}  # noqa: E731
+
+
+class ParseScoreTests(SimpleTestCase):
+    """Scores recorded on Wikidata come in several notations."""
+
+    def test_notations(self):
+        self.assertEqual(wikidata.parse_score("95/100"), ("95/100", 95.0))
+        self.assertEqual(wikidata.parse_score("9/10"), ("9/10", 90.0))
+        self.assertEqual(wikidata.parse_score("97%"), ("97%", 97.0))
+        self.assertEqual(wikidata.parse_score("4.5/5"), ("4.5/5", 90.0))
+        self.assertEqual(wikidata.parse_score("8,5/10"), ("8,5/10", 85.0))
+
+    def test_unknown_scale_is_dropped(self):
+        self.assertIsNone(wikidata.parse_score("3"))
+        self.assertIsNone(wikidata.parse_score("A-"))
+        self.assertIsNone(wikidata.parse_score("12/10"))
+
+
+class BoardTests(SimpleTestCase):
+    """The board sorts sources into critics and audience on one scale."""
+
+    def test_groups_and_means(self):
+        data = {"scores": [
+            {"by": "Q150248", "labels": LABELS("Metacritic"), "value": "90/100", "norm": 90.0, "platforms": 0},
+            {"by": "Q1", "labels": LABELS("Letterboxd"), "value": "4/5", "norm": 80.0, "platforms": 0},
+            {"by": "Q2", "labels": LABELS("Some Small Aggregator"), "value": "99/100", "norm": 99.0, "platforms": 0},
+            {"by": "Q3", "labels": LABELS("Internet Movie Database"), "value": "9/10", "norm": 90.0, "platforms": 0},
+        ], "steam": {"app_id": "1", "percent": 96, "total": 120000, "metacritic": 88}}
+        board = service.board(data, {
+            "metadata": {"score": 8.0, "score_count": 2000}, "source": "tmdb",
+            "imdb": {"rating": 7.0, "rating_count": 1500000},
+            "rt": {"tomatometer": {"value": 70, "count": "257 Reviews"}, "url": "https://example.test/rt"},
+        })
+        self.assertEqual([row["name"] for row in board["critics"]], ["Tomatometer", "Metacritic"])
+        self.assertEqual([row["name"] for row in board["audience"]], ["Letterboxd", "TMDB", "IMDb", "Steam"])
+        self.assertEqual(board["critics_mean"], 80)
+        self.assertEqual(board["audience_mean"], round((80 + 80 + 70 + 96) / 4))
+        imdb = next(row for row in board["audience"] if row["key"] == "imdb")
+        self.assertEqual((imdb["shown"], imdb["count"]), ("7.0", "1.5M"))
+
+    def test_wikidata_copy_only_stands_in_for_a_missing_live_source(self):
+        data = {"scores": [{"by": "Q21039459", "labels": LABELS("OpenCritic"), "value": "95%", "norm": 95.0, "platforms": 0}]}
+        self.assertEqual(len(service.board(data, {})["critics"]), 1)
+        self.assertEqual(len(service.board(data, {"opencritic": {"score": 91}})["critics"]), 1)
+        self.assertEqual(service.board(data, {"opencritic": {"score": 91}})["critics"][0]["shown"], "91")
+
+
+class AwardsTests(SimpleTestCase):
+    """Awards are grouped by body, wins first, with the body trimmed from each name."""
+
+    DATA = {"awards": [
+        {"kind": "nominated", "year": 1973, "award": LABELS("Academy Award for Best Director", "奧斯卡最佳導演獎"),
+         "body": LABELS("Academy Awards", "奧斯卡金像獎"), "people": [LABELS("Francis Ford Coppola", "法蘭西斯·柯波拉")]},
+        {"kind": "won", "year": 1973, "award": LABELS("Academy Award for Best Picture", "奧斯卡最佳影片獎"),
+         "body": LABELS("Academy Awards", "奧斯卡金像獎"), "people": []},
+        {"kind": "won", "year": 2015, "award": LABELS("The Game Awards − Best Role Playing"),
+         "body": LABELS("The Game Awards", "遊戲大獎"), "people": []},
+    ]}
+
+    def test_chinese(self):
+        with translation.override("zh-hant"):
+            result = service.awards(self.DATA)
+        self.assertEqual((result["won"], result["nominated"]), (2, 1))
+        oscars = next(group for group in result["groups"] if group["body"] == "奧斯卡金像獎")
+        self.assertEqual([(row["category"], row["won"]) for row in oscars["rows"]], [("最佳影片獎", True), ("最佳導演獎", False)])
+        games = next(group for group in result["groups"] if group["body"] == "遊戲大獎")
+        self.assertEqual(games["rows"][0]["category"], "Best Role Playing")
+
+    def test_english_and_collapse(self):
+        with translation.override("en"):
+            result = service.awards(self.DATA, collapse_after=1)
+        self.assertEqual(result["hidden"], 2)
+        self.assertEqual(result["groups"][0]["rows"][0]["category"], "Best Picture")
+
+
+class LoadTests(SimpleTestCase):
+    """The switch turns every outside lookup off."""
+
+    @override_settings(MEDIARY_ACCLAIM=False)
+    def test_disabled(self):
+        self.assertEqual(service.load(None, {}, "movie", "tmdb", "1")["awards"], [])

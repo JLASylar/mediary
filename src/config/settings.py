@@ -281,6 +281,7 @@ if _CELERY_PROCESS:
         "lists",
         "users",
         "mediary_douban",
+        "mediary_acclaim",
         "django_celery_beat",
         "django_celery_results",
         "simple_history",
@@ -299,6 +300,7 @@ else:
         "lists",
         "users",
         "mediary_douban",
+        "mediary_acclaim",
         "django_celery_beat",
         "django_celery_results",
         "django_select2",
@@ -2321,6 +2323,10 @@ if MEDIARY_DOUBAN:
         "schedule": 60 * 30,
         "kwargs": {"batch_size": 15},
     }
+
+# Mediary fork: reception board + awards (src/mediary_acclaim). Asks Wikidata and
+# the Steam store when a detail page is opened; results are kept for 30 days.
+MEDIARY_ACCLAIM = config("MEDIARY_ACCLAIM", default=True, cast=bool)
 
 # Mediary fork: the product name shown in page titles ("Home - Mediary"). The one
 # place it is defined; templates read it as {{ SITE_NAME }}.

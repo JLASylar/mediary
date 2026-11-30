@@ -19,6 +19,7 @@ import '../ui/people-parity.css';
 import './island-reveal.css';
 import '../providers/provider-page.css';
 import '../ui/mediary-system.css';
+import '../ui/mediary-acclaim.css';
 import './reveal.js';
 import React from 'react';
 import { setIconRenderer } from '../ui/Icon';

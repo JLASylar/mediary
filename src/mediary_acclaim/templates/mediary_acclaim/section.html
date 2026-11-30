@@ -1,0 +1,91 @@
+{% load i18n %}
+{# Reception board (every score source on one 0–100 scale) and the awards ledger. #}
+<section class="ma" aria-label="{% translate 'Reception and awards' %}">
+  {% if board.count >= 2 %}
+    <div class="ma-block">
+      <header class="ma-head">
+        <h2 class="ma-title">{% translate "Reception" %}</h2>
+        <p class="ma-sub">{% blocktranslate count n=board.count %}{{ n }} source, each on its own scale{% plural %}{{ n }} sources, each on its own scale{% endblocktranslate %}</p>
+      </header>
+      <div class="ma-board">
+        {% if board.critics %}
+          <div class="ma-col">
+            <div class="ma-col-head">
+              <span class="ma-col-name">{% translate "Critics" %}</span>
+              <span class="ma-mean" title="{% translate 'Average of these sources, converted to 100' %}"><b>{{ board.critics_mean }}</b><i>/100</i></span>
+            </div>
+            <ul class="ma-rows">
+              {% for row in board.critics %}
+                <li class="ma-row" style="--i: {{ forloop.counter0 }}; --v: {{ row.norm|stringformat:'.1f' }}">
+                  {% if row.url %}<a class="ma-name" href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.name }}</a>{% else %}<span class="ma-name">{{ row.name }}</span>{% endif %}
+                  <span class="ma-note">{{ row.note }}</span>
+                  <span class="ma-value">{{ row.shown }}</span>
+                  <span class="ma-track" aria-hidden="true"><i></i></span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+        {% if board.audience %}
+          <div class="ma-col">
+            <div class="ma-col-head">
+              <span class="ma-col-name">{% translate "Audience" %}</span>
+              <span class="ma-mean" title="{% translate 'Average of these sources, converted to 100' %}"><b>{{ board.audience_mean }}</b><i>/100</i></span>
+            </div>
+            <ul class="ma-rows">
+              {% for row in board.audience %}
+                <li class="ma-row" style="--i: {{ forloop.counter0 }}; --v: {{ row.norm|stringformat:'.1f' }}">
+                  {% if row.url %}<a class="ma-name" href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.name }}</a>{% else %}<span class="ma-name">{{ row.name }}</span>{% endif %}
+                  <span class="ma-note">{% if row.count %}{% blocktranslate with count=row.count %}{{ count }} ratings{% endblocktranslate %}{% if row.note %} · {{ row.note }}{% endif %}{% else %}{{ row.note }}{% endif %}</span>
+                  <span class="ma-value">{{ row.shown }}</span>
+                  <span class="ma-track" aria-hidden="true"><i></i></span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if awards.total %}
+    <div class="ma-block" x-data="{ all: false }">
+      <header class="ma-head ma-head-awards">
+        <h2 class="ma-title">{% translate "Awards" %}</h2>
+        <div class="ma-tally">
+          <span class="ma-tally-item is-won"><b>{{ awards.won }}</b><i>{% translate "Won" %}</i></span>
+          <span class="ma-tally-item"><b>{{ awards.nominated }}</b><i>{% translate "Nominated" %}</i></span>
+        </div>
+      </header>
+      <div class="ma-ledger">
+        {% for group in awards.groups %}
+          <div class="ma-group" {% if group.extra %}x-show="all" x-cloak{% endif %}>
+            <div class="ma-group-head">
+              <span class="ma-body">{{ group.body }}</span>
+              <span class="ma-group-count">{% if group.won %}{% blocktranslate with n=group.won %}{{ n }} won{% endblocktranslate %}{% endif %}{% if group.won and group.nominated %} · {% endif %}{% if group.nominated %}{% blocktranslate with n=group.nominated %}{{ n }} nominated{% endblocktranslate %}{% endif %}</span>
+            </div>
+            <ul class="ma-awards">
+              {% for row in group.rows %}
+                <li class="ma-award{% if row.won %} is-won{% endif %}" {% if row.extra %}x-show="all" x-cloak{% endif %}>
+                  <span class="ma-year">{{ row.year|default:"—" }}</span>
+                  <span class="ma-mark">{% if row.won %}{% translate "Won" %}{% else %}{% translate "Nominated" %}{% endif %}</span>
+                  <span class="ma-cat">{{ row.category }}</span>
+                  <span class="ma-people">{{ row.people|join:" · " }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+      <footer class="ma-foot">
+        {% if awards.hidden %}
+          <button type="button" class="ma-more" @click="all = !all" :aria-expanded="all">
+            <span x-show="!all">{% blocktranslate with n=awards.total %}Show all {{ n }}{% endblocktranslate %}</span>
+            <span x-show="all" x-cloak>{% translate "Show fewer" %}</span>
+          </button>
+        {% endif %}
+        {% if wikidata_id %}<a class="ma-src" href="https://www.wikidata.org/wiki/{{ wikidata_id }}" target="_blank" rel="noopener noreferrer">{% translate "Source: Wikidata" %}</a>{% endif %}
+      </footer>
+    </div>
+  {% endif %}
+</section>

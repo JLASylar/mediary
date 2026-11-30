@@ -379,9 +379,13 @@
 
     {# Related Media #}
     {% if media_type != MediaTypes.PODCAST.value %}
-      {% if show_notes|default:False or media.related or media.cast or media.crew or media_type == MediaTypes.GAME.value or media.episodes %}
+      {% if show_notes|default:False or media.related or media.cast or media.crew or media_type == MediaTypes.GAME.value or media.episodes or mediary_acclaim_url %}
         <div class="w-full md:w-3/4"
              style="display: flex; flex-direction: column;">
+        {# Mediary fork: reception board + awards, fetched after the page (Wikidata can be slow). #}
+        {% if mediary_acclaim_url %}
+          <div id="mediary-acclaim" style="order: -1" hx-get="{{ mediary_acclaim_url }}" hx-trigger="load delay:400ms" hx-swap="innerHTML"></div>
+        {% endif %}
          {# Rendered even with no notes yet: the empty section is the anchor the #}
          {# post-save OOB swap replaces, so it must pre-exist in the DOM. #}
         {% if show_notes|default:False %}

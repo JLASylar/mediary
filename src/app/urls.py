@@ -1,3 +1,4 @@
+from mediary_acclaim import views as mediary_acclaim_views
 from django.urls import path, register_converter
 
 from app import (
@@ -367,6 +368,11 @@ urlpatterns = [
         "api/trakt-series-graph/<str:source>/<str:media_id>/",
         views.trakt_series_graph_fragment,
         name="trakt_series_graph_fragment",
+    ),
+    path(
+        "api/acclaim/<source:source>/<media_type:media_type>/<str:media_id>/",
+        mediary_acclaim_views.fragment,
+        name="mediary_acclaim",
     ),
     path(
         "api/rt-extras/<source:source>/<media_type:media_type>/<str:media_id>/",
