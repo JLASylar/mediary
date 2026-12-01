@@ -1,0 +1,55 @@
+{% load i18n %}
+{# One year of an awards body: who won what, who was up for it, and what of it I have seen. #}
+{% if poll %}<span hidden hx-get="{{ poll }}" hx-trigger="every 3s" hx-target="#mediary-edition" hx-swap="innerHTML"></span>{% endif %}
+<header class="me-head">
+  <p class="me-eyebrow"><span aria-hidden="true">AWARDS</span><span aria-hidden="true">·</span><span>{% translate "Awards" %}</span></p>
+  <h1 class="me-title">{% if edition %}{{ edition.body }} <span>{{ edition.year }}</span>{% else %}{{ year }}{% endif %}</h1>
+  {% if edition and edition.categories %}
+    <p class="me-sub">
+      {% blocktranslate count n=edition.categories|length %}{{ n }} category{% plural %}{{ n }} categories{% endblocktranslate %}
+      · {% blocktranslate count n=edition.entries %}{{ n }} winner or nominee on record{% plural %}{{ n }} winners and nominees on record{% endblocktranslate %}
+      {% if edition.works %}· {% blocktranslate with seen=edition.seen total=edition.works %}{{ seen }} of {{ total }} titles are in your library{% endblocktranslate %}{% endif %}
+    </p>
+  {% endif %}
+  {% if pending %}<p class="ma-pending" role="status"><i aria-hidden="true"></i>{% translate "Reading this year's winners and nominees" %}</p>{% endif %}
+</header>
+
+{% if edition and edition.categories %}
+  {% if edition.leaders %}
+    <section class="me-leaders" aria-label="{% translate 'Most honoured this year' %}">
+      <h2 class="me-h2">{% translate "Most honoured this year" %}</h2>
+      <ol class="me-leader-list">
+        {% for work in edition.leaders %}
+          <li class="me-leader" style="--i: {{ forloop.counter0 }}">
+            <span class="me-rank">{{ forloop.counter }}</span>
+            <span class="me-leader-name">{% if work.url %}<a href="{{ work.url }}">{{ work.title }}</a>{% else %}{{ work.title }}{% endif %}{% if work.mine %}<em class="me-mine">{{ work.mine }}</em>{% endif %}</span>
+            <span class="me-leader-count"><b>{{ work.won }}</b><i>{% translate "Won" %}</i><b class="is-dim">{{ work.total }}</b><i>{% translate "Nominated" %}</i></span>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  <section class="me-cats" aria-label="{% translate 'Categories' %}">
+    {% for category in edition.categories %}
+      <article class="me-cat{% if category.current %} is-current{% endif %}" id="award-{{ category.id }}" style="--i: {{ forloop.counter0 }}">
+        <h3 class="me-cat-name">{{ category.name }}</h3>
+        <ul class="me-rows">
+          {% for row in category.rows %}
+            <li class="me-row{% if row.won %} is-won{% endif %}">
+              <span class="me-mark">{% if row.won %}{% translate "Won" %}{% else %}{% translate "Nominated" %}{% endif %}</span>
+              <span class="me-work">{% if row.url %}<a href="{{ row.url }}">{{ row.title }}</a>{% else %}{{ row.title }}{% endif %}{% if row.mine %}<em class="me-mine">{{ row.mine }}</em>{% endif %}</span>
+              {% if row.people %}<span class="me-people">{{ row.people|join:" · " }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  </section>
+  <footer class="me-foot">
+    <p>{% translate "Compiled from Wikidata, which may miss categories or nominees." %}</p>
+    {% if edition.body_id %}<a href="https://www.wikidata.org/wiki/{{ edition.body_id }}" target="_blank" rel="noopener noreferrer">{% translate "Source: Wikidata" %}<span aria-hidden="true">↗</span></a>{% endif %}
+  </footer>
+{% elif not pending %}
+  <p class="me-empty">{% translate "Wikidata has no winners or nominees on record for this year." %}</p>
+{% endif %}

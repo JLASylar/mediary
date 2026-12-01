@@ -313,3 +313,105 @@ def fetch(qid, session=None):
             score["url"] = pattern.format(page)
     out_scores.sort(key=lambda s: -s["norm"])
     return {"awards": out_awards, "scores": out_scores, "steam_app": _first_text(entity, "P1733")}
+
+
+# ---- One edition of an award (a ceremony year): every category, winners and nominees.
+
+WORK_IDS = {"P4947": "tmdb_movie", "P4983": "tmdb_tv", "P5794": "igdb"}
+MAX_CATEGORIES = 200
+
+
+def award_body(award, session=None):
+    """The awards body a category belongs to (its own id when it stands alone)."""
+    if not QID.match(award or ""):
+        return ""
+    entity = _entities([award], "claims", session).get(award) or {}
+    parts = [qid for qid in (_snak_qid(st.get("mainsnak")) for st in _statements(entity, "P361")) if qid]
+    classes = [qid for qid in (_snak_qid(st.get("mainsnak")) for st in _statements(entity, "P31")) if qid]
+    labels = _labels(parts + classes, session)
+    body = next((qid for qid in parts if labels.get(qid, {}).get("en")), "")
+    if not body:
+        body = next((qid for qid in classes
+                     if labels.get(qid, {}).get("en") and not GENERIC_BODY.match(labels[qid]["en"])), "")
+    return body or award
+
+
+def award_categories(body, session=None):
+    """Categories of an awards body: everything that is part of it or an instance of it."""
+    found, offset = [], 0
+    while len(found) < MAX_CATEGORIES:
+        data = _get(API, {"action": "query", "list": "search", "srsearch": f"haswbstatement:P361={body}|P31={body}",
+                          "srnamespace": 0, "srlimit": 50, "sroffset": offset, "format": "json"}, session)
+        found.extend(hit["title"] for hit in (data.get("query") or {}).get("search") or [] if QID.match(hit.get("title", "")))
+        offset = (data.get("continue") or {}).get("sroffset")
+        if not offset:
+            break
+    return list(dict.fromkeys(found))
+
+
+def edition(body, year, also=(), session=None):
+    """Winners and nominees of every category of ``body`` in ``year``.
+
+    Returns ``{"body": {...}, "year": year, "categories": [{"id", "name",
+    "entries": [{"won", "work": {"id", "name", ids...}, "people": [...]}]}]}``.
+    """
+    year = int(year)
+    categories = list(dict.fromkeys([*award_categories(body, session), *[qid for qid in also if QID.match(qid or "")]])) or [body]
+    values = " ".join(f"wd:{qid}" for qid in categories[:MAX_CATEGORIES])
+    rows = []
+    # Asked as two plain queries: wins and nominations in one UNION sharing the
+    # statement variable never came back (60 s and counting).
+    for won, prop, who_prop in ((True, "P166", "P1346"), (False, "P1411", "P2453")):
+        for row in _sparql(
+                f"SELECT ?award ?subject ?who ?for WHERE {{ VALUES ?award {{ {values} }} "
+                f"?subject p:{prop} ?st . ?st ps:{prop} ?award ; pq:P585 ?date . FILTER(YEAR(?date) = {year}) "
+                f"OPTIONAL {{ ?st pq:{who_prop} ?who }} OPTIONAL {{ ?st pq:P1686 ?for }} }} LIMIT 4000", session):
+            rows.append((won, _qid(row, "award"), _qid(row, "subject"), _qid(row, "who"), _qid(row, "for")))
+    entries, order = {}, []
+    for won, award, subject, who, work in rows:
+        if not award or not subject:
+            continue
+        # An acting award sits on the person and names the film; a film award sits on the film.
+        primary = work or subject
+        people = [subject, who] if work else [who]
+        key = (award, primary)
+        if key not in entries:
+            entries[key] = {"won": won, "work": primary, "people": []}
+            order.append(key)
+        entry = entries[key]
+        entry["won"] = entry["won"] or won
+        for person in people:
+            if person and person != primary and person not in entry["people"]:
+                entry["people"].append(person)
+    works = list(dict.fromkeys(entry["work"] for entry in entries.values()))
+    ids = {}
+    for start in range(0, len(works), 150):
+        chunk = " ".join(f"wd:{qid}" for qid in works[start:start + 150])
+        optional = " ".join(f"OPTIONAL {{ ?work wdt:{prop} ?{name} }}" for prop, name in WORK_IDS.items())
+        for row in _sparql(f"SELECT ?work ?{' ?'.join(WORK_IDS.values())} WHERE {{ VALUES ?work {{ {chunk} }} {optional} }}", session):
+            slot = ids.setdefault(_qid(row, "work"), {})
+            for name in WORK_IDS.values():
+                value = row.get(name, {}).get("value")
+                if value and name not in slot:
+                    slot[name] = value
+    used = list(dict.fromkeys(award for award, _work in order))
+    labels = _labels([body, *used, *works, *[person for entry in entries.values() for person in entry["people"]]], session)
+    blank = {"en": "", "zh-hant": "", "zh-hans": ""}
+    out = []
+    for award in used:
+        listed = []
+        for key in order:
+            if key[0] != award:
+                continue
+            entry = entries[key]
+            name = labels.get(entry["work"]) or blank
+            if not (name.get("en") or name.get("zh-hant")):
+                continue
+            listed.append({"won": entry["won"], "work": {"id": entry["work"], "name": name, **ids.get(entry["work"], {})},
+                           "people": [labels[person] for person in entry["people"][:6]
+                                      if labels.get(person, {}).get("en") or labels.get(person, {}).get("zh-hant")]})
+        listed.sort(key=lambda item: (not item["won"], item["work"]["name"].get("en", "")))
+        if listed:
+            out.append({"id": award, "name": labels.get(award) or {**blank, "en": award}, "entries": listed})
+    out.sort(key=lambda category: category["name"].get("en", ""))
+    return {"body": {"id": body, **(labels.get(body) or {**blank, "en": body})}, "year": year, "categories": out}

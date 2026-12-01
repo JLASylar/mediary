@@ -176,7 +176,7 @@ def _in_thread(task_name, kwargs):
     from django.db import connection
 
     try:
-        {"lookup_title": run_title, "lookup_music": run_music}[task_name](**kwargs)
+        {"lookup_title": run_title, "lookup_music": run_music, "lookup_edition": run_edition}[task_name](**kwargs)
     finally:
         connection.close()
 
@@ -460,35 +460,41 @@ def board(data, context):
             "audience_mean": mean(audience), "count": len(rows)}
 
 
-def awards(data, collapse_after=8):
+def split_award_name(award_labels, body_labels=None):
+    """``(awards body, category)`` for display, e.g. ("金球獎", "最佳戲劇類劇集")."""
+    full = label(award_labels)
+    body = label(body_labels) if body_labels else ""
+    if not body:
+        for mark in (" for ", " − ", " – ", " - ", "："):
+            if mark in full:
+                body = full.split(mark, 1)[0].strip()
+                break
+    category = full
+    for name in filter(None, (body, (body_labels or {}).get("en"))):
+        if full.startswith(name) and len(full) > len(name):
+            category = full[len(name):].lstrip(" −–-:：").removeprefix("for ").strip() or full
+            break
+    if body and category == full:
+        for mark in (" − ", " – ", " - ", "："):
+            if mark in full:
+                category = full.split(mark, 1)[1].strip() or full
+                break
+    if body and category == full:
+        # Chinese names repeat the body as a prefix without a separator ("奧斯卡最佳影片獎").
+        shared = 0
+        while shared < min(len(body), len(full)) and body[shared] == full[shared]:
+            shared += 1
+        if shared >= 2 and len(full) - shared >= 2:  # noqa: PLR2004
+            category = full[shared:].lstrip(" −–-:：·").removeprefix("for ").strip() or full
+    return body, category
+
+
+def awards(data, collapse_after=8, highlights=5):
     """Awards grouped by awarding body, wins first, plus totals."""
     groups, order = {}, []
     won = nominated = 0
     for entry in data.get("awards") or []:
-        full = label(entry.get("award"))
-        body = label(entry.get("body")) if entry.get("body") else ""
-        if not body:
-            for mark in (" for ", " − ", " – ", " - ", "："):
-                if mark in full:
-                    body = full.split(mark, 1)[0].strip()
-                    break
-        category = full
-        for name in filter(None, (body, (entry.get("body") or {}).get("en"))):
-            if full.startswith(name) and len(full) > len(name):
-                category = full[len(name):].lstrip(" −–-:：").removeprefix("for ").strip() or full
-                break
-        if body and category == full:
-            for mark in (" − ", " – ", " - ", "："):
-                if mark in full:
-                    category = full.split(mark, 1)[1].strip() or full
-                    break
-        if body and category == full:
-            # Chinese names repeat the body as a prefix without a separator ("奧斯卡最佳影片獎").
-            shared = 0
-            while shared < min(len(body), len(full)) and body[shared] == full[shared]:
-                shared += 1
-            if shared >= 2 and len(full) - shared >= 2:  # noqa: PLR2004
-                category = full[shared:].lstrip(" −–-:：·").removeprefix("for ").strip() or full
+        body, category = split_award_name(entry.get("award"), entry.get("body"))
         body = body or _("Other honours")
         if body not in groups:
             groups[body] = {"body": body, "rows": [], "won": 0, "nominated": 0}
@@ -497,7 +503,8 @@ def awards(data, collapse_after=8):
         won += is_win
         nominated += not is_win
         groups[body]["won" if is_win else "nominated"] += 1
-        groups[body]["rows"].append({"year": entry.get("year"), "category": category, "won": is_win,
+        groups[body]["rows"].append({"year": entry.get("year"), "category": category, "won": is_win, "body": body,
+                                     "id": entry.get("id") or "",
                                      "people": [label(person) for person in entry.get("people") or [] if label(person)]})
     ordered = sorted((groups[name] for name in order), key=lambda g: (-g["won"], -(g["won"] + g["nominated"])))
     shown = 0
@@ -507,5 +514,142 @@ def awards(data, collapse_after=8):
             row["extra"] = shown >= collapse_after
             shown += 1
         group["extra"] = all(row["extra"] for row in group["rows"])
+    # The few lines a detail hero has room for: wins first, the newest first.
+    flat = sorted((row for group in ordered for row in group["rows"]), key=lambda row: (not row["won"], -(row["year"] or 0)))
     return {"groups": ordered, "won": won, "nominated": nominated, "total": won + nominated,
-            "hidden": max(0, shown - collapse_after)}
+            "hidden": max(0, shown - collapse_after), "highlights": flat[:highlights]}
+
+
+def link_awards(awards_data):
+    """Give each award line the page of its edition (needs a year and the category id)."""
+    from django.urls import reverse
+
+    for group in awards_data["groups"]:
+        for row in group["rows"]:
+            row["url"] = (reverse("mediary_award_edition", kwargs={"award": row["id"], "year": row["year"]})
+                          if row.get("id") and row.get("year") else "")
+    return awards_data
+
+
+# ---- One edition of an award (a ceremony year).
+
+EDITION_RECENT_DAYS = 7      # this year's and last year's lists still change
+EDITION_SETTLED_DAYS = 180   # older ones hardly ever do
+BODY_MEMO_DAYS = 90
+# Wikidata identifier on a work -> (catalogue source, media type).
+WORK_SOURCES = {"tmdb_movie": ("tmdb", "movie"), "tmdb_tv": ("tmdb", "tv"), "igdb": ("igdb", "game")}
+
+
+def edition_name(award, year):
+    return f"edition:{award}:{year}"
+
+
+def _edition_row(award, year):
+    """The stored edition a category (or body) id and year lead to, if any."""
+    from mediary_acclaim.models import AwardEdition
+
+    body = cache.get(f"{CACHE_PREFIX}body:{award}") or award
+    try:
+        row = AwardEdition.objects.filter(body_id=body, year=year).first()
+        if row is None:
+            # The category-to-body memo is only a cache: without it, the stored
+            # editions of that year (a handful) say which one lists the category.
+            for other in AwardEdition.objects.filter(year=year):
+                if any(category.get("id") == award for category in (other.data or {}).get("categories") or []):
+                    cache.set(f"{CACHE_PREFIX}body:{award}", other.body_id, timeout=BODY_MEMO_DAYS * 86400)
+                    return other
+        return row
+    except DatabaseError:
+        return None
+
+
+def edition_peek(award, year):
+    """``(data, fresh)`` for an edition, without asking anyone."""
+    row = _edition_row(award, year)
+    if not (row and row.checked_at):
+        return None, False
+    settled = int(year) < timezone.now().year - 1
+    keep = timedelta(days=EDITION_SETTLED_DAYS if settled else EDITION_RECENT_DAYS)
+    return row.data, timezone.now() - row.checked_at < keep
+
+
+def run_edition(award, year):
+    """Worker side: read one edition from Wikidata and store it."""
+    from mediary_acclaim.models import AwardEdition
+
+    name = edition_name(award, year)
+    outcome = "failed"
+    try:
+        for _try in range(LOOKUP_ATTEMPTS):
+            try:
+                body = cache.get(f"{CACHE_PREFIX}body:{award}") or wikidata.award_body(award)
+                data = wikidata.edition(body, year, also=[award])
+            except wikidata.WikidataError as error:
+                logger.warning("Award edition lookup failed for %s %s: %s", award, year, error)
+                continue
+            cache.set(f"{CACHE_PREFIX}body:{award}", body, timeout=BODY_MEMO_DAYS * 86400)
+            AwardEdition.objects.update_or_create(body_id=body, year=int(year), defaults={"data": data, "checked_at": timezone.now()})
+            outcome = "found" if data["categories"] else "nothing"
+            break
+    finally:
+        if outcome == "failed":
+            cache.set(_failed_key(name), 1, timeout=FAILED_SECONDS)
+        cache.delete(_job_key(name))
+    return outcome
+
+
+def edition_context(data, user=None, highlight=""):
+    """Shape a stored edition for the page: categories, a tally of the works and what I have seen."""
+    from django.apps import apps
+    from django.urls import reverse
+
+    from app.templatetags.app_tags import media_status_readable, slug
+
+    body_labels = {key: value for key, value in (data.get("body") or {}).items() if key != "id"}
+    body = label(body_labels)
+    wanted = {}
+    for category in data.get("categories") or []:
+        for entry in category["entries"]:
+            for name, (source, media_type) in WORK_SOURCES.items():
+                if entry["work"].get(name):
+                    wanted.setdefault((source, media_type), set()).add(str(entry["work"][name]))
+                    break
+    status = {}
+    if user is not None and getattr(user, "is_authenticated", False):
+        for (source, media_type), media_ids in wanted.items():
+            try:
+                model = apps.get_model("app", media_type)
+                found = model.objects.filter(user=user, item__source=source, item__media_type=media_type,
+                                             item__media_id__in=media_ids).values_list("item__media_id", "status")
+                for media_id, value in found:
+                    status[(source, media_type, str(media_id))] = value
+            except (LookupError, DatabaseError):
+                continue
+    categories, works = [], {}
+    for category in data.get("categories") or []:
+        _body, name = split_award_name(category.get("name"), body_labels)
+        rows = []
+        for entry in category["entries"]:
+            work = entry["work"]
+            title = label(work.get("name"))
+            key = next(((source, media_type, str(work[field])) for field, (source, media_type) in WORK_SOURCES.items()
+                        if work.get(field)), None)
+            url = reverse("media_details", kwargs={"source": key[0], "media_type": key[1], "media_id": key[2],
+                                                   "title": slug(title) or "-"}) if key else ""
+            mine = media_status_readable(status[key]) if key in status else ""
+            rows.append({"title": title, "won": entry["won"], "url": url, "mine": mine,
+                         "people": [label(person) for person in entry.get("people") or [] if label(person)]})
+            if key:  # only catalogue works are tallied: people collect awards across many films
+                slot = works.setdefault(work["id"], {"title": title, "url": url, "mine": mine, "won": 0, "nominated": 0})
+                slot["won" if entry["won"] else "nominated"] += 1
+        categories.append({"id": category["id"], "name": name, "rows": rows, "current": category["id"] == highlight,
+                           "won": sum(row["won"] for row in rows)})
+    leaders = sorted(works.values(), key=lambda work: (-work["won"], -(work["won"] + work["nominated"]), work["title"]))
+    for work in leaders:
+        work["total"] = work["won"] + work["nominated"]
+    return {
+        "body": body, "year": data.get("year"), "body_id": (data.get("body") or {}).get("id", ""),
+        "categories": categories, "leaders": [work for work in leaders if work["total"] > 1][:8],
+        "works": len(works), "seen": sum(1 for work in works.values() if work["mine"]),
+        "entries": sum(len(category["rows"]) for category in categories),
+    }

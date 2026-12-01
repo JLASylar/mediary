@@ -289,3 +289,60 @@ class FetchTests(SimpleTestCase):
         with mock.patch.object(wikidata.time, "sleep") as sleep, self.assertRaises(wikidata.WikidataError):
             wikidata._get(wikidata.API, {}, session)
         sleep.assert_not_called()
+
+
+def _bind(**values):
+    return {name: {"value": f"http://www.wikidata.org/entity/{value}" if str(value).startswith("Q") else value}
+            for name, value in values.items() if value}
+
+
+class EditionTests(SimpleTestCase):
+    """One year of an awards body: categories, winners over nominees, what is in the library."""
+
+    def fetch(self):
+        from unittest import mock
+
+        names = {"Q1": "Academy Awards", "Q10": "Academy Award for Best Picture", "Q11": "Academy Award for Best Actor",
+                 "Q20": "Chicago", "Q21": "The Pianist", "Q30": "Adrien Brody", "Q31": "Martin Richards"}
+
+        def get(_url, params, _session=None):
+            if params.get("list") == "search":
+                return {"query": {"search": [{"title": "Q10"}, {"title": "Q11"}]}}
+            return {"entities": {qid: {"labels": {"en": {"value": names.get(qid, "")}}} for qid in params["ids"].split("|")}}
+
+        def sparql(query, _session=None):
+            if "P4947" in query:
+                return [_bind(work="Q20", tmdb_movie="1574"), _bind(work="Q21", tmdb_movie="423")]
+            if "p:P166" in query:
+                return [_bind(award="Q10", subject="Q20", who="Q31"), _bind(award="Q11", subject="Q30", **{"for": "Q21"})]
+            return [_bind(award="Q10", subject="Q20"), _bind(award="Q10", subject="Q21")]
+
+        with mock.patch.object(wikidata, "_get", side_effect=get), mock.patch.object(wikidata, "_sparql", side_effect=sparql):
+            return wikidata.edition("Q1", 2003)
+
+    def test_a_win_replaces_the_nomination_and_an_acting_award_names_the_film(self):
+        data = self.fetch()
+        self.assertEqual(data["body"]["en"], "Academy Awards")
+        picture = next(category for category in data["categories"] if category["id"] == "Q10")
+        self.assertEqual([(entry["work"]["id"], entry["won"]) for entry in picture["entries"]], [("Q20", True), ("Q21", False)])
+        self.assertEqual(picture["entries"][0]["work"]["tmdb_movie"], "1574")
+        self.assertEqual(picture["entries"][0]["people"][0]["en"], "Martin Richards")
+        actor = next(category for category in data["categories"] if category["id"] == "Q11")
+        self.assertEqual((actor["entries"][0]["work"]["id"], actor["entries"][0]["people"][0]["en"]), ("Q21", "Adrien Brody"))
+
+    def test_the_page_tallies_works_and_marks_the_opened_category(self):
+        context = service.edition_context(self.fetch(), None, "Q11")
+        self.assertEqual((context["body"], context["works"], context["seen"]), ("Academy Awards", 2, 0))
+        self.assertEqual([category["name"] for category in context["categories"]], ["Best Actor", "Best Picture"])
+        self.assertTrue(context["categories"][0]["current"])
+        self.assertEqual(context["leaders"][0]["title"], "The Pianist")  # two honours; Chicago's win and nomination are one
+        self.assertIn("/details/tmdb/movie/423/", context["categories"][0]["rows"][0]["url"])
+
+    def test_award_lines_link_to_their_year(self):
+        awards = service.link_awards(service.awards({"awards": [
+            {"kind": "won", "year": 2003, "id": "Q10", "award": {"en": "Academy Award for Best Picture"}, "body": {"en": "Academy Awards"}, "people": []},
+            {"kind": "nominated", "year": None, "id": "Q11", "award": {"en": "Some Prize"}, "body": None, "people": []},
+        ]}))
+        rows = [row for group in awards["groups"] for row in group["rows"]]
+        self.assertEqual(sorted(row["url"] for row in rows), ["", "/awards/Q10/2003/"])
+        self.assertEqual(awards["highlights"][0]["category"], "Best Picture")

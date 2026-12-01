@@ -57,7 +57,7 @@
   {% endif %}
 
   {% if awards.total %}
-    <div class="ma-block" x-data="{ all: false }">
+    <div class="ma-block" id="mediary-acclaim-awards" x-data="{ all: false }">
       <header class="ma-head ma-head-awards">
         <h2 class="ma-title">{% translate "Awards" %}</h2>
         <div class="ma-tally">
@@ -77,7 +77,7 @@
                 <li class="ma-award{% if row.won %} is-won{% endif %}" {% if row.extra %}x-show="all" x-cloak{% endif %}>
                   <span class="ma-year">{{ row.year|default:"—" }}</span>
                   <span class="ma-mark">{% if row.won %}{% translate "Won" %}{% else %}{% translate "Nominated" %}{% endif %}</span>
-                  <span class="ma-cat">{{ row.category }}</span>
+                  {% if row.url %}<a class="ma-cat" href="{{ row.url }}" title="{% translate 'See the whole year' %}">{{ row.category }}</a>{% else %}<span class="ma-cat">{{ row.category }}</span>{% endif %}
                   <span class="ma-people">{{ row.people|join:" · " }}</span>
                 </li>
               {% endfor %}
@@ -97,3 +97,26 @@
     </div>
   {% endif %}
 </section>
+{# The same honours, in short, beside the title (the hero has the room on wide screens). #}
+{% if hero_awards %}<div id="mediary-hero-awards" hx-swap-oob="innerHTML">
+  {% if awards.total %}
+    <div class="mh-awards" data-mediary-hero="awards">
+      <div class="mh-awards-head">
+        <span class="mh-awards-title">{% translate "Awards" %}</span>
+        <span class="mh-awards-tally"><b>{{ awards.won }}</b> {% translate "Won" %}<i aria-hidden="true">·</i><b>{{ awards.nominated }}</b> {% translate "Nominated" %}</span>
+      </div>
+      <ul class="mh-awards-list">
+        {% for row in awards.highlights %}
+          <li class="mh-award{% if row.won %} is-won{% endif %}" style="--i: {{ forloop.counter0 }}">
+            {% if row.url %}<a href="{{ row.url }}">{% else %}<span>{% endif %}
+              <span class="mh-award-year">{{ row.year|default:"—" }}</span>
+              <span class="mh-award-text"><b>{{ row.body }}</b><i>{{ row.category }}</i></span>
+              <span class="mh-award-mark">{% if row.won %}{% translate "Won" %}{% else %}{% translate "Nominated" %}{% endif %}</span>
+            {% if row.url %}</a>{% else %}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      {% if awards.total > awards.highlights|length %}<a class="mh-awards-all" href="#mediary-acclaim-awards">{% blocktranslate with n=awards.total %}Show all {{ n }}{% endblocktranslate %}<span aria-hidden="true">↓</span></a>{% endif %}
+    </div>
+  {% endif %}
+</div>{% endif %}

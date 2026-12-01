@@ -20812,3 +20812,35 @@ msgstr "其他榮譽"
 
 msgid "Fetching critics' scores and awards"
 msgstr "正在查閱媒體評分與獲獎記錄"
+
+msgid "Reading this year's winners and nominees"
+msgstr "正在查閱這一屆的獲獎與提名名單"
+
+msgid "Most honoured this year"
+msgstr "本屆大贏家"
+
+msgid "Categories"
+msgstr "獎項類別"
+
+msgid "Compiled from Wikidata, which may miss categories or nominees."
+msgstr "資料整理自 Wikidata，個別類別或提名可能缺漏。"
+
+msgid "Wikidata has no winners or nominees on record for this year."
+msgstr "Wikidata 上沒有這一屆的獲獎或提名記錄。"
+
+msgid "See the whole year"
+msgstr "查看這一屆的全部獎項"
+
+#, python-format
+msgid "%(seen)s of %(total)s titles are in your library"
+msgstr "其中 %(seen)s / %(total)s 部在你的片庫裡"
+
+#, python-format
+msgid "%(n)s category"
+msgid_plural "%(n)s categories"
+msgstr[0] "%(n)s 個類別"
+
+#, python-format
+msgid "%(n)s winner or nominee on record"
+msgid_plural "%(n)s winners and nominees on record"
+msgstr[0] "%(n)s 條獲獎與提名記錄"

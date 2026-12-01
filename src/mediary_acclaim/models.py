@@ -31,3 +31,22 @@ class Acclaim(models.Model):
     def __str__(self):
         """Readable admin label."""
         return f"Acclaim {self.wikidata_id or '-'} for item {self.item_id}"
+
+
+class AwardEdition(models.Model):
+    """One year of an awards body (a ceremony) as Wikidata records it, cached."""
+
+    body_id = models.CharField(max_length=20)
+    year = models.PositiveSmallIntegerField()
+    # {"body": {id, en, zh-hant, zh-hans}, "year", "categories": [{id, name, entries: [...]}]}
+    data = models.JSONField(default=dict, blank=True)
+    checked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        """One row per body and year."""
+
+        constraints = [models.UniqueConstraint(fields=["body_id", "year"], name="mediary_acclaim_edition_once")]
+
+    def __str__(self):
+        """Readable admin label."""
+        return f"Award edition {self.body_id} {self.year}"

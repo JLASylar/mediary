@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% if edition %}{{ edition.body }} {{ edition.year }}{% else %}{% translate "Awards" %} {{ year }}{% endif %} - {{ SITE_NAME }}{% endblock title %}
+{% block content %}
+  <div id="mediary-edition" class="me-page">{% include "mediary_acclaim/edition_body.html" %}</div>
+{% endblock content %}

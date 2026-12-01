@@ -370,6 +370,11 @@ urlpatterns = [
         name="trakt_series_graph_fragment",
     ),
     path(
+        "awards/<str:award>/<int:year>/",
+        mediary_acclaim_views.edition,
+        name="mediary_award_edition",
+    ),
+    path(
         "api/acclaim/music/<str:kind>/<int:pk>/",
         mediary_acclaim_views.music_fragment,
         name="mediary_acclaim_music",

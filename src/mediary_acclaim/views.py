@@ -1,13 +1,13 @@
 import logging
 
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_GET
 
 from app import detail_builders
 from app.models import Item, MediaTypes
 from app.providers import rottentomatoes, services
-from mediary_acclaim import service
+from mediary_acclaim import service, wikidata
 
 logger = logging.getLogger(__name__)
 
@@ -69,7 +69,7 @@ def fragment(request, source, media_type, media_id):
         except Exception:  # noqa: BLE001
             stored[name] = None
     board = service.board(data, {"metadata": metadata, "source": source, "rt": rt_scores, "douban": douban, **stored})
-    awards = service.awards(data)
+    awards = service.link_awards(service.awards(data))
     # The links that used to sit behind the hero's link button: each one that
     # belongs to a score row becomes that row's link, the rest are listed below.
     try:
@@ -82,7 +82,7 @@ def fragment(request, source, media_type, media_id):
         return HttpResponse("")
     return render(request, "mediary_acclaim/section.html", {
         "board": board, "awards": awards, "links": links, "wikidata_id": data.get("wikidata_id"),
-        "poll": request.path + "?poll=1" if pending else "",
+        "poll": request.path + "?poll=1" if pending else "", "hero_awards": True,
     })
 
 
@@ -129,3 +129,29 @@ def music_fragment(request, kind, pk):
         "board": board, "awards": awards, "links": [], "wikidata_id": data.get("wikidata_id"),
         "poll": request.path + "?poll=1" if pending else "",
     })
+
+
+@require_GET
+def edition(request, award, year):
+    """One year of an awards body: every category with its winners and nominees.
+
+    Reached from an award line on a detail page (``award`` is that category).
+    Wikidata is asked by a worker; the page polls for the answer like the
+    reception board does, and the answer is kept.
+    """
+    if not service.enabled() or not wikidata.QID.match(award) or not 1900 <= year <= 2100:  # noqa: PLR2004
+        raise Http404
+    data, fresh = service.edition_peek(award, year)
+    pending = False
+    if not fresh:
+        pending = service.queue(service.edition_name(award, year), "lookup_edition", {"award": award, "year": year})
+        if not pending:
+            data = service.edition_peek(award, year)[0] or data
+    part = bool(request.GET.get("part"))
+    if part and pending and request.GET.get("poll"):
+        return HttpResponse(status=204)
+    context = {
+        "edition": service.edition_context(data, request.user, award) if data else None,
+        "year": year, "pending": pending, "poll": request.path + "?part=1&poll=1" if pending else "",
+    }
+    return render(request, "mediary_acclaim/edition_body.html" if part else "mediary_acclaim/edition.html", context)

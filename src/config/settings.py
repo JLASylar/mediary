@@ -1910,6 +1910,7 @@ CELERY_TASK_ROUTES = {
     # Mediary fork: the detail page is polling for these (reception board).
     "Mediary acclaim lookup": {"priority": CELERY_TASK_PRIORITY_INTERACTIVE},
     "Mediary acclaim music lookup": {"priority": CELERY_TASK_PRIORITY_INTERACTIVE},
+    "Mediary award edition lookup": {"priority": CELERY_TASK_PRIORITY_INTERACTIVE},
     "Warm Discover API Cache": {"priority": CELERY_TASK_PRIORITY_BACKGROUND},
     "Warm Discover Startup Tabs": {"priority": CELERY_TASK_PRIORITY_BACKGROUND},
     "Warm History Day Cache Coverage": {"priority": CELERY_TASK_PRIORITY_BACKGROUND},
