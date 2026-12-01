@@ -73,34 +73,37 @@ a.ma-cat:hover { color: var(--ma-accent); text-decoration: underline; text-under
 
 /* Honours beside the detail title (filled by the reception fragment). */
 .mediary-hero-awards { display: none; }
-.mh-awards { --ma-line: color-mix(in srgb, var(--color-text) 12%, transparent); --ma-accent: var(--color-accent, #f2b33d); padding: 4px 0 0 28px; border-left: 1px solid var(--ma-line); animation: ma-rise 520ms cubic-bezier(.22, .8, .2, 1) backwards; }
-.mh-awards-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
-.mh-awards-title { font-size: .6875rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--ma-accent); }
+/* Hero honours: a figure and a short roll, set like a title card rather than a table. */
+.mh-awards { --ma-accent: var(--color-accent, #f2b33d); padding: 2px 0 0; animation: ma-rise 520ms cubic-bezier(.22, .8, .2, 1) backwards; }
+.mh-awards-head { display: flex; align-items: flex-end; gap: 14px; padding-bottom: 18px; }
+.mh-awards-figure { font-family: var(--font-display, inherit); font-size: 4.25rem; line-height: .82; font-weight: 600; color: var(--ma-accent); font-variant-numeric: tabular-nums; }
+.mh-awards-words { display: grid; gap: 3px; padding-bottom: 2px; }
+.mh-awards-title { font-size: .6875rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-text); }
 .mh-awards-tally { font-size: .75rem; color: var(--color-text-muted); white-space: nowrap; }
-.mh-awards-tally b { font-family: var(--font-display, inherit); font-size: 1.05rem; font-weight: 600; color: var(--color-text); margin-right: 2px; }
-.mh-awards-tally i { margin: 0 6px; font-style: normal; opacity: .5; }
-.mh-awards-list { list-style: none; margin: 0; padding: 0; }
-.mh-award { border-top: 1px solid var(--ma-line); animation: ma-rise 480ms cubic-bezier(.22, .8, .2, 1) backwards; animation-delay: calc(80ms + var(--i) * 55ms); }
-.mh-award > a, .mh-award > span { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 9px 4px 9px 0; color: inherit; text-decoration: none; }
-.mh-award > a { transition: background-color 160ms, padding 160ms; }
-.mh-award > a:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); padding-left: 6px; }
-.mh-award > a:focus-visible { outline: 2px solid var(--ma-accent); outline-offset: 2px; }
-.mh-award-year { font-family: var(--font-display, inherit); font-size: .95rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.mh-awards-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mh-award { animation: ma-rise 480ms cubic-bezier(.22, .8, .2, 1) backwards; animation-delay: calc(80ms + var(--i) * 55ms); }
+.mh-award > a, .mh-award > span { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; padding: 7px 0 7px 16px; color: inherit; text-decoration: none; }
+.mh-award > a::before, .mh-award > span::before { content: ""; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--color-text) 40%, transparent); }
+.mh-award.is-won > a::before, .mh-award.is-won > span::before { border-color: var(--ma-accent); background: var(--ma-accent); box-shadow: 0 0 10px color-mix(in srgb, var(--ma-accent) 60%, transparent); }
+.mh-award > a { transition: transform 180ms cubic-bezier(.22, .8, .2, 1); }
+.mh-award > a:hover { transform: translateX(4px); }
+.mh-award > a:hover b { color: var(--ma-accent); }
+.mh-award > a:focus-visible { outline: 2px solid var(--ma-accent); outline-offset: 2px; border-radius: 4px; }
 .mh-award-text { min-width: 0; display: grid; gap: 1px; }
-.mh-award-text b { font-size: .8125rem; font-weight: 600; color: var(--color-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mh-award-text b { font-size: .875rem; font-weight: 600; color: var(--color-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 160ms; }
 .mh-award-text i { font-style: normal; font-size: .75rem; color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mh-award-mark { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--ma-line); font-size: .625rem; letter-spacing: .08em; color: var(--color-text-muted); white-space: nowrap; }
-.mh-award.is-won .mh-award-mark { border-color: color-mix(in srgb, var(--ma-accent) 55%, transparent); background: color-mix(in srgb, var(--ma-accent) 14%, transparent); color: var(--ma-accent); }
-.mh-awards-all { display: inline-flex; gap: 6px; margin-top: 10px; font-size: .75rem; color: var(--color-text-muted); text-decoration: none; }
+.mh-award:not(.is-won) .mh-award-text b { font-weight: 500; color: var(--color-text-secondary, var(--color-text)); }
+.mh-award-year { font-family: var(--font-display, inherit); font-size: .8125rem; letter-spacing: .06em; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.mh-awards-all { display: inline-flex; gap: 6px; margin: 12px 0 0 16px; font-size: .75rem; color: var(--color-text-muted); text-decoration: none; }
 .mh-awards-all:hover { color: var(--ma-accent); }
 @media (min-width: 1280px) {
   .mediary-hero-awards:has(.mh-awards) { display: block; }
   .mediary-detail-hero.detail-carousel-grid:has(.mh-awards) {
-    grid-template-columns: 250px minmax(0, 1fr) 320px !important;
+    grid-template-columns: var(--md-side, 250px) minmax(0, 1fr) clamp(280px, 20vw, 360px) !important;
     grid-template-areas: "poster title awards" "poster chips awards" "poster actions awards" "poster synopsis synopsis" "gallery gallery gallery" !important;
   }
   .mediary-detail-hero.detail-carousel-grid > .mediary-hero-awards { grid-area: awards; align-self: start; margin-top: 6px; }
-  .detail-flat-top__info > .mediary-hero-awards { float: right; width: 320px; margin: 6px 0 16px 40px; }
+  .detail-flat-top__info > .mediary-hero-awards { float: right; width: clamp(280px, 20vw, 360px); margin: 6px 0 16px 40px; }
 }
 
 /* One year of an awards body. */

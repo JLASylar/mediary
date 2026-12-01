@@ -88,6 +88,7 @@ def topnav_model(request, user, media_type, global_search):
             "items": [
                 {**_entry(bottom["settings"]), "key": "settings"},
                 {**_entry(bottom["appearance"]), "key": "appearance"},
+                {**_entry(bottom["thanks"]), "key": "thanks"},
             ],
             "logoutAction": bottom["logoutAction"],
             "logoutIcon": bottom["logoutIcon"],

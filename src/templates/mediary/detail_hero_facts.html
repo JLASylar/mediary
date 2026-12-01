@@ -1,5 +1,14 @@
 {% load i18n app_tags detail_i18n_tags %}
 {# Mediary detail hero: key metadata in a hairline grid under the title (Gallery prototype). Empty cells are skipped. #}
+{% detail_promoted_facts media_type media.details as hero_promotion %}
+{% if hero_promotion.fields %}
+  {# The full set (release date, status, runtime, rating, languages): the strip under the gallery is hidden in this theme, so nothing is listed twice. #}
+  <dl class="mediary-hero-facts mediary-hero-facts--full" data-mediary-hero="facts">
+    {% with year=media.details|release_year %}{% if year and "release_date" not in hero_promotion.suppressed_keys and "first_air_date" not in hero_promotion.suppressed_keys %}<div data-fact="year"><dt>{% translate "Year" context "detail field" %}</dt><dd>{{ year }}</dd></div>{% endif %}{% endwith %}
+    {% for fact in hero_promotion.fields %}<div data-fact="{{ fact.key }}"><dt>{{ fact.label }}</dt><dd>{% spaceless %}{% include "app/components/detail_promoted_fact_value.html" %}{% endspaceless %}</dd></div>{% endfor %}
+    {% if current_instance and current_instance.end_date and not public_view %}<div><dt>{% translate "Last logged" context "mediary detail" %}</dt><dd>{{ current_instance.end_date|date:"Y-m-d" }}</dd></div>{% endif %}
+  </dl>
+{% else %}
 {% with year=media.details|release_year runtime=media.details.runtime episodes=media.details.episodes pages=media.details.number_of_pages platforms=media.details.platforms %}
   {% if year or runtime or episodes or pages or platforms or media.details.format %}
     <dl class="mediary-hero-facts" data-mediary-hero="facts">
@@ -13,3 +22,4 @@
     </dl>
   {% endif %}
 {% endwith %}
+{% endif %}

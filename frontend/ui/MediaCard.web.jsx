@@ -728,7 +728,14 @@ export const MediaCard = React.memo(function MediaCard({
       {shownActions && !selection?.active && <CardOverlay actions={shownActions} host={host} revealed={revealed}
         labels={copy} onAction={onAction} />}
     </div>
-    <div className="media-card-body p-3 bg-card-body">
+    {/* The whole caption opens the title, not only the words of it: in the
+        Mediary theme the caption lies over the foot of the poster, so a click
+        there used to land on nothing. */}
+    <div className={`media-card-body p-3 bg-card-body${model.href && !model.recommend && !selection?.active ? ' cursor-pointer' : ''}`}
+      onClick={model.recommend || selection?.active ? undefined : (event) => {
+        if (event.defaultPrevented || event.target.closest('a, button, input, select, textarea, [role="button"], [role="tooltip"]')) return;
+        event.currentTarget.querySelector('a.media-card-title[href]')?.click();
+      }}>
       {model.subtitleAbove && lineNodes}
       <div className="media-card-title-row flex items-center gap-2 min-w-0">
         {model.titleLinks?.length ? <div className="min-w-0 flex-1">

@@ -20844,3 +20844,61 @@ msgstr[0] "%(n)s 个类别"
 msgid "%(n)s winner or nominee on record"
 msgid_plural "%(n)s winners and nominees on record"
 msgstr[0] "%(n)s 条获奖与提名记录"
+
+msgid "Awards won"
+msgstr "获奖"
+
+msgid "Nominations"
+msgstr "提名"
+
+msgid "Thanks and source"
+msgstr "致谢与源代码"
+
+msgctxt "mediary thanks"
+msgid "Thanks"
+msgstr "致谢"
+
+msgctxt "mediary thanks"
+msgid "Built on other people's work"
+msgstr "站在别人的作品上"
+
+msgctxt "mediary thanks"
+msgid "Mediary started from two open projects. Its interface, its home page, its reception and awards pages and its Chinese were written here; the tracking engine underneath came from them."
+msgstr "Mediary 从两个开源项目起步。界面、首页、口碑与奖项页和中文是在这里写的，底下那套记录引擎来自它们。"
+
+msgctxt "mediary thanks"
+msgid "The projects Mediary grew from"
+msgstr "Mediary 的来处"
+
+msgctxt "mediary thanks"
+msgid "The tracker Mediary was built from: libraries, history, statistics, imports and the detail pages."
+msgstr "Mediary 直接基于它改出来：片库、历史、统计、导入和详情页都从这里来。"
+
+msgctxt "mediary thanks"
+msgid "The project Floppy itself grew out of, and the base of the data model."
+msgstr "Floppy 的前身，数据模型的底子。"
+
+msgctxt "mediary thanks"
+msgid "Licence"
+msgstr "许可"
+
+msgctxt "mediary thanks"
+msgid "Mediary is free software under the GNU AGPL-3.0, the same licence as the projects above. Anyone who uses this site may have its source code."
+msgstr "Mediary 是自由软件，和上面两个项目一样采用 GNU AGPL-3.0。用这个网站的人都可以拿到它的源代码。"
+
+msgctxt "mediary thanks"
+msgid "Where the information comes from"
+msgstr "资料来源"
+
+msgctxt "mediary thanks"
+msgid "Titles, artwork, casts and scores come from TMDB, IGDB, Wikidata, Douban, Steam, MusicBrainz, Open Library and other public catalogues. Awards and their yearly pages are read from Wikidata."
+msgstr "作品、图片、演职员和评分来自 TMDB、IGDB、Wikidata、豆瓣、Steam、MusicBrainz、Open Library 等公开资料库。奖项和各届总结页读自 Wikidata。"
+
+msgctxt "mediary thanks"
+msgid "Full list of sources"
+msgstr "全部资料来源"
+
+#, python-format
+msgid "and %(n)s nomination"
+msgid_plural "and %(n)s nominations"
+msgstr[0] "另有 %(n)s 项提名"

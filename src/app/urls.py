@@ -1,5 +1,5 @@
-from mediary_acclaim import views as mediary_acclaim_views
 from django.urls import path, register_converter
+from mediary_acclaim import views as mediary_acclaim_views
 
 from app import (
     checkin_views,
@@ -8,6 +8,7 @@ from app import (
     episode_order_views,
     history_views,
     media_details_views,
+    mediary_views,
     progress_views,
     views,
 )
@@ -369,6 +370,7 @@ urlpatterns = [
         views.trakt_series_graph_fragment,
         name="trakt_series_graph_fragment",
     ),
+    path("thanks/", mediary_views.thanks, name="mediary_thanks"),
     path(
         "awards/<str:award>/<int:year>/",
         mediary_acclaim_views.edition,

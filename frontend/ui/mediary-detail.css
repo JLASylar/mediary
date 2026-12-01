@@ -216,17 +216,6 @@ html.light .mediary-hero-bg img {
 }
 
 /* ── credits (AGPL-3.0 attribution) ── */
-.mediary-credits-footer {
-  margin-top: 4rem;
-  padding: 1.25rem 0 0.5rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  color: var(--color-text-muted);
-  text-align: center;
-}
-
-.mediary-credits-footer a,
 .mediary-credits-about a {
   color: var(--color-text-secondary, var(--color-text));
   text-decoration: underline;
@@ -234,7 +223,6 @@ html.light .mediary-hero-bg img {
   text-underline-offset: 3px;
 }
 
-.mediary-credits-footer a:hover,
 .mediary-credits-about a:hover {
   color: var(--color-accent);
 }
@@ -499,4 +487,66 @@ html.light .mediary-hero-bg img {
 
 @media (prefers-reduced-motion: reduce) {
   .mediary-detail-hero #detail-carousel-logo-slot img { animation: none; }
+}
+
+/* ── Round 6: use the width ──
+   The poster scales with the window instead of staying 250px, the page itself
+   is wider on big screens, the side column follows the scroll so the left is
+   never an empty strip, and the facts are listed once (in the hero). */
+html.mediary { --md-side: 250px; }
+@media (min-width: 1024px) { html.mediary { --md-side: clamp(250px, 21vw, 400px); } }
+
+html.mediary .detail-promoted-content { display: none !important; }
+
+@media (min-width: 1536px) {
+  html.mediary main:has(.mediary-detail-hero) > .container { max-width: min(1800px, 100%); }
+}
+
+@media (min-width: 768px) {
+  .mediary-detail-hero.detail-carousel-grid { grid-template-columns: var(--md-side) minmax(0, 1fr) !important; column-gap: clamp(2rem, 3vw, 3.5rem) !important; }
+  .mediary-detail-hero.detail-carousel-grid > .detail-carousel-grid__poster { width: var(--md-side) !important; max-width: none !important; }
+  .mediary-detail-hero.detail-flat-top > .detail-flat-top__poster { width: var(--md-side) !important; max-width: none !important; flex: none; }
+  .mediary-detail-hero.detail-flat-top > .detail-flat-top__info { width: auto !important; flex: 1 1 0; min-width: 0; }
+  .mediary-detail-hero .mediary-detail-poster { border-radius: 14px; box-shadow: 0 40px 80px -40px rgb(0 0 0 / 85%), 0 0 0 1px color-mix(in srgb, var(--color-text) 8%, transparent); }
+  .mediary-hero-facts--full { max-width: none; grid-template-columns: repeat(auto-fit, minmax(6.5rem, max-content)); }
+
+  html.mediary .detail-secondary-layout { column-gap: clamp(2rem, 3vw, 3.5rem) !important; align-items: flex-start; }
+  html.mediary .detail-secondary-layout > .detail-secondary-sidebar {
+    width: var(--md-side) !important; max-width: none !important; flex: none; margin-inline: 0 !important;
+    position: sticky; top: 5.5rem; max-height: calc(100vh - 6.5rem); overflow-y: auto; overscroll-behavior: auto;
+    scrollbar-width: none;
+  }
+  html.mediary .detail-secondary-layout > .detail-secondary-sidebar::-webkit-scrollbar { display: none; }
+  html.mediary .detail-secondary-layout > .detail-secondary-sidebar ~ div { width: auto !important; flex: 1 1 0; min-width: 0; }
+}
+
+/* ── Thanks page (credits, licence, source) ── */
+.mt-page { max-width: 1180px; margin: 0 auto; padding: clamp(2rem, 7vh, 5.5rem) 0 4rem; --mt-line: color-mix(in srgb, var(--color-text) 12%, transparent); }
+.mt-eyebrow { font-family: var(--font-display, "Oswald", sans-serif); font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--color-accent); }
+.mt-head h1 { margin: 1rem 0 1.25rem; font-size: clamp(2.4rem, 6.2vw, 5.5rem); font-weight: 900; line-height: 1.05; letter-spacing: .01em; color: var(--color-text); text-wrap: balance; }
+.mt-lede { max-width: 46rem; font-size: 1.05rem; line-height: 1.8; color: var(--color-text-secondary, var(--color-text)); }
+.mt-roots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin-top: clamp(2.5rem, 6vh, 4.5rem); border-top: 1px solid var(--mt-line); }
+.mt-root { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-items: baseline; padding: 2rem 2rem 2.25rem 0; border-bottom: 1px solid var(--mt-line); color: inherit; text-decoration: none; transition: padding-left .35s cubic-bezier(.22, .8, .2, 1); }
+.mt-root + .mt-root { padding-left: 2rem; border-left: 1px solid var(--mt-line); }
+.mt-root-n { grid-row: 1 / 4; font-family: var(--font-display, "Oswald", sans-serif); font-size: .8rem; letter-spacing: .2em; color: var(--color-text-muted); }
+.mt-root-name { font-family: var(--font-display, "Oswald", sans-serif); font-size: clamp(2.2rem, 4.6vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: .02em; text-transform: uppercase; color: var(--color-text); transition: color .2s; }
+.mt-root-by { margin-top: .5rem; font-size: .8rem; letter-spacing: .12em; color: var(--color-accent); }
+.mt-root-what { margin-top: .9rem; max-width: 30rem; font-size: .92rem; line-height: 1.7; color: var(--color-text-muted); }
+.mt-root:hover .mt-root-name, .mt-root:focus-visible .mt-root-name { color: var(--color-accent); }
+.mt-root:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.mt-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 4rem; margin-top: clamp(2.5rem, 6vh, 4rem); }
+.mt-cols h2 { margin: 0 0 .8rem; font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-text-muted); }
+.mt-cols p { font-size: .95rem; line-height: 1.8; color: var(--color-text-secondary, var(--color-text)); }
+.mt-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; }
+.mt-links a { color: var(--color-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-accent) 60%, transparent); text-underline-offset: 4px; }
+.mt-links a:hover { color: var(--color-accent); }
+@media (max-width: 760px) { .mt-root + .mt-root { padding-left: 0; border-left: 0; } }
+
+/* Phones: when the backdrop hero carries the title's logo, the written title is
+   hidden for sighted readers, so the type line and the alternate-title button
+   beside it would sit on top of the logo. They step aside. */
+@media (max-width: 767.98px) {
+  .detail-carousel-grid:has(.detail-mobile-hero__logo) .detail-carousel-grid__title > .mediary-hero-eyebrow,
+  .detail-carousel-grid:has(.detail-mobile-hero__logo) .detail-carousel-grid__title > div:not([id]) :is(button, [role="tooltip"]) { display: none !important; }
+  .detail-carousel-grid:has(.detail-mobile-hero__logo) .detail-carousel-grid__title > div:not([id]) { margin: 0 !important; height: 0; overflow: hidden; }
 }

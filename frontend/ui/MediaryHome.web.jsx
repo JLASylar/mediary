@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { animate, inView, scroll, stagger } from 'motion';
+import { attachWheelRow } from './wheelRow.web';
 
 // Mediary Home (web presentation). Ported from the 放映厅 prototype
 // (design/redesign/gallery): a full-bleed stage whose posters sit on a
@@ -190,6 +191,8 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
       const d = i - s.pos;
       const ad = Math.abs(d);
       const shade = card.lastElementChild;
+      const ring = shade?.previousElementSibling;
+      if (ring) ring.style.opacity = String(Math.max(0, 1 - ad * 2.2));
       if (g.deck) {
         if (d < -1.2 || d > 4.5) { card.style.visibility = 'hidden'; return; }
         card.style.visibility = '';
@@ -366,12 +369,15 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
       const now = performance.now();
       d.v = -((event.clientX - d.lx) / span) / Math.max(1, now - d.lt) * 1000;
       d.lx = event.clientX; d.lt = now;
-      s.pos = p; layout();
+      s.pos = p;
+      // One layout per frame, however fast the mouse reports.
+      if (!d.raf) d.raf = requestAnimationFrame(() => { d.raf = 0; layout(); });
     };
     const onUp = event => {
       const d = s.drag;
       if (!d || event.pointerId !== d.id) return;
       s.drag = null; arc.classList.remove('is-dragging');
+      if (d.raf) { cancelAnimationFrame(d.raf); layout(); }
       if (d.moved) {
         go(s.pos + d.v * 0.18, d.v);
         arc.dataset.block = '1';
@@ -469,9 +475,10 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
         className={`mh-arc-card${i === cur ? ' is-on' : ''}${entry.image ? '' : ' is-blank'}`} data-index={i}
         aria-label={entry.title} aria-current={i === cur ? 'true' : undefined}
         onClick={event => onCardClick(event, i)} {...long.handlers}>
-        {entry.imageBig && i < warm ? <img src={entry.imageBig} alt="" draggable="false" decoding="async" fetchpriority={i === 0 ? 'high' : undefined}
+        {entry.imageBig && i < warm ? <img src={entry.imageBig} alt="" draggable="false" decoding="sync" fetchpriority={i === 0 ? 'high' : undefined}
           onError={event => { event.currentTarget.remove(); }} /> : null}
         <span className="mh-arc-blank" aria-hidden="true">{entry.title}</span>
+        <span className="mh-arc-ring" aria-hidden="true" />
         <span className="mh-arc-shade" />
       </button>)}
     </div>
@@ -539,66 +546,140 @@ function Band({ band, labels, reduced }) {
   </section>;
 }
 
-/* ───────── 3. recently finished: pinned strip, vertical scroll moves it sideways ───────── */
+/* ───────── 3. recently finished: a row that scrolls sideways on its own ─────────
+   It used to pin the page and turn vertical scrolling into sideways travel,
+   which held the page until the whole row had gone by. Now the page scrolls
+   freely; the row moves when the wheel is over it (whole notches only, so a
+   trackpad swipe still scrolls the page), by dragging, or with the arrows. */
 function Strip({ items, total, href, labels, reduced, phone, onOpen, onQuick }) {
   const secRef = useRef(null);
-  const trackRef = useRef(null);
+  const scrollRef = useRef(null);
+  const dragged = useRef(false);
   const [focus, setFocus] = useState(0);
+  const [ends, setEnds] = useState({ start: true, end: false });
   const long = useLongPress(target => {
     const i = Number(target.dataset.index);
     onQuick(items[i], target.getBoundingClientRect());
   });
   useEffect(() => {
     const sec = secRef.current;
-    const track = trackRef.current;
-    if (!sec || !track || reduced) return undefined;
-    const frames = [...track.querySelectorAll('.mh-sframe')];
-    let overflow = 0;
-    const measure = () => {
-      overflow = Math.max(0, track.scrollWidth - window.innerWidth + (phone ? 32 : 80));
-      const pin = sec.firstElementChild;
-      sec.style.height = `${(pin?.offsetHeight || window.innerHeight) + overflow}px`;
-    };
-    measure();
-    let last = -1;
+    const node = scrollRef.current;
+    if (!sec || !node) return undefined;
+    const frames = [...node.querySelectorAll('.mh-sframe')];
+    const posters = frames.map(frame => frame.querySelector('.mh-sf-poster'));
     const bar = sec.querySelector('.mh-strip-prog i');
-    const cancel = scroll(p => {
-      track.style.transform = `translate3d(${-p * overflow}px,0,0)`;
-      if (bar) bar.style.transform = `scaleX(${p})`;
-      const mid = window.innerWidth * (phone ? 0.5 : 0.42);
+    // Frame centres are measured once (and on resize); a scroll frame only reads scrollLeft.
+    let centres = []; let width = 1; let max = 0;
+    const measure = () => {
+      width = node.clientWidth || 1;
+      max = Math.max(0, node.scrollWidth - width);
+      centres = frames.map(frame => frame.offsetLeft + frame.offsetWidth / 2);
+    };
+    let raf = 0; let last = -1; let lastEnds = '';
+    const paint = () => {
+      raf = 0;
+      const x = node.scrollLeft;
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, x / max) : 1})`;
+      const key = `${x <= 1}|${x >= max - 1}`;
+      if (key !== lastEnds) { lastEnds = key; setEnds({ start: x <= 1, end: x >= max - 1 }); }
+      const mid = width * (phone ? 0.5 : 0.42);
       let best = 0; let bestDistance = 1e9;
-      frames.forEach((frame, i) => {
-        const r = frame.getBoundingClientRect();
-        const c = r.left + r.width / 2;
-        const dist = (c - mid) / window.innerWidth;
+      centres.forEach((centre, i) => {
+        const c = centre - x;
+        const dist = (c - mid) / width;
         const a = Math.min(1, Math.abs(dist) * 1.6);
-        frame.style.setProperty('--focus', (1 - a).toFixed(3));
-        const poster = frame.querySelector('.mh-sf-poster');
-        if (poster) poster.style.transform = `perspective(1200px) rotateY(${(-dist * 18).toFixed(2)}deg) scale(${(1 - a * 0.14).toFixed(3)})`;
+        if (!reduced) {
+          frames[i].style.setProperty('--focus', (1 - a).toFixed(3));
+          if (posters[i]) posters[i].style.transform = `perspective(1200px) rotateY(${(-dist * 18).toFixed(2)}deg) scale(${(1 - a * 0.14).toFixed(3)})`;
+        }
         if (Math.abs(c - mid) < bestDistance && i < items.length) { bestDistance = Math.abs(c - mid); best = i; }
       });
       if (best !== last) { last = best; setFocus(best); }
-    }, { target: sec, offset: ['start start', 'end end'] });
-    window.addEventListener('resize', measure);
-    const head = [...sec.querySelectorAll('.mh-sec-title > *')];
-    head.forEach(node => { node.style.opacity = '0'; });
-    const stop = inView(sec, () => { animate(head, { opacity: [0, 1], y: [16, 0] }, { duration: 0.6, ease: EASE, delay: stagger(0.06) }); }, { amount: 0.2 });
-    return () => { cancel?.(); stop?.(); window.removeEventListener('resize', measure); };
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const onResize = () => { measure(); queue(); };
+    measure(); paint();
+
+    const detachWheel = attachWheelRow(node);
+
+    // Mouse drag, with a short glide on release. Touch scrolls natively.
+    let drag = null; let glide = null;
+    const onDown = event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      glide?.stop();
+      drag = { id: event.pointerId, x: event.clientX, left: node.scrollLeft, lx: event.clientX, lt: performance.now(), v: 0, moved: false };
+    };
+    const onMove = event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 6) return;
+      if (!drag.moved) { drag.moved = true; node.classList.add('is-dragging'); }
+      const now = performance.now();
+      drag.v = (drag.lx - event.clientX) / Math.max(1, now - drag.lt);
+      drag.lx = event.clientX; drag.lt = now;
+      node.scrollLeft = drag.left - dx;
+    };
+    const onUp = event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      if (!d.moved) return;
+      node.classList.remove('is-dragging');
+      dragged.current = true;
+      setTimeout(() => { dragged.current = false; }, 80);
+      const from = node.scrollLeft;
+      const to = Math.max(0, Math.min(max, from + d.v * 260));
+      if (!reduced && Math.abs(to - from) > 4) glide = animate(from, to, { duration: 0.6, ease: [0.16, 1, 0.3, 1], onUpdate: v => { node.scrollLeft = v; } });
+    };
+    const noNativeDrag = event => event.preventDefault();
+
+    node.addEventListener('scroll', queue, { passive: true });
+    node.addEventListener('pointerdown', onDown);
+    node.addEventListener('dragstart', noNativeDrag);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    window.addEventListener('resize', onResize);
+    const head = reduced ? [] : [...sec.querySelectorAll('.mh-sec-title > *')];
+    head.forEach(el => { el.style.opacity = '0'; });
+    const stop = reduced ? null : inView(sec, () => { animate(head, { opacity: [0, 1], y: [16, 0] }, { duration: 0.6, ease: EASE, delay: stagger(0.06) }); }, { amount: 0.2 });
+    return () => {
+      stop?.(); glide?.stop(); cancelAnimationFrame(raf);
+      node.removeEventListener('scroll', queue);
+      detachWheel();
+      node.removeEventListener('pointerdown', onDown);
+      node.removeEventListener('dragstart', noNativeDrag);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      window.removeEventListener('resize', onResize);
+    };
   }, [items, reduced, phone]);
+
+  const page = dir => {
+    const node = scrollRef.current;
+    if (node) node.scrollBy({ left: dir * node.clientWidth * 0.7, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  const guard = (event, run) => { if (dragged.current || long.fired.current) { long.fired.current = false; event.preventDefault(); return; } run(); };
 
   if (!items.length) return null;
   return <section ref={secRef} className={`mh-strip${reduced ? ' is-static' : ''}`}>
-    <div className="mh-strip-pin">
-      <div className="mh-strip-head mh-wrap">
-        <div className="mh-sec-title"><h2>{labels.recentlyFinished}</h2><span className="mh-caps">RECENTLY FINISHED</span></div>
+    <div className="mh-strip-head mh-wrap">
+      <div className="mh-sec-title"><h2>{labels.recentlyFinished}</h2><span className="mh-caps">RECENTLY FINISHED</span></div>
+      <div className="mh-strip-side">
         <div className="mh-strip-count"><Odo value={pad2(focus + 1)} /><span>/ {pad2(items.length)}</span></div>
+        {phone ? null : <div className="mh-strip-btns">
+          <button type="button" className="mh-round" aria-label={labels.previous} disabled={ends.start} onClick={() => page(-1)}><Ic name="left" /></button>
+          <button type="button" className="mh-round" aria-label={labels.next} disabled={ends.end} onClick={() => page(1)}><Ic name="right" /></button>
+        </div>}
       </div>
-      <div ref={trackRef} className="mh-strip-track">
+    </div>
+    <div ref={scrollRef} className="mh-strip-scroll">
+      <div className="mh-strip-track">
         {items.map((entry, i) => <article key={entry.key} className="mh-sframe">
           <div className="mh-sf-date"><span>{entry.endDate ? `${entry.endDate.slice(5, 7)}.${entry.endDate.slice(8, 10)}` : '—'}</span><small>{entry.endDate?.slice(0, 4)}</small></div>
           <div className="mh-sf-poster-wrap">
             <button type="button" className={`mh-poster mh-sf-poster${entry.image ? '' : ' is-blank'}`} data-index={i}
-              aria-label={entry.title} draggable="false" onClick={event => { if (long.fired.current) { long.fired.current = false; event.preventDefault(); return; } onOpen(entry); }} {...long.handlers}>
+              aria-label={entry.title} draggable="false" onClick={event => guard(event, () => onOpen(entry))} {...long.handlers}>
               {entry.image ? <img src={entry.image} alt="" loading="lazy" draggable="false" onError={event => { event.currentTarget.remove(); }} /> : null}
               <span className="mh-poster-blank" aria-hidden="true">{entry.title}</span>
             </button>
@@ -607,10 +688,10 @@ function Strip({ items, total, href, labels, reduced, phone, onOpen, onQuick }) 
           </div>
           <div className="mh-sf-cap"><span className="mh-t">{entry.title}</span><span className="mh-m">{entry.typeLabel} <Score value={entry.score} /></span></div>
         </article>)}
-        {href ? <a className="mh-sframe mh-sf-more" href={href}><span>{fmt(labels.seeAll, { count: total })}</span><Ic name="arrow" /></a> : null}
+        {href ? <a className="mh-sframe mh-sf-more" href={href} draggable="false" onClick={event => { if (dragged.current) event.preventDefault(); }}><span>{fmt(labels.seeAll, { count: total })}</span><Ic name="arrow" /></a> : null}
       </div>
-      <div className="mh-strip-prog mh-wrap"><div className="mh-bar"><i /></div></div>
     </div>
+    <div className="mh-strip-prog mh-wrap"><div className="mh-bar"><i /></div></div>
   </section>;
 }
 
@@ -659,53 +740,102 @@ function Wall({ items, total, kind, href, labels, reduced, phone, hover, onOpen,
     cleanups.push(scroll(p => { if (Math.abs(p - progress) < 0.002) return; progress = p; apply(); }, { target: wall, offset: ['start end', 'end start'] }));
     apply();
     if (!hover) return () => cleanups.forEach(fn => fn?.());
-    // Cell centres are cached (re-measured on scroll/resize), not read every frame.
-    let centres = [];
-    const measure = () => { centres = cards.map(card => { const r = card.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
-    const lifted = new Map();
-    const dimmed = new Map();
-    const tiltState = { x: 0, y: 0 };
-    let raf = 0; let mx = 0; let my = 0; let inside = false; let stale = true;
+    // Which poster is under the pointer comes from the browser's own hit test
+    // (exact through the 3D tilt and at any scroll position), and its
+    // neighbours are found on the grid. Nothing is measured, so nothing goes
+    // stale while the page scrolls: that staleness used to lift the wrong
+    // posters during a scroll and drop them again when it settled.
+    const n = cards.length;
+    const cur = new Float32Array(n);
+    const tgt = new Float32Array(n);
+    const shown = new Float32Array(n).fill(-1);
+    const shades = cards.map(card => card.lastElementChild);
+    const tiltGoal = { x: 0, y: 0 };
+    const tiltNow = { x: 0, y: 0 };
+    let raf = 0; let mx = 0; let my = 0; let inside = false; let scrolling = 0; let pitch = 0; let cellW = 1; let cellH = 1;
+    const reach = 1.9; // in poster widths
+    // gx, gy: the pointer's place on the grid, in columns and rows (fractions included).
+    const size = () => {
+      if (pitch) return;
+      const gap = parseFloat(getComputedStyle(plane).rowGap) || 0;
+      cellW = (cards[0].offsetWidth || 1) + gap; cellH = (cards[0].offsetHeight || 1) + gap; pitch = cellH / cellW;
+    };
+    const aim = (gx, gy) => {
+      for (let i = 0; i < n; i += 1) {
+        const dx = (i % cols) + 0.5 - gx;
+        const dy = (Math.floor(i / cols) + 0.5 - gy) * pitch;
+        tgt[i] = Math.max(0, 1 - Math.hypot(dx, dy) / reach);
+      }
+    };
+    const aimCard = (card, fx, fy) => { const index = Number(card.dataset.index); aim((index % cols) + fx, Math.floor(index / cols) + fy); };
+    const rest = () => { tgt.fill(0); };
     const frame = () => {
       raf = 0;
-      if (stale) { measure(); stale = false; }
-      cards.forEach((card, i) => {
-        const [cx, cy] = centres[i] || [0, 0];
-        const d = inside ? Math.hypot(cx - mx, cy - my) : 1e9;
-        const q = Math.round(Math.max(0, 1 - d / 260) * 10) / 10;
-        if (lifted.get(card) === q) return;
-        lifted.set(card, q);
-        animate(card, { z: q * 120, scale: 1 + q * 0.08 }, { type: 'spring', stiffness: 220, damping: 22 });
-        const dim = inside ? Math.round((0.62 - q * 0.62) * 10) / 10 : 0.25;
-        if (dimmed.get(card) !== dim) { dimmed.set(card, dim); animate(card.lastElementChild, { opacity: dim }, { duration: 0.35 }); }
+      let moving = false;
+      for (let i = 0; i < n; i += 1) {
+        const next = cur[i] + (tgt[i] - cur[i]) * 0.16;
+        cur[i] = Math.abs(tgt[i] - next) < 0.002 ? tgt[i] : next;
+        if (cur[i] !== tgt[i]) moving = true;
+        const q = Math.round(cur[i] * 200) / 200;
+        const dim = inside ? 0.62 - q * 0.62 : 0.25;
+        const key = q + dim * 10;
+        if (shown[i] === key) continue;
+        shown[i] = key;
+        cards[i].style.transform = q ? `translateZ(${(q * 120).toFixed(1)}px) scale(${(1 + q * 0.08).toFixed(4)})` : '';
+        shades[i].style.opacity = dim.toFixed(3);
+      }
+      const tx = tiltNow.x + (tiltGoal.x - tiltNow.x) * 0.07;
+      const ty = tiltNow.y + (tiltGoal.y - tiltNow.y) * 0.07;
+      if (Math.abs(tx - tiltGoal.x) + Math.abs(ty - tiltGoal.y) > 0.0015) moving = true;
+      tiltNow.x = tx; tiltNow.y = ty; tilt = tiltNow; apply();
+      if (moving) raf = requestAnimationFrame(frame);
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const onMove = event => {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      mx = event.clientX; my = event.clientY; inside = true;
+      size();
+      const card = event.target.closest?.('.mh-wcard');
+      if (card && plane.contains(card)) {
+        const local = event.target === card;
+        aimCard(card, local ? event.offsetX / (cellW || 1) : 0.5, local ? event.offsetY / (cellH || 1) : 0.5);
+      } else if (event.target === plane) aim(event.offsetX / cellW, event.offsetY / cellH); // the gap between two posters
+      else rest();
+      // The plane only leans after a real pointer move: a move the browser
+      // makes up because the page scrolled under a still mouse does not count.
+      if (performance.now() - scrolling > 160) {
+        const r = wall.getBoundingClientRect();
+        tiltGoal.x = (mx - r.left) / r.width - 0.5; tiltGoal.y = (my - r.top) / r.height - 0.5;
+      }
+      wake();
+    };
+    const onLeave = () => { inside = false; rest(); tiltGoal.x = 0; tiltGoal.y = 0; wake(); };
+    let hit = 0;
+    const onScroll = () => {
+      scrolling = performance.now();
+      if (!inside || hit) return;
+      hit = requestAnimationFrame(() => {
+        hit = 0;
+        const under = document.elementFromPoint(mx, my);
+        const card = under?.closest?.('.mh-wcard');
+        size();
+        if (card && plane.contains(card)) aimCard(card, 0.5, 0.5);
+        else if (!under || !wall.contains(under)) { inside = false; rest(); }
+        wake();
       });
     };
-    // The tilt is a few degrees; cell centres measured at rest are close enough,
-    // so nothing is re-measured while the plane moves (that forced a layout per frame).
-    let tiltAnim = null;
-    const tiltTo = (x, y) => { tiltAnim?.stop(); tiltAnim = animate(tiltState, { x, y }, { type: 'spring', stiffness: 60, damping: 18, onUpdate: () => { tilt = { ...tiltState }; apply(); } }); };
-    const onMove = event => {
-      mx = event.clientX; my = event.clientY; inside = true;
-      const r = wall.getBoundingClientRect();
-      tiltTo((mx - r.left) / r.width - 0.5, (my - r.top) / r.height - 0.5);
-      if (!raf) raf = requestAnimationFrame(frame);
-    };
-    const onLeave = () => { inside = false; tiltTo(0, 0); if (!raf) raf = requestAnimationFrame(frame); };
-    let settle = 0;
-    const markStale = () => { clearTimeout(settle); settle = setTimeout(() => { stale = true; }, 140); };
+    const onResize = () => { pitch = 0; };
     wall.addEventListener('pointermove', onMove, { passive: true });
     wall.addEventListener('pointerleave', onLeave);
-    window.addEventListener('scroll', markStale, { passive: true });
-    window.addEventListener('resize', markStale);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
     return () => {
       cleanups.forEach(fn => fn?.());
-      cancelAnimationFrame(raf);
-      clearTimeout(settle);
-      tiltAnim?.stop();
+      cancelAnimationFrame(raf); cancelAnimationFrame(hit);
       wall.removeEventListener('pointermove', onMove);
       wall.removeEventListener('pointerleave', onLeave);
-      window.removeEventListener('scroll', markStale);
-      window.removeEventListener('resize', markStale);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, [cells, reduced, hover, cols]);
 

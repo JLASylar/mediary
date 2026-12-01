@@ -451,57 +451,8 @@
         </template>
       </div>
 
-      <input type="hidden" name="home_media_type_chips_present" value="1">
-      <div class="mt-6 grid gap-3 md:grid-cols-2">
-        <div class="rounded-md border border-gray-600 bg-[var(--color-panel)] px-3 py-3">
-          <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0">
-              <label class="block text-sm font-medium text-[var(--color-text-secondary)]">{% translate "Media Type Headers" %}</label>
-              <p class="mt-1 text-xs text-[var(--color-text-muted)]">{% translate "Show an icon and media type above each group of Home rows." %}</p>
-            </div>
-            <label class="relative inline-flex shrink-0 items-center justify-center cursor-pointer"
-                   style="min-height: 2.75rem; min-width: 2.75rem">
-              <span class="sr-only">{% translate "Toggle media type headers" %}</span>
-              <input type="hidden" name="show_media_type_headers" value="0">
-              <input class="sr-only peer"
-                     type="checkbox"
-                     name="show_media_type_headers"
-                     value="1"
-                     {% if show_media_type_headers %}checked{% endif %}>
-              <span class="relative w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600"></span>
-            </label>
-          </div>
-        </div>
-
-        <div class="rounded-md border border-gray-600 bg-[var(--color-panel)] px-3 py-3">
-          <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0">
-              <label class="block text-sm font-medium text-[var(--color-text-secondary)]">{% translate "Media Type Labels" %}</label>
-              <p class="mt-1 text-xs text-[var(--color-text-muted)]">{% translate "Show labels on posters in Home rows that mix media types." %}</p>
-            </div>
-            <label class="relative inline-flex shrink-0 items-center justify-center cursor-pointer"
-                   style="min-height: 2.75rem; min-width: 2.75rem">
-              <span class="sr-only">{% translate "Toggle media type labels" %}</span>
-              <input type="hidden" name="home_media_type_chips_enabled" value="0">
-              <input class="sr-only peer"
-                     type="checkbox"
-                     name="home_media_type_chips_enabled"
-                     value="1"
-                     {% if user.home_media_type_chips_enabled %}checked{% endif %}>
-              <span class="relative w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600"></span>
-            </label>
-          </div>
-          <label class="mt-3 block text-xs text-[var(--color-text-muted)]">
-            {% translate "Label appearance" %}
-            <select name="home_media_type_chip_style"
-                    class="mt-1 w-full rounded-md border border-gray-600 bg-[var(--color-page-bg)] px-2 py-2 text-sm text-[var(--color-text-secondary)] focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              {% for value, label in media_type_chip_styles %}
-                <option value="{{ value }}" {% if user.home_media_type_chip_style == value %}selected{% endif %}>{{ label }}</option>
-              {% endfor %}
-            </select>
-          </label>
-        </div>
-      </div>
+      {# Mediary: the type headers and poster type labels were options of the old Home rows; the Mediary home does not draw either. The stored value is passed through unchanged. #}
+      <input type="hidden" name="show_media_type_headers" value="{% if show_media_type_headers %}1{% else %}0{% endif %}">
 
       <div class="mt-6 flex items-center justify-end">
         <button type="submit"

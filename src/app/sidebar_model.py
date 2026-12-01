@@ -129,6 +129,7 @@ def sidebar_model(request, user, media_type):
         "bottom": {
             "appearance": _link(_("Appearance"), reverse("appearance"), file_icon("moon"), active=path == reverse("appearance")),
             "settings": _link(_("Settings"), reverse("account"), file_icon("settings"), active=settings_active),
+            "thanks": _link(_("Thanks and source"), reverse("mediary_thanks"), file_icon("heart"), active=path == reverse("mediary_thanks")),
             "logoutAction": reverse("account_logout"),
             "logoutIcon": file_icon("logout"),
         },

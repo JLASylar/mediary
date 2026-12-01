@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n mediary_tags %}
+
+{% block title %}{% translate "Thanks" context "mediary thanks" %} - Mediary{% endblock title %}
+
+{% block content %}
+  {% mediary_source_url as source_url %}
+  <article class="mt-page" data-mediary-credits="thanks">
+    <header class="mt-head">
+      <p class="mt-eyebrow">MEDIARY · {% translate "Thanks" context "mediary thanks" %}</p>
+      <h1>{% translate "Built on other people's work" context "mediary thanks" %}</h1>
+      <p class="mt-lede">{% translate "Mediary started from two open projects. Its interface, its home page, its reception and awards pages and its Chinese were written here; the tracking engine underneath came from them." context "mediary thanks" %}</p>
+    </header>
+
+    <section class="mt-roots" aria-label="{% translate 'The projects Mediary grew from' context 'mediary thanks' %}">
+      <a class="mt-root" href="{% mediary_upstream_url 'floppy' %}" target="_blank" rel="noopener noreferrer">
+        <span class="mt-root-n">01</span>
+        <span class="mt-root-name">Floppy</span>
+        <span class="mt-root-by">dannyvfilms</span>
+        <span class="mt-root-what">{% translate "The tracker Mediary was built from: libraries, history, statistics, imports and the detail pages." context "mediary thanks" %}</span>
+      </a>
+      <a class="mt-root" href="{% mediary_upstream_url 'yamtrack' %}" target="_blank" rel="noopener noreferrer">
+        <span class="mt-root-n">02</span>
+        <span class="mt-root-name">Yamtrack</span>
+        <span class="mt-root-by">FuzzyGrim</span>
+        <span class="mt-root-what">{% translate "The project Floppy itself grew out of, and the base of the data model." context "mediary thanks" %}</span>
+      </a>
+    </section>
+
+    <section class="mt-cols">
+      <div>
+        <h2>{% translate "Licence" context "mediary thanks" %}</h2>
+        <p>{% translate "Mediary is free software under the GNU AGPL-3.0, the same licence as the projects above. Anyone who uses this site may have its source code." context "mediary thanks" %}</p>
+        <p class="mt-links">
+          {% if source_url %}<a href="{{ source_url }}" target="_blank" rel="noopener noreferrer" data-mediary-source-link>{% translate "Source code" context "mediary credits" %}</a>{% endif %}
+          <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU AGPL-3.0</a>
+        </p>
+      </div>
+      <div>
+        <h2>{% translate "Where the information comes from" context "mediary thanks" %}</h2>
+        <p>{% translate "Titles, artwork, casts and scores come from TMDB, IGDB, Wikidata, Douban, Steam, MusicBrainz, Open Library and other public catalogues. Awards and their yearly pages are read from Wikidata." context "mediary thanks" %}</p>
+        {% if user.is_authenticated %}<p class="mt-links"><a href="{% url 'about' %}">{% translate "Full list of sources" context "mediary thanks" %}</a></p>{% endif %}
+      </div>
+    </section>
+  </article>
+{% endblock content %}

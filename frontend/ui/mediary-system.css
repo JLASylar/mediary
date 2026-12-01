@@ -244,12 +244,13 @@ html.mediary #timeWorldsCenter > span:first-child { font-size: .8125rem !importa
 /* ───────── detail: the three cards under the title share one surface ───────── */
 @media (min-width: 768px) {
   html.mediary :is(.detail-carousel-grid, .detail-flat-top) .detail-personal-score-slot { width: calc(2 * var(--detail-card-width) + var(--detail-card-gap)) !important; flex: none; }
-  html.mediary :is(.detail-carousel-grid, .detail-flat-top) :is(.detail-progress-card, .detail-provider-score-card) {
+  /* Provider scores are figures, not cards (see mediary-detail-cards.css, round 6). */
+  html.mediary :is(.detail-carousel-grid, .detail-flat-top) .detail-progress-card {
     border: 1px solid var(--md-line-2) !important; border-radius: var(--md-r-card) !important; box-shadow: none !important;
     background: linear-gradient(180deg, rgb(245 241 232 / 5%), rgb(245 241 232 / 2%)) !important;
     transition: border-color var(--md-fast) var(--md-ease), transform var(--md-move) var(--md-ease);
   }
-  html.mediary :is(.detail-carousel-grid, .detail-flat-top) :is(.detail-progress-card, .detail-provider-score-card):hover { border-color: var(--md-line-3) !important; }
+  html.mediary :is(.detail-carousel-grid, .detail-flat-top) .detail-progress-card:hover { border-color: var(--md-line-3) !important; }
 }
 html.mediary .detail-progress-card__bar { height: 4px; border-radius: 999px; background: var(--md-fill-2); }
 html.mediary .detail-progress-card__bar > * { background: var(--md-amber) !important; border-radius: 999px; }

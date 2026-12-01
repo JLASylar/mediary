@@ -821,7 +821,8 @@ export function HomeScreenEditor({
       </View>;
     }} />
 
-    <View style={styles.globalGrid}>
+    {/* Mediary: the web home no longer draws type headers or poster type labels, so their switches are shown only where the old rows still exist (the native app). */}
+    {typeof document === 'undefined' ? <View style={styles.globalGrid}>
       <View style={[styles.globalCard, { borderColor: colors.border, backgroundColor: colors.surface }]}>
         <ToggleChip
           value={values.showMediaTypeHeaders}
@@ -868,7 +869,7 @@ export function HomeScreenEditor({
           </View>
         </View> : null}
       </View>
-    </View>
+    </View> : null}
 
     <ConfirmDialog visible={Boolean(colorEditor)} title={`${colorEditor?.label || ''} ${copy.labelColor}`}
       confirmLabel={t("Apply")} palette={colors} buttonPalette={buttonPalette}

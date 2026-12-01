@@ -94,7 +94,12 @@ main:has(.mh-root) > .container { padding-bottom: 0; }
 .mh-arc-blank, .mh-poster-blank { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; text-align: center; font: 700 18px/1.3 var(--mh-body); color: rgb(245 241 232 / 55%); background: linear-gradient(160deg, #23252d, #15161b); }
 .mh-poster-blank { font-size: 13px; }
 .mh-arc-shade { position: absolute; inset: 0; z-index: 2; background: #0e0f13; opacity: 0; pointer-events: none; }
-.mh-root .mh-arc-card.is-on { box-shadow: 0 40px 70px -34px rgb(0 0 0 / 90%), 0 0 0 1px color-mix(in srgb, var(--mh-amber) 55%, transparent); }
+/* The amber ring and the shade are their own layers and only change opacity,
+   so turning the arc never repaints a poster (repainting the big images every
+   frame was what made a drag stutter and flash). */
+.mh-arc-ring { position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--mh-amber) 70%, transparent); opacity: 0; pointer-events: none; will-change: opacity; }
+.mh-arc-shade, .mh-wcard-shade { will-change: opacity; }
+.mh-arc, .mh-arc-card { user-select: none; -webkit-user-select: none; }
 .mh-stage-fade { position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background: linear-gradient(90deg, rgb(14 15 19 / 96%) 0%, rgb(14 15 19 / 82%) 26%, rgb(14 15 19 / 20%) 46%, rgb(14 15 19 / 0%) 60%),
               linear-gradient(180deg, rgb(14 15 19 / 35%) 0%, rgb(14 15 19 / 0%) 22%, rgb(14 15 19 / 0%) 70%, var(--mh-bg) 100%); }
@@ -133,14 +138,20 @@ main:has(.mh-root) > .container { padding-bottom: 0; }
 
 /* ───────── 3. strip ───────── */
 .mh-strip { position: relative; margin-top: 80px; }
-.mh-strip-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-top: var(--mh-top); }
+.mh-strip-side { display: flex; align-items: flex-end; gap: 28px; }
+.mh-strip-btns { display: flex; gap: 10px; padding-bottom: 8px; }
+/* The row scrolls by itself; the padding leaves room for the turned posters and their shadows. */
+.mh-strip-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 34px 0 30px; cursor: grab; overscroll-behavior-x: contain; }
+.mh-strip-scroll::-webkit-scrollbar { display: none; }
+.mh-strip-scroll.is-dragging { cursor: grabbing; user-select: none; }
+.mh-strip-scroll.is-dragging .mh-sframe { pointer-events: none; }
 .mh-strip-head { display: flex; justify-content: space-between; align-items: flex-end; }
 .mh-sec-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .mh-sec-title h2 { margin: 0; font: 900 30px/1.1 var(--mh-body); letter-spacing: .02em; }
 .mh-strip-count { display: flex; align-items: baseline; gap: 10px; font: 600 64px/1 var(--mh-display); }
 .mh-strip-count .mh-odo, .mh-strip-count .mh-odo-col > span { height: 64px; line-height: 64px; }
 .mh-strip-count > span { font-size: 18px; color: var(--mh-faint); letter-spacing: .1em; }
-.mh-strip-track { display: flex; align-items: flex-end; gap: 64px; padding: 0 var(--mh-edge-x); will-change: transform; width: max-content; }
+.mh-strip-track { position: relative; display: flex; align-items: flex-end; gap: 64px; padding: 0 var(--mh-edge-x); width: max-content; }
 .mh-sframe { flex: none; width: 32vh; max-width: 330px; --focus: 0; }
 .mh-sf-date { display: flex; align-items: baseline; gap: 10px; }
 .mh-sf-date span { font: 600 clamp(44px, 7.4vh, 84px)/1 var(--mh-display); color: color-mix(in srgb, var(--mh-amber) calc(var(--focus) * 100%), color-mix(in srgb, var(--mh-text) 22%, transparent)); }
@@ -153,8 +164,6 @@ main:has(.mh-root) > .container { padding-bottom: 0; }
 .mh-sf-cap .mh-m { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--mh-faint); }
 .mh-sf-more { align-self: center; width: 22vh; height: 33vh; border: 1px solid var(--mh-line-2); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font: 900 18px/1.3 var(--mh-body); color: var(--mh-muted); text-align: center; padding: 12px; transition: border-color .2s, color .2s; }
 .mh-sf-more:hover { border-color: var(--mh-amber); color: var(--mh-amber); }
-.mh-strip.is-static .mh-strip-pin { position: static; height: auto; padding-top: 0; }
-.mh-strip.is-static .mh-strip-track { overflow-x: auto; padding-bottom: 12px; width: auto; }
 .mh-strip.is-static .mh-sframe { --focus: 1; }
 
 /* posters + quick button (strip and shelves) */
@@ -274,7 +283,7 @@ main:has(.mh-root) > .container { padding-bottom: 0; }
   .mh-band-year { font-size: 44px; }
   .mh-band-big { font-size: 52px; }
   .mh-strip { margin-top: 48px; }
-  .mh-strip-pin { height: calc(100svh - var(--mh-tabbar)); gap: 14px; }
+  .mh-strip-scroll { padding: 18px 0 20px; }
   .mh-strip-count { font-size: 40px; }
   .mh-strip-count .mh-odo, .mh-strip-count .mh-odo-col > span { height: 40px; line-height: 40px; }
   .mh-strip-track { gap: 28px; }

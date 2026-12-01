@@ -50,8 +50,10 @@ class DetailPageTests(TestCase):
         self.assertIn('class="mediary-hero-bg"', content)
         self.assertIn('data-mediary-hero="eyebrow"', content)
         self.assertIn('data-mediary-hero="facts"', content)
-        self.assertIn("<dd>2020</dd>", content)
-        self.assertIn("<dd>2h 6min</dd>", content)
+        # The hero lists the full facts once: the release date carries the year.
+        self.assertRegex(content, r'data-fact="release_date"><dt>[^<]*</dt><dd>[^<]*2020')
+        self.assertNotIn("detail-promoted-fact__value", content)
+        self.assertRegex(content, r"<dd>\s*2h 6min\s*</dd>")
 
     def test_action_bar_props(self):
         content = self.get()
@@ -77,11 +79,10 @@ class DetailPageTests(TestCase):
         DoubanRating.objects.create(item=self.item, douban_id="1292052", kind="movie", rating=9.1, rating_count=50)
         self.assertNotIn("data-mediary-douban-score", self.get())
 
-    def test_footer_credits_on_every_page(self):
+    def test_credits_are_a_page_not_a_line_under_every_page(self):
         content = self.get()
-        self.assertIn('data-mediary-credits="footer"', content)
-        self.assertIn("https://github.com/dannyvfilms/Floppy", content)
-        self.assertIn("https://github.com/FuzzyGrim/Yamtrack", content)
+        self.assertNotIn('data-mediary-credits="footer"', content)
+        self.assertIn(reverse("mediary_thanks"), content)
 
 
 class CreditsTests(TestCase):
@@ -93,6 +94,19 @@ class CreditsTests(TestCase):
     def test_about_page_credits_and_source_setting(self):
         content = self.client.get(reverse("about")).content.decode()
         self.assertIn('data-mediary-credits="about"', content)
+        self.assertIn('href="https://example.org/mediary"', content)
+        self.assertIn("AGPL-3.0", content)
+
+
+class ThanksPageTests(TestCase):
+    @override_settings(MEDIARY_SOURCE_URL="https://example.org/mediary")
+    def test_open_to_signed_out_visitors_with_upstream_and_source(self):
+        response = self.client.get(reverse("mediary_thanks"))
+        self.assertEqual(response.status_code, 200)
+        content = response.content.decode()
+        self.assertIn('data-mediary-credits="thanks"', content)
+        self.assertIn("https://github.com/dannyvfilms/Floppy", content)
+        self.assertIn("https://github.com/FuzzyGrim/Yamtrack", content)
         self.assertIn('href="https://example.org/mediary"', content)
         self.assertIn("AGPL-3.0", content)
 
