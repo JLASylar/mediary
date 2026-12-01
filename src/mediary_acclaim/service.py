@@ -181,14 +181,37 @@ def _in_thread(task_name, kwargs):
         connection.close()
 
 
-def _finish(name, attempt):
-    """Run ``attempt`` up to LOOKUP_ATTEMPTS times, then clear the queue marker."""
+def douban_due(item):
+    """Whether the item still waits for its first Douban lookup."""
+    try:
+        from mediary_douban import service as douban
+
+        return douban.due_now(item)
+    except Exception:  # noqa: BLE001 - the Douban app may be switched off or missing
+        return False
+
+
+def _douban(item):
+    if douban_due(item):
+        from mediary_douban import service as douban
+
+        douban.refresh_now(item)
+
+
+def _finish(name, attempt, also=None):
+    """Run ``attempt`` up to LOOKUP_ATTEMPTS times, then clear the queue marker.
+
+    ``also`` runs once before the marker goes, so the page keeps polling until
+    it is done too.
+    """
     data = EMPTY
     try:
         for _try in range(LOOKUP_ATTEMPTS):
             data = attempt()
             if not data.get("failed"):
                 break
+        if also:
+            also()
     finally:
         if data.get("failed"):
             cache.set(_failed_key(name), 1, timeout=FAILED_SECONDS)
@@ -211,7 +234,8 @@ def run_title(source, media_type, media_id):
     except Exception:  # noqa: BLE001 - identifiers on the item are enough to ask with
         metadata = {}
     item = Item.objects.filter(media_id=media_id, source=source, media_type=media_type).first()
-    return _finish(title_name(source, media_type, media_id), lambda: load(item, metadata, media_type, source, media_id))
+    return _finish(title_name(source, media_type, media_id), lambda: load(item, metadata, media_type, source, media_id),
+                   lambda: _douban(item))
 
 
 def run_music(cache_name, ids, title, year=None):

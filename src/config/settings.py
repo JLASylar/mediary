@@ -2324,7 +2324,7 @@ if MEDIARY_DOUBAN:
     CELERY_BEAT_SCHEDULE["mediary_douban_refresh"] = {
         "task": "Mediary Douban refresh",
         "schedule": 60 * 30,
-        "kwargs": {"batch_size": 15},
+        "kwargs": {"batch_size": 30},
     }
 
 # Mediary fork: reception board + awards (src/mediary_acclaim). Asks Wikidata and

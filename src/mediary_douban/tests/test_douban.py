@@ -267,3 +267,79 @@ class DisplayTests(TestCase):
         DoubanRating.objects.create(item=self.item, douban_id="1", rating=8.04, rating_count=10)
         lookup.reset_cache()
         self.assertIn("8.0", _douban_chip(self.item)["text"])
+
+
+GAME_PAYLOAD = {"subjects": {"items": [
+    {"target_type": "game", "target": {
+        "id": "21355730", "title": "巫师3：狂猎 The Witcher 3: Wild Hunt",
+        "card_subtitle": "The Witcher III: Wild Hunt/猎魔人3：狂猎/巫师3/角色扮演/PC/CD Projekt RED Sp. z o.o./2015-05-19",
+        "rating": {"count": 44280, "max": 10, "value": 9.5}}},
+    {"target_type": "game", "target": {
+        "id": "26682759", "title": "巫师3：狂猎 血与酒 The Witcher 3: Wild Hunt - Blood and Wine",
+        "card_subtitle": "角色扮演/PC/2016-05-31", "rating": {"count": 13937, "max": 10, "value": 9.7}}},
+]}}
+
+
+@override_settings(MEDIARY_DOUBAN=True)
+class GameMatchTests(TestCase):
+    """Douban writes a game's two names as one title and its year in the subtitle."""
+
+    def game(self, **fields):
+        return make_item(media_id="292030", source=Sources.IGDB.value, media_type=MediaTypes.GAME.value,
+                         title="The Witcher 3: Wild Hunt", release_datetime=datetime(2015, 5, 19, tzinfo=UTC), **fields)
+
+    def test_year_and_aliases_come_from_the_subtitle(self):
+        hit = parse_search(GAME_PAYLOAD)[0]
+        self.assertEqual(hit["year"], "2015")
+        self.assertIn("猎魔人3：狂猎", hit["aliases"])
+        self.assertNotIn("2015-05-19", hit["aliases"])
+
+    def test_the_latin_half_of_the_title_matches(self):
+        client = FakeClient(searches={"The Witcher 3: Wild Hunt": GAME_PAYLOAD})
+        match = match_item(self.game(), client)
+        self.assertEqual((match.douban_id, match.kind, match.rating), ("21355730", "game", 9.5))
+        self.assertEqual([call[0] for call in client.calls], ["search"])
+
+    def test_an_expansion_is_not_the_game(self):
+        only_dlc = {"subjects": {"items": [GAME_PAYLOAD["subjects"]["items"][1]]}}
+        self.assertIsNone(match_item(self.game(), FakeClient(searches={"The Witcher 3: Wild Hunt": only_dlc})))
+
+    def test_a_film_is_not_matched_through_its_subtitle(self):
+        payload = {"subjects": {"items": [{"target_type": "movie", "target": {
+            "id": "1", "title": "别的片子", "year": "1994", "card_subtitle": "The Shawshank Redemption/剧情"}}]}}
+        client = FakeClient(searches={"The Shawshank Redemption": payload}, subjects={"1": {"id": "1", "title": "别的片子"}})
+        self.assertIsNone(match_item(make_item(media_id="5"), client))
+
+
+@override_settings(MEDIARY_DOUBAN=True)
+class OnDemandTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.item = make_item(provider_external_ids={"imdb_id": "tt0111161"})
+        self.found = FakeClient(searches={"tt0111161": {"subjects": {"items": [SEARCH_PAYLOAD["subjects"]["items"][0]]}}})
+
+    def test_an_unchecked_item_is_looked_up_once(self):
+        self.assertTrue(service.due_now(self.item))
+        row = service.refresh_now(self.item, self.found)
+        self.assertEqual(row.douban_id, "1292052")
+        self.assertFalse(service.due_now(self.item))
+        self.assertIsNone(service.refresh_now(self.item, self.found))
+        self.assertEqual(len(self.found.calls), 1)
+
+    def test_a_ban_starts_the_cooldown_and_never_raises(self):
+        client = mock.Mock()
+        client.search.side_effect = DoubanBannedError("HTTP 403")
+        self.assertIsNone(service.refresh_now(self.item, client))
+        self.assertTrue(cache.get(service.COOLDOWN_KEY))
+        self.assertFalse(service.due_now(make_item(media_id="6")))
+
+    def test_films_are_checked_before_games(self):
+        user = get_user_model().objects.create_user(username="order", password="pass-12345")
+        from app.models import Game
+
+        game = make_item(media_id="1", source=Sources.IGDB.value, media_type=MediaTypes.GAME.value, title="A game")
+        film = make_item(media_id="2", title="A film")
+        Game.objects.create(item=game, user=user, status=Status.COMPLETED.value)
+        Movie.objects.create(item=film, user=user, status=Status.COMPLETED.value, progress=1)
+        self.assertLess(game.pk, film.pk)
+        self.assertEqual(service.due_items(2), [film, game])

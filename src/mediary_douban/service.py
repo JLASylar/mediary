@@ -5,7 +5,8 @@ from datetime import timedelta
 
 from django.apps import apps
 from django.conf import settings
-from django.db.models import Q
+from django.core.cache import cache
+from django.db.models import Case, IntegerField, Q, Value, When
 from django.utils import timezone
 
 from mediary_douban.client import DoubanBannedError, DoubanClient, DoubanError
@@ -18,6 +19,11 @@ REFRESH_AFTER = timedelta(days=7)        # a matched item is re-read at most wee
 NO_MATCH_RETRY = timedelta(days=30)      # nothing found: ask again in a month
 MAX_ERROR_BACKOFF = timedelta(days=7)
 MAX_CONSECUTIVE_ERRORS = 3
+COOLDOWN_KEY = "mediary-douban-cooldown"
+COOLDOWN_SECONDS = 6 * 60 * 60
+# Never-checked items are taken in this order: films and series have an IMDb id
+# to match on and are what a Douban score is mostly read for; games come last.
+TYPE_ORDER = ("movie", "tv", "anime", "book", "game")
 
 
 def enabled():
@@ -45,7 +51,9 @@ def due_items(limit, now=None):
     if not tracked:
         return []
     base = item_model.objects.filter(id__in=tracked, media_type__in=SUPPORTED_MEDIA_TYPES)
-    fresh = list(base.filter(mediary_douban__isnull=True).order_by("id")[:limit])
+    rank = Case(*[When(media_type=name, then=Value(place)) for place, name in enumerate(TYPE_ORDER)],
+                default=Value(len(TYPE_ORDER)), output_field=IntegerField())
+    fresh = list(base.filter(mediary_douban__isnull=True).annotate(rank=rank).order_by("rank", "id")[:limit])
     if len(fresh) >= limit:
         return fresh
     rows = (
@@ -113,6 +121,29 @@ def refresh_item(item, client, now=None):
         row.matched_by = ""
     row.save()
     return row
+
+
+def due_now(item):
+    """Whether a detail page should have this item looked up straight away."""
+    if item is None or not enabled() or not getattr(item, "pk", None):
+        return False
+    if getattr(item, "media_type", "") not in SUPPORTED_MEDIA_TYPES or cache.get(COOLDOWN_KEY):
+        return False
+    return not DoubanRating.objects.filter(item_id=item.pk).exists()
+
+
+def refresh_now(item, client=None):
+    """Look one never-checked item up on demand (a worker calls this). Never raises."""
+    if not due_now(item):
+        return None
+    try:
+        return refresh_item(item, client or DoubanClient())
+    except DoubanBannedError:
+        cache.set(COOLDOWN_KEY, "1", timeout=COOLDOWN_SECONDS)
+        logger.warning("Douban asked us to back off; pausing Douban lookups for 6 hours")
+    except Exception:  # noqa: BLE001 - a score that could not be read only leaves a row out
+        logger.warning("Douban lookup failed for item %s", item.pk, exc_info=True)
+    return None
 
 
 def refresh_batch(limit=20, client=None):

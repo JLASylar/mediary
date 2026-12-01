@@ -6,6 +6,7 @@ when the request carries a mobile Referer. Every request waits until at least
 previous one, in this process.
 """
 
+import re
 import threading
 import time
 
@@ -24,6 +25,7 @@ REFERERS = {
     "game": "https://m.douban.com/game/",
 }
 SUBJECT_KINDS = frozenset(REFERERS)
+GAME_DATE = re.compile(r"^(?:19|20)\d\d(?:-\d\d){0,2}$")
 
 
 class DoubanError(Exception):
@@ -134,11 +136,20 @@ def parse_search(data):
         douban_id = str(target.get("id") or entry.get("target_id") or "")
         if kind not in SUBJECT_KINDS or not douban_id.isdigit():
             continue
+        year, aliases = str(target.get("year") or ""), []
+        if kind == "game":
+            # A game hit has no year field: its subtitle lists the other names,
+            # genres, platforms, studio and, last, the release date.
+            parts = [part.strip() for part in str(target.get("card_subtitle") or "").split("/") if part.strip()]
+            if parts and GAME_DATE.match(parts[-1]):
+                year = year or parts.pop()[:4]
+            aliases = parts
         hits.append({
             "kind": kind,
             "id": douban_id,
             "title": str(target.get("title") or ""),
-            "year": str(target.get("year") or ""),
+            "year": year,
+            "aliases": aliases,
             "rating": target.get("rating") if isinstance(target.get("rating"), dict) else None,
         })
     return hits

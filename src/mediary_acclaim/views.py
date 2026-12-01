@@ -34,7 +34,7 @@ def fragment(request, source, media_type, media_id):
     item = Item.objects.filter(media_id=media_id, source=source, media_type=lookup_type).first()
     data, fresh = service.peek(item, lookup_type, source, media_id)
     pending = False
-    if not fresh:
+    if not fresh or service.douban_due(item):
         pending = service.queue(service.title_name(source, lookup_type, media_id), "lookup_title",
                                 {"source": source, "media_type": lookup_type, "media_id": str(media_id)})
         if not pending:
@@ -112,7 +112,7 @@ def music_fragment(request, kind, pk):
     name = f"music:{kind}:{pk}"
     data, fresh = service.peek_ids(name)
     pending = False
-    if not fresh:
+    if not fresh or service.douban_due(item):
         pending = service.queue(name, "lookup_music", {
             "cache_name": name, "ids": {k: v for k, v in ids.items() if v},
             "title": title if kind == "album" else "", "year": year})

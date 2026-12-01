@@ -8,8 +8,8 @@ from mediary_douban import service
 logger = logging.getLogger(__name__)
 
 LOCK_KEY = "mediary-douban-refresh-lock"
-COOLDOWN_KEY = "mediary-douban-cooldown"
-COOLDOWN_SECONDS = 6 * 60 * 60
+COOLDOWN_KEY = service.COOLDOWN_KEY
+COOLDOWN_SECONDS = service.COOLDOWN_SECONDS
 
 
 @shared_task(name="Mediary Douban refresh")

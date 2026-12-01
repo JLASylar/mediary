@@ -18,6 +18,8 @@ SEASON_SUFFIX = re.compile(
     re.IGNORECASE,
 )
 FIRST_SEASON = re.compile(r"\s*(第[一1]季|season\s*1|s0?1)\s*$", re.IGNORECASE)
+# "中文名 Latin Name": the Chinese half, then the half that starts with a Latin letter or digit.
+BILINGUAL = re.compile(r"^(.*[㐀-鿿豈-﫿][^A-Za-z]*?)\s+([A-Za-z0-9][^㐀-鿿豈-﫿]*)$")
 MAX_SUBJECT_FETCHES = 2
 MAX_TITLES = 2
 DOUBAN_SCALE = 10
@@ -114,6 +116,22 @@ def _titles_match(subject, keys):
     return any(normalise(alias) in keys for alias in subject.get("aka") or [])
 
 
+def hit_keys(hit):
+    """Title keys of a search hit.
+
+    Douban writes a game as "巫师3：狂猎 The Witcher 3: Wild Hunt" and lists its
+    other names in the subtitle, so each half and each alias counts as a title.
+    """
+    title = str(hit.get("title") or "")
+    names = [title]
+    if hit.get("kind") == "game":
+        both = BILINGUAL.match(title)
+        if both:
+            names.extend(both.groups())
+        names.extend(hit.get("aliases") or [])
+    return {key for key in map(normalise, names) if key}
+
+
 def _from_subject(subject, kind, douban_id, matched_by):
     value, count = rating_of(subject)
     return Match(str(douban_id), kind, value, count, zh_title_of(subject, kind), matched_by)
@@ -142,7 +160,7 @@ def match_item(item, client):
         for hit in client.search(title, search_type):
             if hit["kind"] not in kinds or not _years_match(year, hit["year"]):
                 continue
-            if normalise(hit["title"]) in keys:
+            if keys & hit_keys(hit):
                 # Search hits carry title, year and rating: no subject fetch needed.
                 value, count = rating_of(hit)
                 return Match(hit["id"], hit["kind"], value, count, zh_title_of(hit, hit["kind"]),
