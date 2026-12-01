@@ -100,11 +100,31 @@ function useRailWebBehavior(ref) {
       else node.scrollLeft += delta;
     }
 
+    // A mouse wheel over a row moves the row sideways. A trackpad already scrolls
+    // both ways, so only whole wheel notches with no sideways part are taken; at
+    // either end of the row the page scrolls as usual.
+    let lastSmooth = -1000;
+    function onWheel(event) {
+      if (event.ctrlKey || event.shiftKey || event.deltaX !== 0 || !event.deltaY) return;
+      const notch = event.deltaMode !== 0 || (Number.isInteger(event.wheelDeltaY) && event.wheelDeltaY !== 0 && event.wheelDeltaY % 120 === 0);
+      // A trackpad swipe is a stream of uneven deltas; one of them landing on a
+      // notch-sized value must not jerk the row sideways mid-swipe.
+      if (!notch) { lastSmooth = event.timeStamp; return; }
+      if (event.timeStamp - lastSmooth < 400) return;
+      const max = node.scrollWidth - node.clientWidth;
+      if (max <= 1) return;
+      const step = event.deltaMode === 1 ? event.deltaY * 40 : event.deltaMode === 2 ? event.deltaY * node.clientWidth : event.deltaY;
+      if ((step < 0 && node.scrollLeft <= 0) || (step > 0 && node.scrollLeft >= max - 1)) return;
+      event.preventDefault();
+      node.scrollLeft = Math.max(0, Math.min(max, node.scrollLeft + step * 1.6));
+    }
+
     function onDragStart(event) {
       if (event.target && node.contains(event.target)) event.preventDefault();
     }
 
     node.addEventListener('pointerdown', onPointerDown);
+    node.addEventListener('wheel', onWheel, { passive: false });
     document.addEventListener('pointermove', onPointerMove);
     document.addEventListener('pointerup', finishDrag);
     document.addEventListener('pointercancel', finishDrag);
@@ -116,6 +136,7 @@ function useRailWebBehavior(ref) {
 
     return () => {
       node.removeEventListener('pointerdown', onPointerDown);
+      node.removeEventListener('wheel', onWheel);
       document.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('pointerup', finishDrag);
       document.removeEventListener('pointercancel', finishDrag);

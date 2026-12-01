@@ -301,7 +301,13 @@ function RadialView({ graph, version, center, labels, reduced, loading, error, o
 // The whole section: heading, the map / list switch (when the page has the classic rows) and the map.
 export function PeopleMap({ view = 'map', hasList = false, empty = false, onView, labels, ...map }) {
   // A title whose people appear nowhere else in the library keeps the classic rows only.
-  if (empty) return hasList ? null : <p className="pm-note">{labels.empty}</p>;
+  // It still says so: a map that is simply missing on some pages reads as broken.
+  if (empty) return hasList ? <section className="pm-section pm-section-empty" aria-label={labels.region}>
+    <header className="pm-section-head">
+      <h2>{labels.region}</h2>
+      <p className="pm-empty">{labels.empty}</p>
+    </header>
+  </section> : <p className="pm-note">{labels.empty}</p>;
   return <section className="pm-section" aria-label={labels.region}>
     <header className="pm-section-head">
       <h2>{labels.region}</h2>

@@ -1,6 +1,8 @@
 import { RailTitle } from './RailTitle';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Icon } from './Icon';
+import { actionIcons } from './actionIcons';
 import { Spinner } from './Spinner';
 import { t } from './i18n';
 
@@ -203,22 +205,28 @@ export function Rail({
         {summary ? <Text style={[styles.summary, { color: palette.textMuted }]}>{summary}</Text> : null}
       </View>
       <View style={styles.controls}>
+        {/* One set of controls: the same icon size and hit box for all three, so they line
+            up; an arrow with nowhere to go is dimmed in place instead of leaving a gap. */}
         {showArrows ? <>
         <Pressable accessibilityRole="button" accessibilityLabel={scrollLeftLabel}
           accessibilityState={{ disabled: !canScrollPrev }} disabled={!canScrollPrev}
-          onPress={() => scrollByPage(-1)} style={[styles.iconButton, !canScrollPrev && styles.hiddenControl]}>
-          <Text aria-hidden style={[styles.arrow, { color: palette.arrow }]}>‹</Text>
+          onPress={() => scrollByPage(-1)}
+          style={({ hovered }) => [styles.iconButton, hovered && canScrollPrev && { backgroundColor: palette.controlHover || 'rgba(128,128,128,0.16)' }, !canScrollPrev && styles.dimControl]}>
+          <Icon spec={actionIcons.chevronLeft} size={18} color={palette.arrow}>‹</Icon>
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={scrollRightLabel}
           accessibilityState={{ disabled: !canScrollNext }} disabled={!canScrollNext}
-          onPress={() => scrollByPage(1)} style={[styles.iconButton, !canScrollNext && styles.hiddenControl]}>
-          <Text aria-hidden style={[styles.arrow, { color: palette.arrow }]}>›</Text>
+          onPress={() => scrollByPage(1)}
+          style={({ hovered }) => [styles.iconButton, hovered && canScrollNext && { backgroundColor: palette.controlHover || 'rgba(128,128,128,0.16)' }, !canScrollNext && styles.dimControl]}>
+          <Icon spec={actionIcons.chevronRight} size={18} color={palette.arrow}>›</Icon>
         </Pressable>
         </> : null}
         {collapsible ? <Pressable accessibilityRole="button" accessibilityLabel={collapseLabel}
           accessibilityState={{ expanded: !isCollapsed }} onPress={toggleCollapsed}
-          style={[styles.iconButton, styles.toggleButton]}>
-          <Text aria-hidden style={[styles.chevron, { color: palette.textMuted, transform: [{ rotate: isCollapsed ? '0deg' : '180deg' }] }]}>⌄</Text>
+          style={({ hovered }) => [styles.iconButton, showArrows && styles.toggleButton, hovered && { backgroundColor: palette.controlHover || 'rgba(128,128,128,0.16)' }]}>
+          <View style={{ transform: [{ rotate: isCollapsed ? '0deg' : '180deg' }] }}>
+            <Icon spec={actionIcons.chevronDown} size={18} color={palette.textMuted}>⌄</Icon>
+          </View>
         </Pressable> : null}
       </View>
     </View> : null}
@@ -248,7 +256,7 @@ export function Rail({
 
 const styles = StyleSheet.create({
   wrapper: { gap: 8 },
-  headingRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 },
+  headingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   headingText: { flex: 1, minWidth: 0, gap: 2 },
   titleRow: { flexDirection: 'row', flexWrap: 'nowrap', alignItems: 'baseline', columnGap: 8, minWidth: 0 },
   titleLink: { flexDirection: 'row', flexWrap: 'nowrap', alignItems: 'baseline', columnGap: 8, flexShrink: 0, minWidth: 0 },
@@ -262,12 +270,10 @@ const styles = StyleSheet.create({
   sorting: { opacity: 0.45 },
   pressed: { opacity: 0.55 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 2, flexShrink: 0 },
-  iconButton: { padding: 4, borderRadius: 4 },
-  toggleButton: { marginLeft: 4 },
+  iconButton: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  toggleButton: { marginLeft: 6 },
   disabled: { opacity: 0.4 },
-  hiddenControl: { opacity: 0 },
-  arrow: { fontSize: 20, lineHeight: 20 },
-  chevron: { fontSize: 16, lineHeight: 16 },
+  dimControl: { opacity: 0.28 },
   scroller: { paddingBottom: 8, paddingRight: 8, alignItems: 'flex-start' },
   item: { flexShrink: 0 },
   loading: { width: 56, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', gap: 4 },
