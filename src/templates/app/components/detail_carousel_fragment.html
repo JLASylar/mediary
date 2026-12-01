@@ -6,6 +6,7 @@
       {% if carousel_logo_url %}<a href="{{ carousel_logo_url }}" class="detail-carousel-overview-logo-link">{% endif %}
       <img data-media-artwork
            class="detail-carousel-overview-logo"
+           onerror="this.remove()"
            src="{{ carousel.overview.logo_url }}"
            alt="{% translate 'Media title logo' %}">
       {% if carousel_logo_url %}</a>{% endif %}

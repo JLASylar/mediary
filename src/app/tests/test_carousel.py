@@ -696,3 +696,40 @@ class SeasonCarouselLogoLinkTests(TestCase):
         )
 
         self.assertIn('<a href="/details/tmdb/anime/125988/silo"', self.fragment())
+
+
+class LogoChoiceTests(SimpleTestCase):
+    """The title logo follows the reader's script; English stands in when there is none."""
+
+    RESPONSE = {"images": {"logos": [
+        {"file_path": "/en.png", "iso_639_1": "en", "iso_3166_1": "US"},
+        {"file_path": "/cn.png", "iso_639_1": "zh", "iso_3166_1": "CN"},
+        {"file_path": "/tw.png", "iso_639_1": "zh", "iso_3166_1": "TW"},
+        {"file_path": "/plain.png", "iso_639_1": None},
+        {"file_path": "/de.png", "iso_639_1": "de", "iso_3166_1": "DE"},
+    ], "backdrops": [
+        {"file_path": "/en-lettered.jpg", "iso_639_1": "en"},
+        {"file_path": "/textless.jpg", "iso_639_1": None},
+    ]}}
+
+    def payload(self):
+        from app.providers import tmdb
+
+        return {"logos": tmdb._parse_carousel_logos(self.RESPONSE, "zh-CN"),  # noqa: SLF001
+                "logo_tags": tmdb._parse_logo_tags(self.RESPONSE, "zh-CN")}  # noqa: SLF001
+
+    def test_site_language_then_english_then_unlettered(self):
+        self.assertEqual(self.payload()["logos"], ["/cn.png", "/tw.png", "/en.png", "/plain.png", "/de.png"])
+
+    def test_traditional_reader_gets_the_traditional_logo(self):
+        from app.providers import tmdb
+
+        self.assertEqual(tmdb.order_logos(self.payload(), "zh-hant")[0], "/tw.png")
+        self.assertEqual(tmdb.order_logos(self.payload(), "zh-hans")[0], "/cn.png")
+        self.assertEqual(tmdb.order_logos({"logos": ["/a.png"]}, "zh-hant"), ["/a.png"])  # an older payload
+
+    def test_backdrops_lettered_in_another_language_are_left_out(self):
+        from app.providers import tmdb
+
+        photos = tmdb._parse_carousel_photos(self.RESPONSE, "zh-CN")  # noqa: SLF001
+        self.assertEqual([photo["file_path"] for photo in photos], ["/textless.jpg"])

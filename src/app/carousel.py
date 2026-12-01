@@ -113,7 +113,10 @@ def resolve_carousel_media(
             }
             for photo in data["photos"]
         ]
-        logo_paths = data.get("logos", [])
+        from django.utils import translation
+
+        ui_language = translation.get_language()
+        logo_paths = tmdb.order_logos(data, ui_language)
         backdrop_path = data.get("backdrop_path") or next(
             (photo["file_path"] for photo in data["photos"] if photo.get("file_path")),
             None,
@@ -124,7 +127,7 @@ def resolve_carousel_media(
             show_data = lookup(MediaTypes.TV.value, media_id)
             if show_data is None:
                 return None
-            logo_paths = show_data.get("logos", [])
+            logo_paths = tmdb.order_logos(show_data, ui_language)
             backdrop_path = backdrop_path or show_data.get("backdrop_path") or next(
                 (photo["file_path"] for photo in show_data["photos"] if photo.get("file_path")),
                 None,

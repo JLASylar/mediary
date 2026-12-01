@@ -392,6 +392,35 @@ html.light .mediary-hero-bg img {
     display: none !important;
   }
 
+  /* The title as its own lettering (a film's or game's logo) when there is one.
+     The written title stays underneath, smaller: the logo may be in another
+     language, and it is what a screen reader and a text search find. */
+  .mediary-detail-hero.detail-carousel-grid #detail-carousel-logo-slot:has(img) {
+    display: block !important;
+    margin: 2px 0 12px;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid #detail-carousel-logo-slot img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 440px);
+    max-height: 128px;
+    object-fit: contain;
+    object-position: left center;
+    filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.4));
+    animation: mediary-logo-in 0.35s ease-out both;
+  }
+
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__title:has(#detail-carousel-logo-slot img) h1 {
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: var(--color-text-secondary, var(--color-text));
+  }
+
   .mediary-detail-hero.detail-carousel-grid [id^="detail-activity-subtitle-slot"] > div::before {
     content: none !important;
   }
@@ -461,4 +490,13 @@ html.light .mediary-hero-bg img {
     grid-area: auto !important;
     margin: 0 !important;
   }
+}
+
+@keyframes mediary-logo-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediary-detail-hero #detail-carousel-logo-slot img { animation: none; }
 }

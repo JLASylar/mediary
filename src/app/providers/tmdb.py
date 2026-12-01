@@ -1245,7 +1245,7 @@ def tv(media_id, language=None):
 
 def _carousel_cache_key(media_type, media_id, season_number=None):
     """Return the cache key for a media-details carousel payload."""
-    key = f"tmdb_carousel_v2_{media_type}_{media_id}"
+    key = f"tmdb_carousel_v3_{media_type}_{media_id}"
     if season_number is not None:
         key += f"_s{season_number}"
     return key
@@ -1266,9 +1266,20 @@ def _parse_carousel_video(response):
     }
 
 
-def _parse_carousel_photos(response):
-    """Return normalized backdrop photos from a TMDB images append."""
-    backdrops = response.get("images", {}).get("backdrops", []) or []
+def _image_language(language=None):
+    """Two-letter language of the artwork to prefer ("zh" for zh-CN)."""
+    return str(language or settings.TMDB_LANG or "en").split("-")[0].lower()
+
+
+def _parse_carousel_photos(response, language=None):
+    """Return normalized backdrop photos from a TMDB images append.
+
+    Textless backdrops and those in the site's language; ones lettered in
+    another language are only used when there is nothing else.
+    """
+    backdrops = [photo for photo in response.get("images", {}).get("backdrops", []) or [] if photo.get("file_path")]
+    wanted = (None, _image_language(language))
+    backdrops = [photo for photo in backdrops if photo.get("iso_639_1") in wanted] or backdrops
     return [
         {
             "file_path": photo["file_path"],
@@ -1276,16 +1287,51 @@ def _parse_carousel_photos(response):
             "height": photo.get("height"),
         }
         for photo in backdrops
-        if photo.get("file_path")
     ]
 
 
-def _parse_carousel_logos(response):
-    """Return usable TMDB logo paths, preferring English and language-neutral assets."""
-    logos = response.get("images", {}).get("logos", []) or []
-    usable = [logo for logo in logos if logo.get("file_path")]
-    usable.sort(key=lambda logo: {"en": 0, None: 1}.get(logo.get("iso_639_1"), 2))
-    return [logo["file_path"] for logo in usable]
+def _usable_logos(response, language=None):
+    """Logos with a file, the site's language first, then English, then unlettered."""
+    logos = [logo for logo in response.get("images", {}).get("logos", []) or [] if logo.get("file_path")]
+    rank = {_image_language(language): 0, "en": 1, None: 2}
+    logos.sort(key=lambda logo: rank.get(logo.get("iso_639_1"), 3))
+    return logos
+
+
+def _parse_carousel_logos(response, language=None):
+    """Return usable TMDB logo paths, best first (see ``_usable_logos``)."""
+    return [logo["file_path"] for logo in _usable_logos(response, language)]
+
+
+def _parse_logo_tags(response, language=None):
+    """``{file_path: "zh-TW"}`` so a page can pick the reader's script (see ``order_logos``)."""
+    return {
+        logo["file_path"]: "-".join(filter(None, (logo.get("iso_639_1"), logo.get("iso_3166_1"))))
+        for logo in _usable_logos(response, language)
+    }
+
+
+# Interface language -> the logo regions written in that script, best first.
+LOGO_REGIONS = {
+    "zh-hant": ("zh-TW", "zh-HK", "zh-MO"),
+    "zh-hans": ("zh-CN", "zh-SG"),
+}
+
+
+def order_logos(data, ui_language=None):
+    """Logo paths of a carousel payload, the reader's own script first.
+
+    A title often has both a Simplified and a Traditional logo; the payload is
+    cached once for everyone, so the choice is made when a page is built.
+    """
+    paths = list((data or {}).get("logos") or [])
+    tags = (data or {}).get("logo_tags") or {}
+    regions = LOGO_REGIONS.get(str(ui_language or "").lower())
+    if not paths or not regions:
+        return paths
+    place = {region: index for index, region in enumerate(regions)}
+    mine = sorted((path for path in paths if tags.get(path) in place), key=lambda path: place[tags[path]])
+    return mine + [path for path in paths if path not in mine]
 
 
 def peek_carousel_media(media_type, media_id, season_number=None):
@@ -1321,6 +1367,10 @@ def carousel_media(media_type, media_id, season_number=None, language=None):
     params = {
         **base_params(language),
         "append_to_response": "videos,images",
+        # Without this TMDB returns only artwork tagged with the request
+        # language: no logo at all for a title that has just an English one,
+        # and none of the textless backdrops.
+        "include_image_language": f"{_image_language(language)},en,null",
     }
 
     try:
@@ -1354,8 +1404,9 @@ def carousel_media(media_type, media_id, season_number=None, language=None):
 
     data = {
         "video": _parse_carousel_video(response),
-        "photos": _parse_carousel_photos(response),
-        "logos": _parse_carousel_logos(response),
+        "photos": _parse_carousel_photos(response, language),
+        "logos": _parse_carousel_logos(response, language),
+        "logo_tags": _parse_logo_tags(response, language),
         "backdrop_path": response.get("backdrop_path"),
     }
     ttl = (
