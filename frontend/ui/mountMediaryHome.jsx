@@ -131,6 +131,14 @@ function readSnapshot(key) {
 function saveSnapshot(key, snap) {
   try { window.localStorage.setItem(SNAP + (key || ''), JSON.stringify(snap)); } catch (error) { /* private mode or full */ }
 }
+const artKey = item => (item.quick ? `${item.quick.mediaType}:${item.quick.source}:${item.quick.mediaId}` : '');
+const withArt = (items, art) => items.map(item => {
+  const found = art[artKey(item)] || {};
+  const logo = found.url || '';
+  const logoDark = Boolean(found.dark);
+  return (item.logo || '') === logo && Boolean(item.logoDark) === logoDark ? item : { ...item, logo, logoDark };
+});
+
 // Keep the array the stage already has when the titles and their order are
 // unchanged, so a refresh does not restart what is on screen.
 function sameKeys(prev, next) {
@@ -151,6 +159,13 @@ function Adapter({ props }) {
   });
   const [rows, setRows] = useState(() => rowsFromProps(props));
   const cards = useRef(new Map());
+  // Title lettering (a film's or game's own logo) by "type:source:id", kept
+  // beside the lists so a fresh list does not drop what an earlier one had.
+  const art = useRef(null);
+  if (!art.current) {
+    art.current = {};
+    for (const item of data.arc) if (item.logo) art.current[artKey(item)] = { url: item.logo, dark: Boolean(item.logoDark) };
+  }
 
   useEffect(() => {
     MotionGlobalConfig.skipAnimations = env.reduced;
@@ -206,13 +221,29 @@ function Adapter({ props }) {
     const progress = await list({ status: 1, sort: 'updated', direction: 'desc', limit: 24 });
     const donePage = list({ status: 3, sort: 'end_date', direction: 'desc', limit: 24 });
     let arc = visual(progress).sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
-    if (arc.length >= 5) setData(prev => ({ ...prev, ready: true, arc: sameKeys(prev.arc, arc.slice(0, 18)) }));
+    if (arc.length >= 5) setData(prev => ({ ...prev, ready: true, arc: sameKeys(prev.arc, withArt(arc.slice(0, 18), art.current)) }));
     const done = await donePage;
     const doneItems = visual(done).filter(item => item.image).slice(0, 10);
     if (arc.length < 5) arc = arc.concat(visual(done).filter(item => item.image).slice(0, 12 - arc.length));
-    arc = arc.slice(0, 18);
+    arc = withArt(arc.slice(0, 18), art.current);
     setData(prev => ({ ...prev, ready: true, arc: sameKeys(prev.arc, arc), done: doneItems, doneTotal: done.pagination?.total || doneItems.length }));
     saveSnapshot(props.mediary?.cacheKey, { arc, done: doneItems, doneTotal: done.pagination?.total || doneItems.length });
+    // The titles' own lettering, from what the server already holds. A title
+    // still being looked up is asked for once more a little later.
+    const loadArt = async again => {
+      const items = arc.filter(item => item.quick).map(item => `${item.quick.mediaType}/${item.quick.source}/${item.quick.mediaId}`);
+      if (!items.length) return;
+      const query = items.map(item => `item=${encodeURIComponent(item)}`).join('&');
+      const response = await fetch(withBasePath(`/api/v1/title-art/?${query}`), { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+      if (!response.ok) return;
+      const body = await response.json();
+      art.current = { ...art.current, ...(body.art || {}) };
+      arc = withArt(arc, art.current);
+      setData(prev => ({ ...prev, arc: sameKeys(prev.arc, withArt(prev.arc, art.current)) }));
+      saveSnapshot(props.mediary?.cacheKey, { arc, done: doneItems, doneTotal: done.pagination?.total || doneItems.length });
+      if (again && (body.pending || []).length) setTimeout(() => loadArt(false).catch(() => {}), 8000);
+    };
+    loadArt(true).catch(() => {});
 
     const [plan, films, series, games, finished, stats] = await loadRest();
     let wall = visual(plan).filter(item => item.image);

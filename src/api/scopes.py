@@ -90,6 +90,7 @@ VIEW_SCOPES: dict[str, dict[str, str]] = {
     "api.fork_views_search.SearchMusicCreateView": {"POST": "music:write"},
     "api.fork_views_people.PersonView": {"GET": "catalog:read"},
     "api.fork_views_people_graph.PeopleGraphView": {"GET": _R},
+    "api.fork_views_title_art.TitleArtView": {"GET": "catalog:read"},
     "api.fork_views_people.StudioView": {"GET": "catalog:read"},
     "api.fork_views_people.PersonListsView": {"GET": "lists:read"},
     "api.fork_views_people.PersonListDetailView": {

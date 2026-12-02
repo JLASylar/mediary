@@ -20,6 +20,7 @@ from . import (
     fork_views_onboarding,
     fork_views_people,
     fork_views_people_graph,
+    fork_views_title_art,
     fork_views_playback,
     fork_views_podcast,
     fork_views_progress_changes,
@@ -734,6 +735,11 @@ urlpatterns = [
         r"^recommendations/?$",
         fork_views_discover.RecommendationsView.as_view(),
         name="api_recommendations",
+    ),
+    re_path(
+        r"^title-art/?$",
+        fork_views_title_art.TitleArtView.as_view(),
+        name="api_title_art",
     ),
     re_path(
         r"^people/graph/?$",

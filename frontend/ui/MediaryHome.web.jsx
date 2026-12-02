@@ -128,7 +128,19 @@ function eyebrowFor(labels, item) {
   return { zh: labels.nowWatching, en: 'NOW WATCHING' };
 }
 
-function MaskTitle({ text, className }) {
+function MaskTitle({ text, className, logo, dark }) {
+  const [failed, setFailed] = useState('');
+  // The title's own lettering when there is one. The written title stays, small,
+  // under it: the lettering may be in another language, and text is what a
+  // screen reader and a page search find.
+  if (logo && failed !== logo) {
+    return <>
+      <div className={`${className} mh-has-logo`} aria-hidden="true">
+        <span className="mh-mask"><span><img className={`mh-hero-logo${dark ? ' is-dark' : ''}`} src={logo} alt="" draggable="false" decoding="async" onError={() => setFailed(logo)} /></span></span>
+      </div>
+      <h1 className="mh-hero-written">{text}</h1>
+    </>;
+  }
   if (isLatin(text)) {
     return <h1 className={`${className} mh-latin`}>
       {String(text).split(/\s+/).map((word, i) => <React.Fragment key={i}>
@@ -322,7 +334,7 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
     lastCopy.current = null;
     if (reduced) return;
     const words = [...copy.querySelectorAll('.mh-hero-title .mh-mask > span')];
-    const rows = [...copy.querySelectorAll('.mh-hero-eyebrow, .mh-hero-meta, .mh-hero-prog, .mh-hero-actions')];
+    const rows = [...copy.querySelectorAll('.mh-hero-eyebrow, .mh-hero-written, .mh-hero-meta, .mh-hero-prog, .mh-hero-actions')];
     const first = firstCopy.current;
     firstCopy.current = false;
     if (old && stage) {
@@ -332,7 +344,7 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
       old.inert = true;
       stage.insertBefore(old, copy);
       animate([...old.querySelectorAll('.mh-hero-title .mh-mask > span')], { y: ['0%', '-105%'] }, { duration: 0.42, ease: [0.5, 0, 0.75, 0] });
-      animate([...old.querySelectorAll('.mh-hero-eyebrow, .mh-hero-meta, .mh-hero-prog, .mh-hero-actions')], { opacity: 0, y: -8 }, { duration: 0.26, ease: 'easeIn' })
+      animate([...old.querySelectorAll('.mh-hero-eyebrow, .mh-hero-written, .mh-hero-meta, .mh-hero-prog, .mh-hero-actions')], { opacity: 0, y: -8 }, { duration: 0.26, ease: 'easeIn' })
         .then(() => old.remove());
       setTimeout(() => old.remove(), 600);
     }
@@ -487,7 +499,7 @@ function Stage({ items, labels, reduced, phone, onOpen, onQuick, onAction, activ
     <div ref={copyRef} className="mh-stage-copy" key={item?.key || 'none'} style={intro ? { visibility: 'hidden' } : undefined}>
       {item ? <>
         <div className="mh-hero-eyebrow"><span className="mh-dot" /><span className="mh-caps mh-amber">{eyebrow.zh}</span><span className="mh-caps">{eyebrow.en}</span></div>
-        <MaskTitle text={item.title} className="mh-hero-title" />
+        <MaskTitle text={item.title} className="mh-hero-title" logo={item.logo} dark={item.logoDark} />
         <p className="mh-hero-meta">
           {item.progressText ? <span><b>{item.progressText}</b></span> : null}
           {item.typeLabel ? <span>{item.typeLabel}</span> : null}
