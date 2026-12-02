@@ -9,6 +9,24 @@
   with a cinematic interface, a full Simplified / Traditional Chinese UI and a people map of your library.
 </p>
 
+<p align="center">
+  <img alt="首页：正在看 / 正在玩的海报弧 · Home: the arc of what you are watching and playing" src="docs/screenshots/mediary/home.jpg" width="100%" />
+</p>
+
+| 库画布 · Library canvas | 详情页 · Detail page |
+|---|---|
+| <img alt="上千张海报按类型聚成一团团，可拖拽缩放" src="docs/screenshots/mediary/canvas.jpg" /> | <img alt="详情页：海报、你的评分、口碑" src="docs/screenshots/mediary/detail.jpg" /> |
+| 整个片库是一张可以拖、可以缩放的画布，按类型 / 年代 / 评分 / 状态 / 人物重新聚拢。<br>Your whole library on one canvas you can drag and zoom, regrouped by genre, decade, rating, status or people. | 海报、你的评分和记录在上，各家口碑和奖项在海报下方。<br>Poster, your own score and history on top; reception and awards under the poster. |
+| **人物关系图 · People map** | **历届奖项 · Award ceremonies** |
+| <img alt="人物关系图：这部作品的主创，以及他们在你库里的其他作品" src="docs/screenshots/mediary/people-map.jpg" /> | <img alt="金马奖 2007：每个类别的获奖与提名，标出你看过的" src="docs/screenshots/mediary/awards.jpg" /> |
+| 点一个人，看他在你库里还演过、导过什么。<br>Pick a person to see what else of theirs is in your library. | 奥斯卡、金马、金像、金鸡、金钟等历届名单随项目自带，看过的会标出来。<br>Past ceremonies (Oscars, Golden Horse, Hong Kong Film Awards, Golden Rooster, Golden Bell …) ship with the project, with what you have seen marked. |
+
+<p align="center">
+  <img alt="手机首页 · Phone home" src="docs/screenshots/mediary/phone-home.jpg" width="260" />
+  &nbsp;&nbsp;
+  <img alt="手机详情页的口碑与奖项 · Reception and awards on a phone" src="docs/screenshots/mediary/phone-reception.jpg" width="260" />
+</p>
+
 ---
 
 ## 这是什么 · What it is
