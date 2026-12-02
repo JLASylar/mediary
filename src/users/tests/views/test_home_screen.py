@@ -506,8 +506,10 @@ class HomeScreenViewTests(TestCase):
             if section["media_type"] == MediaTypes.MOVIE.value
         )
         self.assertEqual(movie_section["media_type_chip_color"], "#123ABC")
-        self.assertContains(response, 'name="home_media_type_chips_enabled"')
-        self.assertContains(response, 'name="home_media_type_chip_style"')
+        # Mediary's home does not draw type labels: their switches are gone from the page,
+        # and with no marker field posted the stored values are left alone.
+        self.assertNotContains(response, 'name="home_media_type_chips_enabled"')
+        self.assertNotContains(response, 'name="home_media_type_chip_style"')
         self.assertContains(response, "home_media_type_chip_color_")
 
         response = self.client.post(

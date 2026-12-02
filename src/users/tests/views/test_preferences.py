@@ -122,8 +122,8 @@ class PreferencesViewTests(TestCase):
         """The display cards expose the simplified labels and logo choice."""
         response = self.client.get(reverse("preferences"))
 
-        self.assertContains(response, 'name="logo_style"')
-        self.assertContains(response, "Colorful")
+        # Mediary has one wordmark: the logo style choice is gone from the page.
+        self.assertNotContains(response, 'name="logo_style"')
         self.assertContains(response, "System default: Aug 12, 2025 / 12 Aug 2025")
         self.assertContains(response, "System default: 6:45 PM / 18:45")
         self.assertNotContains(response, "System default (locale)")

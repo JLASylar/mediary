@@ -130,3 +130,6 @@ TRAKT_API = "test_trakt_api_key"
 
 # Hardcover token for testing (production default is empty; see #1025)
 HARDCOVER_API = "Bearer test_hardcover_token"
+
+# Upstream's tests were written with seasons as a type of their own.
+MEDIARY_SEASON_TYPE = True

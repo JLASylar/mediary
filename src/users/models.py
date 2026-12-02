@@ -2001,12 +2001,21 @@ class User(AbstractUser):
         # CURRENT_DATE is the default
         return now
 
+    @property
+    def seasons_listed(self):
+        """Whether seasons appear as a media type of their own (off under Mediary unless MEDIARY_SEASON_TYPE)."""
+        from django.conf import settings
+
+        return bool(self.season_enabled) and bool(getattr(settings, "MEDIARY_SEASON_TYPE", False))
+
     def get_enabled_media_types(self):
         """Return a list of enabled media type values based on user preferences."""
         enabled_types = []
 
         for media_type in MediaTypes.values:
             if media_type == MediaTypes.EPISODE.value:
+                continue
+            if media_type == MediaTypes.SEASON.value and not self.seasons_listed:
                 continue
 
             enabled_field = f"{media_type}_enabled"
@@ -2036,11 +2045,14 @@ class User(AbstractUser):
 
         # Legacy fallback: if a historical user record predates `season_enabled`
         # but has TV enabled, include seasons as active.
+        from django.conf import settings
+
         season_pref = getattr(self, "season_enabled", None)
         if (
             MediaTypes.TV.value in enabled_types
             and MediaTypes.SEASON.value not in enabled_types
             and season_pref is None
+            and getattr(settings, "MEDIARY_SEASON_TYPE", False)
         ):
             enabled_types.insert(0, MediaTypes.SEASON.value)
 

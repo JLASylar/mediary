@@ -2333,6 +2333,11 @@ if MEDIARY_DOUBAN:
 # Mediary fork: reception board + awards (src/mediary_acclaim). Asks Wikidata and
 # the Steam store from a worker when a detail page is opened; results are kept
 # for 30 days.
+# Mediary: a season is part of its series, not a type of its own. Menus, filters
+# and statistics list series only; seasons are reached from the series page.
+# MEDIARY_SEASON_TYPE=true brings back upstream's separate "TV seasons" type.
+MEDIARY_SEASON_TYPE = config("MEDIARY_SEASON_TYPE", default=False, cast=bool)
+
 MEDIARY_ACCLAIM = config("MEDIARY_ACCLAIM", default=True, cast=bool)
 
 # Mediary fork: the product name shown in page titles ("Home - Mediary"). The one

@@ -137,3 +137,24 @@ class LabelTests(TestCase):
         self.assertEqual(model["quickLog"]["title"], "记一笔")
         self.assertIn("plus", model["icons"])
         self.assertEqual(set(model["quickLog"]["status"]), {"In progress", "Planning", "Completed", "Paused", "Dropped"})
+
+
+class SeasonsBelongToTheirSeriesTests(TestCase):
+    """Under Mediary a season is not a media type of its own."""
+
+    def test_seasons_are_listed_only_when_the_setting_asks(self):
+        from django.contrib.auth import get_user_model
+        from django.test import override_settings
+
+        from app.models import MediaTypes
+
+        user = get_user_model().objects.create_user(username="season-menu", password="pass-12345")
+        self.assertTrue(user.season_enabled)
+        with override_settings(MEDIARY_SEASON_TYPE=False):
+            self.assertFalse(user.seasons_listed)
+            self.assertNotIn(MediaTypes.SEASON.value, user.get_enabled_media_types())
+            self.assertNotIn(MediaTypes.SEASON.value, user.get_sidebar_media_types())
+            self.assertNotIn(MediaTypes.SEASON.value, user.get_active_media_types())
+            self.assertIn(MediaTypes.TV.value, user.get_enabled_media_types())
+        with override_settings(MEDIARY_SEASON_TYPE=True):
+            self.assertIn(MediaTypes.SEASON.value, user.get_enabled_media_types())

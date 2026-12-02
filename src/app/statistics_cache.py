@@ -367,7 +367,7 @@ def build_statistics_data(user, start_date, end_date):
     )
 
     # Handle season_enabled preference
-    if not user.season_enabled:
+    if not user.seasons_listed:
         season_key = MediaTypes.SEASON.value
         season_count = media_count.pop(season_key, 0)
         if season_count:

@@ -1252,7 +1252,7 @@ def _active_media_types(user, acc):
     if not active_types:
         active_types = list(MediaTypes.values)
 
-    if not user.season_enabled and MediaTypes.SEASON.value in active_types:
+    if not user.seasons_listed and MediaTypes.SEASON.value in active_types:
         active_types = [mt for mt in active_types if mt != MediaTypes.SEASON.value]
         acc.items_by_type.pop(MediaTypes.SEASON.value, None)
         acc.top_played_by_type.pop(MediaTypes.SEASON.value, None)
