@@ -152,7 +152,10 @@ a.ma-cat:hover { color: var(--ma-accent); text-decoration: underline; text-under
    narrow form is set by the cell's own width, not the window's. */
 [data-mediary-hero="acclaim"] { container: acclaim / inline-size; min-width: 0; }
 [data-mediary-hero="acclaim"]:empty { display: none; }
-@media (max-width: 1023.98px) { [data-mediary-hero="acclaim"] { grid-column: 1 / -1; margin-top: 1.5rem; } }
+/* Below 1024px the hero grid names at most five rows, one of them an empty
+   spacer: without a row of its own the block is auto-placed into that spacer,
+   on top of the hero. Row 6 is always past the synopsis. */
+@media (max-width: 1023.98px) { [data-mediary-hero="acclaim"] { grid-column: 1 / -1; grid-row: 6; margin-top: 1.5rem; } }
 @media (min-width: 1024px) {
   .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"]) {
     grid-template-rows: auto auto auto auto 1fr !important;
