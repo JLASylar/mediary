@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.test import SimpleTestCase, override_settings
 from django.utils import translation
 
@@ -346,3 +348,55 @@ class EditionTests(SimpleTestCase):
         rows = [row for group in awards["groups"] for row in group["rows"]]
         self.assertEqual(sorted(row["url"] for row in rows), ["", "/awards/Q10/2003/"])
         self.assertEqual(awards["highlights"][0]["category"], "Best Picture")
+
+
+class PackTests(SimpleTestCase):
+    """Past ceremonies come from the bundled pack, with nobody asked."""
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+
+        from mediary_acclaim import pack
+
+        self.pack = pack
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        folder = Path(self.dir.name)
+        for target, value in (("DIR", folder), ("INDEX", folder / "index.json")):
+            patcher = patch.object(pack, target, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        pack.index.cache_clear()
+        pack._body.cache_clear()
+        self.addCleanup(pack.index.cache_clear)
+        self.addCleanup(pack._body.cache_clear)
+        name = {"en": "Best Film", "zh-hant": "最佳影片", "zh-hans": "最佳影片"}
+        entry = {"won": True, "work": {"id": "Q9", "name": {"en": "A Film", "zh-hant": "", "zh-hans": ""}}, "people": []}
+        found = {"body": {"en": "Test Awards", "zh-hant": "測試獎", "zh-hans": "测试奖"}, "categories": ["Q2", "Q3"],
+                 "years": {year: {"body": {}, "year": year, "categories": [{"id": "Q2", "name": name, "entries": [entry]}]}
+                           for year in (1999, 2001, 2030)}}
+        pack.write("Q1", found, through=2020, packed="2026-12-02")
+
+    def test_a_category_or_the_body_leads_to_the_packed_year(self):
+        for award in ("Q1", "Q2", "Q3"):
+            data = self.pack.lookup(award, 2001)
+            self.assertEqual(data["body"]["id"], "Q1")
+            self.assertEqual(data["categories"][0]["entries"][0]["work"]["id"], "Q9")
+
+    def test_a_covered_year_with_nothing_on_record_is_an_answer(self):
+        self.assertEqual(self.pack.lookup("Q1", 2000)["categories"], [])
+
+    def test_recent_years_and_unknown_awards_are_left_to_the_lookup(self):
+        self.assertIsNone(self.pack.lookup("Q1", 2030))  # later than "through": its list may still change
+        self.assertIsNone(self.pack.lookup("Q777", 2001))
+
+    def test_neighbours_skip_empty_years(self):
+        self.assertEqual(self.pack.neighbours("Q2", 2001), (1999, None))
+
+    def test_the_page_opens_from_the_pack_without_a_task(self):
+        with patch.object(service, "queue") as queue:
+            data, fresh = service.edition_peek("Q2", 2001)
+        self.assertTrue(fresh)
+        self.assertEqual(data["year"], 2001)
+        queue.assert_not_called()

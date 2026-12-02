@@ -20902,3 +20902,13 @@ msgstr "全部資料來源"
 msgid "and %(n)s nomination"
 msgid_plural "and %(n)s nominations"
 msgstr[0] "另有 %(n)s 項提名"
+
+msgid "Other years"
+msgstr "其他年份"
+
+msgid "About Mediary"
+msgstr "關於 Mediary"
+
+msgctxt "mediary credits"
+msgid "Thanks to both projects' authors and contributors. Mediary began as a fork and is now developed on its own: a new interface, its own home page, reception and awards."
+msgstr "感謝兩個項目的作者和貢獻者。Mediary 起初是一個分支，現在獨立開發：新的界面、自己的首頁、口碑和獎項。"

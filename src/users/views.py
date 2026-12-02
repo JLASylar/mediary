@@ -3408,7 +3408,7 @@ def advanced(request):
     image_stats = image_cache.cache_stats()
     log_files = _log_files(Path(settings.LOG_FILE).name)
     bug_report_body = (
-        f"**Floppy version:** {settings.VERSION}\n\n"
+        f"**Mediary version:** {settings.VERSION}\n\n"
         "**Describe the issue:**\n\n\n"
         "**Steps to reproduce:**\n\n\n"
         "**Logs:** attach the file downloaded from Settings > Advanced > "

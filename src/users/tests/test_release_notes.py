@@ -188,22 +188,6 @@ class WhatsNewViewTests(TestCase):
         self.assertIn("could not be loaded", soup.get_text(" ", strip=True))
         self.assertEqual(soup.find("a")["href"], release_notes.RELEASES_PAGE_URL)
 
-    def test_about_loads_the_notes_in_the_background(self):
-        """The About card hands the browser a JSON URL instead of blocking."""
-        response = self.client.get(reverse("about"))
-
-        soup = BeautifulSoup(response.content, "html.parser")
-        section = soup.find(id="whats-new")
-        self.assertIsNotNone(section)
-        self.assertEqual(
-            section.find_parent(attrs={"data-props-id": True})["data-props-id"],
-            "about-whats-new-props",
-        )
-        props = json.loads(soup.find("script", id="about-whats-new-props").string)
-        self.assertEqual(props["kind"], "whatsNew")
-        self.assertEqual(props["url"], reverse("whats_new") + "?format=json")
-        self.assertFalse(props["releasesLoaded"])
-
     def test_anonymous_visitors_cannot_read_the_fragment(self):
         self.client.logout()
         response = self.client.get(reverse("whats_new"))
@@ -217,13 +201,13 @@ class UpdateBannerTests(TestCase):
         response = self.client.get(reverse("about"))
         return b"update-banner-props" in response.content
 
-    def test_admins_get_the_banner_with_the_release_tag(self):
+    def test_admins_get_no_upstream_release_banner(self):
         admin = get_user_model().objects.create_superuser(
             username="boss",
             password="testpass123",
         )
-        self.assertTrue(self._page_has_banner(admin))
-        self.assertContains(self.client.get(reverse("about")), "v26.10.8")
+        # Mediary does not announce upstream releases: no banner, even for admins.
+        self.assertFalse(self._page_has_banner(admin))
 
     def test_regular_users_do_not_get_the_banner(self):
         user = get_user_model().objects.create_user(

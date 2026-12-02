@@ -2,12 +2,13 @@ import logging
 
 from django.http import Http404, HttpResponse
 from django.shortcuts import render
+from django.urls import reverse
 from django.views.decorators.http import require_GET
 
 from app import detail_builders
 from app.models import Item, MediaTypes
 from app.providers import rottentomatoes, services
-from mediary_acclaim import service, wikidata
+from mediary_acclaim import pack, service, wikidata
 
 logger = logging.getLogger(__name__)
 
@@ -154,4 +155,8 @@ def edition(request, award, year):
         "edition": service.edition_context(data, request.user, award) if data else None,
         "year": year, "pending": pending, "poll": request.path + "?part=1&poll=1" if pending else "",
     }
+    # Step to the ceremony before and after (bundled years only).
+    for key, other in zip(("previous", "next"), pack.neighbours(award, year), strict=True):
+        if other:
+            context[key] = {"year": other, "url": reverse("mediary_award_edition", kwargs={"award": pack.body_of(award), "year": other})}
     return render(request, "mediary_acclaim/edition_body.html" if part else "mediary_acclaim/edition.html", context)

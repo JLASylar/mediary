@@ -11,6 +11,12 @@
       {% if edition.works %}· {% blocktranslate with seen=edition.seen total=edition.works %}{{ seen }} of {{ total }} titles are in your library{% endblocktranslate %}{% endif %}
     </p>
   {% endif %}
+  {% if previous or next %}
+    <nav class="me-years" aria-label="{% translate 'Other years' %}">
+      {% if previous %}<a href="{{ previous.url }}" rel="prev"><span aria-hidden="true">←</span> {{ previous.year }}</a>{% endif %}
+      {% if next %}<a href="{{ next.url }}" rel="next">{{ next.year }} <span aria-hidden="true">→</span></a>{% endif %}
+    </nav>
+  {% endif %}
   {% if pending %}<p class="ma-pending" role="status"><i aria-hidden="true"></i>{% translate "Reading this year's winners and nominees" %}</p>{% endif %}
 </header>
 

@@ -19,67 +19,7 @@
     <input type="hidden" name="custom_theme" :value="JSON.stringify(palette)">
     <input type="hidden" name="detail_layouts" :value="JSON.stringify(layouts)">
 
-    <section class="preferences-section">
-      <div class="preferences-section-header">
-        <div class="preferences-section-icon">{% include "app/icons/sun.svg" with classes="w-5 h-5" %}</div>
-        <div>
-          <h2>{% translate "Theme" %}</h2>
-          <p>{% translate "Choose a starting point, then make it yours." %}</p>
-        </div>
-      </div>
-
-      <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {% for value, preset in theme_presets.items %}
-          <button type="button"
-                  @click="theme = '{{ value }}'"
-                  :aria-pressed="(theme === '{{ value }}').toString()"
-                  :class="theme === '{{ value }}' ? 'border-[var(--color-accent)] ring-2 ring-[var(--color-accent)]/30' : 'border-[var(--color-surface-border)] hover:border-[var(--color-text-muted)]'"
-                  class="flex items-center gap-3 rounded-xl border bg-[var(--color-surface)] p-4 text-left transition-colors cursor-pointer">
-            <span class="theme-swatch theme-swatch-{{ value }}" aria-hidden="true"></span>
-            <span class="font-medium" x-text="gettext('{{ preset.label|escapejs }}')"></span>
-          </button>
-        {% endfor %}
-      </div>
-
-      <div x-show="theme === 'custom'"
-           x-cloak
-           class="mt-5 rounded-xl border border-[var(--color-surface-border)] bg-[var(--color-panel)] p-4">
-        <h3 class="mb-4 font-semibold">{% translate "Custom palette" %}</h3>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {% for key, color in custom_theme_colors.items %}
-            <label class="flex items-center justify-between gap-3 rounded-lg bg-[var(--color-surface)] p-3">
-              <span class="text-sm text-[var(--color-text-secondary)]" x-text="gettext('{{ color.label|escapejs }}')"></span>
-              <span class="flex items-center gap-2">
-                <input type="color"
-                       x-model="palette.{{ key }}"
-                       class="h-9 w-11 cursor-pointer rounded border-0 bg-transparent p-0"
-                       :aria-label="interpolate(gettext('%s color'), [gettext('{{ color.label|escapejs }}')])">
-                <code class="text-xs text-[var(--color-text-muted)]"
-                      x-text="palette.{{ key }}"></code>
-              </span>
-            </label>
-          {% endfor %}
-        </div>
-        <div class="mt-5 grid gap-4 lg:grid-cols-3">
-          {% for key, effect in custom_theme_effects.items %}
-            <label class="rounded-lg bg-[var(--color-surface)] p-3">
-              <span class="mb-2 flex items-center justify-between gap-3 text-sm">
-                <span class="text-[var(--color-text-secondary)]" x-text="gettext('{{ effect.label|escapejs }}')"></span>
-                <output class="font-mono text-xs text-[var(--color-text-muted)]"
-                        x-text="palette.{{ key }} + '{{ effect.unit }}'"></output>
-              </span>
-              <input type="range"
-                     min="{{ effect.min }}"
-                     max="{{ effect.max }}"
-                     step="{{ effect.step }}"
-                     x-model.number="palette.{{ key }}"
-                     class="w-full accent-[var(--color-accent)]"
-                     :aria-label="gettext('{{ effect.label|escapejs }}')">
-            </label>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
+    {# Mediary: one look. The theme picker and the custom palette are gone; the stored values ride along in the hidden fields above so saving the layout does not disturb them. #}
 
     <section class="preferences-section">
       <div class="preferences-section-header">

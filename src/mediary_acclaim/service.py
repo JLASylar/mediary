@@ -12,7 +12,7 @@ from django.utils import timezone
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
-from mediary_acclaim import steam, wikidata
+from mediary_acclaim import pack, steam, wikidata
 
 logger = logging.getLogger(__name__)
 
@@ -565,6 +565,10 @@ def _edition_row(award, year):
 
 def edition_peek(award, year):
     """``(data, fresh)`` for an edition, without asking anyone."""
+    # A past ceremony of a well-known award is in the bundled pack: no lookup, no wait.
+    packed = pack.lookup(award, year)
+    if packed is not None:
+        return packed, True
     row = _edition_row(award, year)
     if not (row and row.checked_at):
         return None, False
@@ -582,7 +586,7 @@ def run_edition(award, year):
     try:
         for _try in range(LOOKUP_ATTEMPTS):
             try:
-                body = cache.get(f"{CACHE_PREFIX}body:{award}") or wikidata.award_body(award)
+                body = cache.get(f"{CACHE_PREFIX}body:{award}") or pack.body_of(award) or wikidata.award_body(award)
                 data = wikidata.edition(body, year, also=[award])
             except wikidata.WikidataError as error:
                 logger.warning("Award edition lookup failed for %s %s: %s", award, year, error)

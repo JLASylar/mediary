@@ -5,7 +5,7 @@
 {% load static %}
 
 {% block title %}
-  {% translate "About - Floppy" %}
+  {% translate "About" %} - Mediary
 {% endblock title %}
 
 {% block settings_content %}
@@ -52,50 +52,11 @@
   @keydown.escape.window="schemaModalOpen = false"
   @about:schema-preview.window="openSchemaViewer($event.detail.url, $event.detail.title, $event.detail.badge, $event.detail.downloadName)"
   class="bg-[var(--color-surface)] rounded-lg p-6 relative">
-    <h2 class="text-2xl font-bold mb-6 text-[var(--color-text)]">{% translate "About Floppy" %}</h2>
+    <h2 class="text-2xl font-bold mb-6 text-[var(--color-text)]">{% translate "About Mediary" %}</h2>
 
     <div class="space-y-8">
       {% include "mediary/credits_about.html" %}
-      {{ about_props.overview|json_script:"about-overview-props" }}
-      <div data-about-card-root data-props-id="about-overview-props" x-ignore>
-      {# Description #}
-      <section aria-labelledby="about-description-heading" class="space-y-3">
-        <div class="flex items-center gap-2 text-lg font-medium text-[var(--color-text-secondary)]">
-          {% include "app/icons/info.svg" with classes="w-5 h-5 text-[var(--color-link)]" %}
-          <h3 id="about-description-heading">{% translate "Description" %}</h3>
-        </div>
-        <div class="space-y-3 pl-7">
-          <p class="text-[var(--color-text-secondary)] leading-relaxed">
-            {% translate "Floppy is an open-source, self-hosted media tracker and personal diary. Track, rate, and organize movies, shows, video games, books, music, podcasts, anime, comics, and more in one unified library." %}
-          </p>
-          <p class="text-[var(--color-text-muted)] text-sm leading-relaxed">
-            {% translate "Floppy is free and supported by" %}
-            <a href="https://github.com/sponsors/dannyvfilms?metadata_source=app-about-description"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="text-[var(--color-link)] hover:text-[var(--color-link-hover)] underline">
-              {% translate "users like you" %}<span class="sr-only">{% translate "(opens in a new tab)" %}</span></a>.
-          </p>
-        </div>
-      </section>
-      </div>
-
-      {{ about_props.whatsNew|json_script:"about-whats-new-props" }}
-      <div data-about-card-root data-props-id="about-whats-new-props" x-ignore>
-      {# What's new #}
-      <section id="whats-new"
-               aria-labelledby="about-whats-new-heading"
-               class="space-y-3">
-        <div class="flex items-center gap-2 text-lg font-medium text-[var(--color-text-secondary)]">
-          {% include "app/icons/info.svg" with classes="w-5 h-5 text-[var(--color-link)]" %}
-          <h3 id="about-whats-new-heading">{% translate "What's new" %}</h3>
-        </div>
-        <div class="pl-7">
-          {% include "users/components/whats_new.html" with releases=about_props.whatsNew.releases releases_url=about_props.whatsNew.releasesUrl %}
-        </div>
-      </section>
-      </div>
-
+      {# Mediary: the upstream project description, its release notes and its resource links were removed here; the credits above and the thanks page say where Mediary comes from. #}
       {{ about_props.install|json_script:"about-install-props" }}
       <div data-about-card-root data-props-id="about-install-props" x-ignore>
       {# Install #}
@@ -219,142 +180,6 @@
               <span class="sr-only">{% translate "(opens in a new tab)" %}</span>
             </a>
           </p>
-        </div>
-      </section>
-      </div>
-
-      {{ about_props.resources|json_script:"about-resources-props" }}
-      <div data-about-card-root data-props-id="about-resources-props" x-ignore>
-      {# Project Resources Table #}
-      <section aria-labelledby="about-links-heading" class="space-y-3">
-        <div class="flex items-center gap-2 text-lg font-medium text-[var(--color-text-secondary)]">
-          {% include "app/icons/external-link.svg" with classes="w-5 h-5 text-[var(--color-link)]" %}
-          <h3 id="about-links-heading">{% translate "Project Resources" %}</h3>
-        </div>
-
-        <div class="pl-7">
-          {# relative: contains the absolutely positioned sr-only spans, which would otherwise escape this scroller and widen the page #}
-<div class="relative overflow-x-auto rounded-lg border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm text-[var(--color-text-secondary)]">
-              <thead class="bg-[var(--color-surface-strong)] text-xs uppercase tracking-wider text-[var(--color-text-muted)] border-b border-[var(--color-border)]">
-                <tr>
-                  <th scope="col" class="px-4 py-3 font-semibold">{% translate "Resource" %}</th>
-                  <th scope="col" class="px-4 py-3 font-semibold">{% translate "Purpose" %}</th>
-                  <th scope="col" class="px-4 py-3 font-semibold text-right">{% translate "Destination" %}</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-[var(--color-border)] bg-[var(--color-surface)]">
-                <tr class="hover:bg-[var(--color-surface-hover)] transition-colors">
-                  <td class="px-4 py-3 font-medium text-[var(--color-text)] flex items-center gap-2">
-                    {% include "app/icons/globe.svg" with classes="w-4 h-4 text-[var(--color-link)] shrink-0" %}
-                    <span>{% translate "Project Website" %}</span>
-                  </td>
-                  <td class="px-4 py-3 text-[var(--color-text-muted)] text-xs">{% translate "Official documentation, guides, and live release announcements" %}</td>
-                  <td class="px-4 py-3 text-right">
-                    <a href="https://dannyvfilms.github.io/floppy/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1 text-[var(--color-link)] hover:text-[var(--color-link-hover)] font-medium text-xs">
-                      <span>{% translate "Visit Site" %}</span>
-                      {% include "app/icons/external-link.svg" with classes="w-3 h-3" %}
-                      <span class="sr-only">{% translate "(opens in a new tab)" %}</span>
-                    </a>
-                  </td>
-                </tr>
-
-                <tr class="hover:bg-[var(--color-surface-hover)] transition-colors">
-                  <td class="px-4 py-3 font-medium text-[var(--color-text)] flex items-center gap-2">
-                    {% include "app/icons/github.svg" with classes="w-4 h-4 text-[var(--color-link)] shrink-0" %}
-                    <span>{% translate "Source Code" %}</span>
-                  </td>
-                  <td class="px-4 py-3 text-[var(--color-text-muted)] text-xs">{% translate "GitHub repository, issue tracker, pull requests, and releases" %}</td>
-                  <td class="px-4 py-3 text-right">
-                    <a href="https://github.com/dannyvfilms/Floppy"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1 text-[var(--color-link)] hover:text-[var(--color-link-hover)] font-medium text-xs">
-                      <span>{% translate "GitHub" %}</span>
-                      {% include "app/icons/external-link.svg" with classes="w-3 h-3" %}
-                      <span class="sr-only">{% translate "(opens in a new tab)" %}</span>
-                    </a>
-                  </td>
-                </tr>
-
-                <tr class="hover:bg-[var(--color-surface-hover)] transition-colors">
-                  <td class="px-4 py-3 font-medium text-[var(--color-text)] flex items-center gap-2">
-                    {% include "app/icons/book-open.svg" with classes="w-4 h-4 text-[var(--color-link)] shrink-0" %}
-                    <span>{% translate "Documentation" %}</span>
-                  </td>
-                  <td class="px-4 py-3 text-[var(--color-text-muted)] text-xs">{% translate "Community wiki, container deployment, reverse proxy setup, and guides" %}</td>
-                  <td class="px-4 py-3 text-right">
-                    <a href="https://github.com/dannyvfilms/Floppy/wiki"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1 text-[var(--color-link)] hover:text-[var(--color-link-hover)] font-medium text-xs">
-                      <span>{% translate "Open Wiki" %}</span>
-                      {% include "app/icons/external-link.svg" with classes="w-3 h-3" %}
-                      <span class="sr-only">{% translate "(opens in a new tab)" %}</span>
-                    </a>
-                  </td>
-                </tr>
-
-                <tr class="hover:bg-[var(--color-surface-hover)] transition-colors">
-                  <td class="px-4 py-3 font-medium text-[var(--color-text)] flex items-center gap-2">
-                    {% include "app/icons/bug.svg" with classes="w-4 h-4 text-[var(--color-link)] shrink-0" %}
-                    <span>{% translate "Bug Reports" %}</span>
-                  </td>
-                  <td class="px-4 py-3 text-[var(--color-text-muted)] text-xs">{% translate "Report bugs, submit sanitized logs, and request new features" %}</td>
-                  <td class="px-4 py-3 text-right">
-                    <a href="https://github.com/dannyvfilms/Floppy/issues"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1 text-[var(--color-link)] hover:text-[var(--color-link-hover)] font-medium text-xs">
-                      <span>{% translate "Issues" %}</span>
-                      {% include "app/icons/external-link.svg" with classes="w-3 h-3" %}
-                      <span class="sr-only">{% translate "(opens in a new tab)" %}</span>
-                    </a>
-                  </td>
-                </tr>
-
-                <tr class="hover:bg-[var(--color-surface-hover)] transition-colors">
-                  <td class="px-4 py-3 font-medium text-[var(--color-text)] flex items-center gap-2">
-                    {% include "app/icons/persons.svg" with classes="w-4 h-4 text-[var(--color-link)] shrink-0" %}
-                    <span>{% translate "Community Discord" %}</span>
-                  </td>
-                  <td class="px-4 py-3 text-[var(--color-text-muted)] text-xs">{% translate "Connect with other Floppy users, share setups, and help each other out" %}</td>
-                  <td class="px-4 py-3 text-right">
-                    <a href="https://discord.gg/uFgha7Kb6n"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1 text-[var(--color-link)] hover:text-[var(--color-link-hover)] font-medium text-xs">
-                      <span>{% translate "Join Discord" %}</span>
-                      {% include "app/icons/external-link.svg" with classes="w-3 h-3" %}
-                      <span class="sr-only">{% translate "(opens in a new tab)" %}</span>
-                    </a>
-                  </td>
-                </tr>
-
-                {# metadata_source tags the placement in GitHub's sponsorship export; nothing is tracked here. #}
-                <tr class="hover:bg-[var(--color-surface-hover)] transition-colors">
-                  <td class="px-4 py-3 font-medium text-[var(--color-text)] flex items-center gap-2">
-                    {% include "app/icons/heart.svg" with classes="w-4 h-4 text-[var(--color-link)] shrink-0" %}
-                    <span>{% translate "Support Floppy" %}</span>
-                  </td>
-                  <td class="px-4 py-3 text-[var(--color-text-muted)] text-xs">{% translate "Floppy is free and open source, with no paid features. If it has earned a place in your routine, sponsoring helps it keep improving for everyone." %}</td>
-                  <td class="px-4 py-3 text-right">
-                    <a href="https://github.com/sponsors/dannyvfilms?metadata_source=app-about"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1 text-[var(--color-link)] hover:text-[var(--color-link-hover)] font-medium text-xs">
-                      <span>{% translate "Sponsor" %}</span>
-                      {% include "app/icons/external-link.svg" with classes="w-3 h-3" %}
-                      <span class="sr-only">{% translate "(opens in a new tab)" %}</span>
-                    </a>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
       </section>
       </div>

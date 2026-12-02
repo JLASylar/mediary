@@ -137,6 +137,9 @@ a.ma-cat:hover { color: var(--ma-accent); text-decoration: underline; text-under
 .me-work { min-width: 0; color: var(--color-text-secondary, var(--color-text)); }
 .me-row.is-won .me-work { color: var(--color-text); font-weight: 600; }
 .me-people { grid-column: 2; font-size: .75rem; color: var(--color-text-muted); }
+.me-years { display: flex; gap: 22px; margin-top: 16px; font-family: var(--font-display, inherit); font-size: .9rem; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.me-years a { color: var(--color-text-muted); text-decoration: none; transition: color 160ms; }
+.me-years a:hover, .me-years a:focus-visible { color: var(--ma-accent); }
 .me-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--ma-line); font-size: .75rem; color: var(--color-text-muted); }
 .me-foot p { margin: 0; }
 .me-empty { margin: 48px 0; text-align: center; color: var(--color-text-muted); }

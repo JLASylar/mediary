@@ -380,7 +380,9 @@ def _bug_report_url(context: dict[str, object]) -> str:
         "title": context.get("bug_report_title") or "[BUG] ",
         "body": context.get("bug_report_body") or "",
     })
-    return f"{GITHUB_ISSUE_URL}?{query}"
+    # Problems with this site belong to its own repository, not to the project it grew from.
+    source = (getattr(settings, "MEDIARY_SOURCE_URL", "") or "").rstrip("/")
+    return f"{source}/issues/new?{query}" if source else f"{GITHUB_ISSUE_URL}?{query}"
 
 
 def _about_labels() -> dict[str, object]:
