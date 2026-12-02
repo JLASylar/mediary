@@ -2324,8 +2324,10 @@ MEDIARY_DOUBAN_CARD_BADGE = config("MEDIARY_DOUBAN_CARD_BADGE", default=True, ca
 if MEDIARY_DOUBAN:
     CELERY_BEAT_SCHEDULE["mediary_douban_refresh"] = {
         "task": "Mediary Douban refresh",
+        # 15 at a time: Douban cut the server off after 21 and after 27 lookups in a
+        # row (2026-12-02), while batches of 15 ran for hours without a refusal.
         "schedule": 60 * 15,
-        "kwargs": {"batch_size": 30},
+        "kwargs": {"batch_size": 15},
     }
 
 # Mediary fork: reception board + awards (src/mediary_acclaim). Asks Wikidata and
