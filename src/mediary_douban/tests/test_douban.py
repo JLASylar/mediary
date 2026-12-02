@@ -333,6 +333,18 @@ class OnDemandTests(TestCase):
         self.assertTrue(cache.get(service.COOLDOWN_KEY))
         self.assertFalse(service.due_now(make_item(media_id="6")))
 
+    def test_the_pause_starts_short_and_grows(self):
+        cache.delete(service.COOLDOWN_LEVEL_KEY)
+        self.assertEqual(service.pause(), 30 * 60)
+        self.assertEqual(service.pause(), 60 * 60)
+        for _again in range(6):
+            longest = service.pause()
+        self.assertEqual(longest, service.COOLDOWN_SECONDS)
+        service.resumed()
+        self.assertEqual(service.pause(), 30 * 60)
+        cache.delete(service.COOLDOWN_KEY)
+        cache.delete(service.COOLDOWN_LEVEL_KEY)
+
     def test_films_are_checked_before_games(self):
         user = get_user_model().objects.create_user(username="order", password="pass-12345")
         from app.models import Game

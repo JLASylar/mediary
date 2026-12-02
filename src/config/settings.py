@@ -2324,7 +2324,7 @@ MEDIARY_DOUBAN_CARD_BADGE = config("MEDIARY_DOUBAN_CARD_BADGE", default=True, ca
 if MEDIARY_DOUBAN:
     CELERY_BEAT_SCHEDULE["mediary_douban_refresh"] = {
         "task": "Mediary Douban refresh",
-        "schedule": 60 * 30,
+        "schedule": 60 * 15,
         "kwargs": {"batch_size": 30},
     }
 

@@ -70,7 +70,6 @@
             <div class="detail-carousel-grid__title min-w-0{% if media_type != MediaTypes.VIDEO.value %} flex-1 md:basis-64{% endif %}">{% include "mediary/detail_hero_eyebrow.html" %}<div id="detail-carousel-logo-slot">{% if initial_carousel.overview.logo_url %}{% if carousel_logo_url %}<a href="{{ carousel_logo_url }}" class="detail-carousel-overview-logo-link">{% endif %}<img data-media-artwork class="detail-carousel-overview-logo" onerror="this.remove()" src="{{ initial_carousel.overview.logo_url }}" alt="{% translate 'Media title logo' %}">{% if carousel_logo_url %}</a>{% endif %}{% endif %}</div>{% include "app/components/detail_title_block.html" %}{% include "app/components/detail_mobile_meta.html" %}{% include "mediary/detail_hero_facts.html" %}</div>
             <div class="detail-carousel-grid__actions max-w-full shrink-0">{% include "app/components/detail_action_buttons.html" %}</div>
           </div>
-          {% if mediary_acclaim_url %}<aside id="mediary-hero-awards" class="mediary-hero-awards" aria-label="{% translate 'Awards' %}"></aside>{% endif %}
           <div class="detail-carousel-grid__chips">{% include "app/components/detail_score_chips.html" %}</div>
           <div class="detail-carousel-grid__synopsis">
             {% if media_type == MediaTypes.VIDEO.value %}
@@ -82,6 +81,8 @@
               {% detail_composition "synopsis" %}
             {% endif %}
           </div>
+          {# Mediary: reception and awards sit under the poster on wide screens, after the synopsis on narrow ones. #}
+          {% if mediary_acclaim_url %}<div id="mediary-acclaim" data-mediary-hero="acclaim" hx-get="{{ mediary_acclaim_url }}?hero=0" hx-trigger="load delay:400ms" hx-swap="innerHTML"></div>{% endif %}
         </div>
       {% else %}
         <div class="detail-flat-top mediary-detail-hero flex flex-col md:flex-row gap-8 md:gap-10 mb-2 md:mb-8">

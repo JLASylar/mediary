@@ -268,3 +268,14 @@ html.mediary [data-md-actions] :is(button, a).inline-flex.h-11 { width: 44px; fl
   html.mediary [data-md-actions] { justify-content: space-between; gap: 0; padding-inline: 2px; }
   html.mediary [data-md-actions]:has(> :nth-child(-n+3):last-child) { justify-content: flex-start; gap: 14px; }
 }
+
+/* ── Round 8: list / library tables keep their words whole ──
+   The table was held to the page width, so a long note or synopsis squeezed
+   every other column until dates and statuses stood one character per line.
+   It is now as wide as its columns need and scrolls sideways inside its frame. */
+html.mediary table.media-table { width: max-content !important; min-width: 100%; }
+html.mediary table.media-table th { white-space: nowrap; width: auto; }
+html.mediary table.media-table td { max-width: 22rem; overflow: hidden; text-overflow: ellipsis; }
+html.mediary table.media-table td.text-center { white-space: nowrap; }
+html.mediary table.media-table td.font-medium { min-width: 14rem; max-width: 26rem; }
+html.mediary div.media-table { overflow-x: auto !important; overscroll-behavior-x: contain; scrollbar-width: thin; }

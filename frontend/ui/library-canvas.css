@@ -83,7 +83,8 @@ html[data-library-view="canvas"] .app-shell { overflow-x: clip; }
 .lc-search { position: relative; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px 0 12px; border-radius: 999px; border: 1px solid var(--lc-line); min-width: 0; }
 .lc-search:focus-within { border-color: color-mix(in srgb, var(--lc-accent) 55%, transparent); }
 .lc-search .lc-ic { width: 15px; height: 15px; color: var(--lc-faint); flex: none; }
-.lc-search input { width: 180px; min-width: 0; background: none; border: 0; outline: 0; color: var(--lc-text); font-size: 13px; padding: 0; }
+/* !important: the site-wide field style would draw a second frame inside the pill. */
+.lc-search input { width: 180px; min-width: 0; background: none !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; border-radius: 0 !important; color: var(--lc-text); font-size: 13px; padding: 0 !important; height: auto !important; }
 .lc-search input::placeholder { color: var(--lc-faint); }
 .lc-search input::-webkit-search-cancel-button { display: none; }
 .lc-search-n { font-size: 11px; color: var(--lc-accent); white-space: nowrap; }

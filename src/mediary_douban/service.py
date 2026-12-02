@@ -20,7 +20,9 @@ NO_MATCH_RETRY = timedelta(days=30)      # nothing found: ask again in a month
 MAX_ERROR_BACKOFF = timedelta(days=7)
 MAX_CONSECUTIVE_ERRORS = 3
 COOLDOWN_KEY = "mediary-douban-cooldown"
-COOLDOWN_SECONDS = 6 * 60 * 60
+COOLDOWN_LEVEL_KEY = "mediary-douban-cooldown-level"
+COOLDOWN_FIRST = 30 * 60                 # first refusal: half an hour, then 1 h, 2 h, 4 h …
+COOLDOWN_SECONDS = 6 * 60 * 60           # … and never longer than this
 # Never-checked items are taken in this order: films and series have an IMDb id
 # to match on and are what a Douban score is mostly read for; games come last.
 TYPE_ORDER = ("movie", "tv", "anime", "book", "game")
@@ -29,6 +31,25 @@ TYPE_ORDER = ("movie", "tv", "anime", "book", "game")
 def enabled():
     """Whether the Douban provider is on (MEDIARY_DOUBAN)."""
     return bool(getattr(settings, "MEDIARY_DOUBAN", True))
+
+
+def pause():
+    """Douban refused us: stop asking for a while, longer each time in a row.
+
+    One refusal used to stop everything for six hours, detail pages included,
+    while Douban was usually answering again within the hour.
+    """
+    level = int(cache.get(COOLDOWN_LEVEL_KEY) or 0)
+    seconds = min(COOLDOWN_FIRST * 2 ** level, COOLDOWN_SECONDS)
+    cache.set(COOLDOWN_KEY, "1", timeout=seconds)
+    cache.set(COOLDOWN_LEVEL_KEY, level + 1, timeout=24 * 60 * 60)
+    logger.warning("Douban asked us to back off; pausing Douban lookups for %d minutes", seconds // 60)
+    return seconds
+
+
+def resumed():
+    """A run got through without a refusal: the next pause starts short again."""
+    cache.delete(COOLDOWN_LEVEL_KEY)
 
 
 def _tracked_item_ids():
@@ -139,8 +160,7 @@ def refresh_now(item, client=None):
     try:
         return refresh_item(item, client or DoubanClient())
     except DoubanBannedError:
-        cache.set(COOLDOWN_KEY, "1", timeout=COOLDOWN_SECONDS)
-        logger.warning("Douban asked us to back off; pausing Douban lookups for 6 hours")
+        pause()
     except Exception:  # noqa: BLE001 - a score that could not be read only leaves a row out
         logger.warning("Douban lookup failed for item %s", item.pk, exc_info=True)
     return None

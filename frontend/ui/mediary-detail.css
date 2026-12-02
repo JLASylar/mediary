@@ -550,3 +550,18 @@ html.mediary .detail-promoted-content { display: none !important; }
   .detail-carousel-grid:has(.detail-mobile-hero__logo) .detail-carousel-grid__title > div:not([id]) :is(button, [role="tooltip"]) { display: none !important; }
   .detail-carousel-grid:has(.detail-mobile-hero__logo) .detail-carousel-grid__title > div:not([id]) { margin: 0 !important; height: 0; overflow: hidden; }
 }
+
+/* ── Round 8: the facts keep their words whole; the score row wraps ──
+   Each fact is as wide as its longest word needs and the row breaks between
+   facts, never inside "2009年5月20日". The scores wrap instead of hiding
+   behind a scroll arrow. */
+@media (min-width: 768px) {
+  .mediary-hero-facts--full { display: flex !important; flex-wrap: wrap; row-gap: 0; }
+  .mediary-hero-facts--full > div { flex: 0 1 auto; max-width: 100%; padding: 0.7rem 1.5rem 0.65rem 0; margin-right: 1.5rem; }
+  .mediary-hero-facts--full > div:last-child { border-right: 0; flex-grow: 1; margin-right: 0; }
+  .mediary-hero-facts--full dt { white-space: nowrap; }
+  .mediary-hero-facts--full dd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22rem; overflow-wrap: normal; }
+  html.mediary .mediary-detail-hero .detail-score-card-row { height: auto !important; min-height: var(--detail-card-height); flex-wrap: wrap !important; overflow: visible !important; row-gap: 0.75rem; -webkit-mask-image: none !important; mask-image: none !important; }
+  html.mediary .mediary-detail-hero .detail-score-card-row > * { height: var(--detail-card-height); }
+  html.mediary .mediary-detail-hero .detail-score-card-nav { display: none !important; }
+}

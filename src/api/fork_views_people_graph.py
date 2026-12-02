@@ -121,19 +121,93 @@ def _counts(person_ids, tracked):
     return counts
 
 
-def item_has_shared_people(user, media_type, source, media_id):
+class _Credit:
+    """One credit of the centre title, stored or read from provider metadata."""
+
+    __slots__ = ("department", "key", "person", "role", "role_type")
+
+    def __init__(self, key, person, role_type, role, department):
+        self.key, self.person, self.role_type, self.role, self.department = key, person, role_type, role, department
+
+
+def _stored_credits(item):
+    rows = (
+        ItemPersonCredit.objects.filter(PRINCIPAL, item=item).select_related("person")
+        .order_by("sort_order", "person__name")
+    )
+    return [_Credit(row.person_id, row.person, row.role_type, row.role, row.department) for row in rows]
+
+
+def _metadata_credits(metadata, source):
+    """Principal credits from a provider payload, for a title whose credits are not stored.
+
+    A title opened from recommendations or search is not in the library, so
+    nothing is stored for it; its page has the cast all the same. People already
+    known keep their row (and their links to the library); the rest are shown
+    from the payload and nothing is written.
+    """
+    from app.credits import _normalize_credit_rows
+
+    if not isinstance(metadata, dict):
+        return []
+    cast = [row for row in _normalize_credit_rows(metadata.get("cast")) if row["name"]]
+    cast.sort(key=lambda row: row["sort_order"] if row["sort_order"] is not None else CAST_POOL)
+    crew = [row for row in _normalize_credit_rows(metadata.get("crew")) if row["name"] and row["role"] in KEY_JOBS]
+    rows = [("cast", row) for row in cast[:CAST_POOL]] + [("crew", row) for row in crew]
+    known = {
+        person.source_person_id: person
+        for person in Person.objects.filter(source=source, source_person_id__in=[row["person_id"] for _, row in rows])
+    }
+    credits = []
+    for role_type, row in rows:
+        person = known.get(row["person_id"])
+        if person is None:
+            person = Person(source=source, source_person_id=row["person_id"], name=row["name"], image=row["image"],
+                            known_for_department=row["known_for_department"])
+        credits.append(_Credit(person.pk or f"new:{row['person_id']}", person, role_type, row["role"], row["department"]))
+    return credits
+
+
+def _provider_metadata(media_type, source, media_id):
+    """The title's provider payload (the detail page has just cached it), or None."""
+    from app.providers import services
+
+    try:
+        return services.get_media_metadata(media_type, media_id, source)
+    except Exception:  # noqa: BLE001 - without it the title simply has no map
+        return None
+
+
+def _centre(user, media_type, source, media_id, metadata=None, fetch=False):
+    """``(item, credits, counts)`` of a centre title.
+
+    ``counts`` is how many titles each person links: the tracked ones, plus this
+    title when it is not one of them, so someone with a single film in the
+    library still ties an untracked title to it.
+    """
+    item = Item.objects.filter(
+        media_type=media_type, source=source, media_id=media_id, season_number__isnull=True,
+    ).first() or Item.objects.filter(media_type=media_type, source=source, media_id=media_id).first()
+    credits = _stored_credits(item) if item else []
+    if not credits:
+        if metadata is None and fetch:
+            metadata = _provider_metadata(media_type, source, media_id)
+        credits = _metadata_credits(metadata, source)
+    tracked = _tracked_filter(user, CREDITED_TYPES)
+    stored_ids = list({credit.key for credit in credits if isinstance(credit.key, int)})
+    counts = _counts(stored_ids, tracked)
+    if not (item and Item.objects.filter(tracked, pk=item.pk).exists()):
+        for credit in credits:
+            counts[credit.key] += 1
+    return item, credits, counts, metadata
+
+
+def item_has_shared_people(user, media_type, source, media_id, metadata=None):
     """True when someone credited on this item is credited on another title the user tracks."""
     if not getattr(user, "is_authenticated", False):
         return False
-    person_ids = list(
-        ItemPersonCredit.objects.filter(
-            PRINCIPAL, item__media_type=media_type, item__source=source, item__media_id=media_id,
-        ).values_list("person_id", flat=True).distinct()[:200]
-    )
-    if not person_ids:
-        return False
-    counts = _counts(person_ids, _tracked_filter(user, CREDITED_TYPES))
-    return any(count >= 2 for count in counts.values())
+    _item, _credits, counts, _metadata = _centre(user, media_type, source, media_id, metadata)
+    return any(count >= 2 for count in counts.values())  # noqa: PLR2004
 
 
 def _main_role(credits):
@@ -210,29 +284,26 @@ class PeopleGraphView(drf_views.APIView):
         if len(parts) != 3:
             return Response({"detail": "item must be media_type/source/media_id."}, status=400)
         media_type, source, media_id = parts
-        centre = Item.objects.filter(
-            media_type=media_type, source=source, media_id=media_id, season_number__isnull=True,
-        ).first() or Item.objects.filter(media_type=media_type, source=source, media_id=media_id).first()
-        if centre is None:
+        centre, credits, counts, metadata = _centre(request.user, media_type, source, media_id, fetch=True)
+        if centre is None and not credits:
             return Response({"detail": "Unknown item."}, status=404)
+        if centre is None:
+            # Not in the catalogue yet: draw it from the payload, write nothing.
+            centre = Item(media_type=media_type, source=source, media_id=media_id,
+                          title=str((metadata or {}).get("title") or ""), image=str((metadata or {}).get("image") or ""))
         tracked = _tracked_filter(request.user, CREDITED_TYPES)
-        credits = list(
-            ItemPersonCredit.objects.filter(PRINCIPAL, item=centre).select_related("person")
-            .order_by("sort_order", "person__name")
-        )
         people_by_id = {}
         roles = defaultdict(list)
         cast, crew = [], []
         for credit in credits:
-            if credit.person_id not in people_by_id:
-                people_by_id[credit.person_id] = credit.person
-                (cast if credit.role_type == "cast" else crew).append(credit.person_id)
-            roles[credit.person_id].append((credit.role, credit.department))
+            if credit.key not in people_by_id:
+                people_by_id[credit.key] = credit.person
+                (cast if credit.role_type == "cast" else crew).append(credit.key)
+            roles[credit.key].append((credit.role, credit.department))
         # A series credits a director per episode: keep the lead of each job.
         crew.sort(key=lambda pid: min(JOB_RANK.get(role, 99) for role, _ in roles[pid]))
         cast = cast[:CAST_POOL]
         crew = crew[:8]
-        counts = _counts(cast + crew, tracked)
         # Always the top of the bill and the lead makers; the remaining places go
         # first to whoever links this title to others in the library, then by billing.
         ring = cast[:RING_ONE_BILLED] + crew[:RING_ONE_CREW]
@@ -254,10 +325,10 @@ class PeopleGraphView(drf_views.APIView):
 
         # Ring two: other tracked titles of the people drawn. Titles that several
         # of them share come first (those are the relationships), then recent ones.
-        shared = [pid for pid in ring if counts.get(pid, 0) >= 2]
+        shared = [pid for pid in ring if isinstance(pid, int) and counts.get(pid, 0) >= 2]  # noqa: PLR2004
         pairs = set(
             ItemPersonCredit.objects.filter(person_id__in=shared)
-            .filter(item__in=Item.objects.filter(tracked).exclude(pk=centre.pk).values("pk"))
+            .filter(item__in=Item.objects.filter(tracked).exclude(pk=centre.pk or 0).values("pk"))
             .values_list("person_id", "item_id")
         )
         by_item = defaultdict(list)

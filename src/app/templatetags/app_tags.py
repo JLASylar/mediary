@@ -2806,7 +2806,8 @@ def mediary_people_map_react(context, media_type, source, media_id):
     from app.mediary_canvas_model import mediary_people_map_props
 
     request = context.get("request")
-    if request is None or not item_has_shared_people(request.user, media_type, source, media_id):
+    metadata = context.get("media") if isinstance(context.get("media"), dict) else None
+    if request is None or not item_has_shared_people(request.user, media_type, source, media_id, metadata):
         return None
     return mediary_people_map_props(media_type, source, media_id)
 

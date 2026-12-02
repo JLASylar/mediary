@@ -383,7 +383,7 @@
         <div class="w-full md:w-3/4"
              style="display: flex; flex-direction: column;">
         {# Mediary fork: reception board + awards, fetched after the page (Wikidata can be slow). #}
-        {% if mediary_acclaim_url %}
+        {% if mediary_acclaim_url and not carousel_supported %}
           <div id="mediary-acclaim" style="order: -1" hx-get="{{ mediary_acclaim_url }}" hx-trigger="load delay:400ms" hx-swap="innerHTML"></div>
         {% endif %}
          {# Rendered even with no notes yet: the empty section is the anchor the #}

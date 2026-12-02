@@ -24,6 +24,7 @@ def fragment(request, source, media_type, media_id):
     """
     if not service.enabled():
         return HttpResponse("")
+    side = request.GET.get("hero") == "0"
     lookup_type = MediaTypes.TV.value if media_type == MediaTypes.SEASON.value else media_type
     try:
         metadata = services.get_media_metadata(lookup_type, media_id, source)
@@ -83,7 +84,8 @@ def fragment(request, source, media_type, media_id):
         return HttpResponse("")
     return render(request, "mediary_acclaim/section.html", {
         "board": board, "awards": awards, "links": links, "wikidata_id": data.get("wikidata_id"),
-        "poll": request.path + "?poll=1" if pending else "", "hero_awards": True,
+        # hero=0: the page shows this block beside the poster, so no short copy for the hero.
+        "poll": request.path + ("?poll=1&hero=0" if side else "?poll=1") if pending else "", "hero_awards": not side,
     })
 
 

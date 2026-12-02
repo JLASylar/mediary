@@ -26,6 +26,7 @@ def refresh_douban(batch_size=15):
     finally:
         cache.delete(LOCK_KEY)
     if summary["banned"]:
-        cache.set(COOLDOWN_KEY, "1", timeout=COOLDOWN_SECONDS)
-        logger.warning("Douban asked us to back off; pausing Douban refreshes for 6 hours")
+        service.pause()
+    elif summary["checked"] and not summary["errors"]:
+        service.resumed()
     return summary

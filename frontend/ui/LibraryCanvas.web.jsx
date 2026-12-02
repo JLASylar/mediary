@@ -27,6 +27,12 @@ const PY = 104;
 const GOLD = Math.PI * (3 - Math.sqrt(5));
 const MIN_K = 0.06;
 const MAX_K = 5;
+// Shared poster sheets: 96×144 px cells, 20×14 to a sheet (1920×2016 px).
+const CELL_W = 96;
+const CELL_H = 144;
+const SHEET_COLS = 20;
+const SHEET_ROWS = 14;
+const SHEET_PER_FRAME = 24;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const easeOut = t => 1 - (1 - t) ** 3;
 const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2);
@@ -64,6 +70,8 @@ class CanvasField {
     Object.assign(this, { host, canvas, labelLayer, reduced, onOpen, onQuick, onCluster, onStats });
     this.ctx = canvas.getContext('2d');
     this.nodes = [];
+    this.sheets = [];
+    this.pendingSheet = [];
     this.byKey = new Map();
     this.t = zoomIdentity;
     this.prog = 1;
@@ -124,9 +132,41 @@ class CanvasField {
     const img = new Image();
     img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
-    img.onload = () => { n.ok = true; n.lt = performance.now(); this.dirty = true; };
+    // Decode away from the main thread before the first draw: drawing an image
+    // that is loaded but not decoded stalls the frame it first appears in.
+    img.onload = () => {
+      const ready = () => { if (!this.alive) return; this.pendingSheet.push(n); this.dirty = true; };
+      if (img.decode) img.decode().then(ready, ready); else ready();
+    };
     img.src = n.it.thumb;
     n.img = img;
+  }
+
+  // Posters are copied once, small, onto a few shared sheets. A frame of the
+  // whole library then samples a handful of textures instead of one per poster
+  // (1,400 separate images per frame is what made dragging stutter); a poster
+  // drawn larger than its sheet cell uses its own image again.
+  flushSheet(now) {
+    const queue = this.pendingSheet;
+    for (let count = 0; queue.length && count < SHEET_PER_FRAME; count += 1) {
+      const n = queue.shift();
+      if (n.gone && n.a < 0.01) continue;
+      let sheet = this.sheets[this.sheets.length - 1];
+      if (!sheet || sheet.used >= SHEET_COLS * SHEET_ROWS) {
+        const canvas = document.createElement('canvas');
+        canvas.width = SHEET_COLS * CELL_W; canvas.height = SHEET_ROWS * CELL_H;
+        sheet = { canvas, ctx: canvas.getContext('2d'), used: 0 };
+        this.sheets.push(sheet);
+      }
+      const sx = (sheet.used % SHEET_COLS) * CELL_W; const sy = Math.floor(sheet.used / SHEET_COLS) * CELL_H;
+      sheet.used += 1;
+      try {
+        sheet.ctx.drawImage(n.img, sx, sy, CELL_W, CELL_H);
+        n.cell = { canvas: sheet.canvas, sx, sy };
+      } catch (error) { n.cell = null; }
+      n.ok = true; n.lt = now;
+    }
+    if (queue.length) this.dirty = true;
   }
 
   // ---------- size / camera ----------
@@ -453,6 +493,7 @@ class CanvasField {
     while (this.frames.length && now - this.frames[0] > 1000) this.frames.shift();
     if (this.paused) return;
     if (!(this.prog < 1 || this.fly || this.dirty || this.easing)) return;
+    this.flushSheet(now);
     this.step();
     this.draw(now);
     this.placeLabels();
@@ -489,7 +530,8 @@ class CanvasField {
           if (!n.big) { n.big = new Image(); n.big.referrerPolicy = 'no-referrer'; n.big.onload = () => { n.bigOk = true; this.dirty = true; }; n.big.src = n.it.big; }
           if (n.bigOk) img = n.big;
         }
-        ctx.drawImage(img, x, y, p.w, p.h);
+        if (img === n.img && n.cell && p.w * dpr <= CELL_W * 1.3) ctx.drawImage(n.cell.canvas, n.cell.sx + 0.5, n.cell.sy + 0.5, CELL_W - 1, CELL_H - 1, x, y, p.w, p.h);
+        else ctx.drawImage(img, x, y, p.w, p.h);
       }
       if (p.w > 14) { ctx.globalAlpha = a * 0.9; ctx.strokeStyle = this.colors.line; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, p.w - 1, p.h - 1); }
       if (p.w > 26 && n.it.progressPct != null) {

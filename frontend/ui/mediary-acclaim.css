@@ -144,3 +144,52 @@ a.ma-cat:hover { color: var(--ma-accent); text-decoration: underline; text-under
 .me-foot p { margin: 0; }
 .me-empty { margin: 48px 0; text-align: center; color: var(--color-text-muted); }
 @media (prefers-reduced-motion: reduce) { .mh-awards, .mh-award, .me-leader, .me-cat { animation: none; } }
+
+/* ── Round 8: reception and awards under the poster ──
+   On a gallery page the block is a cell of the hero grid. From 1024px it takes
+   the column under the poster (the stills move beside it), so that column is
+   never an empty strip; below that it follows the synopsis at full width. The
+   narrow form is set by the cell's own width, not the window's. */
+[data-mediary-hero="acclaim"] { container: acclaim / inline-size; min-width: 0; }
+[data-mediary-hero="acclaim"]:empty { display: none; }
+@media (max-width: 1023.98px) { [data-mediary-hero="acclaim"] { grid-column: 1 / -1; margin-top: 1.5rem; } }
+@media (min-width: 1024px) {
+  .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"]) {
+    grid-template-rows: auto auto auto auto 1fr !important;
+    grid-template-areas: "poster title" "poster chips" "poster actions" "acclaim synopsis" "acclaim gallery" !important;
+  }
+  .mediary-detail-hero.detail-carousel-grid > [data-mediary-hero="acclaim"] { grid-area: acclaim; align-self: start; margin-top: 2rem; }
+  .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"]) > .detail-carousel-grid__poster { align-self: start; }
+  .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"]) > .detail-carousel-grid__carousel { align-self: start; }
+  /* The board beside the poster already lists every source: the hero keeps the
+     viewer's own score and progress, and a source figure only when it opens the
+     episode graph. */
+  .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"] .ma-board) .detail-score-card-row > .relative:has(> .detail-provider-score-card):not(:has(button.detail-provider-score-card__graph)),
+  .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"] .ma-board) .detail-score-card-row > a.detail-provider-score-card,
+  .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"] .ma-board) .detail-score-card-row > #detail-score-rt,
+  .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"] .ma-board) .detail-score-card-row > [id^="detail-score-chip-slot"]:has(.detail-derived-score-card) { display: none !important; }
+}
+@container acclaim (max-width: 560px) {
+  .ma { gap: 30px; margin: 0 0 8px; }
+  .ma-head { padding-bottom: 10px; }
+  .ma-title { font-size: 1.05rem; }
+  .ma-sub { display: none; }
+  .ma-board { grid-template-columns: minmax(0, 1fr); }
+  .ma-col { padding-top: 14px; }
+  .ma-mean b { font-size: 2.6rem; }
+  .ma-row { padding: 9px 0 8px; }
+  .ma-value { font-size: 1.2rem; }
+  .ma-track { margin-top: 7px; }
+  .ma-links { padding-top: 14px; }
+  .ma-links-label { display: none; }
+  .ma-links a { height: 28px; padding: 0 11px; font-size: .75rem; }
+  .ma-tally { gap: 18px; }
+  .ma-tally-item b { font-size: 2.1rem; }
+  .ma-group { padding-top: 16px; }
+  .ma-award { grid-template-columns: 2.6rem minmax(0, 1fr) auto; row-gap: 2px; padding: 9px 0; }
+  .ma-award .ma-cat { grid-column: 2; grid-row: 1; }
+  .ma-award .ma-mark { grid-column: 3; grid-row: 1; justify-self: end; }
+  .ma-award .ma-people { grid-column: 2 / -1; grid-row: 2; text-align: left; white-space: normal; font-size: .75rem; }
+  .ma-award .ma-people:empty { display: none; }
+  .ma-foot { flex-wrap: wrap; }
+}

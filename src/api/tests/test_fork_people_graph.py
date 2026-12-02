@@ -1,6 +1,7 @@
 # FORK (Mediary): the read-only library people graph used by the library
 # canvas ("people" clusters) and the detail-page people map.
 from http import HTTPStatus as HTTP  # noqa: N814
+from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.template import Context, Template
@@ -81,8 +82,27 @@ class PeopleGraphTests(APITestCase):
         self.assertEqual([person["key"] for person in body["people"]], ["p:tmdb:901", "p:tmdb:900"])
         self.assertIn(["p:tmdb:900", "t:movie/tmdb/g-a"], body["links"])
 
+    def test_an_untracked_title_is_drawn_from_its_provider_credits(self):
+        # Opened from recommendations: nothing is stored for it, the page has the cast.
+        payload = {"title": "Not Mine", "image": "", "cast": [
+            {"person_id": "901", "name": "Actor", "character": "Lead", "order": 0},
+            {"person_id": "950", "name": "Newcomer", "character": "Friend", "order": 1},
+        ], "crew": [{"person_id": "900", "name": "Director", "job": "Director", "department": "Directing"},
+                    {"person_id": "951", "name": "Grip", "job": "Key Grip", "department": "Crew"}]}
+        people_before = Person.objects.count()
+        with mock.patch("api.fork_views_people_graph._provider_metadata", return_value=payload):
+            body = self.get(item="movie/tmdb/not-mine").json()
+        self.assertEqual(body["center"], "t:movie/tmdb/not-mine")
+        counts = {person["key"]: person["count"] for person in body["people"]}
+        # The untracked title counts as one of each person's titles; the grip is not a principal.
+        self.assertEqual(counts, {"p:tmdb:901": 3, "p:tmdb:950": 1, "p:tmdb:900": 4})
+        self.assertIn("t:movie/tmdb/g-a", {title["key"] for title in body["titles"]})
+        self.assertEqual(Person.objects.count(), people_before)
+        self.assertFalse(Item.objects.filter(media_id="not-mine").exists())
+
     def test_unknown_centres(self):
-        self.assertEqual(self.get(item="movie/tmdb/missing").status_code, HTTP.NOT_FOUND)
+        with mock.patch("api.fork_views_people_graph._provider_metadata", return_value=None):
+            self.assertEqual(self.get(item="movie/tmdb/missing").status_code, HTTP.NOT_FOUND)
         self.assertEqual(self.get(person="tmdb:missing").status_code, HTTP.NOT_FOUND)
         self.assertEqual(self.get(item="nope").status_code, HTTP.BAD_REQUEST)
 
@@ -101,8 +121,14 @@ class PeopleGraphTests(APITestCase):
         Movie.objects.filter(item=self.items["x"]).delete()
         lone = Item.objects.create(media_id="g-lone", source=Sources.TMDB.value, media_type="movie", title="Lone")
         ItemPersonCredit.objects.create(item=lone, person=self.single, role_type="cast", role="Extra", department="Acting")
-        alone = template.render(Context({"request": request, "media_type": "movie", "source": "tmdb", "media_id": "g-lone"}))
-        self.assertEqual(alone, "none")
+        linked = template.render(Context({"request": request, "media_type": "movie", "source": "tmdb", "media_id": "g-lone"}))
+        # Not tracked, but its one actor is in a tracked film: that is a link.
+        self.assertEqual(linked, "movie/tmdb/g-lone")
+        context = {"request": request, "media_type": "movie", "source": "tmdb", "media_id": "g-new",
+                   "media": {"cast": [{"person_id": "999", "name": "Stranger", "order": 0}]}}
+        self.assertEqual(template.render(Context(context)), "none")
+        context["media"]["cast"].append({"person_id": "901", "name": "Actor", "order": 1})
+        self.assertEqual(template.render(Context(context)), "movie/tmdb/g-new")
 
     def test_canvas_props_carry_labels_and_paths(self):
         template = Template("{% load app_tags %}{% mediary_canvas_react 'movie' 'grid' as props %}{{ props.apiPath }}|{{ props.labels.modes.decade }}|{{ props.labels.genres.Drama }}")
