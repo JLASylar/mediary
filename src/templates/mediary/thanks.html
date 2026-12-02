@@ -38,7 +38,7 @@
       </div>
       <div>
         <h2>{% translate "Where the information comes from" context "mediary thanks" %}</h2>
-        <p>{% translate "Titles, artwork, casts and scores come from TMDB, IGDB, Wikidata, Douban, Steam, MusicBrainz, Open Library and other public catalogues. Awards and their yearly pages are read from Wikidata." context "mediary thanks" %}</p>
+        <p>{% translate "Titles, artwork, casts and scores come from TMDB, IGDB, Wikidata, Douban, Steam, MusicBrainz, Open Library and other public catalogues. Awards and their yearly pages are read from Wikidata; the Chinese-language film and television awards are compiled from Chinese Wikipedia." context "mediary thanks" %}</p>
         {% if user.is_authenticated %}<p class="mt-links"><a href="{% url 'about' %}">{% translate "Full list of sources" context "mediary thanks" %}</a></p>{% endif %}
       </div>
     </section>

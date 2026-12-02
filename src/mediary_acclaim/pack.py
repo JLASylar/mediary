@@ -25,7 +25,7 @@ def index():
         return {"bodies": {}, "categories": {}}
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=32)
 def _body(body):
     try:
         with gzip.open(DIR / f"{body}.json.gz", "rt", encoding="utf-8") as handle:
@@ -61,6 +61,9 @@ def lookup(award, year):
     edition = (data.get("editions") or {}).get(str(year))
     if edition:
         return {"body": {"id": body, **(data.get("body") or {})}, "year": year, "categories": edition}
+    if meta.get("source") == "zhwiki":
+        # A missing year here may be a ceremony whose page could not be read, not a year without one: ask.
+        return None
     return {"body": {"id": body, **(data.get("body") or {})}, "year": year, "categories": []}
 
 
@@ -77,7 +80,56 @@ def neighbours(award, year):
     return (earlier[-1] if earlier else None), (later[0] if later else None)
 
 
-def write(body, found, through, packed):
+# Catalogue ids a packed work may carry -> (source, media type); see wikidata.WORK_IDS.
+WORK_FIELDS = {("tmdb", "movie"): "tmdb_movie", ("tmdb", "tv"): "tmdb_tv", ("igdb", "game"): "igdb"}
+
+
+@lru_cache(maxsize=1)
+def _by_work():
+    """``{(field, id): [award, ...]}`` over the bodies compiled from ceremony pages.
+
+    Wikidata lists a title's own honours for the awards it knows well; for the
+    Chinese-language awards it has next to nothing on the title, while the
+    compiled ceremonies name every nominee, so those are read back from here.
+    """
+    found = {}
+    for body, meta in index()["bodies"].items():
+        if meta.get("source") != "zhwiki":
+            continue
+        data = _body(body) or {}
+        labels = data.get("body") or {}
+        for year, edition in (data.get("editions") or {}).items():
+            for category in edition:
+                for entry in category["entries"]:
+                    work = entry.get("work") or {}
+                    for field in WORK_FIELDS.values():
+                        if work.get(field):
+                            found.setdefault((field, str(work[field])), []).append({
+                                "kind": "won" if entry.get("won") else "nominated", "year": int(year),
+                                # The year's page is reached by a Wikidata id: the category's when it has one, else the body's.
+                                "id": category["id"] if str(category["id"]).startswith("Q") else body,
+                                "award": category.get("name") or {}, "body": labels, "people": entry.get("people") or []})
+    return found
+
+
+def title_awards(source, media_type, media_id):
+    """A catalogue title's wins and nominations at the compiled ceremonies, newest first."""
+    field = WORK_FIELDS.get((source, media_type))
+    rows = list(_by_work().get((field, str(media_id)), [])) if field else []
+    return sorted(rows, key=lambda row: (-row["year"], row["kind"] != "won"))
+
+
+def merge_title_awards(awards, source, media_type, media_id):
+    """``awards`` (a title's honours from Wikidata) with the compiled ceremonies' fuller lists in place of its own lines for those bodies."""
+    extra = title_awards(source, media_type, media_id)
+    if not extra:
+        return list(awards or [])
+    compiled = {body for body, meta in index()["bodies"].items() if meta.get("source") == "zhwiki"}
+    kept = [row for row in awards or [] if body_of(row.get("id") or "") not in compiled]
+    return sorted([*kept, *extra], key=lambda row: (-(row.get("year") or 0), row.get("kind") != "won"))
+
+
+def write(body, found, through, packed, source="wikidata"):
     """Store one body's history and list it in the index (used by the management command)."""
     DIR.mkdir(parents=True, exist_ok=True)
     editions = {str(year): edition["categories"] for year, edition in sorted(found["years"].items()) if year <= through}
@@ -85,13 +137,14 @@ def write(body, found, through, packed):
     with gzip.GzipFile(DIR / f"{body}.json.gz", "wb", mtime=0) as raw:
         raw.write(json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8"))
     current = {"bodies": dict(index()["bodies"]), "categories": dict(index()["categories"])}
-    current["bodies"][body] = {"through": through, "packed": packed, "labels": found["body"],
+    current["bodies"][body] = {"through": through, "packed": packed, "labels": found["body"], "source": source,
                                "years": len(editions), "entries": sum(len(c["entries"]) for e in editions.values() for c in e)}
     for category in found["categories"]:
         current["categories"].setdefault(category, body)
     INDEX.write_text(json.dumps(current, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     index.cache_clear()
     _body.cache_clear()
+    _by_work.cache_clear()
     return current["bodies"][body]
 
 
@@ -105,4 +158,5 @@ def remove(body):
     INDEX.write_text(json.dumps(current, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     index.cache_clear()
     _body.cache_clear()
+    _by_work.cache_clear()
     return True

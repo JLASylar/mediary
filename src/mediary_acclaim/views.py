@@ -44,6 +44,9 @@ def fragment(request, source, media_type, media_id):
     if pending and request.GET.get("poll"):
         return HttpResponse(status=204)  # htmx leaves the page as it is and asks again
     data = data or service.EMPTY
+    # The compiled ceremonies (bundled) know every nominee of the Chinese-language
+    # awards; they need no lookup, so they show even while Wikidata is being asked.
+    data = {**data, "awards": pack.merge_title_awards(data.get("awards"), source, lookup_type, media_id)}
 
     rt_scores = None
     if lookup_type in rottentomatoes.LINKED_MEDIA_TYPES and metadata:
@@ -157,6 +160,7 @@ def edition(request, award, year):
         "edition": service.edition_context(data, request.user, award) if data else None,
         "year": year, "pending": pending, "poll": request.path + "?part=1&poll=1" if pending else "",
     }
+    context["compiled"] = (pack.index()["bodies"].get(pack.body_of(award)) or {}).get("source") == "zhwiki"
     # Step to the ceremony before and after (bundled years only).
     for key, other in zip(("previous", "next"), pack.neighbours(award, year), strict=True):
         if other:

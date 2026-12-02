@@ -158,7 +158,7 @@ a.ma-cat:hover { color: var(--ma-accent); text-decoration: underline; text-under
     grid-template-rows: auto auto auto auto 1fr !important;
     grid-template-areas: "poster title" "poster chips" "poster actions" "acclaim synopsis" "acclaim gallery" !important;
   }
-  .mediary-detail-hero.detail-carousel-grid > [data-mediary-hero="acclaim"] { grid-area: acclaim; align-self: start; margin-top: 2rem; }
+  .mediary-detail-hero.detail-carousel-grid > [data-mediary-hero="acclaim"] { grid-area: acclaim; align-self: start; margin: 2rem 0 2.5rem; }
   .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"]) > .detail-carousel-grid__poster { align-self: start; }
   .mediary-detail-hero.detail-carousel-grid:has(> [data-mediary-hero="acclaim"]) > .detail-carousel-grid__carousel { align-self: start; }
   /* The board beside the poster already lists every source: the hero keeps the

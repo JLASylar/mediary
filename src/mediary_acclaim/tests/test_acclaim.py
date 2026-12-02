@@ -400,3 +400,77 @@ class PackTests(SimpleTestCase):
         self.assertTrue(fresh)
         self.assertEqual(data["year"], 2001)
         queue.assert_not_called()
+
+
+class CeremonyPageTests(SimpleTestCase):
+    """Chinese Wikipedia's ceremony pages come in three table layouts."""
+
+    def parse(self, body):
+        from mediary_acclaim import zhwiki
+
+        return zhwiki.parse_page(
+            '<table class="infobox"><tr><th>日期</th><td>2007年12月8日</td></tr></table>'
+            f"<p>於2006年籌備。</p><h2>入圍暨得獎名單</h2>{body}<h2>參考資料</h2><table><tr><th>最佳影片</th></tr><tr><td>《不算》</td></tr></table>")
+
+    def test_one_row_per_nominee_with_the_winner_marked(self):
+        year, categories = self.parse(
+            "<h3>最佳導演</h3><table><tr><th></th><th>入圍者</th><th>片名</th><th>頒獎人士</th></tr>"
+            '<tr><td><img src="Gold_circle.svg"></td><td><b><a href="/wiki/%E6%9D%8E%E5%AE%89">李安</a></b></td>'
+            '<td><b>《<a href="/wiki/Lust">色，戒</a>》</b></td><td rowspan="2">某嘉賓</td></tr>'
+            "<tr><td></td><td>姜文</td><td>《太陽照常升起》</td></tr></table>")
+        self.assertEqual(year, 2007)  # the infobox date, not the first year in the text
+        self.assertEqual([category["name"] for category in categories], ["最佳導演"])
+        first, second = categories[0]["entries"]
+        self.assertEqual((first["work"], first["people"], first["won"]), (("色，戒", "Lust"), [("李安", "李安")], True))
+        self.assertEqual((second["work"][0], second["people"][0][0], second["won"]), ("太陽照常升起", "姜文", False))
+
+    def test_winner_cells_then_a_list_of_nominees(self):
+        _year, categories = self.parse(
+            "<h3>最佳剪接</h3><table><tr><th>獲獎者</th><th>獲獎電影</th><th>提名名單</th><th>頒獎嘉賓</th></tr>"
+            "<tr><td>鄺志良（由爾冬陞代領）</td><td>《門徒》</td><td><ul><li>李棟全《投名狀》</li><li>鄺志良《門徒》</li></ul></td><td>嘉賓</td></tr></table>")
+        entries = categories[0]["entries"]
+        self.assertEqual([(entry["work"][0], entry["people"][0][0], entry["won"]) for entry in entries],
+                         [("投名狀", "李棟全", False), ("門徒", "鄺志良", True)])
+
+    def test_a_grid_of_categories_and_a_ledger(self):
+        _year, categories = self.parse(
+            "<table><tr><th>最佳電影</th><th>最佳導演</th></tr>"
+            "<tr><td><ul><li><b>刺客聶隱娘</b></li><li>山河故人</li></ul></td>"
+            "<td><ul><li><b>侯孝賢 – 刺客聶隱娘</b></li><li>賈樟柯 – 山河故人</li></ul></td></tr></table>"
+            "<table><tr><th>獎項</th><th>獲獎者</th><th>頒獎嘉賓</th></tr>"
+            "<tr><td>最佳兒童片</td><td><ul><li><b>空缺</b></li><li>《少年棋王》</li></ul></td><td>嘉賓</td></tr>"
+            "<tr><td>最佳故事片</td><td><ul><li><b>《狼圖騰》</b></li><li>《戰狼》</li></ul></td><td>嘉賓</td></tr></table>")
+        by_name = {category["name"]: category["entries"] for category in categories}
+        self.assertEqual([(entry["work"][0], entry["won"]) for entry in by_name["最佳電影"]], [("刺客聶隱娘", True), ("山河故人", False)])
+        self.assertEqual([(entry["work"][0], entry["people"][0][0], entry["won"]) for entry in by_name["最佳導演"]],
+                         [("刺客聶隱娘", "侯孝賢", True), ("山河故人", "賈樟柯", False)])
+        # Nobody won the children's film award that year: the nominee is not promoted to winner.
+        self.assertEqual([(entry["work"][0], entry["won"]) for entry in by_name["最佳兒童片"]], [("少年棋王", False)])
+        self.assertEqual([(entry["work"][0], entry["won"]) for entry in by_name["最佳故事片"]], [("狼圖騰", True), ("戰狼", False)])
+
+
+class CompiledTitleAwardsTests(PackTests):
+    """A title's honours at the compiled ceremonies replace Wikidata's thin lines for those bodies."""
+
+    def test_title_awards_come_from_compiled_bodies_only(self):
+        pack = self.pack
+        self.addCleanup(pack._by_work.cache_clear)
+        name = {"en": "", "zh-hant": "最佳導演", "zh-hans": "最佳导演"}
+        entry = {"won": True, "work": {"id": "Q7", "name": {"en": "", "zh-hant": "色，戒", "zh-hans": "色，戒"}, "tmdb_movie": "4588"},
+                 "people": [{"en": "", "zh-hant": "李安", "zh-hans": "李安"}]}
+        found = {"body": {"en": "Golden Horse Awards", "zh-hant": "金馬獎", "zh-hans": "金马奖"}, "categories": ["zh:Q5:最佳導演"],
+                 "years": {2007: {"year": 2007, "categories": [{"id": "zh:Q5:最佳導演", "name": name, "entries": [entry]}]}}}
+        pack.write("Q5", found, through=2020, packed="2026-12-02", source="zhwiki")
+        rows = pack.title_awards("tmdb", "movie", "4588")
+        self.assertEqual([(row["kind"], row["year"], row["id"]) for row in rows], [("won", 2007, "Q5")])
+        self.assertEqual(pack.title_awards("tmdb", "tv", "4588"), [])
+        # Wikidata's own line for the compiled body goes; its lines for other bodies stay.
+        wikidata_rows = [{"kind": "won", "year": 2007, "id": "Q5"}, {"kind": "nominated", "year": 2008, "id": "Q999"}]
+        merged = pack.merge_title_awards(wikidata_rows, "tmdb", "movie", "4588")
+        self.assertEqual([(row["year"], row["id"]) for row in merged], [(2008, "Q999"), (2007, "Q5")])
+        self.assertEqual(len(merged[1]["people"]), 1)
+        # A year the compiled body has nothing for is asked about, not answered with "nothing".
+        self.assertIsNone(pack.lookup("Q5", 2005))
+        self.assertEqual(len(pack.lookup("Q5", 2007)["categories"]), 1)
+        # The Wikidata-sourced body of the base fixture never feeds a title's list.
+        self.assertEqual(pack.merge_title_awards([], "tmdb", "movie", "1"), [])

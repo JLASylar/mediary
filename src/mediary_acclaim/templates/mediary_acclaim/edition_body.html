@@ -53,8 +53,13 @@
     {% endfor %}
   </section>
   <footer class="me-foot">
-    <p>{% translate "Compiled from Wikidata, which may miss categories or nominees." %}</p>
-    {% if edition.body_id %}<a href="https://www.wikidata.org/wiki/{{ edition.body_id }}" target="_blank" rel="noopener noreferrer">{% translate "Source: Wikidata" %}<span aria-hidden="true">↗</span></a>{% endif %}
+    {% if compiled %}
+      <p>{% translate "Compiled from this ceremony's page on Chinese Wikipedia; a name or a winner may be wrong where the page is." %}</p>
+      <a href="https://zh.wikipedia.org/wiki/Special:Search?search={{ edition.body|urlencode }}+{{ year }}" target="_blank" rel="noopener noreferrer">{% translate "Source: Chinese Wikipedia" %}<span aria-hidden="true">↗</span></a>
+    {% else %}
+      <p>{% translate "Compiled from Wikidata, which may miss categories or nominees." %}</p>
+      {% if edition.body_id %}<a href="https://www.wikidata.org/wiki/{{ edition.body_id }}" target="_blank" rel="noopener noreferrer">{% translate "Source: Wikidata" %}<span aria-hidden="true">↗</span></a>{% endif %}
+    {% endif %}
   </footer>
 {% elif not pending %}
   <p class="me-empty">{% translate "Wikidata has no winners or nominees on record for this year." %}</p>

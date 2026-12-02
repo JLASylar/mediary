@@ -20912,3 +20912,13 @@ msgstr "关于 Mediary"
 msgctxt "mediary credits"
 msgid "Thanks to both projects' authors and contributors. Mediary began as a fork and is now developed on its own: a new interface, its own home page, reception and awards."
 msgstr "感谢两个项目的作者和贡献者。Mediary 起初是一个分支，现在独立开发：新的界面、自己的首页、口碑和奖项。"
+
+msgid "Compiled from this ceremony's page on Chinese Wikipedia; a name or a winner may be wrong where the page is."
+msgstr "据中文维基百科这一届的条目整理；条目有误的地方，这里的名字或得主也会跟着错。"
+
+msgid "Source: Chinese Wikipedia"
+msgstr "数据来源：中文维基百科"
+
+msgctxt "mediary thanks"
+msgid "Titles, artwork, casts and scores come from TMDB, IGDB, Wikidata, Douban, Steam, MusicBrainz, Open Library and other public catalogues. Awards and their yearly pages are read from Wikidata; the Chinese-language film and television awards are compiled from Chinese Wikipedia."
+msgstr "片名、海报、演职员和评分来自 TMDB、IGDB、Wikidata、豆瓣、Steam、MusicBrainz、Open Library 等公开资料库。奖项和各届总结页取自 Wikidata；华语电影、电视奖项据中文维基百科各届条目整理。"
