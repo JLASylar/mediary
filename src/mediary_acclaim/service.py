@@ -489,7 +489,7 @@ def split_award_name(award_labels, body_labels=None):
     return body, category
 
 
-def awards(data, collapse_after=8, highlights=5):
+def awards(data, collapse_after=8, highlights=3):
     """Awards grouped by awarding body, wins first, plus totals."""
     groups, order = {}, []
     won = nominated = 0

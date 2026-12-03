@@ -234,6 +234,12 @@ def resolve_carousel_media(
                 photos.append({**photo, "url": url, "thumb_url": rewrite_image_url(photo["thumb_url"])})
                 seen.add(url)
         backdrop, logo = artwork["backdrop"], artwork["logo"]
+        if logo:
+            # FORK (Mediary): a solid panel is not lettering (see order_logos).
+            from api.fork_views_title_art import is_boxed
+
+            if is_boxed(logo.url):
+                logo = None
         overview = None
         if backdrop and logo:
             overview = {

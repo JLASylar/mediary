@@ -44,6 +44,21 @@
         <div class="detail-carousel-grid mediary-detail-hero{% if not initial_carousel and media_type != MediaTypes.GAME.value %} detail-hero-pending{% endif %}">
           {% include "mediary/detail_hero_backdrop.html" %}
           {% if initial_carousel.hero or not initial_carousel and media_type != MediaTypes.GAME.value %}<script>if (matchMedia('(max-width: 767px)').matches) { const grid = document.currentScript.parentElement; grid.classList.add('detail-hero-waiting'); setTimeout(() => grid.classList.remove('detail-hero-waiting', 'detail-hero-pending'), 2500); }</script>{% endif %}
+          <div class="detail-carousel-grid__carousel relative min-w-0">
+            {# Warm galleries render immediately; cold lookups stay deferred. Keep the empty wrapper free of whitespace for the CSS :empty layout hook. #}
+            <div id="detail-carousel-wrap"{% if not initial_carousel %}
+                 hx-get="{{ detail_carousel_fragment_url }}"
+                 hx-trigger="load"
+                 hx-swap="innerHTML"
+                 hx-on::after-settle="if (!this.querySelector('[data-detail-backdrop-root]')) this.closest('.detail-carousel-grid').classList.remove('detail-hero-pending', 'detail-hero-waiting')"{% endif %}>{% if initial_carousel %}{% include "app/components/detail_carousel_fragment.html" with carousel=initial_carousel inline=True %}{% elif media_type != MediaTypes.GAME.value %}<div class="detail-carousel-content detail-carousel-pending" aria-hidden="true"><div class="detail-carousel-preview detail-carousel-preview--bounded"></div><div class="detail-carousel-strip-wrap"></div></div>{% endif %}</div>
+          </div>
+
+          <div class="detail-carousel-grid__header flex flex-col md:flex-row md:flex-wrap md:items-center {% if media_type == MediaTypes.VIDEO.value %}md:justify-start{% else %}md:justify-between{% endif %} gap-4">
+            <div class="detail-carousel-grid__title min-w-0{% if media_type != MediaTypes.VIDEO.value %} flex-1 md:basis-64{% endif %}">{% if mediary_acclaim_url %}<aside id="mediary-hero-awards" class="mediary-hero-awards" aria-label="{% translate 'Awards' %}"></aside>{% endif %}{% include "mediary/detail_hero_eyebrow.html" %}<div id="detail-carousel-logo-slot">{% if initial_carousel.overview.logo_url %}{% if carousel_logo_url %}<a href="{{ carousel_logo_url }}" class="detail-carousel-overview-logo-link">{% endif %}<img data-media-artwork class="detail-carousel-overview-logo" onerror="this.remove()" src="{{ initial_carousel.overview.logo_url }}" alt="{% translate 'Media title logo' %}">{% if carousel_logo_url %}</a>{% endif %}{% endif %}</div>{% include "app/components/detail_title_block.html" %}{% include "app/components/detail_mobile_meta.html" %}{% include "mediary/detail_hero_facts.html" %}</div>
+            <div class="detail-carousel-grid__actions max-w-full shrink-0">{% include "app/components/detail_action_buttons.html" %}</div>
+          </div>
+          {# Mediary: on wide screens the poster, the viewer's own figures and the scores form one column; below that this wrapper is transparent to the grid. #}
+          <div data-mediary-hero="side">
           <div class="detail-carousel-grid__poster w-full max-w-[250px] mx-auto md:mx-0">
             {% if media_type == MediaTypes.VIDEO.value %}
               <img data-media-artwork alt="{{ media|display_title:user }}" class="md:hidden w-full rounded-lg shadow-lg object-cover" src="{{ media.image|image_url }}">
@@ -57,20 +72,9 @@
             {% endif %}
           </div>
 
-          <div class="detail-carousel-grid__carousel relative min-w-0">
-            {# Warm galleries render immediately; cold lookups stay deferred. Keep the empty wrapper free of whitespace for the CSS :empty layout hook. #}
-            <div id="detail-carousel-wrap"{% if not initial_carousel %}
-                 hx-get="{{ detail_carousel_fragment_url }}"
-                 hx-trigger="load"
-                 hx-swap="innerHTML"
-                 hx-on::after-settle="if (!this.querySelector('[data-detail-backdrop-root]')) this.closest('.detail-carousel-grid').classList.remove('detail-hero-pending', 'detail-hero-waiting')"{% endif %}>{% if initial_carousel %}{% include "app/components/detail_carousel_fragment.html" with carousel=initial_carousel inline=True %}{% elif media_type != MediaTypes.GAME.value %}<div class="detail-carousel-content detail-carousel-pending" aria-hidden="true"><div class="detail-carousel-preview detail-carousel-preview--bounded"></div><div class="detail-carousel-strip-wrap"></div></div>{% endif %}</div>
-          </div>
-
-          <div class="detail-carousel-grid__header flex flex-col md:flex-row md:flex-wrap md:items-center {% if media_type == MediaTypes.VIDEO.value %}md:justify-start{% else %}md:justify-between{% endif %} gap-4">
-            <div class="detail-carousel-grid__title min-w-0{% if media_type != MediaTypes.VIDEO.value %} flex-1 md:basis-64{% endif %}">{% include "mediary/detail_hero_eyebrow.html" %}<div id="detail-carousel-logo-slot">{% if initial_carousel.overview.logo_url %}{% if carousel_logo_url %}<a href="{{ carousel_logo_url }}" class="detail-carousel-overview-logo-link">{% endif %}<img data-media-artwork class="detail-carousel-overview-logo" onerror="this.remove()" src="{{ initial_carousel.overview.logo_url }}" alt="{% translate 'Media title logo' %}">{% if carousel_logo_url %}</a>{% endif %}{% endif %}</div>{% include "app/components/detail_title_block.html" %}{% include "app/components/detail_mobile_meta.html" %}{% include "mediary/detail_hero_facts.html" %}</div>
-            <div class="detail-carousel-grid__actions max-w-full shrink-0">{% include "app/components/detail_action_buttons.html" %}</div>
-          </div>
           <div class="detail-carousel-grid__chips">{% include "app/components/detail_score_chips.html" %}</div>
+          {% if mediary_acclaim_url %}<div id="mediary-acclaim" data-mediary-hero="acclaim" hx-get="{{ mediary_acclaim_url }}?part=board" hx-trigger="load delay:400ms" hx-swap="innerHTML"></div>{% endif %}
+          </div>
           <div class="detail-carousel-grid__synopsis">
             {% if media_type == MediaTypes.VIDEO.value %}
               <h1 class="text-2xl font-bold mb-3">{{ media|display_title:user }}</h1>
@@ -81,8 +85,6 @@
               {% detail_composition "synopsis" %}
             {% endif %}
           </div>
-          {# Mediary: reception and awards sit under the poster on wide screens, after the synopsis on narrow ones. #}
-          {% if mediary_acclaim_url %}<div id="mediary-acclaim" data-mediary-hero="acclaim" hx-get="{{ mediary_acclaim_url }}?hero=0" hx-trigger="load delay:400ms" hx-swap="innerHTML"></div>{% endif %}
         </div>
       {% else %}
         <div class="detail-flat-top mediary-detail-hero flex flex-col md:flex-row gap-8 md:gap-10 mb-2 md:mb-8">

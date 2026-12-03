@@ -43,15 +43,21 @@ def _queue(media_type, media_id):
     warm_title_art.delay(media_type, str(media_id))
 
 
+DARK, BOXED = 1, 2
+# Share of the picture that is solid above which it is a panel with the title
+# printed on it, not lettering that can sit on the page.
+BOXED_ABOVE = 0.82
+
+
 def tone_key(url):
-    """Cache key of whether the lettering at ``url`` is dark."""
-    return "mediary-title-art-dark-" + hashlib.sha1(url.encode()).hexdigest()  # noqa: S324
+    """Cache key of what the lettering at ``url`` looks like."""
+    return "mediary-title-art-look-" + hashlib.sha1(url.encode()).hexdigest()  # noqa: S324
 
 
-def is_dark(url):
-    """Whether lettering is too dark for a dark page; measured once by a worker.
+def look(url):
+    """Return what is known of the picture (``DARK`` and ``BOXED`` bits), measured once by a worker.
 
-    Until the measurement is in, the answer is no and the lettering is shown as
+    Until the measurement is in, the answer is 0 and the lettering is shown as
     drawn.
     """
     known = cache.get(tone_key(url))
@@ -60,12 +66,27 @@ def is_dark(url):
             from mediary_acclaim.tasks import measure_title_art
 
             measure_title_art.delay(url)
-        return False
-    return bool(known)
+        return 0
+    return int(known)
+
+
+def is_dark(url):
+    """Whether lettering is too dark for a dark page."""
+    return bool(look(url) & DARK)
+
+
+def is_boxed(url):
+    """Whether the picture is a solid panel rather than lettering."""
+    return bool(look(url) & BOXED)
+
+
+def lettering(urls):
+    """Drop the pictures known to be solid panels, keeping the order."""
+    return [url for url in urls if url and not is_boxed(url)]
 
 
 def measure(url):
-    """Store whether the opaque part of the image at ``url`` is mostly dark."""
+    """Store whether the picture at ``url`` is mostly dark, and whether it is a solid panel."""
     import io
 
     import requests
@@ -74,7 +95,7 @@ def measure(url):
     from app.image_cache import is_approved_url
 
     if not is_approved_url(url):
-        return False
+        return 0
     try:
         response = requests.get(url, timeout=15)
         response.raise_for_status()
@@ -83,16 +104,21 @@ def measure(url):
         # Not readable as a picture (a vector logo, a missing file): shown as
         # drawn, and asked again another day.
         cache.set(tone_key(url), 0, 24 * 60 * 60)
-        return False
+        return 0
     image.thumbnail((64, 64))
     total = weight = 0.0
-    for red, green, blue, alpha in image.getdata():
+    pixels = list(image.getdata())
+    for red, green, blue, alpha in pixels:
         opacity = alpha / 255
         total += opacity * (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255
         weight += opacity
-    dark = weight > 0 and total / weight < DARK_BELOW
-    cache.set(tone_key(url), int(dark), TONE_KEPT_FOR)
-    return dark
+    found = 0
+    if weight > 0 and total / weight < DARK_BELOW:
+        found |= DARK
+    if pixels and weight / len(pixels) > BOXED_ABOVE:
+        found |= BOXED
+    cache.set(tone_key(url), found, TONE_KEPT_FOR)
+    return found
 
 
 def title_art(media_type, source, media_id, language=None):
@@ -104,14 +130,14 @@ def title_art(media_type, source, media_id, language=None):
             .values_list("logo_url", flat=True)
             .first()
         )
-        return (logo or None), False
+        return (logo if logo and not is_boxed(logo) else None), False
     if source == Sources.TMDB.value and media_type in TMDB_TYPES:
         lookup_type = TMDB_TYPES[media_type]
         data = tmdb.peek_carousel_media(lookup_type, media_id)
         if data is None:
             _queue(lookup_type, media_id)
             return None, True
-        paths = tmdb.order_logos(data, language)
+        paths = tmdb.order_logos(data, language)  # panels already left out
         if not paths:
             return None, False
         return tmdb.get_carousel_image_url(paths[0], size="w500"), False

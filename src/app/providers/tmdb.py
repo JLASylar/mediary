@@ -1325,12 +1325,23 @@ def order_logos(data, ui_language=None):
     cached once for everyone, so the choice is made when a page is built.
     """
     paths = list((data or {}).get("logos") or [])
+    if paths:
+        # FORK (Mediary): a logo that is a solid panel with the title printed on
+        # it does not sit on the page; the next one, or the written title, does.
+        # Lettering too dark for a dark page waits behind the rest.
+        from api.fork_views_title_art import BOXED, DARK, look
+
+        looks = {path: look(get_carousel_image_url(path, size="w500")) for path in paths}
+        paths = sorted((path for path in paths if not looks[path] & BOXED), key=lambda path: bool(looks[path] & DARK))
     tags = (data or {}).get("logo_tags") or {}
     regions = LOGO_REGIONS.get(str(ui_language or "").lower())
     if not paths or not regions:
         return paths
     place = {region: index for index, region in enumerate(regions)}
-    mine = sorted((path for path in paths if tags.get(path) in place), key=lambda path: place[tags[path]])
+    mine = [path for path in paths if tags.get(path) in place]
+    # The reader's own script first; within it a light logo before a dark one,
+    # then the nearer region.
+    mine.sort(key=lambda path: (bool(looks[path] & DARK), place[tags[path]]))
     return mine + [path for path in paths if path not in mine]
 
 

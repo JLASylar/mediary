@@ -339,7 +339,7 @@ html.light .mediary-hero-bg img {
     padding: 0 !important;
   }
 
-  .mediary-detail-hero.detail-carousel-grid > .detail-carousel-grid__poster {
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__poster {
     grid-area: poster !important;
     position: relative !important;
     inset: auto !important;
@@ -504,7 +504,7 @@ html.mediary .detail-promoted-content { display: none !important; }
 
 @media (min-width: 768px) {
   .mediary-detail-hero.detail-carousel-grid { grid-template-columns: var(--md-side) minmax(0, 1fr) !important; column-gap: clamp(2rem, 3vw, 3.5rem) !important; }
-  .mediary-detail-hero.detail-carousel-grid > .detail-carousel-grid__poster { width: var(--md-side) !important; max-width: none !important; }
+  .mediary-detail-hero.detail-carousel-grid .detail-carousel-grid__poster { width: var(--md-side) !important; max-width: none !important; }
   .mediary-detail-hero.detail-flat-top > .detail-flat-top__poster { width: var(--md-side) !important; max-width: none !important; flex: none; }
   .mediary-detail-hero.detail-flat-top > .detail-flat-top__info { width: auto !important; flex: 1 1 0; min-width: 0; }
   .mediary-detail-hero .mediary-detail-poster { border-radius: 14px; box-shadow: 0 40px 80px -40px rgb(0 0 0 / 85%), 0 0 0 1px color-mix(in srgb, var(--color-text) 8%, transparent); }

@@ -11,9 +11,13 @@ from api import fork_views_title_art as title_art
 from app.models import GameArtwork
 
 
-def _png(colour):
+def _png(colour, solid=False):
+    """A picture of lettering: a band of ``colour`` on a clear ground, or a solid panel."""
     out = io.BytesIO()
-    Image.new("RGBA", (40, 20), colour).save(out, "PNG")
+    image = Image.new("RGBA", (40, 20), colour if solid else (0, 0, 0, 0))
+    if not solid:
+        image.paste(colour, (4, 6, 36, 14))
+    image.save(out, "PNG")
     return out.getvalue()
 
 
@@ -63,8 +67,18 @@ class TitleArtTests(APITestCase):
             cache.clear()
             response = mock.Mock(content=_png(colour))
             with mock.patch("requests.get", return_value=response):
-                self.assertEqual(title_art.measure(url), expected)
+                self.assertEqual(bool(title_art.measure(url) & title_art.DARK), expected)
             self.assertEqual(title_art.is_dark(url), expected)
+            self.assertFalse(title_art.is_boxed(url))
+
+    def test_a_solid_panel_is_not_lettering(self):
+        panel = "https://image.tmdb.org/t/p/w500/panel.png"
+        with mock.patch("requests.get", return_value=mock.Mock(content=_png((200, 20, 20, 255), solid=True))):
+            title_art.measure(panel)
+        self.assertTrue(title_art.is_boxed(panel))
+        data = {"logos": ["/panel.png", "/next.png"], "logo_tags": {}}
+        with mock.patch("mediary_acclaim.tasks.measure_title_art.delay"):
+            self.assertEqual(title_art.tmdb.order_logos(data, "zh-hant"), ["/next.png"])
 
     def test_junk_and_unknown_types_are_ignored(self):
         body = self.get("nonsense", "book/openlibrary/1", "a/b/c/d").json()

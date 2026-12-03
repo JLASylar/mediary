@@ -1,8 +1,8 @@
 {% load i18n %}
 {# Reception board (every score source on one 0–100 scale) and the awards ledger. #}
-{% if poll %}<span hidden hx-get="{{ poll }}" hx-trigger="every 3s" hx-target="#mediary-acclaim" hx-swap="innerHTML"></span>{% endif %}
-<section class="ma" aria-label="{% translate 'Reception and awards' %}">
-  {% if board.count or links %}
+{% if poll %}<span hidden hx-get="{{ poll }}" hx-trigger="every 3s" hx-target="#{{ slot|default:'mediary-acclaim' }}" hx-swap="innerHTML"></span>{% endif %}
+{% if board.count or links or poll or show_awards and awards.total %}<section class="ma" aria-label="{% translate 'Reception and awards' %}">
+  {% if board.count or links or poll and slot != "mediary-acclaim-ledger" %}
     <div class="ma-block">
       <header class="ma-head">
         <h2 class="ma-title">{% translate "Reception" %}</h2>
@@ -56,7 +56,7 @@
     </div>
   {% endif %}
 
-  {% if awards.total %}
+  {% if show_awards and awards.total %}
     <div class="ma-block" id="mediary-acclaim-awards" x-data="{ all: false }">
       <header class="ma-head ma-head-awards">
         <h2 class="ma-title">{% translate "Awards" %}</h2>
@@ -96,7 +96,7 @@
       </footer>
     </div>
   {% endif %}
-</section>
+</section>{% endif %}
 {# The same honours, in short, beside the title (the hero has the room on wide screens). #}
 {% if hero_awards %}<div id="mediary-hero-awards" hx-swap-oob="innerHTML">
   {% if awards.total %}

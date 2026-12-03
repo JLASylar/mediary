@@ -25,6 +25,10 @@ def fragment(request, source, media_type, media_id):
     if not service.enabled():
         return HttpResponse("")
     side = request.GET.get("hero") == "0"
+    # A gallery page asks twice: the scores for the column under the poster
+    # (with the short honours for beside the title), and the awards ledger for
+    # the column below.
+    part = request.GET.get("part") if request.GET.get("part") in {"board", "awards"} else ""
     lookup_type = MediaTypes.TV.value if media_type == MediaTypes.SEASON.value else media_type
     try:
         metadata = services.get_media_metadata(lookup_type, media_id, source)
@@ -83,12 +87,16 @@ def fragment(request, source, media_type, media_id):
     except Exception:  # noqa: BLE001
         sections = []
     links = service.attach_links(board, sections, data)
+    if part == "awards":
+        board, links = {"count": 0}, []
     if not board["count"] and not awards["total"] and not links and not pending:
         return HttpResponse("")
+    query = "?poll=1" + ("&hero=0" if side else "") + (f"&part={part}" if part else "")
     return render(request, "mediary_acclaim/section.html", {
         "board": board, "awards": awards, "links": links, "wikidata_id": data.get("wikidata_id"),
+        "show_awards": part != "board", "slot": "mediary-acclaim-ledger" if part == "awards" else "mediary-acclaim",
         # hero=0: the page shows this block beside the poster, so no short copy for the hero.
-        "poll": request.path + ("?poll=1&hero=0" if side else "?poll=1") if pending else "", "hero_awards": not side,
+        "poll": request.path + query if pending else "", "hero_awards": not side and part != "awards",
     })
 
 
@@ -118,7 +126,7 @@ def music_fragment(request, kind, pk):
     name = f"music:{kind}:{pk}"
     data, fresh = service.peek_ids(name)
     pending = False
-    if not fresh or service.douban_due(item):
+    if not fresh:
         pending = service.queue(name, "lookup_music", {
             "cache_name": name, "ids": {k: v for k, v in ids.items() if v},
             "title": title if kind == "album" else "", "year": year})
@@ -133,7 +141,7 @@ def music_fragment(request, kind, pk):
         return HttpResponse("")
     return render(request, "mediary_acclaim/section.html", {
         "board": board, "awards": awards, "links": [], "wikidata_id": data.get("wikidata_id"),
-        "poll": request.path + "?poll=1" if pending else "",
+        "poll": request.path + "?poll=1" if pending else "", "show_awards": True, "slot": "mediary-acclaim",
     })
 
 
